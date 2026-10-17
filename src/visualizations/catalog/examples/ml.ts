@@ -1,0 +1,30 @@
+import type { CatalogExample } from '../examples.ts';
+
+/** Catalog entries for the machine learning visualizations. */
+export const ML_EXAMPLES: CatalogExample[] = [
+  { component: 'BiasVarianceViz', title: 'Ajuste polinomial', params: { modo: 'ajuste', valores: { grado: 9 } } },
+  { component: 'BiasVarianceViz', title: 'Curvas de error', params: { modo: 'curvas', valores: { promedio: 1 } } },
+  { component: 'BiasVarianceViz', title: 'Dardos', params: { modo: 'dardos' } },
+  { component: 'BiasVarianceViz', title: 'Descomposición', params: { modo: 'descomposicion', valores: { grado: 3 } } },
+  { component: 'BiasVarianceViz', title: 'Doble descenso', params: { modo: 'doble-descenso', valores: { p: 30 } } },
+  { component: 'BiasVarianceViz', title: 'Regularización', params: { modo: 'regularizacion', valores: { logLambda: -3 } } },
+  { component: 'BiasVarianceViz', title: 'Pérdidas de regresión', params: { modo: 'perdidas' } },
+  { component: 'BiasVarianceViz', title: 'Pérdidas de clasificación', params: { modo: 'perdidas', familia: 'clasificacion' } },
+  { component: 'BiasVarianceViz', title: 'Riesgo empírico', params: { modo: 'riesgo-empirico', perdida: 'absoluta' } },
+  { component: 'BiasVarianceViz', title: 'Sesgo inductivo', params: { modo: 'sesgo-inductivo' } },
+  { component: 'LearningTheoryViz', title: 'Fragmentación con semiplanos', params: { modo: 'fragmentacion', valores: { etiquetado: 5 } } },
+  { component: 'LearningTheoryViz', title: 'Cuatro puntos en cuadrado', params: { modo: 'fragmentacion', puntos: [[0.25, 0.25], [0.75, 0.25], [0.75, 0.75], [0.25, 0.75]], valores: { etiquetado: 10 } } },
+  { component: 'LearningTheoryViz', title: 'Intervalos', params: { modo: 'fragmentacion', clase: 'intervalos', puntos: [[0.2, 0.5], [0.5, 0.5], [0.8, 0.5]], valores: { etiquetado: 5 } } },
+  { component: 'LearningTheoryViz', title: 'Aprendizaje PAC', params: { modo: 'pac' } },
+  { component: 'LearningTheoryViz', title: 'Complejidad de Rademacher', params: { modo: 'rademacher', clase: 'intervalos' } },
+  { component: 'LearningTheoryViz', title: 'Cotas de generalización', params: { modo: 'cotas' } },
+  { component: 'LearningTheoryViz', title: 'No hay almuerzo gratis', params: { modo: 'no-almuerzo', valores: { objetivo: 6 } } },
+  { component: 'LearningParadigms', title: 'Aprender de datos', params: { modo: 'aprender' } },
+  { component: 'LearningParadigms', title: 'Aprendizaje supervisado', params: { modo: 'supervisado', datos: 'lunas' } },
+  { component: 'LearningParadigms', title: 'Aprendizaje no supervisado', params: { modo: 'no-supervisado' } },
+  { component: 'LearningParadigms', title: 'Aprendizaje semisupervisado', params: { modo: 'semisupervisado' } },
+  { component: 'LearningParadigms', title: 'Aprendizaje autosupervisado', params: { modo: 'autosupervisado' } },
+  { component: 'LearningParadigms', title: 'Aprendizaje por refuerzo', params: { modo: 'refuerzo' } },
+  { component: 'LearningParadigms', title: 'Clasificación y regresión', params: { modo: 'clasificacion-regresion', tarea: 'clasificacion' } },
+  { component: 'LearningParadigms', title: 'Discriminativo y generativo', params: { modo: 'discriminativo-generativo' } },
+];
