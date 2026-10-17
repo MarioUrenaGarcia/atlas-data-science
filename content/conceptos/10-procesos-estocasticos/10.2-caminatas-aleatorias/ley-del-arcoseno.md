@@ -177,6 +177,7 @@ $$
 
 - $f(x)$: densidad del arcoseno, la Beta con parámetros $\tfrac12$ y $\tfrac12$.
 - $x$: fracción del tiempo.
+- $\pi$: la constante 3.1416.
 :::
 
 :::formula[Probabilidad de los extremos]
@@ -186,4 +187,5 @@ $$
 
 - $T_{2n}/2n$: fracción del tiempo arriba de 0.
 - $\varepsilon$: tolerancia, por ejemplo 0.1.
+- $\arcsin$: función inversa del seno; $\pi$: la constante 3.1416.
 :::
