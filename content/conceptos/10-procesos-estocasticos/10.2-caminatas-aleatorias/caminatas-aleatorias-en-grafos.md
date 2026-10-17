@@ -147,7 +147,9 @@ $$
 P(X_{n+1} = w \mid X_n = v) = \frac{\mathbf{1}\{v \sim w\}}{\deg(v)}
 $$
 
-- $v \sim w$: $v$ y $w$ son vecinos.
+- $X_n$: nodo en el paso $n$.
+- $v$, $w$: nodos actual y siguiente.
+- $\mathbf{1}\{v \sim w\}$: vale 1 si son vecinos y 0 si no.
 - $\deg(v)$: grado de $v$.
 :::
 
@@ -156,8 +158,9 @@ $$
 \mathbf{P} = \mathbf{D}^{-1}\mathbf{A}
 $$
 
+- $\mathbf{P}$: matriz de transición.
 - $\mathbf{A}$: matriz de adyacencia.
-- $\mathbf{D}$: matriz diagonal de grados.
+- $\mathbf{D}$: matriz diagonal de grados; $\mathbf{D}^{-1}$ su inversa.
 :::
 
 :::formula[Distribución estacionaria]
@@ -165,7 +168,11 @@ $$
 \pi_v = \frac{\deg(v)}{2m}, \qquad \boldsymbol{\pi}\mathbf{P} = \boldsymbol{\pi}
 $$
 
+- $\pi_v$: fracción de tiempo a largo plazo en el nodo $v$.
+- $\deg(v)$: grado de $v$.
 - $m$: número de aristas; $2m = \sum_v \deg(v)$.
+- $\boldsymbol{\pi}$: vector fila de la distribución estacionaria.
+- $\mathbf{P}$: matriz de transición.
 :::
 
 :::formula[Tiempo medio de regreso]
@@ -175,4 +182,6 @@ $$
 
 - $\tau_v^+$: primer regreso a $v$.
 - $\mathbb{E}_v$: esperanza partiendo de $v$.
+- $\pi_v$: probabilidad estacionaria de $v$.
+- $m$: número de aristas; $\deg(v)$: grado de $v$.
 :::

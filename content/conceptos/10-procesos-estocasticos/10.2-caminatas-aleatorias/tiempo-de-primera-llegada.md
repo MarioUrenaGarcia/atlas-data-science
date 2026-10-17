@@ -104,7 +104,7 @@ Un estudiante necesita ganar 3 preguntas más que su rival; cada pregunta la gan
 modo: primera-llegada
 nivel: 3
 p: 0.5
-horizonte: 200
+horizonte: 120
 caminantes: 2000
 ```
 :::
@@ -164,6 +164,9 @@ $$
 T_a = \min\{n \ge 0 : S_n = a\}
 $$
 
+- $T_a$: primer instante en que la caminata toca $a$.
+- $n$: número de pasos.
+- $S_n$: posición tras $n$ pasos.
 - $a$: nivel objetivo.
 :::
 
@@ -172,7 +175,10 @@ $$
 P(T_a = n) = \frac{|a|}{n}\,P(S_n = a)
 $$
 
+- $T_a$: tiempo de primera llegada a $a$.
 - $n$: instante con la paridad de $a$, $n \ge |a|$.
+- $|a|$: distancia al nivel.
+- $S_n$: posición tras $n$ pasos.
 :::
 
 :::formula[Probabilidad de llegar]
@@ -180,7 +186,9 @@ $$
 P(T_a < \infty) = \min\!\left(1, (p/q)^a\right), \qquad a > 0
 $$
 
+- $T_a$: tiempo de primera llegada.
 - $p$, $q$: probabilidades de subir y bajar.
+- $a$: nivel positivo.
 :::
 
 :::formula[Esperanza con deriva favorable]
@@ -188,6 +196,8 @@ $$
 \mathbb{E}[T_a] = \frac{a}{2p - 1}, \qquad p > \tfrac12
 $$
 
+- $\mathbb{E}[T_a]$: tiempo esperado de llegada.
+- $a$: distancia al nivel.
 - $2p - 1$: deriva por paso.
 :::
 
@@ -196,5 +206,7 @@ $$
 P(T_a > n) \approx a\sqrt{\frac{2}{\pi n}}
 $$
 
-- Decae como $n^{-1/2}$.
+- $T_a$: tiempo de primera llegada.
+- $a$: nivel.
+- $n$: número de pasos; la cola decae como $n^{-1/2}$.
 :::

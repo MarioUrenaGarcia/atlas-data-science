@@ -84,7 +84,7 @@ Un robot recolector se mueve al azar en un almacén cuadriculado muy grande, una
 
 1. Distancia cuadrática media: $\mathbb{E}\|\mathbf{S}_n\|^2 = 10000$, así que la distancia típica es $\sqrt{10000} = 100$ celdas.
 2. Para alejarse en promedio 200 celdas necesitaría 40000 segundos, cuatro veces más.
-3. Celdas distintas visitadas: en el plano $R_n \approx \pi n / \log n = 31416/9.21 \approx 3400$. Solo uno de cada tres pasos llega a una celda nueva.
+3. Celdas distintas visitadas: en el plano el término dominante es $\pi n / \log n = 31416/9.21 \approx 3400$, pero con $n = 10000$ el valor esperado de $R_n$ es cercano a 2900: menos de un tercio de los pasos llega a una celda nueva.
 4. Si el robot fuera un dron en una red tridimensional, $R_n \approx 0.66\,n = 6600$ celdas distintas.
 
 :::figura[El ejemplo del robot: 10000 pasos en el plano; la distancia final es del orden de 100 y el rastro está lleno de rizos.]{componente="RandomWalkLab"}
@@ -117,7 +117,7 @@ pasos: 8000
 - **Creer que en el plano la caminata "se pierde" porque el rastro se aleja.** Se aleja como $\sqrt{n}$, pero vuelve al origen con probabilidad 1; en el espacio no.
 - **Suponer que las coordenadas son independientes.** En la red cuadrada, si se mueve en $x$ no se mueve en $y$; las coordenadas originales no son independientes, las giradas sí.
 
-:::figura[Error común: crecimiento lineal. Con 2000 pasos en el plano la distancia típica es solo √2000 = 45.]{componente="RandomWalkLab"}
+:::figura[Error común: crecimiento lineal. Con 2000 pasos en el plano la distancia cuadrática media es √2000 = 45; cada caminata se desvía de ese valor, pero nunca se acerca a 2000.]{componente="RandomWalkLab"}
 ```yaml
 modo: dimensiones
 dimension: 2
@@ -136,8 +136,10 @@ $$
 \mathbf{S}_n = \sum_{i=1}^{n} \boldsymbol{\xi}_i, \qquad \boldsymbol{\xi}_i \in \{\pm\mathbf{e}_1, \dots, \pm\mathbf{e}_d\}
 $$
 
+- $\mathbf{S}_n$: posición tras $n$ pasos.
+- $\boldsymbol{\xi}_i$: paso $i$, uno de los $2d$ vectores unitarios con igual probabilidad.
+- $\mathbf{e}_j$: vector unitario en la dirección $j$.
 - $d$: dimensión.
-- $\boldsymbol{\xi}_i$: pasos unitarios equiprobables.
 :::
 
 :::formula[Distancia cuadrática media]
@@ -145,7 +147,9 @@ $$
 \mathbb{E}\big[\|\mathbf{S}_n\|^2\big] = n
 $$
 
-- $\|\cdot\|$: norma euclidiana.
+- $\|\mathbf{S}_n\|$: distancia euclidiana al origen.
+- $\mathbb{E}$: esperanza.
+- $n$: número de pasos.
 :::
 
 :::formula[Varianza de cada coordenada]
@@ -154,6 +158,8 @@ $$
 $$
 
 - $S_n^{(j)}$: coordenada $j$ de $\mathbf{S}_n$.
+- $n$: número de pasos.
+- $d$: dimensión.
 :::
 
 :::formula[Rango en el plano]
@@ -161,7 +167,9 @@ $$
 R_n \approx \frac{\pi n}{\log n}
 $$
 
-- $R_n$: sitios distintos visitados.
+- $R_n$: sitios distintos visitados en $n$ pasos.
+- $\log$: logaritmo natural.
+- Es el término dominante; para $n$ moderado el valor esperado es algo menor.
 :::
 
 :::formula[Rango en el espacio]
@@ -169,5 +177,7 @@ $$
 \frac{R_n}{n} \to 1 - P(\text{regreso}) = 0.6595
 $$
 
-- $P(\text{regreso}) = 0.3405$ en tres dimensiones.
+- $R_n$: sitios distintos visitados.
+- $n$: número de pasos.
+- $P(\text{regreso}) = 0.3405$: probabilidad de regresar al origen en tres dimensiones.
 :::

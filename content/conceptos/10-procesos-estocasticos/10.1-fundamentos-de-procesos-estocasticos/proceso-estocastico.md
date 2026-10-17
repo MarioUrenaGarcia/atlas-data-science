@@ -88,11 +88,11 @@ Un proceso muy sencillo: se lanza una moneda equilibrada en cada minuto $n = 1, 
 3. Fijando $n = 2$ se obtiene una variable aleatoria: $X_2 = 2$ en los resultados $SS\cdot$ (2 de 8), $X_2 = 0$ en $SA\cdot$ y $AS\cdot$ (4 de 8) y $X_2 = -2$ en $AA\cdot$ (2 de 8). Así $P(X_2 = 2) = 0.25$, $P(X_2 = 0) = 0.5$ y $P(X_2 = -2) = 0.25$.
 4. Una pregunta sobre varios instantes: $P(X_1 > 0, X_2 > 0)$ requiere los resultados que empiezan con $SS$, de modo que vale $2/8 = 0.25$, mientras que $P(X_1 > 0)\,P(X_2 > 0) = 0.5 \cdot 0.25 = 0.125$. Los valores en distintos instantes no son independientes.
 
-:::figura[El ejemplo de la moneda: cada resultado ω de tres volados determina una trayectoria completa; los 8 resultados posibles forman el abanico de trayectorias.]{componente="ProcessFoundations"}
+:::figura[El ejemplo de la moneda: cada resultado ω de tres volados determina una trayectoria completa; con 40 resultados sorteados aparecen a lo sumo las 8 trayectorias posibles.]{componente="ProcessFoundations"}
 ```yaml
 modo: realizacion
 pasos: 3
-realizaciones: 8
+realizaciones: 40
 p: 0.5
 ```
 :::
@@ -155,10 +155,11 @@ $$
 \{X_t\}_{t \in T}, \qquad X_t : \Omega \to S
 $$
 
+- $X_t$: variable aleatoria que da el estado del proceso en el instante $t$.
+- $t$: instante, elemento del conjunto índice.
 - $T$: conjunto índice (tiempo).
-- $S$: espacio de estados.
 - $\Omega$: espacio muestral común a todas las variables.
-- $X_t$: variable aleatoria en el instante $t$.
+- $S$: espacio de estados.
 :::
 
 :::formula[Función de dos argumentos]
@@ -166,8 +167,11 @@ $$
 X : T \times \Omega \to S, \qquad (t, \omega) \mapsto X_t(\omega)
 $$
 
+- $X$: el proceso visto como función de dos argumentos.
+- $T \times \Omega$: pares formados por un instante y un resultado.
 - $t$: instante.
 - $\omega$: resultado del azar.
+- $S$: espacio de estados.
 - $X_t(\omega)$: valor del proceso en $t$ para el resultado $\omega$.
 :::
 
@@ -178,6 +182,7 @@ $$
 
 - $\mu(t)$: valor esperado del proceso en el instante $t$.
 - $\mathbb{E}$: esperanza.
+- $X_t$: valor del proceso en el instante $t$.
 :::
 
 :::formula[Función de covarianza]
@@ -188,4 +193,7 @@ $$
 - $s, t$: dos instantes.
 - $K(s, t)$: covarianza entre los valores del proceso en $s$ y en $t$.
 - $\operatorname{Cov}$: covarianza.
+- $X_s$, $X_t$: valores del proceso en $s$ y en $t$.
+- $\mu(s)$, $\mu(t)$: medias del proceso en esos instantes.
+- $\mathbb{E}$: esperanza.
 :::

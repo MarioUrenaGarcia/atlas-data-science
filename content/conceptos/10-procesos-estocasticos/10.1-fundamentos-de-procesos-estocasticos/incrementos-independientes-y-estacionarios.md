@@ -84,7 +84,7 @@ El selector cambia el proceso: browniano, Poisson con tasa 3, browniano con relo
 Experimentos sugeridos:
 
 - Con el browniano, encima las ventanas ($a = b$) y observa que la nube se vuelve una recta: los intervalos traslapados comparten incremento.
-- Cambia al reloj cuadrático y mueve la segunda ventana a la derecha: la nube sigue siendo redonda, pero se estira en vertical porque la varianza del incremento crece con la posición.
+- Cambia al reloj cuadrático y mueve la segunda ventana a la derecha: la nube sigue sin inclinación (correlación 0), pero se estira en vertical porque la varianza del incremento crece con la posición.
 - Con Ornstein-Uhlenbeck y ventanas contiguas, observa una correlación negativa: tras subir, el proceso tiende a regresar.
 
 ## Ejemplo
@@ -176,7 +176,9 @@ $$
 X_{t_1} - X_{t_0},\ \dots,\ X_{t_k} - X_{t_{k-1}} \ \text{independientes}
 $$
 
+- $X_{t_i} - X_{t_{i-1}}$: incremento del proceso en el intervalo $[t_{i-1}, t_i]$.
 - $t_0 < t_1 < \dots < t_k$: instantes que delimitan intervalos disjuntos.
+- $k$: número de intervalos.
 :::
 
 :::formula[Incrementos estacionarios]
@@ -184,8 +186,11 @@ $$
 X_{s+h} - X_s \overset{d}{=} X_h - X_0
 $$
 
+- $X_{s+h} - X_s$: incremento en $[s, s + h]$.
 - $s$: inicio del intervalo.
 - $h$: longitud del intervalo.
+- $X_0$: valor inicial.
+- $\overset{d}{=}$: igualdad en distribución.
 :::
 
 :::formula[Covarianza de incrementos]
@@ -193,8 +198,10 @@ $$
 \operatorname{Cov}(X_b - X_a, X_d - X_c) = K(b, d) - K(b, c) - K(a, d) + K(a, c)
 $$
 
-- $K(s, t)$: función de covarianza del proceso.
 - $[a, b]$, $[c, d]$: los dos intervalos.
+- $X_b - X_a$, $X_d - X_c$: incrementos en esos intervalos.
+- $K(s, t)$: función de covarianza del proceso.
+- $\operatorname{Cov}$: covarianza.
 :::
 
 :::formula[Varianza lineal]
@@ -202,6 +209,9 @@ $$
 \operatorname{Var}(X_t - X_0) = t\,\sigma^2
 $$
 
+- $\operatorname{Var}$: varianza.
+- $X_t - X_0$: cambio total hasta $t$.
+- $t$: tiempo transcurrido.
 - $\sigma^2$: varianza del incremento en un intervalo de longitud 1.
 :::
 
@@ -211,5 +221,7 @@ N_{s+h} - N_s \sim \text{Poisson}(\lambda h)
 $$
 
 - $N_t$: conteo de llegadas hasta $t$.
+- $s$: inicio de la ventana; $h$: su longitud.
 - $\lambda$: tasa de llegadas.
+- $\sim$: tiene distribución.
 :::

@@ -153,8 +153,10 @@ F_{t_1, \dots, t_k}(x_1, \dots, x_k) = P(X_{t_1} \le x_1, \dots, X_{t_k} \le x_k
 $$
 
 - $t_1, \dots, t_k$: instantes elegidos.
-- $x_1, \dots, x_k$: umbrales.
-- $F_{t_1, \dots, t_k}$: distribución acumulada conjunta.
+- $k$: número de instantes.
+- $x_1, \dots, x_k$: umbrales reales.
+- $X_{t_i}$: valor del proceso en el instante $t_i$.
+- $F_{t_1, \dots, t_k}$: distribución acumulada conjunta de esos valores.
 :::
 
 :::formula[Consistencia por marginalización]
@@ -162,7 +164,10 @@ $$
 \lim_{x_k \to \infty} F_{t_1, \dots, t_k}(x_1, \dots, x_k) = F_{t_1, \dots, t_{k-1}}(x_1, \dots, x_{k-1})
 $$
 
-- Eliminar un instante equivale a no restringir su valor.
+- $x_k \to \infty$: dejar sin restricción el valor en el instante $t_k$.
+- $F_{t_1, \dots, t_k}$: distribución de los $k$ instantes.
+- $F_{t_1, \dots, t_{k-1}}$: distribución sin el último instante.
+- $x_1, \dots, x_{k-1}$: umbrales de los instantes restantes.
 :::
 
 :::formula[Covarianza del browniano]
@@ -170,7 +175,9 @@ $$
 \operatorname{Cov}(W_s, W_t) = \min(s, t), \qquad \rho = \sqrt{s/t} \quad (s \le t)
 $$
 
-- $W_t$: movimiento browniano.
+- $W_s$, $W_t$: movimiento browniano en los instantes $s$ y $t$.
+- $\operatorname{Cov}$: covarianza.
+- $\min(s, t)$: el menor de los dos instantes.
 - $\rho$: correlación entre $W_s$ y $W_t$.
 :::
 
@@ -179,6 +186,8 @@ $$
 P(Y_1 > 0, Y_2 > 0) = \frac14 + \frac{\arcsin \rho}{2\pi}
 $$
 
-- $(Y_1, Y_2)$: normal bivariada centrada.
+- $(Y_1, Y_2)$: vector normal bivariado con media cero.
 - $\rho$: correlación entre $Y_1$ y $Y_2$.
+- $\arcsin$: función inversa del seno.
+- $\pi$: la constante 3.1416.
 :::

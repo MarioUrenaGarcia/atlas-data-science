@@ -114,7 +114,7 @@ contraejemplo: true
 - **Constantes.** Un instante fijo $\tau = m$ es un tiempo de paro.
 - **Mínimo y máximo.** Si $\tau$ y $\sigma$ son tiempos de paro, también lo son $\min(\tau, \sigma)$ y $\max(\tau, \sigma)$; en particular, el tiempo truncado $\min(\tau, m)$.
 - **Primeras llegadas sí, últimas visitas no.** El primer instante en un conjunto es un tiempo de paro; el último instante en un conjunto antes de un horizonte, en general, no.
-- **Reglas con anticipación.** Un instante definido como "un paso antes de" un tiempo de paro no es un tiempo de paro, porque exige conocer el paso siguiente.
+- **Reglas con anticipación.** Un instante definido como "un paso antes de" un tiempo de paro en general no es un tiempo de paro, porque exige conocer el paso siguiente.
 - **Información en el paro.** La σ-álgebra $\mathcal{F}_\tau = \{A : A \cap \{\tau \le t\} \in \mathcal{F}_t \ \forall t\}$ describe lo que se conoce en el instante aleatorio $\tau$.
 
 :::figura[Propiedad: "primera vez con dos soles seguidos" también es tiempo de paro; se decide mirando los dos últimos volados.]{componente="ProcessFoundations"}
@@ -170,7 +170,9 @@ $$
 $$
 
 - $\tau$: tiempo aleatorio.
+- $\{\tau \le t\}$: evento "ya se detuvo en $t$ o antes".
 - $\mathcal{F}_t$: información hasta el instante $t$.
+- $T$: conjunto índice.
 :::
 
 :::formula[Versión de tiempo discreto]
@@ -178,7 +180,9 @@ $$
 \{\tau = n\} \in \mathcal{F}_n \quad \text{para todo } n \ge 0
 $$
 
+- $\{\tau = n\}$: evento "se detiene exactamente en $n$".
 - $n$: instante discreto.
+- $\mathcal{F}_n$: información hasta $n$.
 :::
 
 :::formula[Tiempo de primera llegada]
@@ -186,8 +190,10 @@ $$
 \tau_B = \min\{n \ge 0 : X_n \in B\}, \qquad \tau_B = \infty \text{ si el conjunto es vacío}
 $$
 
-- $B$: conjunto objetivo.
-- $X_n$: estado del proceso.
+- $\tau_B$: primer instante en que el proceso entra a $B$.
+- $B$: conjunto objetivo de estados.
+- $X_n$: estado del proceso en el instante $n$.
+- $\infty$: valor que indica que nunca entra a $B$.
 :::
 
 :::formula[Evento de parada de la primera llegada]
@@ -195,7 +201,9 @@ $$
 \{\tau_B = n\} = \{X_0 \notin B, \dots, X_{n-1} \notin B,\ X_n \in B\}
 $$
 
-- Depende solo de $X_0, \dots, X_n$.
+- $\tau_B$: tiempo de primera llegada a $B$.
+- $X_0, \dots, X_n$: estados hasta el instante $n$.
+- $\notin$, $\in$: no pertenece, pertenece.
 :::
 
 :::formula[Información en el tiempo de paro]
@@ -203,6 +211,9 @@ $$
 \mathcal{F}_\tau = \{A \in \mathcal{F} : A \cap \{\tau \le t\} \in \mathcal{F}_t \ \ \forall t\}
 $$
 
+- $\mathcal{F}_\tau$: eventos conocidos en el instante aleatorio $\tau$.
 - $A$: evento.
-- $\mathcal{F}_\tau$: eventos conocidos en el instante $\tau$.
+- $\mathcal{F}$: todos los eventos.
+- $\mathcal{F}_t$: información hasta $t$.
+- $\forall t$: para todo instante $t$.
 :::

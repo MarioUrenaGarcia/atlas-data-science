@@ -106,7 +106,7 @@ estadistico: tiempo-positivo
 
 - **Igualdad en distribución.** $T_{2n}$ y $L_{2n}$ tienen la misma ley exacta, $u_{2k}u_{2n-2k}$.
 - **Simetría.** La ley es simétrica alrededor de $n$: $P(T_{2n} = 2k) = P(T_{2n} = 2n - 2k)$.
-- **Forma de U.** Los valores más probables son los extremos 0 y $2n$; el menos probable es $n$.
+- **Forma de U.** Los valores más probables son los extremos 0 y $2n$; los menos probables son los del centro.
 - **Media 1/2.** Aunque los extremos dominan, $\mathbb{E}[T_{2n}/2n] = 1/2$ por simetría.
 - **Versión browniana.** Para el movimiento browniano en $[0, 1]$, el tiempo pasado arriba de 0, el instante del último cero y el instante del máximo tienen la distribución del arcoseno.
 
@@ -131,7 +131,7 @@ estadistico: tiempo-positivo
 ## Errores comunes
 
 - **Esperar que cada jugador vaya adelante la mitad del tiempo.** La mitad es el valor esperado, pero el menos probable.
-- **Interpretar una racha larga como evidencia de ventaja.** En un juego justo, ir adelante más de 90 % del tiempo ocurre en cerca de 41 % de los juegos largos.
+- **Interpretar una racha larga como evidencia de ventaja.** En un juego justo largo, que alguno de los dos jugadores vaya adelante más de 90 % del tiempo ocurre en cerca de 41 % de los juegos; para un jugador fijo, en cerca de 20 %.
 - **Confundir el tiempo arriba de 0 con la posición final.** Una caminata puede terminar cerca de 0 habiendo estado arriba casi todo el tiempo.
 
 :::figura[Error común: esperar liderazgos repartidos. Con 100 pasos, solo 14 % de las caminatas pasa entre 40 % y 60 % del tiempo arriba de 0.]{componente="RandomWalkLab"}
@@ -154,9 +154,10 @@ $$
 P(T_{2n} = 2k) = P(L_{2n} = 2k) = u_{2k}\,u_{2n-2k}
 $$
 
-- $T_{2n}$: pasos arriba de 0.
-- $L_{2n}$: último cero.
-- $u_{2k} = \binom{2k}{k}4^{-k}$.
+- $T_{2n}$: número de pasos arriba de 0 en una caminata de $2n$ pasos.
+- $L_{2n}$: instante de la última visita a 0.
+- $k$: entero entre 0 y $n$.
+- $u_{2k} = \binom{2k}{k}4^{-k}$: probabilidad de estar en 0 tras $2k$ pasos.
 :::
 
 :::formula[Ley límite]
@@ -164,7 +165,9 @@ $$
 P\!\left(\frac{T_{2n}}{2n} \le x\right) \to \frac{2}{\pi}\arcsin\sqrt{x}
 $$
 
+- $T_{2n}/2n$: fracción del tiempo arriba de 0.
 - $x \in [0, 1]$: fracción del tiempo.
+- $\arcsin$: función inversa del seno; $\pi$: la constante 3.1416.
 :::
 
 :::formula[Densidad del arcoseno]
@@ -172,13 +175,15 @@ $$
 f(x) = \frac{1}{\pi\sqrt{x(1 - x)}}, \qquad 0 < x < 1
 $$
 
-- Es la densidad Beta con parámetros $\tfrac12$ y $\tfrac12$.
+- $f(x)$: densidad del arcoseno, la Beta con parámetros $\tfrac12$ y $\tfrac12$.
+- $x$: fracción del tiempo.
 :::
 
 :::formula[Probabilidad de los extremos]
 $$
-P\!\left(\frac{T}{2n} \le \varepsilon \ \text{o}\ \frac{T}{2n} \ge 1 - \varepsilon\right) \approx \frac{4}{\pi}\arcsin\sqrt{\varepsilon}
+P\!\left(\frac{T_{2n}}{2n} \le \varepsilon \ \text{o}\ \frac{T_{2n}}{2n} \ge 1 - \varepsilon\right) \approx \frac{4}{\pi}\arcsin\sqrt{\varepsilon}
 $$
 
+- $T_{2n}/2n$: fracción del tiempo arriba de 0.
 - $\varepsilon$: tolerancia, por ejemplo 0.1.
 :::

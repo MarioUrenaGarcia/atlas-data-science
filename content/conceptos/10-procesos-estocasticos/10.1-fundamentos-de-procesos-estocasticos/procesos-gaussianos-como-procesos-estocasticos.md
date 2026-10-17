@@ -172,6 +172,9 @@ $$
 (X_{t_1}, \dots, X_{t_k}) \sim \mathcal{N}(\boldsymbol{\mu}, \mathbf{K})
 $$
 
+- $X_{t_i}$: valor del proceso en el instante $t_i$.
+- $k$: número de instantes.
+- $\mathcal{N}$: distribución normal multivariada.
 - $\boldsymbol{\mu}$: vector de medias $\mu(t_i)$.
 - $\mathbf{K}$: matriz con entradas $K(t_i, t_j)$.
 :::
@@ -181,8 +184,10 @@ $$
 K(s, t) = \sigma^2 \exp\!\left(-\frac{(s - t)^2}{2\ell^2}\right)
 $$
 
+- $K(s, t)$: covarianza entre los valores en $s$ y $t$.
 - $\sigma^2$: varianza de cada valor.
 - $\ell$: escala de longitud.
+- $\exp$: función exponencial.
 :::
 
 :::formula[Núcleo exponencial]
@@ -191,6 +196,8 @@ K(s, t) = \sigma^2 \exp\!\left(-\frac{|s - t|}{\ell}\right)
 $$
 
 - $|s - t|$: distancia entre instantes.
+- $\sigma^2$: varianza.
+- $\ell$: escala de longitud.
 :::
 
 :::formula[Núcleo periódico]
@@ -199,6 +206,9 @@ K(s, t) = \sigma^2 \exp\!\left(-\frac{2\sin^2(\pi |s - t| / p)}{\ell^2}\right)
 $$
 
 - $p$: periodo.
+- $\sigma^2$: varianza.
+- $\ell$: escala de longitud.
+- $\sin$: función seno; $\pi$: la constante 3.1416.
 :::
 
 :::formula[Condicional de dos valores]
@@ -207,6 +217,9 @@ X_t \mid X_s = x \ \sim\ \mathcal{N}\!\left(\mu(t) + \frac{K(s, t)}{K(s, s)}(x -
 $$
 
 - $x$: valor observado en $s$.
+- $\mu(s)$, $\mu(t)$: medias del proceso.
+- $K(s, s)$, $K(t, t)$: varianzas en $s$ y $t$.
+- $K(s, t)$: covarianza entre ambos instantes.
 :::
 
 :::formula[Muestreo con Cholesky]
@@ -214,7 +227,9 @@ $$
 \mathbf{x} = \boldsymbol{\mu} + \mathbf{L}\mathbf{z}, \qquad \mathbf{K} = \mathbf{L}\mathbf{L}^\top
 $$
 
-- $\mathbf{z}$: vector de normales estándar independientes.
-- $\mathbf{L}$: factor triangular inferior de Cholesky.
 - $\mathbf{x}$: valores del proceso en la rejilla.
+- $\boldsymbol{\mu}$: vector de medias.
+- $\mathbf{z}$: vector de normales estándar independientes.
+- $\mathbf{L}$: factor triangular inferior de Cholesky; $\mathbf{L}^\top$ su transpuesta.
+- $\mathbf{K}$: matriz de covarianza.
 :::

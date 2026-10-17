@@ -138,7 +138,7 @@ jugadores: 800
 - **Suponer que un juego justo es inofensivo para quien tiene poco capital.** Con capital 1 y meta 10 la ruina es 0.9.
 - **Confundir la duración esperada con una duración típica.** La duración tiene una distribución sesgada; muchas partidas terminan pronto y algunas duran mucho más que $d_k$.
 
-:::figura[Error común: poco capital en un juego justo. Con capital 1 y meta 10 nueve de cada diez jugadoras se arruinan, casi todas en las primeras apuestas.]{componente="RandomWalkLab"}
+:::figura[Error común: poco capital en un juego justo. Con capital 1 y meta 10 nueve de cada diez jugadoras se arruinan, la mayoría en las primeras diez apuestas.]{componente="RandomWalkLab"}
 ```yaml
 modo: ruina
 capital: 1
@@ -159,7 +159,9 @@ $$
 q_k = p\,q_{k+1} + q\,q_{k-1}, \qquad q_0 = 1,\ q_N = 0
 $$
 
-- $q_k$: probabilidad de ruina desde $k$.
+- $q_k$: probabilidad de ruina desde el capital $k$.
+- $p$: probabilidad de ganar cada apuesta; $q = 1 - p$, de perderla.
+- $N$: meta.
 :::
 
 :::formula[Probabilidad de ruina]
@@ -167,8 +169,10 @@ $$
 q_k = \frac{r^k - r^N}{1 - r^N}\ (p \ne \tfrac12), \qquad q_k = 1 - \frac{k}{N}\ (p = \tfrac12)
 $$
 
-- $r = q/p$.
+- $q_k$: probabilidad de ruina.
+- $k$: capital inicial.
 - $N$: meta.
+- $r = q/p$: cociente de probabilidades de perder y ganar.
 :::
 
 :::formula[Ecuación de la duración]
@@ -176,7 +180,9 @@ $$
 d_k = 1 + p\,d_{k+1} + q\,d_{k-1}, \qquad d_0 = d_N = 0
 $$
 
-- $d_k$: duración esperada desde $k$.
+- $d_k$: duración esperada desde el capital $k$.
+- $p$, $q$: probabilidades de ganar y perder.
+- $N$: meta.
 :::
 
 :::formula[Duración esperada]
@@ -184,5 +190,8 @@ $$
 d_k = \frac{k}{q - p} - \frac{N}{q - p}\cdot\frac{1 - r^k}{1 - r^N}\ (p \ne \tfrac12), \qquad d_k = k(N - k)\ (p = \tfrac12)
 $$
 
-- $k$: capital inicial.
+- $d_k$: duración esperada.
+- $k$: capital inicial; $N$: meta.
+- $p$, $q$: probabilidades de ganar y perder.
+- $r = q/p$.
 :::

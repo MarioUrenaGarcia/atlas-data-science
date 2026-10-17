@@ -126,7 +126,7 @@ caminantes: 300
 - **Confundir "regresa con probabilidad 1" con "regresa pronto".** El tiempo esperado de regreso es infinito en una y dos dimensiones.
 - **Pensar que el resultado depende de la forma exacta de la red.** Cualquier caminata simétrica con pasos acotados y sin restricciones de dimensión menor tiene el mismo comportamiento.
 
-:::figura[Error común: transitoriedad aparente en el plano. Con 400 pasos la curva de dos dimensiones está debajo de 0.66 y todavía no parece tender a 1.]{componente="RandomWalkLab"}
+:::figura[Error común: transitoriedad aparente en el plano. Con 400 pasos la curva de dos dimensiones está cerca de 0.65 y todavía no parece tender a 1.]{componente="RandomWalkLab"}
 ```yaml
 modo: recurrencia
 pasos: 400
@@ -145,7 +145,10 @@ $$
 \tau_0 = \min\{n \ge 1 : \mathbf{S}_n = \mathbf{0}\}
 $$
 
-- $\mathbf{S}_n$: posición en $\mathbb{Z}^d$.
+- $\tau_0$: primer instante, después del inicial, en que la caminata está en el origen.
+- $n$: número de pasos.
+- $\mathbf{S}_n$: posición en $\mathbb{Z}^d$ tras $n$ pasos.
+- $\mathbf{0}$: el origen.
 :::
 
 :::formula[Criterio de la serie]
@@ -153,6 +156,9 @@ $$
 P(\tau_0 < \infty) = 1 \iff \sum_{n=0}^{\infty} P(\mathbf{S}_n = \mathbf{0}) = \infty
 $$
 
+- $P(\tau_0 < \infty)$: probabilidad de regresar alguna vez.
+- $\mathbf{S}_n$: posición tras $n$ pasos.
+- $\mathbf{0}$: el origen.
 - La suma es el número esperado de visitas al origen.
 :::
 
@@ -161,6 +167,8 @@ $$
 P(\tau_0 < \infty) = 1 - \frac{1}{\sum_{n \ge 0} P(\mathbf{S}_n = \mathbf{0})}
 $$
 
+- $\tau_0$: primer regreso al origen.
+- $\mathbf{S}_n$: posición tras $n$ pasos.
 - Con suma infinita la probabilidad es 1.
 :::
 
@@ -169,7 +177,10 @@ $$
 P(S_{2m} = 0) = \binom{2m}{m}\frac{1}{4^m} \approx \frac{1}{\sqrt{\pi m}}
 $$
 
+- $S_{2m}$: posición de la caminata unidimensional tras $2m$ pasos.
 - $m$: mitad del número de pasos.
+- $\binom{2m}{m}$: caminos con tantos pasos arriba como abajo.
+- $\pi$: la constante 3.1416.
 :::
 
 :::formula[Regreso en dos dimensiones]
@@ -177,7 +188,9 @@ $$
 P(\mathbf{S}_{2m} = \mathbf{0}) = \left(\binom{2m}{m}\frac{1}{4^m}\right)^2 \approx \frac{1}{\pi m}
 $$
 
-- La caminata plana equivale a dos caminatas unidimensionales independientes.
+- $\mathbf{S}_{2m}$: posición en el plano tras $2m$ pasos.
+- $m$: mitad del número de pasos.
+- El cuadrado viene de las dos caminatas unidimensionales independientes en ejes girados.
 :::
 
 :::formula[Caminata asimétrica en una dimensión]
@@ -185,5 +198,6 @@ $$
 P(\tau_0 < \infty) = 1 - |p - q|
 $$
 
+- $\tau_0$: primer regreso al origen.
 - $p$, $q$: probabilidades de subir y bajar.
 :::

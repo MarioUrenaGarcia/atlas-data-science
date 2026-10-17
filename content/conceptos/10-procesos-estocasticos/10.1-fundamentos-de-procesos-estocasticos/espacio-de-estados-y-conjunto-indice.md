@@ -168,9 +168,10 @@ $$
 \{X_t\}_{t \in T}, \qquad X_t \in S
 $$
 
+- $X_t$: estado del proceso en el índice $t$.
+- $t$: índice, normalmente un instante.
 - $T$: conjunto índice.
 - $S$: espacio de estados.
-- $X_t$: estado en el índice $t$.
 :::
 
 :::formula[Tiempo discreto y continuo]
@@ -178,8 +179,9 @@ $$
 T = \{0, 1, 2, \dots\} \quad \text{o} \quad T = [0, \infty)
 $$
 
-- $\{0, 1, 2, \dots\}$: instantes separados; se escribe $X_n$.
-- $[0, \infty)$: todos los instantes no negativos; se escribe $X_t$.
+- $T$: conjunto índice.
+- $\{0, 1, 2, \dots\}$: instantes separados; el proceso se escribe $X_n$.
+- $[0, \infty)$: todos los instantes no negativos; el proceso se escribe $X_t$.
 :::
 
 :::formula[Estados discretos y continuos]
@@ -187,8 +189,11 @@ $$
 S \subseteq \mathbb{Z} \quad \text{o} \quad S \subseteq \mathbb{R}^d
 $$
 
-- $\mathbb{Z}$: enteros; estados contables.
+- $S$: espacio de estados.
+- $\subseteq$: contenido en.
+- $\mathbb{Z}$: números enteros; estados que se pueden contar.
 - $\mathbb{R}^d$: vectores reales de dimensión $d$; estados continuos.
+- $d$: número de componentes del estado.
 :::
 
 :::formula[Media de un contador con tasa constante]
@@ -196,6 +201,7 @@ $$
 \mathbb{E}[N_t] = \lambda t
 $$
 
+- $\mathbb{E}$: esperanza.
 - $N_t$: número de eventos hasta el instante $t$.
 - $\lambda$: tasa de eventos por unidad de tiempo.
 - $t$: tiempo transcurrido.

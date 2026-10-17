@@ -155,8 +155,10 @@ $$
 \mathcal{F}_s \subseteq \mathcal{F}_t \subseteq \mathcal{F} \quad (s \le t)
 $$
 
-- $\mathcal{F}_t$: información disponible en el instante $t$.
-- $\mathcal{F}$: todos los eventos.
+- $\mathcal{F}_s$, $\mathcal{F}_t$: información disponible en los instantes $s$ y $t$.
+- $\mathcal{F}$: todos los eventos del espacio de probabilidad.
+- $\subseteq$: contención; la información no se pierde.
+- $s \le t$: el instante $s$ es anterior a $t$.
 :::
 
 :::formula[Filtración natural]
@@ -164,7 +166,9 @@ $$
 \mathcal{F}_t^X = \sigma(X_u : u \le t)
 $$
 
-- $X_u$: valores del proceso hasta el instante $t$.
+- $\mathcal{F}_t^X$: información generada por el proceso $X$ hasta $t$.
+- $X_u$: valor del proceso en el instante $u$.
+- $u \le t$: todos los instantes hasta $t$.
 - $\sigma(\cdot)$: σ-álgebra generada.
 :::
 
@@ -173,7 +177,10 @@ $$
 \{X_t \le x\} \in \mathcal{F}_t \quad \text{para todo } x \in \mathbb{R},\ t \in T
 $$
 
-- El valor de $X_t$ se decide con la información de $\mathcal{F}_t$.
+- $\{X_t \le x\}$: evento "el valor en $t$ no supera $x$".
+- $x$: umbral real.
+- $\mathcal{F}_t$: información disponible en $t$.
+- $T$: conjunto índice.
 :::
 
 :::formula[Bloques de la información de k volados]
@@ -181,6 +188,9 @@ $$
 \text{número de bloques en } \mathcal{F}_k = 2^k, \qquad \text{tamaño de cada bloque} = 2^{n-k}
 $$
 
+- $\mathcal{F}_k$: información después de $k$ volados.
 - $n$: volados totales.
 - $k$: volados observados.
+- $2^k$: maneras de que salgan los primeros $k$ volados.
+- $2^{n-k}$: continuaciones posibles de cada bloque.
 :::

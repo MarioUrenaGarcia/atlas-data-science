@@ -71,7 +71,7 @@ Sea $\tau_a = \min\{k : S_k = a\}$, un tiempo de paro. A cada trayectoria con $\
 
 ## Cómo usar la visualización
 
-Se generan caminatas una tras otra. Cuando la caminata actual toca el nivel $a$, se sombrea el tramo posterior a la primera llegada y se dibuja su reflejo. En las barras de abajo, cada barra cuenta las caminatas que tocaron $a$ y terminaron en $b$; el marcador azul es $P(S_n = 2a - b)$ para $b \le a$ (barras verdes, contadas por su reflejo) y $P(S_n = b)$ para $b > a$. El panel compara la fracción de caminatas con máximo mayor o igual que $a$ con el valor exacto.
+Se generan caminatas una tras otra. Cuando la caminata actual toca el nivel $a$, se sombrea el tramo posterior a la primera llegada y se dibuja su reflejo. En las barras de abajo, cada barra cuenta las caminatas que tocaron $a$ y terminaron en $b$; el marcador azul es $P(S_n = 2a - b)$ para $b \le a$ y $P(S_n = b)$ para $b > a$; las barras verdes ($b < a$) son las que se cuentan por su reflejo. El panel compara la fracción de caminatas con máximo mayor o igual que $a$ con el valor exacto.
 
 Con una sola caminata (control $K = 1$) la trayectoria se revela paso a paso.
 
@@ -79,7 +79,7 @@ Experimentos sugeridos:
 
 - Compara la lectura "2P(Sₙ > a) + P(Sₙ = a)" con "P(Sₙ ≥ a), sin reflexión": la probabilidad de tocar el nivel es casi el doble.
 - Observa que las barras verdes, a la izquierda de $a$, son la imagen en espejo de las de la derecha.
-- Aumenta $a$ hasta $n$ y observa que solo queda una trayectoria posible.
+- Baja los pasos a 10 y el nivel a 2 y verifica que la fracción se acerca a 0.5488, el valor del ejemplo.
 
 ## Ejemplo
 
@@ -149,8 +149,10 @@ $$
 P(M_n \ge a,\ S_n = b) = P(S_n = 2a - b), \qquad b \le a
 $$
 
-- $M_n$: máximo hasta $n$.
-- $b$: posición final; $2a - b$ su reflejo.
+- $M_n$: máximo de la caminata simétrica hasta el paso $n$.
+- $S_n$: posición tras $n$ pasos.
+- $a$: nivel entero positivo.
+- $b$: posición final; $2a - b$, la de la trayectoria reflejada.
 :::
 
 :::formula[Probabilidad de alcanzar un nivel]
@@ -158,6 +160,8 @@ $$
 P(M_n \ge a) = 2P(S_n > a) + P(S_n = a)
 $$
 
+- $M_n$: máximo hasta $n$.
+- $S_n$: posición tras $n$ pasos.
 - $a$: nivel entero positivo.
 :::
 
@@ -166,7 +170,10 @@ $$
 S'_k = \begin{cases} S_k, & k \le \tau_a \\ 2a - S_k, & k > \tau_a \end{cases}
 $$
 
-- $\tau_a$: primera llegada a $a$.
+- $S'_k$: trayectoria reflejada en el paso $k$.
+- $S_k$: trayectoria original.
+- $\tau_a$: primer paso en que la caminata llega a $a$.
+- $a$: nivel del espejo.
 :::
 
 :::formula[Teorema de la boleta]
@@ -174,7 +181,10 @@ $$
 \#\{\text{trayectorias positivas de } (0,0) \text{ a } (n, b)\} = \frac{b}{n}\binom{n}{\frac{n+b}{2}}
 $$
 
+- $\#$: número de trayectorias.
+- $n$: número de pasos.
 - $b > 0$: posición final.
+- $\binom{n}{\frac{n+b}{2}}$: total de trayectorias de 0 a $b$ en $n$ pasos.
 :::
 
 :::formula[Versión browniana]
@@ -182,5 +192,8 @@ $$
 P\Big(\max_{s \le t} W_s \ge a\Big) = 2P(W_t \ge a)
 $$
 
-- $W_t$: movimiento browniano estándar.
+- $W_s$: movimiento browniano estándar en el instante $s$.
+- $s$: instantes entre 0 y $t$.
+- $t$: horizonte.
+- $a > 0$: nivel.
 :::

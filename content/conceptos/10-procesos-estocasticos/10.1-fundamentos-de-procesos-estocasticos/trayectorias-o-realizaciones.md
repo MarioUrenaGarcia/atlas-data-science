@@ -145,8 +145,11 @@ $$
 X_\cdot(\omega) : T \to S, \qquad t \mapsto X_t(\omega)
 $$
 
-- $\omega$: resultado fijo.
-- $T$, $S$: conjunto índice y espacio de estados.
+- $\omega$: resultado fijo del azar.
+- $X_\cdot(\omega)$: trayectoria completa correspondiente a $\omega$.
+- $T$: conjunto índice.
+- $S$: espacio de estados.
+- $t$: instante.
 - $X_t(\omega)$: valor de la trayectoria en $t$.
 :::
 
@@ -155,9 +158,11 @@ $$
 P(\omega) = p^{k}(1 - p)^{n - k}
 $$
 
+- $P(\omega)$: probabilidad del resultado $\omega$, una sucesión de volados.
 - $n$: número de volados.
 - $k$: número de soles en $\omega$.
-- $p$: probabilidad de sol.
+- $p$: probabilidad de sol en cada volado.
+- $1 - p$: probabilidad de águila.
 :::
 
 :::formula[Número de trayectorias de n volados]
@@ -165,6 +170,9 @@ $$
 |\{X_\cdot(\omega)\}| = 2^n
 $$
 
+- $|\cdot|$: número de elementos del conjunto.
+- $X_\cdot(\omega)$: trayectoria de cada resultado.
+- $n$: número de volados.
 - $2^n$: sucesiones distintas de $n$ volados, cada una con su trayectoria.
 :::
 
@@ -174,5 +182,7 @@ P(A) = \sum_{\omega \,:\, X_\cdot(\omega) \in A} P(\omega)
 $$
 
 - $A$: conjunto de trayectorias, como "nunca negativa".
+- $\omega$: resultados cuya trayectoria pertenece a $A$.
+- $X_\cdot(\omega)$: trayectoria del resultado $\omega$.
 - $P(\omega)$: probabilidad de cada resultado, en un espacio muestral finito.
 :::

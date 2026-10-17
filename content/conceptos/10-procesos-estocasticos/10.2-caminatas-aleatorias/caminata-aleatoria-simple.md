@@ -150,8 +150,11 @@ $$
 S_n = \sum_{i=1}^{n} \xi_i, \qquad P(\xi_i = 1) = p,\ P(\xi_i = -1) = q
 $$
 
-- $\xi_i$: pasos independientes de $\pm 1$.
-- $p$, $q = 1 - p$: probabilidades de subir y bajar.
+- $S_n$: posición después de $n$ pasos.
+- $n$: número de pasos.
+- $\xi_i$: paso $i$, igual a $+1$ o $-1$, independiente de los demás.
+- $p$: probabilidad de subir.
+- $q = 1 - p$: probabilidad de bajar.
 :::
 
 :::formula[Distribución de la posición]
@@ -159,8 +162,11 @@ $$
 P(S_n = k) = \binom{n}{\frac{n+k}{2}} p^{\frac{n+k}{2}} q^{\frac{n-k}{2}}
 $$
 
+- $S_n$: posición tras $n$ pasos.
 - $k$: posición con la paridad de $n$, $|k| \le n$.
-- $\frac{n+k}{2}$: número de pasos hacia arriba necesarios para llegar a $k$.
+- $\frac{n+k}{2}$: pasos hacia arriba necesarios para llegar a $k$; $\frac{n-k}{2}$, pasos hacia abajo.
+- $\binom{n}{j}$: formas de elegir los $j$ pasos hacia arriba.
+- $p$, $q$: probabilidades de subir y bajar.
 :::
 
 :::formula[Relación con la binomial]
@@ -168,7 +174,10 @@ $$
 S_n = 2U_n - n, \qquad U_n \sim \text{Binomial}(n, p)
 $$
 
-- $U_n$: número de pasos hacia arriba.
+- $S_n$: posición.
+- $U_n$: número de pasos hacia arriba entre los primeros $n$.
+- $n$: número de pasos.
+- $p$: probabilidad de subir.
 :::
 
 :::formula[Media y varianza]
@@ -176,5 +185,8 @@ $$
 \mathbb{E}[S_n] = n(2p - 1), \qquad \operatorname{Var}(S_n) = 4npq
 $$
 
+- $\mathbb{E}$, $\operatorname{Var}$: esperanza y varianza.
+- $S_n$: posición tras $n$ pasos.
 - $n$: número de pasos.
+- $p$, $q$: probabilidades de subir y bajar.
 :::

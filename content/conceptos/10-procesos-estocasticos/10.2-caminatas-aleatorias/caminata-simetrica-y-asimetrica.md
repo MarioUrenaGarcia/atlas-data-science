@@ -150,6 +150,9 @@ $$
 \mathbb{E}[S_n] = n(2p - 1)
 $$
 
+- $S_n$: posición o ganancia acumulada tras $n$ pasos.
+- $n$: número de pasos.
+- $p$: probabilidad de subir.
 - $2p - 1$: valor esperado de cada paso.
 :::
 
@@ -158,7 +161,9 @@ $$
 \sqrt{\operatorname{Var}(S_n)} = 2\sqrt{npq}
 $$
 
-- $q = 1 - p$.
+- $\operatorname{Var}(S_n)$: varianza de la posición.
+- $n$: número de pasos.
+- $p$: probabilidad de subir; $q = 1 - p$, de bajar.
 :::
 
 :::formula[Cociente entre deriva y dispersión]
@@ -166,7 +171,9 @@ $$
 \frac{\mathbb{E}[S_n]}{\sqrt{\operatorname{Var}(S_n)}} = \frac{(2p - 1)\sqrt{n}}{2\sqrt{pq}}
 $$
 
-- Crece como $\sqrt{n}$ cuando $p \ne \tfrac12$.
+- $S_n$: posición tras $n$ pasos.
+- $p$, $q$: probabilidades de subir y bajar.
+- $n$: número de pasos; el cociente crece como $\sqrt{n}$ cuando $p \ne \tfrac12$.
 :::
 
 :::formula[Pasos para que la deriva supere dos desviaciones]
@@ -174,6 +181,8 @@ $$
 n > \frac{16\,pq}{(2p - 1)^2}
 $$
 
+- $n$: número de pasos.
+- $p$, $q$: probabilidades de subir y bajar.
 - Se obtiene de $|2p - 1|\,n > 2 \cdot 2\sqrt{npq}$.
 :::
 
@@ -182,5 +191,8 @@ $$
 \{S_n\} \overset{d}{=} \{-S_n\} \quad \text{si } p = \tfrac12
 $$
 
+- $\{S_n\}$: la caminata completa.
+- $\{-S_n\}$: la caminata reflejada en el eje horizontal.
 - $\overset{d}{=}$: misma ley como proceso.
+- $p$: probabilidad de subir.
 :::

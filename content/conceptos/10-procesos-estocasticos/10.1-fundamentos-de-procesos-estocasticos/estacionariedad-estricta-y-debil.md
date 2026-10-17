@@ -95,7 +95,7 @@ La demanda diaria de agua de un municipio, en desviaciones respecto a su promedi
 2. Varianza: $\gamma(0) = 0.8^2 \gamma(0) + 0.36$, así que $\gamma(0) = 0.36 / (1 - 0.64) = 1$.
 3. Autocovarianza: multiplicando por $X_{t-h}$ y tomando esperanzas, $\gamma(h) = 0.8\,\gamma(h-1)$, de modo que $\gamma(h) = 0.8^h$. Por ejemplo $\gamma(1) = 0.8$ y $\gamma(5) = 0.328$.
 4. La media 0 y la covarianza $0.8^{|h|}$ no dependen de $t$: el proceso es débilmente estacionario, y como es gaussiano, también estrictamente estacionario.
-5. Si en cambio el primer día se fija $X_0 = 4$, la media es $\mathbb{E}[X_t] = 4 \cdot 0.8^t$: vale 3.2 el día 1 y 0.004 el día 30. No es estacionario, aunque se acerca a la ley estacionaria con el tiempo.
+5. Si en cambio el primer día se fija $X_0 = 4$, la media es $\mathbb{E}[X_t] = 4 \cdot 0.8^t$: vale 3.2 el día 1 y 0.005 el día 30. No es estacionario, aunque se acerca a la ley estacionaria con el tiempo.
 
 :::figura[El ejemplo del agua: AR(1) con coeficiente 0.8 iniciado en su ley estacionaria; banda plana y la misma distribución en s = 5 y en t = 30.]{componente="ProcessFoundations"}
 ```yaml
@@ -177,7 +177,10 @@ $$
 (X_{t_1 + h}, \dots, X_{t_k + h}) \overset{d}{=} (X_{t_1}, \dots, X_{t_k})
 $$
 
-- $h$: desplazamiento.
+- $X_t$: valor del proceso en el instante $t$.
+- $t_1, \dots, t_k$: instantes cualesquiera.
+- $k$: número de instantes.
+- $h$: desplazamiento en el tiempo.
 - $\overset{d}{=}$: igualdad en distribución.
 :::
 
@@ -186,8 +189,10 @@ $$
 \mathbb{E}[X_t] = \mu, \qquad \operatorname{Cov}(X_t, X_{t+h}) = \gamma(h)
 $$
 
+- $\mathbb{E}$: esperanza; $\operatorname{Cov}$: covarianza.
+- $X_t$, $X_{t+h}$: valores en dos instantes separados por $h$.
 - $\mu$: media constante.
-- $\gamma(h)$: autocovarianza, función solo del desfase.
+- $\gamma(h)$: autocovarianza, que solo depende del desfase $h$.
 :::
 
 :::formula[Varianza estacionaria del AR(1)]
@@ -195,6 +200,7 @@ $$
 \gamma(0) = \frac{\sigma^2}{1 - \phi^2}
 $$
 
+- $\gamma(0)$: varianza de cada $X_t$.
 - $\phi$: coeficiente autorregresivo, con $|\phi| < 1$.
 - $\sigma^2$: varianza del ruido $\varepsilon_t$.
 :::
@@ -204,7 +210,10 @@ $$
 \gamma(h) = \phi^{|h|}\,\gamma(0)
 $$
 
-- $h$: desfase.
+- $\gamma(h)$: covarianza entre valores separados por $h$.
+- $\phi$: coeficiente autorregresivo.
+- $|h|$: valor absoluto del desfase.
+- $\gamma(0)$: varianza.
 :::
 
 :::formula[Media del AR(1) iniciado en un valor fijo]
@@ -212,6 +221,8 @@ $$
 \mathbb{E}[X_t] = \phi^t x_0
 $$
 
-- $x_0$: valor inicial.
+- $X_t$: valor en el instante $t$.
+- $\phi$: coeficiente autorregresivo.
 - $t$: instante.
+- $x_0$: valor inicial.
 :::
