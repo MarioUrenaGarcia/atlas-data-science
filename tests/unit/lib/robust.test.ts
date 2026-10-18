@@ -13,6 +13,7 @@ import {
 } from '../../../src/lib/inference/robust.ts';
 import {
   jamesStein,
+  jamesSteinRisk,
   jamesSteinToMean,
   shrinkageMse,
 } from '../../../src/lib/inference/shrinkage.ts';
@@ -125,5 +126,14 @@ describe('profile likelihood, dispersion and GMM', () => {
 
   it('minimize1d finds the vertex of a parabola', () => {
     expect(minimize1d((v) => (v - 1.234) ** 2, -5, 5)).toBeCloseTo(1.234, 6);
+  });
+});
+
+describe('exact James-Stein risk', () => {
+  it('equals 2 at the origin and approaches p far away', () => {
+    expect(jamesSteinRisk(5, 0)).toBeCloseTo(2, 10);
+    expect(jamesSteinRisk(20, 0)).toBeCloseTo(2, 10);
+    expect(jamesSteinRisk(5, 40)).toBeGreaterThan(4.9);
+    expect(jamesSteinRisk(5, 40)).toBeLessThan(5);
   });
 });

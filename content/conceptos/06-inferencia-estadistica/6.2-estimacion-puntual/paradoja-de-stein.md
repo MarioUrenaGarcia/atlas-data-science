@@ -64,9 +64,9 @@ El eje horizontal es la distancia $\|\boldsymbol{\theta}\|$ de las medias verdad
 
 Experimentos sugeridos:
 
-1. Con $p = 5$, las curvas empiezan en 2 en el origen y siempre quedan bajo la recta 5.
+1. Con $p = 5$, la curva de James-Stein, calculada con su fórmula exacta, empieza en 2 en el origen y siempre queda bajo la recta 5; la de parte positiva, simulada, empieza aún más abajo.
 2. Subir $p$ a 20: la ganancia relativa cerca del origen es enorme (2 frente a 20).
-3. Bajar $p$ a 3: las curvas siguen bajo la recta, pero la ganancia es pequeña lejos del origen.
+3. Bajar $p$ a 3: la curva exacta sigue bajo la recta 3, pero lejos del origen la ganancia es de apenas unas centésimas.
 
 ## Ejemplo
 
@@ -91,9 +91,9 @@ dispersion: 1
 - **Dominancia uniforme** para $p \ge 3$, no solo cerca del objetivo.
 - **El objetivo puede ser cualquier punto fijo** elegido antes de ver los datos; la ganancia es mayor cerca de él.
 - **La parte positiva**, que impide que el factor sea negativo, domina a su vez a James-Stein.
-- **Interpretación bayesiana empírica:** el factor estima la proporción de variación debida al ruido.
+- **Interpretación bayesiana empírica:** el factor $1 - (p - 2)/\|\mathbf{X}\|^2$ estima $\tau^2/(\tau^2 + \sigma^2)$, la parte de la variación de las observaciones que se debe a la señal.
 
-:::figura[Veinte medias: cerca del origen el riesgo de James-Stein es 2 frente a 20 de las observaciones.]{componente="ShrinkageLab"}
+:::figura[Veinte medias: en el origen el riesgo exacto de James-Stein es 2 frente a 20 de las observaciones, y el de su parte positiva es todavía menor.]{componente="ShrinkageLab"}
 ```yaml
 modo: riesgo
 p: 20
@@ -127,7 +127,7 @@ $$
 R(\boldsymbol{\theta}, \mathbf{X}) = \mathbb{E}\|\mathbf{X} - \boldsymbol{\theta}\|^2 = p
 $$
 
-- $p$: número de medias, cada una con varianza 1.
+- $\mathbf{X}$: vector de observaciones; $\boldsymbol{\theta}$: vector de medias verdaderas; $p$: número de medias, cada una con varianza 1.
 :::
 
 :::formula[Riesgo de James-Stein]
@@ -135,7 +135,7 @@ $$
 R\big(\boldsymbol{\theta}, \hat{\boldsymbol{\theta}}^{\text{JS}}\big) = p - (p - 2)^2\,\mathbb{E}\Big[\frac{1}{\|\mathbf{X}\|^2}\Big]
 $$
 
-- Menor que $p$ para todo $\boldsymbol{\theta}$ cuando $p \ge 3$.
+- $\|\mathbf{X}\|^2$: suma de cuadrados de las observaciones; menor que $p$ para todo $\boldsymbol{\theta}$ cuando $p \ge 3$.
 :::
 
 :::formula[Riesgo en el origen]
@@ -143,5 +143,5 @@ $$
 R\big(\mathbf{0}, \hat{\boldsymbol{\theta}}^{\text{JS}}\big) = 2
 $$
 
-- Porque $\mathbb{E}[1/\chi^2_p] = 1/(p - 2)$ cuando $\boldsymbol{\theta} = \mathbf{0}$.
+- $\chi^2_p$: ji cuadrada con $p$ grados de libertad, la distribución de $\|\mathbf{X}\|^2$ cuando $\boldsymbol{\theta} = \mathbf{0}$; su inverso tiene media $1/(p - 2)$.
 :::

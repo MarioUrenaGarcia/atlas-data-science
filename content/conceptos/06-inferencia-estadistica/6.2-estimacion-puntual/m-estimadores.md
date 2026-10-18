@@ -75,7 +75,7 @@ Nueve tiempos de reacción cercanos a 10 y un dato atípico que se aleja hasta 2
 Experimentos sugeridos:
 
 1. Reproducir: la media sigue al atípico; Huber se mueve poco y deja de moverse cuando el residuo supera $k$; Tukey vuelve al grupo cuando el residuo pasa de $k$.
-2. Elegir Huber y subir $k$ a 8: se comporta casi como la media.
+2. Elegir Huber y subir $k$ a 8: mientras el residuo del atípico sea menor que $k$ la estimación coincide con la media; con el atípico en 20 el residuo supera 26 escalas, sigue recortado y Huber da 10.33 frente a 11 de la media.
 3. Elegir Tukey y observar la función objetivo: puede tener varios mínimos locales.
 
 ## Ejemplo
@@ -100,7 +100,7 @@ atipico: 14
 ## Propiedades
 
 - **Influencia acotada:** si $\psi$ es acotada, un solo dato no puede mover la estimación sin límite.
-- **Normalidad asintótica:** $\sqrt{n}(\hat{\theta} - \theta) \to \mathcal{N}\big(0,\ \mathbb{E}[\psi^2]/(\mathbb{E}[\psi'])^2\big)$, la varianza tipo sándwich.
+- **Normalidad asintótica:** $\sqrt{n}(\hat{\theta} - \theta) \to \mathcal{N}\big(0,\ s^2\,\mathbb{E}[\psi(U)^2]/(\mathbb{E}[\psi'(U)])^2\big)$, la varianza tipo sándwich, donde $U$ es el residuo estandarizado y $\psi'$ la derivada de $\psi$.
 - **Eficiencia ajustable:** la constante $k$ regula el compromiso entre eficiencia en la normal y resistencia.
 - **Cálculo** por mínimos cuadrados reponderados iterativamente, con pesos $w_i = \psi(u_i)/u_i$.
 - **Generalizan** a la regresión: $\sum \rho\big((y_i - \mathbf{x}_i^\top\boldsymbol{\beta})/s\big)$.
@@ -154,7 +154,7 @@ $$
 \psi_k(u) = \max(-k, \min(k, u))
 $$
 
-- $u$: residuo estandarizado; $k$: constante de ajuste, 1.345 por defecto.
+- $u$: residuo estandarizado; $\psi_k$: función de influencia de Huber; $k$: constante de ajuste, 1.345 por defecto.
 :::
 
 :::formula[Tukey]
@@ -162,7 +162,7 @@ $$
 \psi_k(u) = u\Big(1 - \frac{u^2}{k^2}\Big)^2\,\mathbf{1}\{|u| \le k\}
 $$
 
-- $k$: constante de ajuste, 4.685 por defecto; $\mathbf{1}\{\cdot\}$: indicadora.
+- $u$: residuo estandarizado; $\psi_k$: función de influencia con constante $k$; $k$: 4.685 por defecto; $\mathbf{1}\{\cdot\}$: indicadora.
 :::
 
 :::formula[Escala robusta]
@@ -170,13 +170,13 @@ $$
 s = 1.4826\,\operatorname{mediana}_i\,|x_i - \operatorname{mediana}(x)|
 $$
 
-- 1.4826: factor que hace a $s$ consistente para la desviación estándar de una normal.
+- $\operatorname{mediana}$: valor central de los datos ordenados; $x_i$: datos; 1.4826: factor que hace a $s$ consistente para la desviación estándar de una normal.
 :::
 
 :::formula[Varianza asintótica]
 $$
-\frac{\mathbb{E}[\psi(U)^2]}{\big(\mathbb{E}[\psi'(U)]\big)^2}
+\operatorname{Var}\big(\sqrt{n}(\hat{\theta} - \theta)\big) \to s^2\,\frac{\mathbb{E}[\psi(U)^2]}{\big(\mathbb{E}[\psi'(U)]\big)^2}
 $$
 
-- $U$: residuo estandarizado aleatorio; $\psi'$: derivada de $\psi$.
+- $U$: residuo estandarizado aleatorio; $\psi'$: derivada de $\psi$; $s$: escala que estandariza los residuos.
 :::

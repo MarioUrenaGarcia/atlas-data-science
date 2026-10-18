@@ -75,7 +75,7 @@ Experimentos sugeridos:
 
 1. Con $c = 0.7$, la contracción gana cerca del objetivo y pierde lejos; el cruce está donde termina la franja.
 2. Bajar $c$ a 0.2: la ganancia junto al objetivo es grande, pero la franja se estrecha y la pérdida lejos de él es mayor.
-3. Subir $n$ a 200: la varianza de la media baja tanto que la contracción casi no aporta.
+3. Subir $n$ a 200: el eje horizontal se mide en errores estándar, así que la imagen no cambia; la ganancia relativa en el objetivo sigue siendo $1 - c^2$. Lo que cambia son las cifras absolutas: la franja favorable se vuelve muy estrecha en las unidades de los datos.
 
 ## Ejemplo
 
@@ -140,7 +140,7 @@ $$
 \hat{\theta}_c = c\,\hat{\theta} + (1 - c)\,m_0
 $$
 
-- $c$: peso; $m_0$: referencia; $\hat{\theta}$: estimador original.
+- $\hat{\theta}_c$: estimador contraído; $\hat{\theta}$: estimador original; $c$: peso entre 0 y 1; $m_0$: valor de referencia.
 :::
 
 :::formula[Error cuadrático medio]
@@ -148,7 +148,7 @@ $$
 \operatorname{ECM}(\hat{\theta}_c) = c^2 v + (1 - c)^2(\theta - m_0)^2
 $$
 
-- $v$: varianza de $\hat{\theta}$; $\theta$: valor verdadero.
+- $c$: peso; $v$: varianza de $\hat{\theta}$; $\theta$: valor verdadero; $m_0$: referencia.
 :::
 
 :::formula[Zona donde gana la contracción]
@@ -156,7 +156,7 @@ $$
 (\theta - m_0)^2 < v\,\frac{1 + c}{1 - c}
 $$
 
-- Válida para $0 \le c < 1$.
+- $\theta$: valor verdadero; $m_0$: referencia; $v$: varianza de $\hat{\theta}$; válida para $0 \le c < 1$.
 :::
 
 :::formula[Peso óptimo]
@@ -164,5 +164,5 @@ $$
 c^* = \frac{(\theta - m_0)^2}{(\theta - m_0)^2 + v}
 $$
 
-- Depende de $\theta$, que es desconocido.
+- $c^*$: peso que minimiza el ECM; $\theta$, $m_0$, $v$ como arriba; depende de $\theta$, que es desconocido.
 :::

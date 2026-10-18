@@ -147,7 +147,7 @@ export function JamesSteinView({
   const lastJs = sim.js.length ? squaredError(sim.js, truth) : Number.NaN;
   const constant = target === 'cero' ? 'p - 2' : 'p - 3';
   const center0 = target === 'cero' ? '0' : '\\bar{X}';
-  const header = `\\hat{\\theta}_i^{\\text{JS}} = ${center0} + \\Big(1 - \\frac{${constant}}{\\sum_j (X_j - ${center0})^2}\\Big)(X_i - ${center0}),\\quad \\text{factor} = ${formatNumber(sim.factor, 3)},\\quad \\overline{\\text{ECM}}: ${formatNumber(riskMle, 2)}\\ \\text{(X)}\\ \\text{vs}\\ ${formatNumber(riskJs, 2)}\\ \\text{(JS)}`;
+  const header = `\\hat{\\theta}_i^{\\text{JS+}} = ${center0} + \\max\\Big(0,\\ 1 - \\frac{${constant}}{\\sum_j (X_j - ${center0})^2}\\Big)(X_i - ${center0}),\\quad \\text{factor} = ${formatNumber(sim.factor, 3)},\\quad \\overline{\\text{ECM}}: ${formatNumber(riskMle, 2)}\\ \\text{(X)}\\ \\text{vs}\\ ${formatNumber(riskJs, 2)}\\ \\text{(JS)}`;
   const description =
     `${p} medias verdaderas con dispersión ${formatNumber(spread, 2)} alrededor de ${formatNumber(center, 1)}, contracción hacia ${target === 'cero' ? 'cero' : 'la media de las observaciones'}. ` +
     `Tras ${sim.replications} repeticiones, el error cuadrático total medio es ${formatNumber(riskMle, 2)} con las observaciones y ${formatNumber(riskJs, 2)} con James-Stein; ` +
@@ -185,7 +185,11 @@ export function JamesSteinView({
       legend={[
         { label: 'Media verdadera', color: DATA_COLORS.text, shape: 'circle' },
         { label: 'Observación X', color: DATA_COLORS.neutral, shape: 'circle' },
-        { label: 'Estimación de James-Stein', color: DATA_COLORS.tertiary, shape: 'circle' },
+        {
+          label: 'Estimación de James-Stein de parte positiva',
+          color: DATA_COLORS.tertiary,
+          shape: 'circle',
+        },
       ]}
       description={description}
     >

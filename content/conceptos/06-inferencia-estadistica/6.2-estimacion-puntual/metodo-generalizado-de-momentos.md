@@ -44,19 +44,19 @@ El **método generalizado de momentos** busca el valor de $\lambda$ que deja a l
 ## Definición
 
 :::definicion[Estimador GMM]
-Sean $\mathbf{g}(x, \theta)$ un vector de $m$ funciones con $\mathbb{E}_{\theta_0}[\mathbf{g}(X, \theta_0)] = \mathbf{0}$ y $\mathbf{W}$ una matriz $m \times m$ definida positiva. El **estimador GMM** es
+Sean $\mathbf{g}(x, \boldsymbol{\theta})$ un vector de $m$ funciones con $\mathbb{E}_{\boldsymbol{\theta}_0}[\mathbf{g}(X, \boldsymbol{\theta}_0)] = \mathbf{0}$ y $\mathbf{W}$ una matriz $m \times m$ definida positiva. El **estimador GMM** es
 $$
-\hat{\theta} = \arg\min_\theta\ Q(\theta),\qquad Q(\theta) = \bar{\mathbf{g}}(\theta)^\top\,\mathbf{W}\,\bar{\mathbf{g}}(\theta),\qquad \bar{\mathbf{g}}(\theta) = \frac{1}{n}\sum_{i=1}^{n}\mathbf{g}(x_i,\, \theta).
+\hat{\boldsymbol{\theta}} = \arg\min_{\boldsymbol{\theta}}\ Q(\boldsymbol{\theta}),\qquad Q(\boldsymbol{\theta}) = \bar{\mathbf{g}}(\boldsymbol{\theta})^\top\,\mathbf{W}\,\bar{\mathbf{g}}(\boldsymbol{\theta}),\qquad \bar{\mathbf{g}}(\boldsymbol{\theta}) = \frac{1}{n}\sum_{i=1}^{n}\mathbf{g}(x_i,\, \boldsymbol{\theta}).
 $$
 :::
 
-Si $m$ es igual al número de parámetros, $Q$ alcanza cero y GMM coincide con el método de momentos. Si $m$ es mayor, la elección de $\mathbf{W}$ importa: la **ponderación óptima** es $\mathbf{W} = \mathbf{S}^{-1}$, con $\mathbf{S}$ la covarianza de $\mathbf{g}(X, \theta_0)$, estimada en dos etapas (primero con $\mathbf{W} = \mathbf{I}$). Con ella, el **estadístico J de Hansen**, $J = n\,Q(\hat{\theta})$, tiene distribución aproximada $\chi^2$ con $m$ menos el número de parámetros grados de libertad cuando el modelo es correcto.
+Si $m$ es igual al número de parámetros, $Q$ alcanza cero y GMM coincide con el método de momentos. Si $m$ es mayor, la elección de $\mathbf{W}$ importa: la **ponderación óptima** es $\mathbf{W} = \mathbf{S}^{-1}$, con $\mathbf{S}$ la covarianza de $\mathbf{g}(X, \boldsymbol{\theta}_0)$, estimada en dos etapas (primero con $\mathbf{W} = \mathbf{I}$). Con ella, el **estadístico J de Hansen**, $J = n\,Q(\hat{\boldsymbol{\theta}})$, tiene distribución aproximada $\chi^2$ con $m$ menos el número de parámetros grados de libertad cuando el modelo es correcto.
 
 :::nota[Qué significa cada símbolo]
-- $\theta$: parámetros; $\theta_0$: valor verdadero; $\hat{\theta}$: estimador GMM.
-- $\mathbf{g}(x, \theta)$: vector de $m$ condiciones de momentos; $\bar{\mathbf{g}}(\theta)$: su promedio muestral.
+- $\boldsymbol{\theta}$: parámetros; $\boldsymbol{\theta}_0$: valor verdadero; $\hat{\boldsymbol{\theta}}$: estimador GMM.
+- $\mathbf{g}(x, \boldsymbol{\theta})$: vector de $m$ condiciones de momentos; $\bar{\mathbf{g}}(\boldsymbol{\theta})$: su promedio muestral.
 - $\mathbf{W}$: matriz de ponderación; $\mathbf{I}$: identidad; $\mathbf{S}$: covarianza de las condiciones.
-- $Q(\theta)$: criterio que se minimiza; $J$: estadístico de sobreidentificación; $\chi^2$: ji cuadrada.
+- $Q(\boldsymbol{\theta})$: criterio que se minimiza; $J$: estadístico de sobreidentificación; $\chi^2$: ji cuadrada.
 - $x_1, \dots, x_n$: datos; $n$: tamaño.
 :::
 
@@ -92,10 +92,10 @@ nMaximo: 200
 
 - **Consistencia y normalidad asintótica** bajo condiciones de identificación y regularidad.
 - **Eficiencia** entre los estimadores que usan las mismas condiciones cuando $\mathbf{W} = \mathbf{S}^{-1}$.
-- **Contiene a otros métodos:** momentos ($m$ igual al número de parámetros), mínimos cuadrados ($\mathbf{g} = \mathbf{x}(y - \mathbf{x}^\top\boldsymbol{\beta})$), máxima verosimilitud ($\mathbf{g}$ igual a la score) y variables instrumentales.
+- **Contiene a otros métodos:** momentos ($m$ igual al número de parámetros), mínimos cuadrados ($\mathbf{g} = \mathbf{x}(y - \mathbf{x}^\top\boldsymbol{\beta})$, con $y$ la respuesta, $\mathbf{x}$ las variables explicativas y $\boldsymbol{\beta}$ los coeficientes), máxima verosimilitud ($\mathbf{g}$ igual a la score) y variables instrumentales.
 - **No requiere especificar la distribución completa**, solo las condiciones de momentos.
 
-:::figura[Media 6 con 2000 conteos: con muchos datos las cuatro estimaciones prácticamente coinciden.]{componente="EstimatingEquationsLab"}
+:::figura[Media 6 con 2000 conteos: con muchos datos las cuatro estimaciones prácticamente coinciden; J queda bajo 3.84 casi siempre y lo supera en algún tamaño ocasional, como se espera al nivel 5 %.]{componente="EstimatingEquationsLab"}
 ```yaml
 modo: gmm
 lambda: 6
@@ -126,23 +126,23 @@ GMM generaliza el [[metodo-de-momentos]] e incluye a los [[estimadores-de-minimo
 
 :::formula[Criterio GMM]
 $$
-Q(\theta) = \bar{\mathbf{g}}(\theta)^\top\,\mathbf{W}\,\bar{\mathbf{g}}(\theta)
+Q(\boldsymbol{\theta}) = \bar{\mathbf{g}}(\boldsymbol{\theta})^\top\,\mathbf{W}\,\bar{\mathbf{g}}(\boldsymbol{\theta})
 $$
 
-- $\bar{\mathbf{g}}$: promedio de las condiciones de momentos; $\mathbf{W}$: ponderación.
+- $\boldsymbol{\theta}$: vector de parámetros; $\bar{\mathbf{g}}$: promedio de las condiciones de momentos; $\mathbf{W}$: ponderación.
 :::
 
 :::formula[Ponderación óptima]
 $$
-\mathbf{W} = \mathbf{S}^{-1},\qquad \mathbf{S} = \operatorname{Var}\big(\mathbf{g}(X, \theta_0)\big)
+\mathbf{W} = \mathbf{S}^{-1},\qquad \mathbf{S} = \operatorname{Var}\big(\mathbf{g}(X, \boldsymbol{\theta}_0)\big)
 $$
 
-- $\mathbf{S}$: covarianza de las condiciones en el valor verdadero $\theta_0$.
+- $\mathbf{S}$: covarianza de las condiciones en el valor verdadero $\boldsymbol{\theta}_0$.
 :::
 
 :::formula[Estadístico J]
 $$
-J = n\,Q(\hat{\theta}) \approx \chi^2_{m - q}
+J = n\,Q(\hat{\boldsymbol{\theta}}) \approx \chi^2_{m - q}
 $$
 
 - $n$: tamaño; $m$: número de condiciones; $q$: número de parámetros.

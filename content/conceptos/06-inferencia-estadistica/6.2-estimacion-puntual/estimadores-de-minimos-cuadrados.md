@@ -88,7 +88,7 @@ Dosis $x$ (en kg por parcela) y rendimiento $y$ (en toneladas): $(1, 2)$, $(2, 3
 4. Ajustados: 1.9, 3.3, 4.7 y 6.1; residuos: 0.1, $-0.3$, 0.3 y $-0.1$, que suman cero.
 5. Suma de cuadrados de los residuos: $0.01 + 0.09 + 0.09 + 0.01 = 0.2$.
 
-:::figura[Una nube con tendencia lineal positiva y pocos puntos, como la del ejemplo: los cuadrados de los residuos son pequeños.]{componente="ScatterPlayground"}
+:::figura[Seis puntos con tendencia lineal positiva: los cuadrados de los residuos son pequeños comparados con la variación de y.]{componente="ScatterPlayground"}
 ```yaml
 conjunto: lineal-positiva
 puntos: 6
@@ -102,13 +102,14 @@ cuadrados: true
 - **Teorema de Gauss-Markov:** si los errores tienen media cero, varianza constante y no están correlacionados, $\hat{\boldsymbol{\beta}}$ es el estimador lineal insesgado de menor varianza.
 - **Máxima verosimilitud:** con errores normales independientes de varianza constante, mínimos cuadrados coincide con máxima verosimilitud.
 - **Geometría:** $\mathbf{X}\hat{\boldsymbol{\beta}}$ es la proyección ortogonal de $\mathbf{y}$ sobre el espacio generado por las columnas de $\mathbf{X}$; los residuos son ortogonales a esas columnas y, con intercepto, suman cero.
-- **Varianza:** $\operatorname{Var}(\hat{\boldsymbol{\beta}}) = \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}$.
+- **Varianza:** $\operatorname{Var}(\hat{\boldsymbol{\beta}}) = \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}$, donde $\sigma^2$ es la varianza de los errores.
 
-:::figura[Localización por mínimos cuadrados: con la pérdida cuadrática el estimador es la media de los datos.]{componente="EstimatingEquationsLab"}
+:::figura[Una nube con pendiente negativa: los residuos de la recta de mínimos cuadrados suman cero y no tienen tendencia con x.]{componente="ScatterPlayground"}
 ```yaml
-modo: m-estimador
-perdida: cuadratica
-atipico: 12
+conjunto: lineal-negativa
+puntos: 15
+recta: true
+residuos: true
 ```
 :::
 
@@ -161,7 +162,7 @@ $$
 \hat{b} = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2},\qquad \hat{a} = \bar{y} - \hat{b}\,\bar{x}
 $$
 
-- $a$: intercepto; $b$: pendiente; $\bar{x}$, $\bar{y}$: medias.
+- $x_i$, $y_i$: datos; $n$: número de puntos; $a$: intercepto; $b$: pendiente; $\bar{x}$, $\bar{y}$: medias.
 :::
 
 :::formula[Varianza del estimador]
@@ -169,5 +170,5 @@ $$
 \operatorname{Var}(\hat{\boldsymbol{\beta}}) = \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}
 $$
 
-- $\sigma^2$: varianza de los errores, constante.
+- $\sigma^2$: varianza de los errores, constante; $\mathbf{X}$: matriz de diseño.
 :::

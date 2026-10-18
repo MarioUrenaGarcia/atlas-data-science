@@ -113,7 +113,7 @@ sigma: 8
 - **Confundir perfil con marginal.** El perfil maximiza sobre el estorbo; la verosimilitud marginal integra sobre él.
 - **Olvidar que la maximización es para cada valor de $\psi$.** Fijar el estorbo en su estimación global $\hat{\lambda}$ da una curva más estrecha y aún más optimista.
 
-:::figura[Tres datos: el intervalo del perfil es mucho más estrecho que el intervalo t exacto con 2 grados de libertad.]{componente="LikelihoodLab"}
+:::figura[Tres datos: el semiancho del intervalo perfil es 1.315 s, frente a 2.484 s del intervalo t exacto con 2 grados de libertad (s es la desviación muestral).]{componente="LikelihoodLab"}
 ```yaml
 modo: perfil
 n: 3
@@ -149,7 +149,7 @@ $$
 \ell_p(\mu) = -\frac{n}{2}\log\big(\hat{\sigma}^2 + (\bar{x} - \mu)^2\big) - \frac{n}{2}
 $$
 
-- $\hat{\sigma}^2$: varianza con divisor $n$; $\bar{x}$: media muestral; $n$: tamaño.
+- $\mu$: media evaluada; $\hat{\sigma}^2$: varianza con divisor $n$; $\bar{x}$: media muestral; $n$: tamaño.
 :::
 
 :::formula[Semiancho del intervalo perfil normal]
@@ -157,5 +157,5 @@ $$
 |\bar{x} - \mu| \le \sqrt{\hat{\sigma}^2\big(e^{3.84/n} - 1\big)}
 $$
 
-- $e$: base del logaritmo natural.
+- $\bar{x}$: media muestral; $\mu$: valores dentro del intervalo; $\hat{\sigma}^2$: varianza con divisor $n$; $n$: tamaño; $e$: base del logaritmo natural.
 :::

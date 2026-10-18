@@ -44,9 +44,9 @@ La **cuasi-verosimilitud** mantiene la ecuación con la que Poisson estima la me
 ## Definición
 
 :::definicion[Cuasi-verosimilitud]
-Supongamos $\mathbb{E}[Y_i] = \mu_i(\beta)$ y $\operatorname{Var}(Y_i) = \phi\,V(\mu_i)$, con $V$ una función de varianza conocida y $\phi > 0$. El estimador de **cuasi-verosimilitud** resuelve la ecuación
+Supongamos $\mathbb{E}[Y_i] = \mu_i(\boldsymbol{\beta})$ y $\operatorname{Var}(Y_i) = \phi\,V(\mu_i)$, con $V$ una función de varianza conocida y $\phi > 0$. El estimador de **cuasi-verosimilitud** resuelve la ecuación
 $$
-U(\beta) = \sum_{i=1}^{n}\frac{\partial\mu_i}{\partial\beta}\,\frac{y_i - \mu_i}{\phi\,V(\mu_i)} = 0,
+U(\boldsymbol{\beta}) = \sum_{i=1}^{n}\frac{\partial\mu_i}{\partial\boldsymbol{\beta}}\,\frac{y_i - \mu_i}{\phi\,V(\mu_i)} = 0,
 $$
 que no depende de $\phi$. La dispersión se estima con el estadístico de Pearson
 $$
@@ -58,9 +58,9 @@ Para conteos con media común $\lambda$ y $V(\mu) = \mu$ (cuasi-Poisson), la ecu
 
 :::nota[Qué significa cada símbolo]
 - $Y_i$, $y_i$: respuesta aleatoria y observada; $n$: número de observaciones.
-- $\mu_i(\beta)$: media que depende de los parámetros $\beta$; $\hat{\mu}_i$: media ajustada.
+- $\mu_i(\boldsymbol{\beta})$: media que depende de los parámetros $\boldsymbol{\beta}$; $\hat{\mu}_i$: media ajustada.
 - $V(\mu)$: función de varianza; $\phi$: parámetro de dispersión; $\hat{\phi}$: su estimación.
-- $U(\beta)$: función cuasi-score; $q$: número de parámetros de la media.
+- $U(\boldsymbol{\beta})$: función cuasi-score; $q$: número de parámetros de la media.
 - $\lambda$: media común de los conteos; $\bar{y}$: media muestral.
 :::
 
@@ -70,7 +70,7 @@ Se simulan muestras de 40 conteos con media 4 y varianza 3 veces la media. Para 
 
 Experimentos sugeridos:
 
-1. Reproducir: la cobertura de Poisson ronda el 74 %, lejos del 95 %; la de cuasi-verosimilitud se acerca al 95 %.
+1. Reproducir: la cobertura de Poisson ronda el 74 % teórico (71.5 % con la semilla inicial), lejos del 95 %; la de cuasi-verosimilitud se acerca al 95 %.
 2. Bajar la razón varianza entre media a 1: no hay sobredispersión y ambos intervalos cubren cerca del 95 %.
 3. Bajar $n$ a 10 con razón 5: la dispersión estimada es muy variable y la cobertura cuasi también queda algo por debajo del nominal.
 
@@ -132,10 +132,10 @@ La cuasi-verosimilitud es una ecuación de estimación como las de los [[m-estim
 
 :::formula[Ecuación cuasi-score]
 $$
-\sum_{i=1}^{n}\frac{\partial\mu_i}{\partial\beta}\,\frac{y_i - \mu_i}{\phi\,V(\mu_i)} = 0
+\sum_{i=1}^{n}\frac{\partial\mu_i}{\partial\boldsymbol{\beta}}\,\frac{y_i - \mu_i}{\phi\,V(\mu_i)} = 0
 $$
 
-- $\mu_i$: media; $V$: función de varianza; $\phi$: dispersión; $\beta$: parámetros.
+- $\mu_i$: media; $V$: función de varianza; $\phi$: dispersión; $\boldsymbol{\beta}$: parámetros.
 :::
 
 :::formula[Dispersión de Pearson]

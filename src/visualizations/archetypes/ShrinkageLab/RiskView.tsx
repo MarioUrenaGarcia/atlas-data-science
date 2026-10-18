@@ -1,7 +1,12 @@
 import { scaleLinear } from 'd3-scale';
 import { useMemo, useState } from 'react';
 import { formatNumber } from '../../../lib/format/number.ts';
-import { jamesStein, mleRisk, squaredError } from '../../../lib/inference/shrinkage.ts';
+import {
+  jamesStein,
+  jamesSteinRisk,
+  mleRisk,
+  squaredError,
+} from '../../../lib/inference/shrinkage.ts';
 import { Random } from '../../../lib/random/index.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { FormulaLine } from '../../core/FormulaLine.tsx';
@@ -16,7 +21,7 @@ import { VizFrame } from '../../core/VizFrame.tsx';
 
 const NORM_MAX = 8;
 const GRID = 24;
-const REPLICATIONS = 400;
+const REPLICATIONS = 2000;
 const STEPS_PER_SECOND = 4;
 
 interface RiskPoint {
@@ -58,18 +63,21 @@ export function RiskView({ title, p: p0, seed }: RiskViewProps) {
   const p = Number(parameters.values.p);
   const points = useMemo<RiskPoint[]>(() => {
     const random = new Random(seed.seed);
+    // The same noise vectors are reused at every distance (common random numbers), so the
+    // simulated curve is smooth and its comparisons between distances are not blurred by noise.
+    const noise = Array.from({ length: REPLICATIONS }, () =>
+      Array.from({ length: p }, () => random.normal(0, 1)),
+    );
     return Array.from({ length: GRID + 1 }, (_, g) => {
       const norm = (NORM_MAX * g) / GRID;
       // Risk depends only on the length of the mean vector, so it can point along the first axis.
       const truth = Array.from({ length: p }, (_, i) => (i === 0 ? norm : 0));
-      let plain = 0;
       let positive = 0;
-      for (let r = 0; r < REPLICATIONS; r += 1) {
-        const x = truth.map((t) => t + random.normal(0, 1));
-        plain += squaredError(jamesStein(x, 1, 0, false).estimate, truth);
+      for (const z of noise) {
+        const x = truth.map((t, i) => t + (z[i] ?? 0));
         positive += squaredError(jamesStein(x, 1, 0, true).estimate, truth);
       }
-      return { norm, plain: plain / REPLICATIONS, positive: positive / REPLICATIONS };
+      return { norm, plain: jamesSteinRisk(p, norm), positive: positive / REPLICATIONS };
     });
   }, [seed.seed, p]);
   const reducedMotion = useReducedMotion();
@@ -87,9 +95,9 @@ export function RiskView({ title, p: p0, seed }: RiskViewProps) {
   const norm = current?.norm ?? 0;
   const base = mleRisk(p);
   // At the origin the James-Stein risk is exactly 2 for any p of at least 3.
-  const header = `\\|\\boldsymbol{\\theta}\\| = ${formatNumber(norm, 2)}:\\quad R(\\boldsymbol{\\theta}, \\mathbf{X}) = p = ${p},\\quad R(\\boldsymbol{\\theta}, \\hat{\\boldsymbol{\\theta}}^{\\text{JS}}) \\approx ${formatNumber(current?.plain ?? 0, 2)},\\quad R(\\boldsymbol{\\theta}, \\hat{\\boldsymbol{\\theta}}^{\\text{JS+}}) \\approx ${formatNumber(current?.positive ?? 0, 2)}`;
+  const header = `\\|\\boldsymbol{\\theta}\\| = ${formatNumber(norm, 2)}:\\quad R(\\boldsymbol{\\theta}, \\mathbf{X}) = p = ${p},\\quad R(\\boldsymbol{\\theta}, \\hat{\\boldsymbol{\\theta}}^{\\text{JS}}) = p - (p - 2)^2\\,\\mathbb{E}\\big[1/\\chi^2_p(\\|\\boldsymbol{\\theta}\\|^2)\\big] = ${formatNumber(current?.plain ?? 0, 2)},\\quad R(\\boldsymbol{\\theta}, \\hat{\\boldsymbol{\\theta}}^{\\text{JS+}}) \\approx ${formatNumber(current?.positive ?? 0, 2)}`;
   const description =
-    `Riesgo para ${p} medias en función de la distancia de las medias verdaderas al origen. ` +
+    `Riesgo para ${p} medias en función de la distancia de las medias verdaderas al origen; el de James-Stein se calcula con su fórmula exacta y el de la parte positiva por simulación. ` +
     `En distancia ${formatNumber(norm, 2)}, el riesgo de X es ${p}, el de James-Stein ${formatNumber(current?.plain ?? 0, 2)} y el de su parte positiva ${formatNumber(current?.positive ?? 0, 2)}.`;
   const visible = points.slice(0, shown);
 

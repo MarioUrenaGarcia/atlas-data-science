@@ -118,7 +118,7 @@ dispersion: 0.5
 ## Errores comunes
 
 - **Usarlo para una sola media.** Con $p \le 2$ no hay ganancia uniforme.
-- **Olvidar que $\sigma^2$ debe ser conocida o estimada con cuidado.** Si se subestima, el factor contrae de más.
+- **Olvidar que $\sigma^2$ debe ser conocida o estimada con cuidado.** Si se sobreestima, el factor contrae de más; si se subestima, contrae de menos y la ganancia se pierde.
 - **Esperar una gran mejora con medias muy distintas.** Si la dispersión real es grande frente al ruido, el factor se acerca a 1 y James-Stein casi coincide con las observaciones.
 
 :::figura[Medias verdaderas muy dispersas: el factor es cercano a 1 y la mejora es pequeña.]{componente="ShrinkageLab"}
@@ -140,7 +140,7 @@ $$
 \hat{\theta}_i^{\text{JS}} = m + \Big(1 - \frac{(p - 2)\,\sigma^2}{\sum_j (X_j - m)^2}\Big)(X_i - m)
 $$
 
-- $m$: punto fijo; $p \ge 3$; $\sigma^2$: varianza de cada observación.
+- $X_i$: observación de la media $i$; $m$: punto fijo; $p \ge 3$: número de medias; $\sigma^2$: varianza de cada observación.
 :::
 
 :::formula[James-Stein hacia la media]
@@ -148,7 +148,7 @@ $$
 \hat{\theta}_i = \bar{X} + \Big(1 - \frac{(p - 3)\,\sigma^2}{\sum_j (X_j - \bar{X})^2}\Big)(X_i - \bar{X})
 $$
 
-- $\bar{X}$: media de las observaciones; requiere $p \ge 4$.
+- $X_i$: observaciones; $\bar{X}$: su media; $p \ge 4$: número de medias; $\sigma^2$: varianza de cada observación.
 :::
 
 :::formula[Parte positiva]

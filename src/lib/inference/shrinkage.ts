@@ -1,3 +1,4 @@
+import { logFactorial } from '../distributions/special.ts';
 import { mean, sum } from '../stats/index.ts';
 
 /**
@@ -48,4 +49,24 @@ export function jamesSteinToMean(
 /** Mean squared error of c times the sample mean plus (1 - c) times a target m0. */
 export function shrinkageMse(c: number, mu: number, target: number, variance: number): number {
   return c * c * variance + (1 - c) ** 2 * (mu - target) ** 2;
+}
+
+/**
+ * Exact risk of the James-Stein estimate toward zero with unit variances:
+ * p - (p - 2)^2 E[1 / chi2_p(lambda)], where the noncentral chi-square is a
+ * Poisson mixture of central ones with lambda = ||theta||^2, so
+ * E[1 / chi2] = sum_k Pois(k; lambda / 2) / (p - 2 + 2k).
+ */
+export function jamesSteinRisk(p: number, norm: number): number {
+  const half = (norm * norm) / 2;
+  // Poisson weights in log scale, so that large norms do not underflow to zero.
+  const spread = 12 * Math.sqrt(half + 1) + 20;
+  const from = Math.max(0, Math.floor(half - spread));
+  const to = Math.ceil(half + spread);
+  let expectation = 0;
+  for (let k = from; k <= to; k += 1) {
+    const logWeight = (k === 0 ? 0 : k * Math.log(half)) - half - logFactorial(k);
+    expectation += Math.exp(logWeight) / (p - 2 + 2 * k);
+  }
+  return p - (p - 2) ** 2 * expectation;
 }
