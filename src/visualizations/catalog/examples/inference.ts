@@ -49,4 +49,35 @@ export const INFERENCE_EXAMPLES: CatalogExample[] = [
   { component: 'SufficiencyLab', title: 'Rao-Blackwell', params: { modo: 'rao-blackwell' } },
   { component: 'SufficiencyLab', title: 'Completitud', params: { modo: 'completitud' } },
   { component: 'SufficiencyLab', title: 'Ancilar y Basu', params: { modo: 'ancilar' } },
+  {
+    component: 'LikelihoodLab',
+    title: 'Verosimilitud',
+    params: { modo: 'verosimilitud', modelo: 'bernoulli' },
+  },
+  { component: 'LikelihoodLab', title: 'Score', params: { modo: 'score', modelo: 'poisson' } },
+  {
+    component: 'LikelihoodLab',
+    title: 'Información',
+    params: { modo: 'informacion', modelo: 'exponencial' },
+  },
+  {
+    component: 'LikelihoodLab',
+    title: 'Cramér-Rao',
+    params: { modo: 'cramer-rao', modelo: 'exponencial' },
+  },
+  {
+    component: 'LikelihoodLab',
+    title: 'Asintótica',
+    params: { modo: 'asintotica', modelo: 'exponencial', n: 5 },
+  },
+  {
+    component: 'LikelihoodLab',
+    title: 'Invariancia',
+    params: { modo: 'invariancia', modelo: 'bernoulli', transformacion: 'momios' },
+  },
+  { component: 'LikelihoodLab', title: 'Newton', params: { modo: 'newton', inicio: 6 } },
+  { component: 'LikelihoodLab', title: 'EM', params: { modo: 'em' } },
+  { component: 'LikelihoodLab', title: 'Momentos', params: { modo: 'momentos' } },
+  { component: 'LikelihoodLab', title: 'Perfil', params: { modo: 'perfil' } },
+  { component: 'LikelihoodLab', title: 'Cuasi', params: { modo: 'cuasi' } },
 ];
