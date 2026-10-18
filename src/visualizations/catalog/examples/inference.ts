@@ -85,4 +85,12 @@ export const INFERENCE_EXAMPLES: CatalogExample[] = [
   { component: 'ShrinkageLab', title: 'James-Stein', params: { modo: 'james-stein' } },
   { component: 'ShrinkageLab', title: 'Riesgo de Stein', params: { modo: 'riesgo' } },
   { component: 'ShrinkageLab', title: 'Contracción', params: { modo: 'contraccion' } },
+  { component: 'IntervalCoverage', title: 'Media', params: { modo: 'media' } },
+  { component: 'IntervalCoverage', title: 'Proporción', params: { modo: 'proporcion' } },
+  { component: 'IntervalCoverage', title: 'Varianza', params: { modo: 'varianza' } },
+  { component: 'IntervalCoverage', title: 'Diferencia', params: { modo: 'diferencia' } },
+  { component: 'IntervalCoverage', title: 'Razón', params: { modo: 'razon' } },
+  { component: 'IntervalCoverage', title: 'Predicción', params: { modo: 'prediccion' } },
+  { component: 'IntervalCoverage', title: 'Región', params: { modo: 'region' } },
+  { component: 'IntervalCoverage', title: 'Banda', params: { modo: 'banda' } },
 ];
