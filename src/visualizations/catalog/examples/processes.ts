@@ -46,4 +46,222 @@ export const PROCESS_EXAMPLES: CatalogExample[] = [
     title: 'Una caminata reflejada',
     params: { caminatas: 1, pasos: 16, nivel: 2 },
   },
+  {
+    component: 'MarkovAnalysis',
+    title: 'Memoria',
+    params: {
+      modo: 'memoria',
+      estados: ['Sol', 'Nube', 'Lluvia'],
+      matriz: [
+        [0.7, 0.2, 0.1],
+        [0.3, 0.4, 0.3],
+        [0.2, 0.3, 0.5],
+      ],
+      nucleo: [
+        [
+          [0.9, 0.05, 0.05],
+          [0.3, 0.4, 0.3],
+          [0.2, 0.3, 0.5],
+        ],
+        [
+          [0.5, 0.4, 0.1],
+          [0.1, 0.8, 0.1],
+          [0.2, 0.3, 0.5],
+        ],
+        [
+          [0.7, 0.2, 0.1],
+          [0.3, 0.4, 0.3],
+          [0.05, 0.05, 0.9],
+        ],
+      ],
+    },
+  },
+  {
+    component: 'MarkovAnalysis',
+    title: 'Potencias',
+    params: {
+      modo: 'potencias',
+      estados: ['Sol', 'Nube', 'Lluvia'],
+      matriz: [
+        [0.7, 0.2, 0.1],
+        [0.3, 0.4, 0.3],
+        [0.2, 0.3, 0.5],
+      ],
+    },
+  },
+  {
+    component: 'MarkovAnalysis',
+    title: 'Distribución en n pasos',
+    params: {
+      modo: 'distribucion',
+      estados: ['Sol', 'Nube', 'Lluvia'],
+      matriz: [
+        [0.7, 0.2, 0.1],
+        [0.3, 0.4, 0.3],
+        [0.2, 0.3, 0.5],
+      ],
+    },
+  },
+  {
+    component: 'MarkovAnalysis',
+    title: 'Clases',
+    params: {
+      modo: 'clases',
+      estados: ['A', 'B', 'C', 'D', 'E'],
+      matriz: [
+        [0.5, 0.5, 0, 0, 0],
+        [0.3, 0.3, 0.4, 0, 0],
+        [0, 0, 0.6, 0.4, 0],
+        [0, 0, 0.5, 0.5, 0],
+        [0.2, 0, 0, 0.3, 0.5],
+      ],
+    },
+  },
+  {
+    component: 'MarkovAnalysis',
+    title: 'Alcance',
+    params: {
+      modo: 'alcance',
+      estados: ['A', 'B', 'C', 'D'],
+      matriz: [
+        [0, 1, 0, 0],
+        [0, 0, 1, 0],
+        [0.5, 0, 0, 0.5],
+        [0, 0, 0, 1],
+      ],
+    },
+  },
+  {
+    component: 'MarkovAnalysis',
+    title: 'Periodo',
+    params: {
+      modo: 'periodo',
+      estados: ['A', 'B', 'C', 'D'],
+      matriz: [
+        [0, 1, 0, 0],
+        [0, 0, 1, 0],
+        [0, 0, 0, 1],
+        [1, 0, 0, 0],
+      ],
+    },
+  },
+  {
+    component: 'MarkovAnalysis',
+    title: 'Recurrencia',
+    params: {
+      modo: 'recurrencia',
+      estados: ['A', 'B', 'C', 'D'],
+      matriz: [
+        [0.5, 0.5, 0, 0],
+        [0.2, 0.3, 0.5, 0],
+        [0, 0, 0.4, 0.6],
+        [0, 0, 0.7, 0.3],
+      ],
+    },
+  },
+  { component: 'MarkovAnalysis', title: 'Caminata reflejada', params: { modo: 'reflejada' } },
+  {
+    component: 'MarkovAnalysis',
+    title: 'Absorción',
+    params: {
+      modo: 'absorcion',
+      vista: 'probabilidades',
+      estados: ['0', '1', '2', '3', '4'],
+      matriz: [
+        [1, 0, 0, 0, 0],
+        [0.5, 0, 0.5, 0, 0],
+        [0, 0.5, 0, 0.5, 0],
+        [0, 0, 0.5, 0, 0.5],
+        [0, 0, 0, 0, 1],
+      ],
+      inicial: 2,
+    },
+  },
+  {
+    component: 'MarkovAnalysis',
+    title: 'Ergódico',
+    params: {
+      modo: 'ergodico',
+      estados: ['Sol', 'Nube', 'Lluvia'],
+      matriz: [
+        [0.7, 0.2, 0.1],
+        [0.3, 0.4, 0.3],
+        [0.2, 0.3, 0.5],
+      ],
+      valores: [10, 20, 50],
+      magnitud: 'costo diario',
+    },
+  },
+  {
+    component: 'MarkovAnalysis',
+    title: 'Convergencia',
+    params: {
+      modo: 'convergencia',
+      estados: ['Sol', 'Nube', 'Lluvia'],
+      matriz: [
+        [0.7, 0.2, 0.1],
+        [0.3, 0.4, 0.3],
+        [0.2, 0.3, 0.5],
+      ],
+    },
+  },
+  {
+    component: 'MarkovAnalysis',
+    title: 'Mezcla en el ciclo',
+    params: { modo: 'mezcla', cadena: 'ciclo' },
+  },
+  {
+    component: 'MarkovAnalysis',
+    title: 'Reversibilidad',
+    params: {
+      modo: 'reversibilidad',
+      estados: ['A', 'B', 'C'],
+      matriz: [
+        [0.1, 0.8, 0.1],
+        [0.1, 0.1, 0.8],
+        [0.8, 0.1, 0.1],
+      ],
+    },
+  },
+  {
+    component: 'MarkovAnalysis',
+    title: 'Acoplamiento',
+    params: {
+      modo: 'acoplamiento',
+      estados: ['Sol', 'Nube', 'Lluvia'],
+      matriz: [
+        [0.7, 0.2, 0.1],
+        [0.3, 0.4, 0.3],
+        [0.2, 0.3, 0.5],
+      ],
+    },
+  },
+  {
+    component: 'MarkovAnalysis',
+    title: 'Orden superior',
+    params: {
+      modo: 'orden-superior',
+      estados: ['Sol', 'Lluvia'],
+      nucleo: [
+        [
+          [0.9, 0.1],
+          [0.4, 0.6],
+        ],
+        [
+          [0.6, 0.4],
+          [0.2, 0.8],
+        ],
+      ],
+    },
+  },
+  {
+    component: 'PageRank',
+    title: 'PageRank',
+    params: {
+      paginas: ['Inicio', 'Blog', 'Tienda', 'Ayuda', 'Contacto', 'Foro'],
+      enlaces: [[1, 2, 3], [0, 5], [0, 3], [0], [0, 3], [1, 3]],
+    },
+  },
+  { component: 'EhrenfestUrns', title: 'Urnas de Ehrenfest', params: {} },
+  { component: 'WrightFisher', title: 'Wright-Fisher', params: {} },
 ];
