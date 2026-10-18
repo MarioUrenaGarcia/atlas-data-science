@@ -172,6 +172,7 @@ $$
 |R(h) - \hat R_n(h)| \le \sqrt{\frac{\ln |\mathcal{H}| + \ln(2/\delta)}{2n}}
 $$
 
+- $R(h)$: riesgo, error esperado de la regla $h$ en datos nuevos; $\hat R_n(h)$: riesgo empírico, su error promedio en los $n$ ejemplos; $|\mathcal{H}|$: número de reglas de la clase; $n$: número de ejemplos independientes; $\delta$: probabilidad de que la cota falle; $\ln$: logaritmo natural.
 - Vale para toda $h \in \mathcal{H}$ con probabilidad al menos $1 - \delta$; pérdida con valores en $[0, 1]$.
 :::
 
@@ -180,7 +181,7 @@ $$
 P\big(|R(h) - \hat R_n(h)| > t\big) \le 2e^{-2nt^2}
 $$
 
-- $t$: desviación; $n$: número de ejemplos independientes; $e$: base del logaritmo natural.
+- $R(h)$: riesgo de la regla fija $h$; $\hat R_n(h)$: su riesgo empírico; $t$: desviación; $n$: número de ejemplos independientes; $e$: base del logaritmo natural.
 :::
 
 :::formula[Cota VC]
@@ -188,7 +189,7 @@ $$
 R(h) \le \hat R_n(h) + \sqrt{\frac{8}{n}\Big(d \ln \frac{2en}{d} + \ln \frac{4}{\delta}\Big)}
 $$
 
-- $d$: dimensión VC de la clase; vale para toda $h$ con probabilidad al menos $1 - \delta$.
+- $R(h)$, $\hat R_n(h)$: riesgo y riesgo empírico; $n$: número de ejemplos; $d$: dimensión VC de la clase; $e$: base del logaritmo natural; $\ln$: logaritmo natural; $\delta$: probabilidad de que la cota falle; vale para toda $h$ con probabilidad al menos $1 - \delta$.
 :::
 
 :::formula[Cota de Rademacher]
@@ -196,5 +197,5 @@ $$
 R(h) \le \hat R_n(h) + 2\mathfrak{R}_n(\mathcal{H}) + \sqrt{\frac{\ln(1/\delta)}{2n}}
 $$
 
-- $\mathfrak{R}_n(\mathcal{H})$: complejidad de Rademacher de la clase de pérdidas.
+- $R(h)$, $\hat R_n(h)$: riesgo y riesgo empírico; $\mathfrak{R}_n(\mathcal{H})$: complejidad de Rademacher de la clase de pérdidas con $n$ ejemplos; $n$: número de ejemplos; $\delta$: probabilidad de que la cota falle; $\ln$: logaritmo natural.
 :::

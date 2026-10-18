@@ -78,7 +78,7 @@ alternando dos pasos: asignar cada punto al centro más cercano y mover cada cen
 :::
 
 :::nota[Qué hace cada parámetro]
-- **$k$, número de grupos:** cuántos centros se colocan. Si aumenta, $J$ baja siempre, aunque los grupos nuevos no correspondan a nada real.
+- **$k$, número de grupos:** cuántos centros se colocan. Si aumenta, el menor $J$ posible baja, aunque los grupos nuevos no correspondan a nada real; el algoritmo puede quedarse en un óptimo local con un $J$ algo mayor.
 - **Dispersión de los grupos:** qué tan compactos son. Si aumenta, los grupos se traslapan y el agrupamiento encontrado se aleja del que generó los datos.
 - **Centros iniciales:** el punto de partida; distintos inicios pueden llevar a soluciones distintas.
 :::
@@ -136,7 +136,7 @@ valores:
 ## Errores comunes
 
 - **Tomar los grupos como hechos.** k-means siempre entrega $k$ grupos, aunque los datos no tengan grupos.
-- **Elegir k con el menor J.** El menor $J$ siempre corresponde al mayor $k$; se necesitan otros criterios, como el codo o la silueta.
+- **Elegir k con el menor J.** El menor $J$ alcanzable baja siempre al aumentar $k$, hasta valer cero con un grupo por punto; se necesitan otros criterios, como el codo o la silueta.
 - **Olvidar la escala.** Si el gasto está en pesos y la frecuencia en visitas, el gasto domina la distancia y decide solo los grupos.
 - **Validar contra una etiqueta que no existe.** Sin etiquetas, el agrupamiento se juzga por su utilidad y su estabilidad, no por una exactitud.
 

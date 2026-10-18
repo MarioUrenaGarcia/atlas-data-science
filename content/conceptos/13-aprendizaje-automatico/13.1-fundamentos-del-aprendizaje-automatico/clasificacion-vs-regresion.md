@@ -38,7 +38,7 @@ visualizacion:
         descripcion: 'Regresión: la salida es la calificación del examen, un número entre 0 y 100, y la recta da una predicción para cualquier número de horas.'
         valores: {consulta: 5, n: 40, ruido: 8}
       - nombre: 'Alumno indeciso'
-        descripcion: 'Con 4.8 horas la recta predice una calificación cercana a 60, justo en el límite para aprobar; la tarea de clasificación da una probabilidad cercana a 1/2.'
+        descripcion: 'Con 4.8 horas la recta predice cerca de 59 puntos, justo bajo el límite para aprobar; la clasificación da una probabilidad de aprobar cercana a 0.6, lejos de 0 y de 1: el alumno puede caer de cualquier lado.'
         valores: {consulta: 4.8, n: 40, ruido: 8}
       - nombre: 'Calificaciones muy variables'
         descripcion: 'Con σ = 18 la recta casi no cambia, pero los puntos se alejan mucho de ella y la curva de aprobar se vuelve más tendida.'
@@ -145,12 +145,12 @@ valores:
 - **Medir un clasificador con error cuadrático de la clase.** Lo que se compara es si la clase coincide, o la calidad de la probabilidad, no la distancia entre códigos.
 - **Elegir la tarea sin pensar en el uso.** Si la decisión final es aprobar o no una beca, puede bastar clasificar; si se reparte un monto, hace falta un número.
 
-:::figura[Alumno indeciso: con 4.8 horas la recta predice cerca de 60 puntos y, en clasificación, la probabilidad de aprobar ronda 1/2.]{componente="LearningParadigms"}
+:::figura[Alumno indeciso: con 5.2 horas, la frontera de decisión de esta muestra, la probabilidad de aprobar vale cerca de 1/2; al cambiar la tarea a regresión, la recta predice cerca de 61 puntos, junto al límite para aprobar.]{componente="LearningParadigms"}
 ```yaml
 modo: clasificacion-regresion
 tarea: clasificacion
 valores:
-  consulta: 4.8
+  consulta: 5.2
   n: 40
   ruido: 8
 ```

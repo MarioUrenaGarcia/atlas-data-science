@@ -67,7 +67,7 @@ El **sesgo inductivo** de un algoritmo de aprendizaje es el conjunto de supuesto
 Ejemplos de sesgos inductivos:
 
 - **Recta:** la salida cambia a ritmo constante con la entrada, también fuera de los datos.
-- **Polinomio de grado $d$:** la relación es suave y tiene a lo más $d - 1$ cambios de curvatura.
+- **Polinomio de grado $d$:** la relación es suave y tiene a lo más $d - 1$ máximos y mínimos locales y a lo más $d - 2$ puntos de inflexión.
 - **$k$ vecinos más cercanos:** casos parecidos tienen salidas parecidas; fuera de los datos, se repite el valor más cercano.
 - **Árbol de decisión:** la salida es constante por regiones definidas por cortes en las variables.
 
@@ -104,7 +104,7 @@ Se tienen tres meses de ventas, en miles: $(1, 2)$, $(2, 4)$ y $(3, 5)$. Se pred
 4. Parábola por los tres puntos: $y = -0.5x^2 + 3.5x - 1$, que en $x = 5$ vale $-12.5 + 17.5 - 1 = 4$.
 5. Los cuatro explican bien los tres meses, y las predicciones para el mes 5 van de 4 a 8.17. Los datos no deciden entre ellas; deciden los supuestos.
 
-:::figura[Sin huecos: con datos en todo el intervalo, las cuatro curvas se parecen y sus diferencias se reducen a la forma: recta, suave, escalonada.]{componente="BiasVarianceViz"}
+:::figura[Sin huecos: con datos en todo el intervalo, las tres curvas flexibles se parecen y sus diferencias se reducen a la forma, suave o escalonada; la recta sigue lejos, porque su sesgo no depende de los huecos.]{componente="BiasVarianceViz"}
 ```yaml
 modo: sesgo-inductivo
 objetivo: seno

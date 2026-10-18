@@ -84,8 +84,8 @@ Para demostrar que la dimensión es $d$ basta encontrar un conjunto de $d$ punto
 
 :::nota[Qué hace cada parámetro]
 - **Etiquetado mostrado:** cuál de las $2^{n}$ combinaciones se examina; la reproducción las recorre todas.
-- **Posición de los puntos:** se arrastran. Si tres puntos quedan alineados, el etiquetado en que el del centro difiere de los extremos se vuelve imposible.
-- **Clase:** semiplanos, intervalos o umbrales; cada una tiene su propia dimensión VC: 3, 2 y 1.
+- **Posición de los puntos:** se arrastran. Mientras los tres puntos no estén exactamente alineados, los ocho etiquetados siguen teniendo recta, aunque la recta tenga que pasar muy cerca de los puntos; solo con puntos exactamente alineados se pierde el etiquetado en que el del centro difiere de los extremos.
+- **$k$, etiquetado mostrado:** elige cuál de los $2^{n}$ etiquetados se dibuja; sus dígitos en binario son las etiquetas de los puntos. Si aumenta, se recorren los etiquetados en orden.
 :::
 
 :::nota[Qué significa cada símbolo]
@@ -98,7 +98,7 @@ Para demostrar que la dimensión es $d$ basta encontrar un conjunto de $d$ punto
 
 La gráfica muestra los puntos con el etiquetado actual y, si existe, una hipótesis de la clase que lo produce: la recta y la zona que marca con 1. Debajo, una miniatura por cada uno de los $2^{n}$ etiquetados, con borde continuo si la clase lo produce y punteado si no. Al hacer clic en una miniatura se muestra ese etiquetado. La reproducción las recorre en orden y los puntos se pueden arrastrar.
 
-Recorre los ocho etiquetados del triángulo y comprueba que todos tienen recta. Arrastra los tres puntos hasta alinearlos y observa qué etiquetado se pierde. Carga la configuración de cuatro puntos y localiza los dos imposibles.
+Recorre los ocho etiquetados del triángulo y comprueba que todos tienen recta. Arrastra el punto 2 hacia el segmento que une los puntos 1 y 3 y observa cómo la recta del etiquetado 101 tiene que pasar cada vez más cerca de los puntos. En las figuras de abajo, localiza los dos etiquetados imposibles de cuatro puntos en cuadrado y el que se pierde con tres puntos alineados.
 
 ## Ejemplo
 
@@ -174,7 +174,7 @@ $$
 \Pi_{\mathcal{H}}(n) \le \sum_{i=0}^{d} \binom{n}{i} \le \left(\frac{e n}{d}\right)^{d}
 $$
 
-- $d$: dimensión VC; $\binom{n}{i}$: coeficiente binomial; la segunda desigualdad vale para $n \ge d$.
+- $\Pi_{\mathcal{H}}(n)$: función de crecimiento; $n$: número de puntos; $d$: dimensión VC; $\binom{n}{i}$: coeficiente binomial; $e$: base del logaritmo natural, cerca de 2.718; la segunda desigualdad vale para $n \ge d$.
 :::
 
 :::formula[Semiplanos en d dimensiones]

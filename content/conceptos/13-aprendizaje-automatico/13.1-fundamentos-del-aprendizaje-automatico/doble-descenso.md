@@ -165,7 +165,7 @@ $$
 \hat{\mathbf{w}} = (\mathbf{X}_p^\top \mathbf{X}_p)^{-1}\mathbf{X}_p^\top \mathbf{y}
 $$
 
-- $\mathbf{X}_p$: matriz de $n$ filas y $p$ columnas; $\mathbf{y}$: salidas; $\hat{\mathbf{w}}$: solución única.
+- $\mathbf{X}_p$: matriz de $n$ filas, una por ejemplo, y $p$ columnas, una por variable; $\mathbf{X}_p^\top$: su transpuesta; $(\cdot)^{-1}$: matriz inversa; $\mathbf{y}$: vector de las $n$ salidas; $\hat{\mathbf{w}}$: solución única.
 :::
 
 :::formula[Norma mínima con p mayor que n]
@@ -173,7 +173,7 @@ $$
 \hat{\mathbf{w}} = \mathbf{X}_p^\top(\mathbf{X}_p\mathbf{X}_p^\top)^{-1}\mathbf{y}
 $$
 
-- Entre todas las soluciones de $\mathbf{X}_p\mathbf{w} = \mathbf{y}$, la de menor $\lVert \mathbf{w} \rVert$.
+- $\mathbf{X}_p^\top$: transpuesta; $(\mathbf{X}_p\mathbf{X}_p^\top)^{-1}$: inversa de la matriz de $n$ por $n$, que existe cuando las filas son linealmente independientes; $\lVert \mathbf{w} \rVert$: norma euclidiana. Entre todas las soluciones de $\mathbf{X}_p\mathbf{w} = \mathbf{y}$, es la de menor $\lVert \mathbf{w} \rVert$.
 :::
 
 :::formula[Límite de ridge]
@@ -181,7 +181,7 @@ $$
 \hat{\mathbf{w}}_{\text{norma mín}} = \lim_{\lambda \to 0^{+}} (\mathbf{X}_p^\top \mathbf{X}_p + \lambda \mathbf{I})^{-1}\mathbf{X}_p^\top \mathbf{y}
 $$
 
-- $\lambda$: parámetro de regularización; $\mathbf{I}$: matriz identidad.
+- $\lambda$: parámetro de regularización; $\mathbf{I}$: matriz identidad de $p$ por $p$; $\top$: transpuesta; $(\cdot)^{-1}$: inversa, que existe para todo $\lambda > 0$.
 :::
 
 :::formula[Coeficientes de las variables]

@@ -37,7 +37,7 @@ visualizacion:
         descripcion: 'Con γ = 0.9 el premio lejano vale 0.729 y el cercano 0.45, pero con ε = 0.2 el robot suele quedarse con el cercano: llegar al lejano exige cuatro pasos seguidos hacia la derecha.'
         valores: {gamma: 0.9, epsilon: 0.2, alfa: 0.5}
       - nombre: 'Robot que explora'
-        descripcion: 'Con ε = 0.5 el robot llega al extremo lejano con frecuencia y, tras unos cientos de episodios, aprende a preferirlo.'
+        descripcion: 'Con ε = 0.5 el robot llega al extremo lejano con frecuencia; con suficientes episodios de práctica, como los 500 de la figura del Ejemplo, aprende a preferirlo.'
         valores: {gamma: 0.95, epsilon: 0.5, alfa: 0.5}
       - nombre: 'Robot impaciente'
         descripcion: 'Con γ = 0.5 el premio lejano vale 0.125 y el cercano 0.25: lo óptimo es conformarse con el premio pequeño.'
@@ -99,7 +99,7 @@ Con política $\varepsilon$-codiciosa, el agente elige al azar con probabilidad 
 
 El pasillo tiene siete casillas; el robot, el círculo negro, empieza en la tercera. La estación de la izquierda paga 0.5 y la de la derecha 1. Cada paso de la reproducción es un movimiento. Bajo cada casilla, las dos barras son $Q(s, \text{izquierda})$ y $Q(s, \text{derecha})$, y el signo indica la acción preferida. La fórmula muestra la última actualización con sus números. Abajo, una barra por episodio indica qué premio obtuvo.
 
-Reproduce a velocidad alta y observa que las barras de la derecha crecen. Baja $\gamma$ a 0.5 y comprueba que el robot aprende a ir a la izquierda. Pon $\varepsilon = 0$ y observa si llega a descubrir el premio mayor.
+Reproduce a velocidad alta y observa que, con $\varepsilon = 0.2$, crecen sobre todo las barras del camino que el robot recorre primero, casi siempre hacia el premio cercano. Baja $\gamma$ a 0.5 y comprueba que el robot aprende a ir a la izquierda. Pon $\varepsilon = 0$ y observa si llega a descubrir el premio mayor.
 
 ## Ejemplo
 

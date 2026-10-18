@@ -36,7 +36,7 @@ visualizacion:
       ruido: 0.15
     casos:
       - nombre: 'Recta para una parábola'
-        descripcion: 'El proceso tiene forma de parábola: una recta no puede seguir la curva y falla de forma parecida en entrenamiento y en prueba.'
+        descripcion: 'El proceso tiene forma de parábola: una recta no puede seguir la curva: su error de entrenamiento ya es alto, señal de que el problema es el modelo y no la muestra.'
         valores: {grado: 1, n: 15, ruido: 0.15}
       - nombre: 'Grado adecuado'
         descripcion: 'Con grado 2 el polinomio tiene la forma del proceso: los dos errores quedan cerca del ruido.'

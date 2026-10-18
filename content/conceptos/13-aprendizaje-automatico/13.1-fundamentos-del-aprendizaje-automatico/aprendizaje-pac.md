@@ -41,7 +41,7 @@ visualizacion:
         descripcion: 'Con 30 piezas la probabilidad baja a 0.042, menor que 0.05: se cumple la garantía PAC.'
         valores: {n: 30, epsilon: 0.1, delta: 0.05}
       - nombre: 'Tolerancia más estricta'
-        descripcion: 'Exigir ε = 0.02 con δ = 0.05 requiere 150 piezas: la muestra necesaria crece como 1/ε.'
+        descripcion: 'Exigir ε = 0.02 con δ = 0.05 lleva a que la cota pida 150 piezas; lo exacto basta con 149. La muestra necesaria crece como 1/ε.'
         valores: {n: 50, epsilon: 0.02, delta: 0.05}
 referencias:
   - clave: murphy
@@ -100,7 +100,7 @@ Una hipótesis con error mayor que $\varepsilon$ acierta un ejemplo al azar con 
 
 La franja de arriba muestra la última muestra: puntos de las dos clases, el umbral verdadero en negro, el aprendido punteado y, sombreada, la zona de ancho $\varepsilon$ cuya falta de puntos causa un fallo. Cada paso de la reproducción repite el experimento con una muestra nueva; el histograma acumula el error de cada repetición, en naranja si supera $\varepsilon$. El panel compara la fracción de fallos con la probabilidad exacta $(1 - \varepsilon)^n$, la cota $e^{-n\varepsilon}$ y $\delta$.
 
-Agrega 200 repeticiones y compara la fracción de fallos con la exacta. Sube $n$ hasta que el veredicto cambie. Reduce $\varepsilon$ y observa cuánto crece el $n$ necesario.
+Agrega 200 repeticiones y compara la fracción de fallos con la exacta. Sube $n$ hasta que el veredicto cambie: como usa la probabilidad exacta, cambia en $n = 29$, una pieza antes de las 30 que pide la cota. Reduce $\varepsilon$ y observa cuánto crece el $n$ necesario.
 
 ## Ejemplo
 
@@ -112,7 +112,7 @@ Para el umbral de dureza con $\varepsilon = 0.1$ y $\delta = 0.05$:
 4. Si se quiere $\varepsilon = 0.02$ con el mismo $\delta$, la cota pide $\ln 20 / 0.02 \approx 150$ piezas: cinco veces menos error requiere cinco veces más datos.
 5. Para una clase finita de $|\mathcal{H}| = 1000$ reglas, con $\varepsilon = 0.05$ y $\delta = 0.01$, bastan $n \ge (\ln 1000 + \ln 100)/0.05 \approx 230.3$, es decir, 231 ejemplos.
 
-:::figura[Muestra suficiente: con 30 piezas casi todas las repeticiones quedan con error menor que 0.1 y la fracción de fallos ronda 0.042.]{componente="LearningTheoryViz"}
+:::figura[Muestra suficiente: con 30 piezas casi todas las repeticiones quedan con error menor que 0.1; la probabilidad exacta de fallar es 0.042, así que en las 40 repeticiones iniciales es normal no ver ningún fallo o ver uno o dos.]{componente="LearningTheoryViz"}
 ```yaml
 modo: pac
 valores:

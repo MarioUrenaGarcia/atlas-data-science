@@ -174,7 +174,7 @@ $$
 \sup_{h} \big(R(h) - \hat R_n(h)\big) \le 2\mathfrak{R}_n + \sqrt{\frac{\ln(1/\delta)}{2n}}
 $$
 
-- Vale con probabilidad al menos $1 - \delta$ para pérdidas en $[0, 1]$; $R$: riesgo; $\hat R_n$: riesgo empírico.
+- Vale con probabilidad al menos $1 - \delta$ para pérdidas en $[0, 1]$; $R$: riesgo; $\hat R_n$: riesgo empírico; $\mathfrak{R}_n$: complejidad de Rademacher esperada, el promedio de $\hat{\mathfrak{R}}_n$ sobre las muestras de $n$ puntos; $n$: número de ejemplos; $\delta$: probabilidad de que la cota falle; $\ln$: logaritmo natural.
 :::
 
 :::formula[Crecimiento de umbrales e intervalos]
@@ -182,5 +182,5 @@ $$
 \Pi_{\text{umbrales}}(n) = 2n, \qquad \Pi_{\text{intervalos}}(n) = \frac{n(n+1)}{2} + 1
 $$
 
-- Número de patrones de signos que cada clase produce sobre $n$ puntos distintos.
+- $\Pi$: número de patrones de signos que cada clase produce; $n$: número de puntos distintos.
 :::

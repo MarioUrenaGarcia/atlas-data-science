@@ -37,7 +37,7 @@ visualizacion:
         descripcion: 'Un ciclo suave con ruido moderado: un polinomio de grado 3 se acerca a la curva desconocida conforme llegan días de registro.'
         valores: {grado: 3, ruido: 0.25, verdad: 1}
       - nombre: 'Sensor muy ruidoso'
-        descripcion: 'Con ruido de 0.8 el error en datos nuevos no puede bajar de 0.64, el piso del ruido, por más ejemplos que lleguen.'
+        descripcion: 'Con ruido de 0.8 el error esperado en datos nuevos no puede bajar de σ² = 0.64, el piso del ruido, por más ejemplos que lleguen.'
         valores: {grado: 3, ruido: 0.8, verdad: 1}
       - nombre: 'Modelo demasiado rígido'
         descripcion: 'Una recta no puede seguir el ciclo: aunque lleguen 100 ejemplos, el error se queda lejos del piso del ruido.'
@@ -139,7 +139,7 @@ valores:
 - **Olvidar el ruido.** Esperar error cero en datos nuevos es imposible si la salida tiene variación que la entrada no explica.
 - **Aplicar la regla a un proceso distinto.** Un modelo de ventas aprendido en verano no tiene por qué funcionar en invierno.
 
-:::figura[Ruido alto: con desviación 0.8, la curva aprendida se estabiliza pero su error en datos nuevos nunca baja de 0.64, que es el ruido.]{componente="LearningParadigms"}
+:::figura[Ruido alto: con desviación 0.8, la curva aprendida se estabiliza, pero su error en datos nuevos se queda cerca del piso del ruido, σ² = 0.64 en promedio; en el conjunto de prueba de esta figura, el ruido solo ya da cerca de 0.53.]{componente="LearningParadigms"}
 ```yaml
 modo: aprender
 valores:

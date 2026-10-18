@@ -42,8 +42,8 @@ visualizacion:
         descripcion: 'Con grado 3 los ajustes siguen la forma del seno y varían poco: sesgo y varianza son ambos pequeños.'
         valores: {grado: 3, n: 20, ruido: 0.3}
       - nombre: 'Modelo nervioso'
-        descripcion: 'Con grado 10 cada conjunto produce una curva distinta, sobre todo en los extremos: la varianza domina, aunque el promedio de los ajustes siga bien al seno.'
-        valores: {grado: 10, n: 20, ruido: 0.3}
+        descripcion: 'Con grado 5 y 20 puntos cada conjunto produce una curva distinta, sobre todo en los extremos: la varianza domina, aunque el promedio de los ajustes siga cerca del seno.'
+        valores: {grado: 5, n: 20, ruido: 0.3}
 referencias:
   - clave: hastie-esl
   - clave: james-isl
@@ -95,7 +95,7 @@ Sea $\bar f(x) = \mathbb{E}[\hat f(x)]$. Escribimos $Y - \hat f(x) = \varepsilon
 
 Cada paso de la reproducción genera un conjunto de entrenamiento nuevo del mismo proceso y ajusta un polinomio; las curvas claras son esos ajustes, la gruesa es su promedio y la punteada, la función verdadera. El panel calcula, promediando sobre $x$, el sesgo al cuadrado, la diferencia entre la curva promedio y la verdadera, y la varianza, la dispersión de las curvas claras. La fórmula de arriba los suma con el ruido. El botón agrega 25 conjuntos a la vez.
 
-Con la recta, agrega conjuntos y observa que el sesgo domina. Pasa a grado 3 y compara. Sube a grado 10 y observa cómo se abre el abanico de curvas en los extremos.
+Con la recta, agrega conjuntos y observa que el sesgo domina. Pasa a grado 3 y compara. Sube a grado 5 y observa cómo se abre el abanico de curvas en los extremos; con grado 10 y solo 20 puntos algunos ajustes se disparan y el promedio deja de parecerse al seno.
 
 ## Ejemplo
 
@@ -112,7 +112,7 @@ Cuatro modelos, entrenados con cuatro muestras distintas de un mismo proceso, pr
 modo: dardos
 valores:
   sesgo: 0.5
-  dispersion: 0.1
+  dispersion: 0.16
 ```
 :::
 
@@ -124,12 +124,12 @@ valores:
 - **Más datos reducen la varianza:** con la familia fija, la varianza decrece al crecer $n$; el sesgo no.
 - **Promediar reduce la varianza:** promediar modelos entrenados con muestras distintas conserva el sesgo y baja la varianza, la idea detrás de los ensambles.
 
-:::figura[Modelo nervioso: con grado 10 el abanico de ajustes se abre en los extremos y la varianza supera al sesgo, aunque el promedio siga cerca del seno.]{componente="BiasVarianceViz"}
+:::figura[Modelo nervioso: con grado 5 y 20 puntos el abanico de ajustes se abre en los extremos y la varianza supera al sesgo, aunque el promedio siga cerca del seno.]{componente="BiasVarianceViz"}
 ```yaml
 modo: descomposicion
 objetivo: seno
 valores:
-  grado: 10
+  grado: 5
   n: 20
   ruido: 0.3
 ```
@@ -160,7 +160,7 @@ casos:
 ## Errores comunes
 
 - **Pensar que sesgo y varianza se miden con un solo modelo.** Ambos se refieren a la colección de modelos que producirían muestras distintas.
-- **Confundir este sesgo con el de un estimador.** Es la misma idea, aplicada a la predicción en cada punto en vez de a un parámetro.
+- **Confundir este sesgo con un sesgo de muestreo.** Aquí el sesgo es la distancia entre la predicción promedio y el valor verdadero en cada punto. Un modelo demasiado rígido tiene mucho sesgo aunque las muestras sean perfectamente aleatorias, y conseguir datos mejor muestreados no lo corrige: hace falta un modelo más flexible.
 - **Suponer que la U siempre aparece.** Con modelos muy sobreparametrizados, el error puede volver a bajar después del pico, el doble descenso.
 - **Atribuir todo el error al modelo.** Si $\sigma^2$ es grande, ni el mejor equilibrio produce errores pequeños.
 

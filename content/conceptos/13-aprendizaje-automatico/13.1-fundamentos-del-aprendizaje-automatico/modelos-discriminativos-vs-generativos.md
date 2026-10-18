@@ -125,7 +125,7 @@ valores:
 - **Misma frontera, distinta estimación:** con normales de covarianza común, la posterior es logística; ambos modelos buscan la misma forma de frontera.
 - **Eficiencia del generativo:** si su supuesto es correcto, el generativo se acerca a la frontera óptima con menos datos, aunque con poquísimos ejemplos su estimación de la covarianza es inestable.
 - **Robustez del discriminativo:** si el supuesto falla, el discriminativo suele dar mejores resultados con muchos datos.
-- **Más parámetros en el generativo:** en dos dimensiones, el modelo normal estima dos medias, una covarianza y una proporción, siete números, contra tres de la logística.
+- **Más parámetros en el generativo:** en dos dimensiones, el modelo normal estima dos medias, una covarianza y una proporción, ocho números (cuatro coordenadas de medias, tres entradas distintas de la covarianza y la proporción), contra tres de la logística.
 - **Usos del generativo:** permite tratar datos faltantes, detectar casos atípicos y generar ejemplos, cosas que el discriminativo no hace.
 
 :::figura[Clases traslapadas: con dispersión 2 el error de Bayes sube a cerca de 0.26 y ninguna de las dos fronteras puede bajar de él.]{componente="LearningParadigms"}

@@ -19,6 +19,8 @@ import type { LearningTheoryConfig } from './schema.ts';
 const MAX_DRAWS = 2000;
 const DRAWS_PER_SECOND = 2;
 const QUICK_DRAWS = 100;
+// Enough draws for the running average to open near the expected value instead of a single 0 or 1.
+const INITIAL_DRAWS = 200;
 const CURVE_DRAWS = 200;
 const CURVE_SIZES = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160, 200];
 
@@ -113,7 +115,7 @@ export function RademacherView({ config, conceptId, title }: RademacherViewProps
   const { samples, stepMany, playback } = useSamples(seed, `${kind}|${n}`, draw, {
     max: MAX_DRAWS,
     rate: DRAWS_PER_SECOND,
-    initial: 1,
+    initial: INITIAL_DRAWS,
   });
   const estimate = samples.reduce((s, d) => s + d.sup, 0) / Math.max(1, samples.length);
   const massart = Math.min(1, Math.sqrt((2 * Math.log(growth(kind, n))) / n));
