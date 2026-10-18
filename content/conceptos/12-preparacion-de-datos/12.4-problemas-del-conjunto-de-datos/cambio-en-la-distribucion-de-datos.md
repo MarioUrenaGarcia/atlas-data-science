@@ -13,7 +13,6 @@ orden: 9
 nivel: intermedio
 prerrequisitos:
   - particion-en-entrenamiento-validacion-y-prueba
-  - probabilidad-condicional
 etiquetas:
   - producción
   - generalización

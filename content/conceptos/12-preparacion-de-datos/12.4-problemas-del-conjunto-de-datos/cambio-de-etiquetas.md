@@ -117,7 +117,7 @@ intensidad: 3
 ## Errores comunes
 
 - **Reentrenar cuando basta con corregir.** Si el supuesto se cumple, la fórmula de Bayes da las probabilidades exactas sin datos etiquetados nuevos.
-- **Aplicar la corrección cuando cambió el aspecto de las clases.** Si llegó una variante del virus con otros síntomas, $p(\mathbf{x} \mid y)$ cambió y el caso es una [[deriva-de-concepto]].
+- **Aplicar la corrección cuando cambió el aspecto de las clases.** Si llegó una variante del virus con otros síntomas, $p(\mathbf{x} \mid y)$ cambió; en general eso también cambia $p(y \mid \mathbf{x})$, y el caso es una [[deriva-de-concepto]].
 - **Leer la precisión de validación como si valiera en producción.** Con otra proporción, la misma prueba tiene otra precisión, como en la [[tasa-base-y-falacia-de-la-tasa-base]].
 
 :::figura[Error de no corregir: con intensidad 1, el modelo estima 41 % de enfermos cuando hay 35 %.]{componente="DatasetProblemsViz"}

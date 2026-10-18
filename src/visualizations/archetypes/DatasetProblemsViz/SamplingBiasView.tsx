@@ -94,7 +94,7 @@ export function SamplingBiasView({
   const popMean = mean(population.map((p) => p.spend));
   const sampMean = mean(visible.map((p) => p.spend));
   const g = (v: number) => formatNumber(v, 3);
-  const header = `P(\\text{entrar} \\mid y) \\propto e^{\\gamma (y - \\bar{y})/2},\\ \\gamma = ${formatNumber(gamma, 1)}:\\quad \\bar{y}_{\\text{muestra}} - \\bar{y}_{\\text{población}} = ${g(sampMean - popMean)}`;
+  const header = `w(y) = e^{\\gamma (y - \\bar{y})/2},\\ \\gamma = ${formatNumber(gamma, 1)}:\\quad \\bar{y}_{\\text{muestra}} - \\bar{y}_{\\text{población}} = ${g(sampMean - popMean)}`;
   const description =
     `Población de ${POPULATION} adultos y muestra de ${shown} reunida por una aplicación. Gasto medio ${g(popMean)} en la población y ${g(sampMean)} en la muestra; ` +
     `pendiente del gasto con la edad ${g(popFit.slope)} en la población y ${g(sampFit.slope)} en la muestra.`;

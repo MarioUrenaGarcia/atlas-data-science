@@ -70,7 +70,7 @@ con etiqueta de la clase minoritaria. Se repite hasta alcanzar la proporción de
 
 Los puntos grises son negativos y los de color más oscuro, positivos reales. Al reproducir, aparecen los positivos sintéticos, de color más claro, uno tras otro, cada uno con una línea tenue que une a los dos positivos reales entre los que se generó. La frontera punteada es la original y la continua, la del modelo con los sintéticos. Las lecturas comparan sensibilidad y precisión en prueba antes y después.
 
-Experimento sugerido: con proporción de positivos 0.03, observar que los sintéticos solo pueden caer entre los pocos positivos existentes, a veces sobre zonas con negativos.
+Experimentos sugeridos: con proporción de positivos 0.03, observar que los sintéticos solo pueden caer entre los pocos positivos existentes, a veces sobre zonas con negativos; bajar los vecinos a 1 y ver que los sintéticos se concentran en segmentos cortos entre pares muy cercanos; cambiar el método a sobremuestreo aleatorio con la misma proporción y semilla, y comparar la sensibilidad y la precisión que se obtienen con cada uno.
 
 ## Ejemplo
 
@@ -109,6 +109,16 @@ proporcion: 0.2
 - **Aplicar SMOTE antes de separar la prueba.** Los sintéticos se construyen con puntos que luego estarían en prueba y la evaluación queda contaminada.
 - **Usarlo con variables categóricas codificadas como números.** Un punto entre "ciudad 1" y "ciudad 3" no es "ciudad 2"; hay variantes para categóricas.
 - **Esperar que mejore cualquier modelo.** Con clases muy traslapadas, los sintéticos caen en zonas de la mayoritaria y aumentan las falsas alarmas.
+
+:::figura[Error de esperar que siempre mejore: con 10 vecinos, los segmentos cruzan toda la nube de positivos y algunos sintéticos caen junto a los negativos. La sensibilidad sube de 0.84 a 0.91, pero la precisión baja de 0.82 a 0.60; si las falsas alarmas cuestan, el modelo empeora.]{componente="DatasetProblemsViz"}
+```yaml
+modo: remuestreo
+metodo: smote
+proporcion: 0.08
+vecinos: 10
+semilla: 21
+```
+:::
 
 ## Conexiones
 

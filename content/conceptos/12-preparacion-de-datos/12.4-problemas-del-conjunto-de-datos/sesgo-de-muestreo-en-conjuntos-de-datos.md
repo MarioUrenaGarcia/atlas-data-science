@@ -71,7 +71,7 @@ $$
 
 ## Cómo usar la visualización
 
-Los puntos grises son los 1500 adultos de la ciudad, con su edad y su gasto mensual en miles de pesos; al reproducir, se van marcando en color los 200 que entran a la muestra de la aplicación. La línea punteada es la recta de gasto contra edad en la población y la continua, la ajustada con la muestra. El control fija cuánto depende la inclusión del gasto; con 0, la muestra es aleatoria. El encabezado muestra la regla de inclusión y la diferencia de medias.
+Los puntos grises son los 1500 adultos de la ciudad, con su edad y su gasto mensual en miles de pesos; al reproducir, se van marcando en color los 200 que entran a la muestra de la aplicación. La línea punteada es la recta de gasto contra edad en la población y la continua, la ajustada con la muestra. El control fija cuánto depende la inclusión del gasto; con 0, la muestra es aleatoria. El encabezado muestra el peso con que se sortea cada persona y la diferencia de medias.
 
 Experimentos sugeridos: con dependencia 0, comprobar que las dos rectas coinciden; subirla a 2 y luego a 4, y observar que la media de la muestra sube y la recta se aplana.
 
@@ -141,12 +141,12 @@ $$
 - $i \in S$: casos de la muestra.
 :::
 
-:::formula[Regla de inclusión de la visualización]
+:::formula[Peso de extracción de la visualización]
 $$
-P(\text{entrar} \mid y) \propto e^{\gamma (y - \bar{y})/2}
+w(y) = e^{\gamma (y - \bar{y})/2}
 $$
 
+- $w(y)$: peso con que se sortea a una persona en cada extracción, sin reemplazo; una persona con el doble de peso tiene el doble de probabilidad de salir en cada extracción, aunque su probabilidad total de inclusión no es exactamente proporcional al peso.
 - $\gamma$: dependencia de la selección respecto al gasto; $\gamma = 0$ es muestreo aleatorio.
 - $y$: gasto del caso; $\bar{y}$: gasto medio de la población.
-- $\propto$: "proporcional a".
 :::

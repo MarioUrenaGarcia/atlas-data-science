@@ -90,7 +90,7 @@ proporcion: 0.02
 
 ## Propiedades
 
-- **La exactitud está acotada por abajo por $1 - \pi$.** Cualquier modelo útil debe superarla, y con $\pi$ pequeño el margen es mínimo.
+- **$1 - \pi$ es la referencia que hay que superar.** Es la exactitud del clasificador trivial; un modelo puede quedar por debajo, pero entonces es peor que no usar modelo, y con $\pi$ pequeño el margen para mejorarla es mínimo.
 - **El modelo ajustado sin cambios favorece a la mayoritaria.** Minimizar errores totales empuja la frontera hacia la clase rara.
 
 :::figura[Con clases equilibradas, la frontera queda a la mitad entre las dos nubes y la sensibilidad es alta.]{componente="DatasetProblemsViz"}

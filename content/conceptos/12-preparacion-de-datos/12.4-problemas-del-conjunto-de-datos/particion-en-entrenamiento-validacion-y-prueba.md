@@ -98,6 +98,14 @@ prueba: 0.5
 - **Más prueba implica menos entrenamiento.** Con pocos datos, la validación cruzada aprovecha mejor las filas que una partición fija.
 - **La partición debe imitar el uso.** Si el modelo predecirá el futuro, la prueba debe ser posterior; si predecirá entidades nuevas, deben ser entidades que no estén en el entrenamiento, como en la [[particion-por-grupos]].
 
+:::figura[Prueba de 10 filas: la desviación teórica de la exactitud estimada es 0.126, el doble que con 40 filas (0.063), y el histograma se ensancha en la misma medida.]{componente="DatasetProblemsViz"}
+```yaml
+modo: particion
+tipo: particion
+prueba: 0.1
+```
+:::
+
 ## Errores comunes
 
 - **Usar la prueba para elegir el modelo.** Al hacerlo, se convierte en validación y deja de dar una estimación honesta.

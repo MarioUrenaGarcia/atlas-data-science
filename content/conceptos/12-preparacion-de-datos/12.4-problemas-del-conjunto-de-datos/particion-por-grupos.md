@@ -74,7 +74,7 @@ Con 15 pacientes de 4 consultas y 16 consultas de prueba:
 1. Al azar: las 16 consultas de prueba pertenecen a unos 11 pacientes, y casi todos ellos tienen otras consultas en el entrenamiento.
 2. El memorizador acierta con esos pacientes porque sus consultas se parecen; la exactitud estimada es 0.875 en esta semilla.
 3. Por grupos: se eligen 4 pacientes completos para prueba. Ninguno aparece en el entrenamiento y el memorizador solo puede responder con el resultado más común; la exactitud cae a 0.313.
-4. Promediando 400 semillas, el memorizador obtiene cerca de 0.77 con partición al azar y 0.49 por pacientes. La primera cifra es fuga; la segunda dice la verdad: no sabe nada de pacientes nuevos.
+4. Promediando 400 semillas, el memorizador obtiene cerca de 0.77 con partición al azar y 0.49 por pacientes. La primera cifra es fuga; la segunda dice la verdad: no sabe nada de pacientes nuevos. Sin información del paciente, lo mejor que puede hacer es predecir siempre la clase más frecuente, con exactitud $\max(\pi, 1 - \pi)$, donde $\pi$ es la proporción de consultas con la glucosa descontrolada; aquí $\pi$ ronda 0.5.
 
 :::figura[Con otra semilla la diferencia es extrema: 0.875 de exactitud con partición al azar y 0.063 por pacientes.]{componente="DatasetProblemsViz"}
 ```yaml
@@ -89,6 +89,14 @@ semilla: 7
 - **Mide la generalización a entidades nuevas.** La partición al azar mide la generalización a consultas nuevas de entidades conocidas, que es otra pregunta.
 - **Los tamaños de los conjuntos varían** si los grupos tienen tamaños distintos; se busca equilibrar el número de filas, no solo el de grupos.
 - **Reduce el tamaño efectivo de la muestra.** Lo que cuenta es el número de grupos: 15 pacientes con 4 consultas dan menos información que 60 pacientes con una.
+
+:::figura[Con solo 4 pacientes de prueba, la exactitud por pacientes depende mucho de cuáles tocaron: con esta semilla es 0.750, contra 0.313 en la visualización principal. Lo que cuenta es el número de pacientes, no el de consultas.]{componente="DatasetProblemsViz"}
+```yaml
+modo: particion
+tipo: grupos
+semilla: 11
+```
+:::
 
 ## Errores comunes
 

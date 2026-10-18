@@ -133,7 +133,7 @@ export function ConceptDriftView({
   const acc = (v: number[]) =>
     v.length === 0 ? Number.NaN : v.reduce((a, b) => a + b, 0) / v.length;
   const g = (v: number) => (Number.isFinite(v) ? formatNumber(v, 3) : '...');
-  const header = `P_t(y = 1 \\mid x) = \\mathbf{1}\\{x > ${formatNumber(truthAt(current, size), 1)}\\}\\ (\\text{real}),\\quad \\text{modelo: } x > ${formatNumber(thresholds[current] ?? 5, 1)}`;
+  const header = `P_t(y = 1 \\mid x) = ${1 - NOISE}\\,\\mathbf{1}\\{x > c_t\\} + ${NOISE}\\,\\mathbf{1}\\{x \\le c_t\\},\\ c_t = ${formatNumber(truthAt(current, size), 1)}\\ (\\text{real}),\\quad \\text{modelo: } x > ${formatNumber(thresholds[current] ?? 5, 1)}`;
   const description =
     `Día ${current + 1} de ${T}. Umbral real ${formatNumber(truthAt(current, size), 1)}, umbral del modelo ${formatNumber(thresholds[current] ?? 5, 1)}. ` +
     `Exactitud antes del cambio ${g(acc(before))} y después ${g(acc(after))}${doRetrain ? ', con reentrenamiento' : ', sin reentrenamiento'}.`;

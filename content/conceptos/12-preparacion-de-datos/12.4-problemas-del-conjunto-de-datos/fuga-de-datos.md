@@ -74,8 +74,8 @@ Un modelo de impago se valida con 600 préstamos históricos.
 
 1. Con ingreso e historial, el AUC de validación es cercano a 0.75: separa razonablemente a quienes pagan de quienes no.
 2. Se agrega la columna de llamadas de cobranza. Los que no pagaron recibieron en promedio 4 llamadas y los que pagaron, casi ninguna; el AUC de validación sube a casi 1.
-3. En producción, al aprobar, nadie ha recibido llamadas. La columna vale 0 para todos y el modelo, que confiaba casi solo en ella, asigna en promedio un riesgo menor que 0.001, cuando la tasa real de impago ronda 0.23. Con el umbral 0.5 no señala a nadie: de detectar cerca del 90 % de los impagos en validación pasa a detectar 0 %.
-4. El AUC en producción baja a cerca de 0.75, lo mismo que el modelo sin fuga: el modelo no es mejor; solo su evaluación prometía más. La diferencia entre validación y producción es la medida del engaño.
+3. En producción, al aprobar, nadie ha recibido llamadas. La columna vale 0 para todos. El modelo con fuga aprendió un intercepto muy negativo, cercano a $-8$, que solo las llamadas compensaban; sin ellas, asigna en promedio un riesgo menor que 0.001, cuando la tasa real de impago ronda 0.23. Con el umbral 0.5 no señala a nadie: de detectar cerca del 92 % de los impagos en validación pasa a detectar 0 %.
+4. El AUC en producción baja a cerca de 0.75, lo mismo que el modelo sin fuga: el modelo no es mejor; solo su evaluación prometía más. La diferencia $\Delta = \mathrm{AUC}_{\text{validación}} - \mathrm{AUC}_{\text{producción}} \approx 0.99 - 0.75 = 0.24$ es la medida del engaño.
 
 :::figura[Modelo sin la variable de cobranza: la validación y la producción dan un AUC parecido, porque el modelo solo usa información disponible al aprobar.]{componente="DatasetProblemsViz"}
 ```yaml

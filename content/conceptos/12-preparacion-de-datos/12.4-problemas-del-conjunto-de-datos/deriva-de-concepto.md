@@ -78,7 +78,7 @@ Los ingresos se distribuyen de manera uniforme entre 0 y 10 mil pesos, y el comi
 3. Las solicitudes con ingreso entre 5 y 7.25, un 22.5 % del total, ahora se rechazan y el modelo las aprueba. Exactitud esperada: $0.775 \times 0.95 + 0.225 \times 0.05 = 0.747$; en esta simulación, 0.708.
 4. Con reentrenamiento cada 30 días: en el día 150 la ventana mezcla datos viejos y nuevos y el umbral aprendido aún es malo; en el día 180 la ventana ya es toda posterior al cambio y el umbral sube a 7.2. La exactitud de los últimos 60 días vuelve a 0.933.
 
-:::figura[Con reentrenamiento por ventana, la exactitud cae tras el día 120 y se recupera cuando la ventana solo contiene datos del nuevo régimen.]{componente="DatasetProblemsViz"}
+:::figura[Con reentrenamiento por ventana, la exactitud cae tras el día 120 y se recupera tras uno o dos reentrenamientos, cuando la ventana ya tiene suficientes datos del nuevo régimen.]{componente="DatasetProblemsViz"}
 ```yaml
 modo: cambio
 tipo: concepto

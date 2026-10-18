@@ -86,6 +86,7 @@ Con 60 pacientes, 6 enfermos y pliegues de $m = 12$:
 ```yaml
 modo: particion
 tipo: estratificada
+semilla: 361955
 ```
 :::
 
@@ -109,7 +110,7 @@ semilla: 9
 
 - **Creer que la estratificación corrige el desbalance.** Conserva la proporción de clases; no la cambia. El modelo sigue entrenándose con una clase rara.
 - **Estratificar y olvidar los grupos.** Si hay varias filas por paciente, hay que respetar a la vez la clase y el grupo, como en la [[particion-por-grupos]].
-- **Confiar en el azar con clases raras.** Con 6 casos en 5 pliegues, la probabilidad de un pliegue vacío es 0.86.
+- **Confiar en el azar con clases raras.** Con 6 casos en 5 pliegues, la probabilidad de que al menos un pliegue quede vacío es 0.86.
 
 :::figura[Error de confiar en el azar: con esta semilla, un pliegue concentra 4 de los 6 enfermos y dos pliegues quedan vacíos.]{componente="DatasetProblemsViz"}
 ```yaml

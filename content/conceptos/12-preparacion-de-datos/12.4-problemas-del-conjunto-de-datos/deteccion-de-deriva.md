@@ -90,8 +90,8 @@ Con cuatro intervalos de referencia (cuartiles), cada uno con $e_b = 0.25$, la m
 
 1. Términos del PSI: $(-0.10)\log 0.6 = 0.0511$; $(-0.05)\log 0.8 = 0.0112$; $0.05\log 1.2 = 0.0091$; $0.10\log 1.4 = 0.0336$.
 2. $\mathrm{PSI} = 0.105$: cambio moderado.
-3. Funciones acumuladas en los bordes: referencia $0.25, 0.50, 0.75$; actual $0.15, 0.35, 0.65$. La mayor diferencia es $D = 0.15$.
-4. Con $n = m = 500$, $n_e = 250$ y el valor crítico es $1.358/\sqrt{250} = 0.086$. Como $0.15 > 0.086$, se rechaza que ambas muestras tengan la misma distribución.
+3. Funciones acumuladas en los bordes: referencia $0.25, 0.50, 0.75$; actual $0.15, 0.35, 0.65$. La mayor diferencia en esos bordes es 0.15; como $D$ es el máximo sobre todos los valores de $x$, $D \ge 0.15$.
+4. Con $n = m = 500$, $n_e = 250$ y el valor crítico es $1.358/\sqrt{250} = 0.086$. Como $D \ge 0.15 > 0.086$, se rechaza que ambas muestras tengan la misma distribución.
 
 :::figura[Sin desplazamiento: el PSI queda por debajo de 0.1 (estable) y el valor p de la prueba KS es grande; las dos curvas acumuladas casi se superponen.]{componente="DatasetProblemsViz"}
 ```yaml
@@ -104,7 +104,7 @@ desplazamiento: 0
 
 - **El PSI es una divergencia simétrica.** Es la suma de la divergencia de Kullback-Leibler en ambos sentidos entre las proporciones por intervalo; siempre es mayor o igual que cero.
 - **La prueba KS gana potencia con el tamaño de muestra.** Con muchos casos, desplazamientos minúsculos dan valores p muy pequeños; importa también el tamaño de $D$, no solo el valor p.
-- **El PSI tiene ruido aun sin cambio.** Con 500 casos en cada muestra y diez intervalos, el PSI de dos muestras de la misma distribución queda entre 0.015 y 0.072 en 90 % de los casos, con mediana 0.036.
+- **El PSI tiene ruido aun sin cambio.** Con 500 casos en cada muestra y diez intervalos, el PSI de dos muestras de la misma distribución queda entre 0.013 y 0.069 en 90 % de los casos, con mediana 0.034.
 - **KS es poco sensible a cambios de dispersión.** Se fija en la mayor diferencia acumulada, que suele estar cerca del centro; el PSI, que compara las colas intervalo por intervalo, reacciona más a un cambio de escala.
 
 :::figura[Solo cambia la escala a 0.6: el PSI llega a 0.42 (cambio importante), mientras que D se queda en 0.14.]{componente="DatasetProblemsViz"}

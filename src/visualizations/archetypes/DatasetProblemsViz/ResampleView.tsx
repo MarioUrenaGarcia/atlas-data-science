@@ -81,11 +81,23 @@ export function ResampleView(props: ResampleViewProps) {
       symbol: 'w',
       shownWhen: { key: 'metodo', values: ['pesos'] },
     },
+    {
+      type: 'number',
+      key: 'vecinos',
+      label: 'Vecinos considerados por SMOTE',
+      min: 1,
+      max: 10,
+      step: 1,
+      default: props.neighbors,
+      symbol: 'k',
+      shownWhen: { key: 'metodo', values: ['smote'] },
+    },
   ];
   const parameters = useParameters(definitions);
   const method = String(parameters.values.metodo) as ResampleMethod;
   const p = Number(parameters.values.p);
   const w = Number(parameters.values.peso);
+  const k = Number(parameters.values.vecinos);
   const seed = useSeed(props.seed);
   const base = useMemo(() => {
     const random = new Random(seed.seed);
@@ -102,9 +114,9 @@ export function ResampleView(props: ResampleViewProps) {
       nMajor,
       under: undersample(train, nMinor, new Random(seed.seed + 1)),
       over: oversample(train, nMajor, new Random(seed.seed + 2)),
-      synthetic: smote(train, nMajor - nMinor, props.neighbors, new Random(seed.seed + 3)),
+      synthetic: smote(train, nMajor - nMinor, k, new Random(seed.seed + 3)),
     };
-  }, [p, seed.seed, props.neighbors]);
+  }, [p, seed.seed, k]);
   const reducedMotion = useReducedMotion();
   const [run, setRun] = useState(0);
   const [step, update] = useResettableState<number>(
