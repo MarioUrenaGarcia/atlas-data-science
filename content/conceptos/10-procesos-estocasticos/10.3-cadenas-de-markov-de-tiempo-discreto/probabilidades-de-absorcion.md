@@ -40,6 +40,7 @@ visualizacion:
       - [0, 0, 0, 1, 0]
       - [0, 0, 0, 0, 1]
     inicial: 1
+    corridas: 1500
 referencias:
   - clave: ross-procesos
   - clave: blitzstein-hwang
@@ -176,7 +177,7 @@ corridas: 1500
 
 - **Usar solo la transición directa.** La probabilidad de terminar en $k$ no es $p_{ik}$: incluye todos los caminos que pasan por otros transitorios.
 - **Olvidar las condiciones de frontera.** En los absorbentes $b_{kk} = 1$ y $b_{k'k} = 0$; sin ellas el sistema no tiene solución única.
-- **Multiplicar $\mathbf{R}\mathbf{N}$ en lugar de $\mathbf{N}\mathbf{R}$.** Las dimensiones no coinciden y el orden importa.
+- **Multiplicar $\mathbf{R}\mathbf{N}$ en lugar de $\mathbf{N}\mathbf{R}$.** Si el número de estados transitorios y el de absorbentes son distintos, el producto ni siquiera está definido; si coinciden, se puede calcular pero no tiene significado: el orden importa.
 
 :::figura[Error común: solo la transición directa. Desde Iguales no hay flecha directa a Gana A, y aun así la probabilidad de ganar es 0.692.]{componente="MarkovAnalysis"}
 ```yaml

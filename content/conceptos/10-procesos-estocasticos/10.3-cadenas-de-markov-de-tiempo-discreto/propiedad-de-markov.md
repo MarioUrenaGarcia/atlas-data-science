@@ -131,15 +131,12 @@ pasos: 20000
 - **Ampliación del estado.** Un proceso con memoria de $k$ pasos se vuelve markoviano si el estado es el vector de los últimos $k$ valores.
 - **Funciones de una cadena.** Una función $f(X_n)$ de una cadena de Markov, en general, no es markoviana.
 
-:::figura[Propiedad de ampliación del estado: en un proceso de dos estados con memoria de dos pasos, la frecuencia de mañana dado hoy cambia según ayer; al usar pares de días como estado el proceso vuelve a ser de Markov.]{componente="MarkovAnalysis"}
+:::figura[Propiedad de ampliación del estado: un cliente que cada semana compra (C) o no compra (N), con memoria de dos semanas; tomando como estado la pareja (semana anterior, semana actual) se obtiene una cadena de Markov de cuatro estados: CC, CN, NC y NN.]{componente="MarkovAnalysis"}
 ```yaml
-modo: memoria
+modo: orden-superior
 estados:
-  - Compra
-  - No compra
-matriz:
-  - [0.6, 0.4]
-  - [0.25, 0.75]
+  - C
+  - N
 nucleo:
   - [[0.8, 0.2], [0.35, 0.65]]
   - [[0.4, 0.6], [0.15, 0.85]]
@@ -153,23 +150,19 @@ pasos: 20000
 - **Suponerla sin revisar los datos.** Si las frecuencias del siguiente estado cambian según el estado anterior, el modelo con esos estados no es de Markov.
 - **Confundir homogeneidad con propiedad de Markov.** Una cadena puede ser de Markov con probabilidades que cambian con $n$, por ejemplo por temporada.
 
-:::figura[Error común: memoria oculta. Con estado actual Sol, el proceso con memoria da sol mañana con probabilidad 0.9 si ayer hubo sol, 0.5 si ayer hubo nube y 0.7 si ayer llovió.]{componente="MarkovAnalysis"}
+:::figura[Error común: suponerla sin revisar los datos. En una línea de soporte, con estado actual Ocupada, la línea sigue ocupada con frecuencia 0.8 si ya lo estaba antes y 0.4 si antes estaba libre; la brecha no desaparece con más datos.]{componente="MarkovAnalysis"}
 ```yaml
 modo: memoria
 estados:
-  - Sol
-  - Nube
-  - Lluvia
+  - Ocupada
+  - Libre
 matriz:
-  - [0.7, 0.2, 0.1]
-  - [0.3, 0.4, 0.3]
-  - [0.2, 0.3, 0.5]
+  - [0.6, 0.4]
+  - [0.3, 0.7]
 nucleo:
-  - [[0.9, 0.05, 0.05], [0.3, 0.4, 0.3], [0.2, 0.3, 0.5]]
-  - [[0.5, 0.4, 0.1], [0.1, 0.8, 0.1], [0.2, 0.3, 0.5]]
-  - [[0.7, 0.2, 0.1], [0.3, 0.4, 0.3], [0.05, 0.05, 0.9]]
+  - [[0.8, 0.2], [0.45, 0.55]]
+  - [[0.4, 0.6], [0.15, 0.85]]
 pasos: 30000
-semilla: 7
 ```
 :::
 

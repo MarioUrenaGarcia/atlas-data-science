@@ -49,7 +49,7 @@ publicado: true
 
 ## Intuición
 
-Un ratón de laboratorio se mueve al azar entre tres cámaras conectadas en fila. Si se filma su recorrido durante horas y se proyecta la película al revés, no hay forma de notar la diferencia: el ratón pasa de A a B tantas veces como de B a A. Ahora piense en un circuito en el que el ratón prefiere girar en un sentido. Proyectada al revés, la película mostraría al ratón girando en el sentido contrario: la diferencia sería evidente.
+Un ratón de laboratorio se mueve al azar entre tres cámaras conectadas en fila. Si se filma su recorrido durante horas y se proyecta la película al revés, no hay forma de notar la diferencia: el ratón pasa de A a B tantas veces como de B a A. En cambio, si las cámaras forman un circuito y el ratón prefiere girar en un sentido, la película proyectada al revés mostraría al ratón girando en el sentido contrario: la diferencia sería evidente.
 
 La primera cadena es reversible y la segunda no, aunque ambas tienen una distribución estacionaria. La diferencia está en los flujos: en equilibrio, el número de saltos de $i$ a $j$ por unidad de tiempo es $\pi_i p_{ij}$. En una cadena reversible ese flujo es igual al de $j$ a $i$ en cada par de estados; en la otra, hay una corriente neta que circula.
 

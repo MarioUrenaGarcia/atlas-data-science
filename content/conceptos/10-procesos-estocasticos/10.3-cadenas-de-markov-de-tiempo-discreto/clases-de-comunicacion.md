@@ -55,7 +55,7 @@ Las clases revelan el destino de la cadena. Una clase de la que no salen flechas
 ## Definición
 
 :::definicion[Comunicación y clases]
-El estado $j$ es **accesible** desde $i$, $i \to j$, si $p_{ij}^{(n)} > 0$ para algún $n \ge 0$. Los estados $i$ y $j$ se **comunican**, $i \leftrightarrow j$, si $i \to j$ y $j \to i$.
+El estado $j$ es **accesible** desde $i$, $i \to j$, si $p_{ij}^{(m)} > 0$ para algún $m \ge 0$. Los estados $i$ y $j$ se **comunican**, $i \leftrightarrow j$, si además $j \to i$, es decir, si $p_{ji}^{(n)} > 0$ para algún $n \ge 0$.
 :::
 
 La relación $\leftrightarrow$ es reflexiva ($p_{ii}^{(0)} = 1$), simétrica y transitiva (por Chapman-Kolmogorov), así que es una relación de equivalencia; sus clases de equivalencia se llaman **clases de comunicación** y forman una partición del espacio de estados.

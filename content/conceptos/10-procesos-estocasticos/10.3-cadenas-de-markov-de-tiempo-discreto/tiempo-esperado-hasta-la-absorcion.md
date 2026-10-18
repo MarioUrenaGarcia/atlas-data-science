@@ -128,7 +128,7 @@ corridas: 1500
 - **Suma de visitas.** $t_i = \sum_j N_{ij}$: el tiempo hasta la absorción es la suma de las visitas esperadas a cada transitorio.
 - **Varianza.** $\operatorname{Var}(D) = (2\mathbf{N} - \mathbf{I})\mathbf{t} - \mathbf{t}_{\text{sq}}$, entrada por entrada.
 - **Cola geométrica.** $P(D > n) \le C\rho^n$ para algún $\rho < 1$: la duración tiene todos sus momentos finitos.
-- **Ruina del jugador.** Con $p = \tfrac12$ se obtiene $t_k = k(N - k)$.
+- **Ruina del jugador.** En un juego justo ($p = \tfrac12$) que empieza con capital $k$ y termina al llegar a 0 o a $M$, el tiempo esperado es $t_k = k(M - k)$, donde $k$ es el capital inicial y $M$ la meta.
 - **Un solo transitorio.** Si $p_{ii} = s$ es la única forma de seguir, $t_i = 1/(1 - s)$, la media de una geométrica.
 
 :::figura[Propiedad de un solo transitorio: desde Tercero, que solo puede repetirse con probabilidad 0.1, el tiempo esperado es 1/0.9 = 1.11 años.]{componente="MarkovAnalysis"}

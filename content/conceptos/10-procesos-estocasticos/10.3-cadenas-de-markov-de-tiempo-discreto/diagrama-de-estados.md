@@ -149,21 +149,29 @@ inicial: 0
 ## Errores comunes
 
 - **Dibujar flechas con probabilidad 0.** Una flecha ausente es información: ese paso es imposible.
-- **Olvidar los lazos.** Si $p_{ii} > 0$, el diagrama debe mostrar que la cadena puede quedarse en $i$; omitirlo cambia, por ejemplo, el periodo.
+- **Olvidar los lazos.** Si $p_{ii} > 0$, el diagrama debe mostrar que la cadena puede quedarse en $i$; omitirlo cambia la cadena. Por ejemplo, si es el único lazo de una cadena que alterna entre dos estados, quitarlo la vuelve periódica.
 - **Pensar que una flecha gruesa garantiza el paso.** Incluso con probabilidad 0.7 la cadena puede tomar otra flecha; el diagrama muestra posibilidades, no la trayectoria.
 
-:::figura[Error común: olvidar el lazo. Sin el lazo de Carrito, la tienda de este ejemplo sigue siendo navegable, pero el tiempo que los clientes pasan en el carrito cambia.]{componente="MarkovChainViz"}
+:::figura[Error común: olvidar el lazo. Un montacargas que alterna entre Planta y Almacén se queda en Planta con probabilidad 0.3; con el lazo, la distribución después de n pasos converge a (0.588, 0.412).]{componente="MarkovChainViz"}
 ```yaml
 estados:
-  - Portada
-  - Producto
-  - Carrito
-  - Pago
+  - Planta
+  - Almacén
 matriz:
-  - [0.2, 0.7, 0.1, 0]
-  - [0.3, 0.3, 0.4, 0]
-  - [0.15, 0.3, 0, 0.55]
-  - [1, 0, 0, 0]
+  - [0.3, 0.7]
+  - [1, 0]
+inicial: 0
+```
+:::
+
+:::figura[Error común: olvidar el lazo. El mismo montacargas dibujado sin el lazo de Planta alterna estrictamente: la cadena tiene periodo 2 y la distribución después de n pasos oscila sin converger.]{componente="MarkovChainViz"}
+```yaml
+estados:
+  - Planta
+  - Almacén
+matriz:
+  - [0, 1]
+  - [1, 0]
 inicial: 0
 ```
 :::

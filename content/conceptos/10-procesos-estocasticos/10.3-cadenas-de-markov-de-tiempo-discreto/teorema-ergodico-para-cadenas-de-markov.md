@@ -89,7 +89,7 @@ Experimentos sugeridos:
 Con la matriz de viajes del taxista (Aeropuerto, Centro, Periferia) y las tarifas $f = (350, 120, 80)$:
 
 1. Resolviendo $\boldsymbol{\pi}\mathbf{P} = \boldsymbol{\pi}$ se obtiene $\boldsymbol{\pi} = (5/33,\ 17/33,\ 11/33) = (0.152,\ 0.515,\ 0.333)$.
-2. La tarifa promedio a largo plazo es $\sum_i \pi_i f(i) = 0.152 \cdot 350 + 0.515 \cdot 120 + 0.333 \cdot 80 = 53.0 + 61.8 + 26.7 = 141.5$ pesos.
+2. La tarifa promedio a largo plazo es $\sum_i \pi_i f(i) = \tfrac{5}{33} \cdot 350 + \tfrac{17}{33} \cdot 120 + \tfrac{11}{33} \cdot 80 = 53.0 + 61.8 + 26.7 = 141.5$ pesos.
 3. Con 25 viajes al día, el ingreso diario promedio a largo plazo es $25 \cdot 141.5 = 3538$ pesos.
 4. El resultado no depende de la zona donde el taxista empieza su jornada: solo afecta los primeros viajes.
 
@@ -140,10 +140,10 @@ pasos: 600
 ## Errores comunes
 
 - **Creer que se necesitan datos independientes.** Los promedios de una cadena convergen aunque los valores consecutivos estén correlacionados; lo que cambia es la velocidad.
-- **Confiar en promedios cortos.** Con alta correlación entre pasos, el promedio tarda en acercarse al límite; las primeras decenas de pasos dependen mucho del inicio.
+- **Confiar en promedios cortos.** Con alta correlación entre pasos, el promedio tarda en acercarse al límite. El efecto del estado inicial se borra pronto, pero la autocorrelación hace que muchos pasos equivalgan a pocas observaciones independientes, y el promedio fluctúa mucho más que con datos independientes.
 - **Aplicarlo a cadenas reducibles.** Si hay varias clases cerradas, el límite depende de en cuál termina la trayectoria.
 
-:::figura[Error común: promedios cortos con mucha persistencia. En un modelo de demanda de energía con estados que duran mucho, incluso tras 3000 horas los promedios de las tres trayectorias difieren en decenas de megawatts según dónde empezaron.]{componente="MarkovAnalysis"}
+:::figura[Error común: promedios cortos con mucha persistencia. En un modelo de demanda de energía con estados que duran mucho, incluso tras 3000 horas los promedios de las tres trayectorias se alejan del límite 261.5 en decenas de megawatts. El inicio ya solo pesa 1 o 2 megawatts; la dispersión viene de la autocorrelación.]{componente="MarkovAnalysis"}
 ```yaml
 modo: ergodico
 estados:

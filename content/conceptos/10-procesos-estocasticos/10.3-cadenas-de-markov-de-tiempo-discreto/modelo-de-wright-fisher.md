@@ -75,7 +75,7 @@ Los controles fijan $N$, la frecuencia inicial y el número de poblaciones.
 
 Experimentos sugeridos:
 
-- Observa que la fracción de poblaciones que fijan el alelo queda cerca de la frecuencia inicial, 0.3, con una variación de unos 6 puntos porcentuales por tratarse de solo 60 poblaciones.
+- Observa que la fracción de poblaciones que fijan el alelo queda cerca de la frecuencia inicial, 0.3, aunque con solo 60 poblaciones puede desviarse unos 10 puntos porcentuales.
 - Duplica $N$ y observa que la heterocigosidad decae la mitad de rápido y la absorción tarda el doble.
 
 ## Ejemplo

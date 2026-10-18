@@ -57,19 +57,19 @@ La fracción de tiempo que el navegante pasa en cada página es su PageRank. Mat
 ## Definición
 
 :::definicion[PageRank]
-Sean $m$ páginas y $\mathbf{S}$ la matriz en la que $S_{ij} = 1/k_i$ si la página $i$ tiene $k_i$ enlaces salientes y uno de ellos va a $j$, y $S_{ij} = 1/m$ para todo $j$ si $i$ no tiene enlaces. Con un factor de amortiguamiento $d \in [0, 1)$, la **matriz de Google** es
+Sean $m$ páginas y $\mathbf{S}$ la matriz en la que $S_{ij} = 1/\ell_i$ si la página $i$ tiene $\ell_i$ enlaces salientes y uno de ellos va a $j$, y $S_{ij} = 1/m$ para todo $j$ si $i$ no tiene enlaces. Con un factor de amortiguamiento $d \in [0, 1)$, la **matriz de Google** es
 $$
 \mathbf{G} = d\,\mathbf{S} + \frac{1 - d}{m}\,\mathbf{1}\mathbf{1}^\top.
 $$
 El vector PageRank $\mathbf{r}$ es la distribución estacionaria de $\mathbf{G}$: $\mathbf{r}\mathbf{G} = \mathbf{r}$, $\sum_j r_j = 1$.
 :::
 
-En componentes, $r_j = \dfrac{1 - d}{m} + d\sum_{i \to j} \dfrac{r_i}{k_i}$, sumando sobre las páginas $i$ que enlazan a $j$ (y repartiendo uniformemente la masa de las páginas sin enlaces).
+En componentes, $r_j = \dfrac{1 - d}{m} + d\sum_{i \to j} \dfrac{r_i}{\ell_i}$, sumando sobre las páginas $i$ que enlazan a $j$ (y repartiendo uniformemente la masa de las páginas sin enlaces).
 
 :::nota[Qué significa cada símbolo]
 - $m$: número de páginas.
 - $\mathbf{S}$: matriz de transición de seguir un enlace al azar.
-- $k_i$: número de enlaces salientes de la página $i$.
+- $\ell_i$: número de enlaces salientes de la página $i$.
 - $d$: factor de amortiguamiento, probabilidad de seguir un enlace.
 - $1 - d$: probabilidad de saltar a una página al azar.
 - $\mathbf{1}$: vector columna de unos; $\mathbf{1}\mathbf{1}^\top$, matriz de unos.
@@ -211,12 +211,12 @@ $$
 
 :::formula[Ecuación por página]
 $$
-r_j = \frac{1 - d}{m} + d\sum_{i \to j}\frac{r_i}{k_i}
+r_j = \frac{1 - d}{m} + d\sum_{i \to j}\frac{r_i}{\ell_i}
 $$
 
 - $r_j$, $r_i$: rangos de las páginas.
 - $i \to j$: páginas que enlazan a $j$.
-- $k_i$: enlaces salientes de $i$.
+- $\ell_i$: enlaces salientes de $i$.
 - $d$: amortiguamiento; $m$: número de páginas.
 :::
 

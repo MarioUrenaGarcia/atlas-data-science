@@ -196,6 +196,6 @@ $$
 P(X = j) = \sum_{(i_1, \dots, i_{k-1})} \pi_{(i_1, \dots, i_{k-1}, j)}
 $$
 
-- $\pi$: distribución estacionaria de la cadena ampliada.
+- $\boldsymbol{\pi}$: distribución estacionaria de la cadena ampliada; $\pi_{(i_1, \dots, i_k)}$ es su entrada para cada vector de estados.
 - $j$: valor cuya frecuencia se calcula.
 :::

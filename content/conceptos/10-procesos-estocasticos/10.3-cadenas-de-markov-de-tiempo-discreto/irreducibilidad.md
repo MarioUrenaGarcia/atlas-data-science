@@ -4,7 +4,6 @@ titulo: Irreducibilidad
 titulo_en: Irreducibility
 alias:
   - cadena irreducible
-  - cadena ergódica
 modulo: 10
 submodulo: '10.3'
 orden: 7
@@ -82,7 +81,7 @@ Con las cuatro sucursales (Norte, Centro, Sur, Costa) y la matriz de la visualiz
 2. De Norte a Costa: Norte, Centro, Sur, Costa, con probabilidad $0.5 \cdot 0.6 \cdot 0.5 = 0.15$ en tres pasos.
 3. De Costa a Norte: Costa, Sur, Norte, con probabilidad $0.7 \cdot 0.2 = 0.14$ en dos pasos.
 4. De Centro a Norte: Centro, Sur, Norte, $0.6 \cdot 0.2 = 0.12$ en dos pasos.
-5. Todas las parejas se conectan con caminos de a lo más 3 pasos, así que la cadena es irreducible. Si Sur dejara de enviar autos a Norte, Norte y Centro quedarían sin regreso y la cadena se partiría en dos clases.
+5. Todas las parejas se conectan con caminos de a lo más 3 pasos, así que la cadena es irreducible. Si Sur dejara de enviar autos a Norte, ningún estado podría volver a Norte ni, por tanto, a Centro, y la cadena se partiría en tres clases: {Norte}, {Centro} y {Sur, Costa}.
 
 :::figura[El ejemplo de las sucursales: la matriz de pasos mínimos se completa en tres etapas, así que la cadena es irreducible.]{componente="MarkovAnalysis"}
 ```yaml

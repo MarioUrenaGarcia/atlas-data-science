@@ -86,7 +86,7 @@ Experimentos sugeridos:
 
 Un laboratorio de física usa $N = 4$ partículas que empiezan todas en el recipiente A.
 
-1. Distribución estacionaria: $\pi = (1, 4, 6, 4, 1)/16$ para $k = 0, 1, 2, 3, 4$.
+1. Distribución estacionaria: $\boldsymbol{\pi} = (1, 4, 6, 4, 1)/16$ para $k = 0, 1, 2, 3, 4$.
 2. Tiempo medio para volver a tener las 4 en A: $1/\pi_4 = 16$ pasos.
 3. Valor esperado tras 3 pasos: $2 + (4 - 2)(1 - 0.5)^3 = 2.25$.
 4. Con $N = 20$ el tiempo medio de regreso al estado inicial es $2^{20} = 1048576$ pasos, y con un número de moléculas como el de un gas real ($N \approx 10^{23}$) sería inimaginablemente largo.

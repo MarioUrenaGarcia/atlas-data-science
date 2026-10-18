@@ -140,13 +140,31 @@ cadenas:
 
 - **Medir desde un solo estado inicial.** El tiempo de mezcla usa el peor caso; desde un estado favorable la cadena puede parecer mezclada antes.
 - **Confundir tiempo de mezcla con tiempo de recorrido.** Visitar todos los estados no garantiza que la ley esté cerca de la estacionaria, ni al revés.
-- **Ignorar la periodicidad.** Una cadena periódica nunca se mezcla; por eso se usa la versión perezosa.
+- **Ignorar la periodicidad.** Una cadena periódica nunca se mezcla. La caminata que da un paso a la izquierda o a la derecha en un ciclo con número par de estados alterna entre posiciones pares e impares y tiene periodo 2; por eso se usa la versión perezosa, que se queda quieta con probabilidad 1/2. Con un número impar de estados la caminata sin pausa ya es aperiódica.
 
-:::figura[Error común: periodicidad. El ciclo sin pausa de 3 estados nunca se mezcla, así que se usa la versión perezosa; con N = 3 la caminata perezosa se mezcla en unos pocos pasos.]{componente="MarkovAnalysis"}
+:::figura[Error común: periodicidad. Un guardia que recorre 4 casetas en círculo sin detenerse alterna entre casetas pares e impares y su distancia d(n) se queda en 1/2: nunca se mezcla. La versión con pausa, elegible en el selector, baja de 1/4 desde el primer paso y la distancia se reduce a la mitad en cada paso.]{componente="MarkovAnalysis"}
 ```yaml
 modo: mezcla
-cadena: ciclo
-tamano: 3
+cadena: matriz
+estados:
+  - Caseta 1
+  - Caseta 2
+  - Caseta 3
+  - Caseta 4
+matriz:
+  - [0, 0.5, 0, 0.5]
+  - [0.5, 0, 0.5, 0]
+  - [0, 0.5, 0, 0.5]
+  - [0.5, 0, 0.5, 0]
+nombre: Sin pausa
+cadenas:
+  - nombre: Con pausa
+    matriz:
+      - [0.5, 0.25, 0, 0.25]
+      - [0.25, 0.5, 0.25, 0]
+      - [0, 0.25, 0.5, 0.25]
+      - [0.25, 0, 0.25, 0.5]
+pasos: 40
 ```
 :::
 
