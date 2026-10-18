@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import {
   coordinateExchange,
   dCriterion,
-  predictionVariance,
+  predictionVarianceFunction,
   type ModelKind,
   type Point2,
 } from '../../../lib/experiments/index.ts';
@@ -20,6 +20,8 @@ import styles from './ResponseSurface.module.css';
 import type { OptimalConfig } from './schema.ts';
 
 const STEPS_PER_SECOND = 2;
+// Caps the variance of singular designs so the log scale of the map stays finite.
+const MAX_VARIANCE = 1e6;
 const DEFAULT_LEVELS = [-1, -0.5, 0, 0.5, 1];
 const DOMAIN: [[number, number], [number, number]] = [
   [-1.15, 1.15],
@@ -78,15 +80,18 @@ export function OptimalView({ config, title }: { config: OptimalConfig; title: s
     done: state.step >= state.history.length - 1,
   });
   const points = state.points;
+  const varianceAt = useMemo(() => predictionVarianceFunction(model, points), [model, points]);
+  const logVariance = useCallback(
+    (x1: number, x2: number) => Math.log(Math.min(MAX_VARIANCE, varianceAt({ x1, x2 }))),
+    [varianceAt],
+  );
   const p = PARAMETERS[model];
   const det = dCriterion(model, points);
   const efficiency = det > 0 ? det ** (1 / p) / points.length : 0;
   const comparePoints = config.comparar?.map(([x1, x2]) => ({ x1, x2 }));
   const compareDet = comparePoints ? dCriterion(model, comparePoints) : null;
   const maxVariance = Math.max(
-    ...[-1, 0, 1].flatMap((a) =>
-      [-1, 0, 1].map((b) => predictionVariance(model, points, { x1: a, x2: b })),
-    ),
+    ...[-1, 0, 1].flatMap((a) => [-1, 0, 1].map((b) => varianceAt({ x1: a, x2: b }))),
   );
   const header = `|\\mathbf{X}^\\top\\mathbf{X}| = ${formatNumber(det, 3)},\\quad \\frac{|\\mathbf{X}^\\top\\mathbf{X}|^{1/p}}{n} = ${formatNumber(efficiency, 3)}\\quad (p = ${p},\\ n = ${points.length})`;
   const [n1, n2] = config.factores ?? ['x₁', 'x₂'];
@@ -133,7 +138,7 @@ export function OptimalView({ config, title }: { config: OptimalConfig; title: s
           : 'Arrastra las corridas para ver cómo cambia el determinante'}
       </p>
       <ContourMap
-        f={(x1, x2) => Math.log(Math.min(1e6, predictionVariance(model, points, { x1, x2 })))}
+        f={logVariance}
         domain={DOMAIN}
         xLabel={n1}
         yLabel={n2}

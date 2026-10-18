@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { centralComposite, predictionVariance } from '../../../lib/experiments/index.ts';
+import { useCallback, useMemo, useState } from 'react';
+import { centralComposite, predictionVarianceFunction } from '../../../lib/experiments/index.ts';
 import { formatNumber } from '../../../lib/format/number.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { FormulaLine } from '../../core/FormulaLine.tsx';
@@ -59,7 +59,8 @@ export function CcdView({ config, title }: { config: CcdConfig; title: string })
   const parameters = useParameters(definitions);
   const alpha = Number(parameters.values.alfa);
   const centers = Number(parameters.values.centros);
-  const { points, kind } = centralComposite(alpha, centers);
+  const { points, kind } = useMemo(() => centralComposite(alpha, centers), [alpha, centers]);
+  const varianceAt = useMemo(() => predictionVarianceFunction('cuadratico', points), [points]);
   const reducedMotion = useReducedMotion();
   const [run, setRun] = useState(0);
   const [stage, update] = useResettableState<number>(`${run}`, () =>
@@ -78,7 +79,11 @@ export function CcdView({ config, title }: { config: CcdConfig; title: string })
     ...(stage >= 2 ? ['centro'] : []),
   ]);
   const N = points.length;
-  const v = (x1: number, x2: number) => predictionVariance('cuadratico', points, { x1, x2 });
+  const v = (x1: number, x2: number) => varianceAt({ x1, x2 });
+  const logVariance = useCallback(
+    (x1: number, x2: number) => Math.log(varianceAt({ x1, x2 })),
+    [varianceAt],
+  );
   const vCenter = v(0, 0);
   const vCorner = v(1, 1);
   const vAxis = v(Math.SQRT2, 0);
@@ -176,13 +181,7 @@ export function CcdView({ config, title }: { config: CcdConfig; title: string })
       <FormulaLine tex={headers[stage] ?? ''} />
       <p className={styles.caption}>{STAGE_TEXT[stage]}</p>
       {showVariance ? (
-        <ContourMap
-          f={(x1, x2) => Math.log(v(x1, x2))}
-          domain={DOMAIN}
-          label={description}
-          xLabel={n1}
-          yLabel={n2}
-        >
+        <ContourMap f={logVariance} domain={DOMAIN} label={description} xLabel={n1} yLabel={n2}>
           {overlay}
         </ContourMap>
       ) : (

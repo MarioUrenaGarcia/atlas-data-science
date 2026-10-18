@@ -54,14 +54,34 @@ export function dCriterion(kind: ModelKind, points: readonly Point2[]): number {
   return determinant(multiply(transpose(X), X));
 }
 
-/** Scaled prediction variance n·x'(X'X)⁻¹x at a point; Infinity if X'X is singular. */
-export function predictionVariance(kind: ModelKind, points: readonly Point2[], at: Point2): number {
+/**
+ * Scaled prediction variance n·x'(X'X)⁻¹x as a function of the point. The
+ * inverse is computed once, so evaluating it over a contour grid stays cheap.
+ */
+export function predictionVarianceFunction(
+  kind: ModelKind,
+  points: readonly Point2[],
+): (at: Point2) => number {
   const X = modelMatrix(kind, points);
   const inv = inverse(multiply(transpose(X), X));
-  if (!inv) return Infinity;
-  const x = modelRow(kind, at);
-  const v = inv.map((row) => row.reduce((acc, value, j) => acc + value * (x[j] ?? 0), 0));
-  return points.length * x.reduce((acc, value, i) => acc + value * (v[i] ?? 0), 0);
+  if (!inv) return () => Infinity;
+  const n = points.length;
+  return (at) => {
+    const x = modelRow(kind, at);
+    let total = 0;
+    for (let i = 0; i < inv.length; i += 1) {
+      const row = inv[i] ?? [];
+      let v = 0;
+      for (let j = 0; j < row.length; j += 1) v += (row[j] ?? 0) * (x[j] ?? 0);
+      total += (x[i] ?? 0) * v;
+    }
+    return n * total;
+  };
+}
+
+/** Scaled prediction variance n·x'(X'X)⁻¹x at a point; Infinity if X'X is singular. */
+export function predictionVariance(kind: ModelKind, points: readonly Point2[], at: Point2): number {
+  return predictionVarianceFunction(kind, points)(at);
 }
 
 /** Central composite design: 2² factorial corners, four axial points at ±α and center replicates. */

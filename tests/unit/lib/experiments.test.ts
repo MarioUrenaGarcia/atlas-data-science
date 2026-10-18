@@ -19,6 +19,7 @@ import {
   minimumDetectableEffect,
   multiplyWords,
   predictionVariance,
+  predictionVarianceFunction,
   randomizedBlocks,
   randomLatinSquare,
   resolution,
@@ -114,6 +115,23 @@ describe('response surfaces', () => {
     const final = history[history.length - 1]!;
     expect(dCriterion('lineal', final)).toBeCloseTo(64, 6);
     expect(predictionVariance('lineal', final, { x1: 0, x2: 0 })).toBeCloseTo(1, 8);
+  });
+
+  it('evaluates the prediction variance with a single inverse', () => {
+    const corners = [
+      { x1: -1, x2: -1 },
+      { x1: 1, x2: -1 },
+      { x1: -1, x2: 1 },
+      { x1: 1, x2: 1 },
+    ];
+    const varianceAt = predictionVarianceFunction('lineal', corners);
+    expect(varianceAt({ x1: 1, x2: 1 })).toBeCloseTo(3, 10);
+    expect(varianceAt({ x1: 0.5, x2: -0.2 })).toBeCloseTo(
+      predictionVariance('lineal', corners, { x1: 0.5, x2: -0.2 }),
+      12,
+    );
+    const singular = predictionVarianceFunction('lineal', [corners[0]!, corners[0]!, corners[1]!]);
+    expect(singular({ x1: 0, x2: 0 })).toBe(Infinity);
   });
 });
 
