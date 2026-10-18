@@ -7,6 +7,7 @@ import { INFORMATION_EXAMPLES } from './examples/information.ts';
 import { MEASURE_EXAMPLES } from './examples/measure.ts';
 import { LIMIT_EXAMPLES } from './examples/limits.ts';
 import { INFERENCE_EXAMPLES } from './examples/inference.ts';
+import { ML_PARADIGM_EXAMPLES } from './examples/mlParadigms.ts';
 
 /** Sample configurations shown in the development catalog, one or more per visualization. */
 export interface CatalogExample {
@@ -16,6 +17,7 @@ export interface CatalogExample {
 }
 
 export const CATALOG_EXAMPLES: CatalogExample[] = [
+  ...ML_PARADIGM_EXAMPLES,
   {
     component: 'OrderStatsViz',
     title: 'Estadísticos de orden',
