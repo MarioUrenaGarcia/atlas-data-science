@@ -213,3 +213,41 @@ export function firstFeaturesTestError(problem: WeakFeatureProblem, p: number): 
   });
   return { test: total / Math.max(1, problem.testX.length), norm: Math.hypot(...fit.weights) };
 }
+
+/**
+ * Straight line fitted with the Huber loss by iteratively reweighted least
+ * squares: residuals beyond delta get weight delta / |r|, so a single far
+ * point pulls the line much less than in ordinary least squares.
+ */
+export function huberLine(
+  x: readonly number[],
+  y: readonly number[],
+  delta: number,
+  iterations = 50,
+): { intercept: number; slope: number } {
+  let intercept = 0;
+  let slope = 0;
+  let weights = x.map(() => 1);
+  for (let it = 0; it < iterations; it += 1) {
+    const sw = weights.reduce((s, w) => s + w, 0);
+    const mx = weights.reduce((s, w, i) => s + w * (x[i] ?? 0), 0) / sw;
+    const my = weights.reduce((s, w, i) => s + w * (y[i] ?? 0), 0) / sw;
+    let sxy = 0;
+    let sxx = 0;
+    weights.forEach((w, i) => {
+      sxy += w * ((x[i] ?? 0) - mx) * ((y[i] ?? 0) - my);
+      sxx += w * ((x[i] ?? 0) - mx) ** 2;
+    });
+    const nextSlope = sxx === 0 ? 0 : sxy / sxx;
+    const nextIntercept = my - nextSlope * mx;
+    const change = Math.abs(nextSlope - slope) + Math.abs(nextIntercept - intercept);
+    slope = nextSlope;
+    intercept = nextIntercept;
+    weights = x.map((xi, i) => {
+      const r = Math.abs((y[i] ?? 0) - intercept - slope * xi);
+      return r <= delta ? 1 : delta / r;
+    });
+    if (change < 1e-12) break;
+  }
+  return { intercept, slope };
+}
