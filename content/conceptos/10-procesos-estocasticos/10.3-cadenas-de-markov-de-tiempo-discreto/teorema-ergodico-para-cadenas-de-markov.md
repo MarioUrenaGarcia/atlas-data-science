@@ -143,7 +143,7 @@ pasos: 600
 - **Confiar en promedios cortos.** Con alta correlación entre pasos, el promedio tarda en acercarse al límite. El efecto del estado inicial se borra pronto, pero la autocorrelación hace que muchos pasos equivalgan a pocas observaciones independientes, y el promedio fluctúa mucho más que con datos independientes.
 - **Aplicarlo a cadenas reducibles.** Si hay varias clases cerradas, el límite depende de en cuál termina la trayectoria.
 
-:::figura[Error común: promedios cortos con mucha persistencia. En un modelo de demanda de energía con estados que duran mucho, incluso tras 3000 horas los promedios de las tres trayectorias se alejan del límite 261.5 en decenas de megawatts. El inicio ya solo pesa 1 o 2 megawatts; la dispersión viene de la autocorrelación.]{componente="MarkovAnalysis"}
+:::figura[Error común: promedios cortos con mucha persistencia. En un modelo de demanda de energía con estados que duran mucho, incluso tras 3000 horas dos de las tres trayectorias se alejan del límite 261.5 en decenas de megawatts, y solo una queda a unos pocos. El inicio ya solo pesa 1 o 2 megawatts; la dispersión viene de la autocorrelación.]{componente="MarkovAnalysis"}
 ```yaml
 modo: ergodico
 estados:
