@@ -57,16 +57,14 @@ export function NoFreeLunchView({ config, title }: NoFreeLunchViewProps) {
   const v = parameters.values as Record<string, number | boolean>;
   const index = Number(v.objetivo);
   const smooth = Boolean(v.suave);
-  // Under the smoothness assumption only targets with at most one label
-  // change along the unseen points, starting from the last seen label, stay possible.
+  // Under the smoothness assumption the label continues across the boundary
+  // (the first unseen point copies the last seen one) and changes at most once.
   const allowed = targets.map((target) => {
     if (!smooth) return true;
+    const last = seen[seen.length - 1] ?? 0;
+    if (target[0] !== last) return false;
     let changes = 0;
-    let previous = seen[seen.length - 1] ?? 0;
-    for (const label of target) {
-      if (label !== previous) changes += 1;
-      previous = label;
-    }
+    for (let i = 1; i < target.length; i += 1) if (target[i] !== target[i - 1]) changes += 1;
     return changes <= 1;
   });
   const learners: { id: LearnerId; label: string; color: string }[] = [

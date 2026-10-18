@@ -61,11 +61,17 @@ export function SemiSupervisedView({ config, conceptId, title }: SemiSupervisedV
       return count < perClass;
     });
   }, [points, perClass]);
-  const start = useMemo(() => points.map((p, i) => (fixed[i] ? p.label : 0.5)), [points, fixed]);
-  const [state, update] = useResettableState(`${seed.seed}|${n}|${perClass}|${bandwidth}|${kind}`, () => ({ scores: start, sweeps: 0 }));
+  // An optional number of passes is run before showing the result, so a figure can open part way.
+  const startSweeps = Math.min(MAX_SWEEPS, initial.pasadas ?? 0);
+  const start = useMemo(() => {
+    let scores = points.map((p, i) => (fixed[i] ? p.label : 0.5));
+    for (let k = 0; k < startSweeps; k += 1) scores = propagateLabels(points, scores, fixed, bandwidth);
+    return { scores, sweeps: startSweeps };
+  }, [points, fixed, bandwidth, startSweeps]);
+  const [state, update] = useResettableState(`${seed.seed}|${n}|${perClass}|${bandwidth}|${kind}`, () => start);
   const playback = usePlayback({
     step: () => update((previous) => ({ scores: propagateLabels(points, previous.scores, fixed, bandwidth), sweeps: previous.sweeps + 1 })),
-    reset: () => update(() => ({ scores: start, sweeps: 0 })),
+    reset: () => update(() => start),
     rate: SWEEPS_PER_SECOND,
     done: state.sweeps >= MAX_SWEEPS,
     autoplay: false,

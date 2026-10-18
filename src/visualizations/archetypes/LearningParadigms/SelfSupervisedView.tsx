@@ -81,7 +81,10 @@ export function SelfSupervisedView({ config, conceptId, title }: SelfSupervisedV
   }, [series, masked]);
   const hidden = useMemo(() => masked.flatMap((m, t) => (m ? [t] : [])), [masked]);
   const visibleMean = series.filter((_, t) => isVisible(masked, t)).reduce((s, x) => s + x, 0) / Math.max(1, LENGTH - hidden.length);
-  const [revealed, update] = useResettableState(`${seed.seed}|${fraction}|${sigma}`, () => 0);
+  // A figure can open with some readings already filled; restart always goes back to none.
+  const [revealed, update] = useResettableState(`${seed.seed}|${fraction}|${sigma}`, () =>
+    Math.min(hidden.length, initial.rellenadas ?? 0),
+  );
   const playback = usePlayback({
     step: () => update((r) => Math.min(hidden.length, r + 1)),
     reset: () => update(() => 0),

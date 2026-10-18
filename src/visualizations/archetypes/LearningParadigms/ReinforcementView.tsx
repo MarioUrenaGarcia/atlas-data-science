@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { Random } from '../../../lib/random/index.ts';
 import { formatNumber } from '../../../lib/format/number.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { defaultSeed } from '../../core/defaultSeed.ts';
@@ -19,6 +20,9 @@ const REWARDS: Record<number, number> = { 0: 0.5, 6: 1 };
 const STEPS_PER_SECOND = 4;
 const MAX_EPISODES = 200;
 const SHOWN_EPISODES = 60;
+const PRETRAIN_SALT = 0x51a7;
+/** Guards the pretraining loop against an agent that never reaches an end. */
+const MAX_PRETRAIN_STEPS = 20000;
 
 interface Update {
   state: number;
@@ -50,6 +54,53 @@ function freshState(): AgentState {
     outcomes: [],
     last: null,
   };
+}
+
+interface Learning {
+  gamma: number;
+  epsilon: number;
+  alpha: number;
+}
+
+/** One move of the epsilon greedy agent followed by its Q-learning update. */
+function transition(previous: AgentState, draws: readonly number[], learning: Learning): AgentState {
+  const [tie = 0, explore = 0, side = 0] = draws;
+  const s = previous.position;
+  const values = previous.q[s] ?? [0, 0];
+  const greedy: 0 | 1 = values[1] > values[0] ? 1 : values[0] > values[1] ? 0 : tie < 0.5 ? 0 : 1;
+  const action: 0 | 1 = explore < learning.epsilon ? (side < 0.5 ? 0 : 1) : greedy;
+  const next = s + (action === 1 ? 1 : -1);
+  const reward = REWARDS[next] ?? 0;
+  const future = isTerminal(next) ? 0 : Math.max(...(previous.q[next] ?? [0, 0]));
+  const before = values[action];
+  const target = reward + learning.gamma * future;
+  const after = before + learning.alpha * (target - before);
+  const q = previous.q.map((pair, cell) =>
+    cell === s ? (action === 0 ? [after, pair[1]] : [pair[0], after]) : pair,
+  ) as [number, number][];
+  const last: Update = { state: s, action, reward, next, before, target, after };
+  if (isTerminal(next)) {
+    return {
+      q,
+      position: START,
+      episodes: previous.episodes + 1,
+      stepsInEpisode: 0,
+      lengths: [...previous.lengths, previous.stepsInEpisode + 1],
+      outcomes: [...previous.outcomes, reward],
+      last,
+    };
+  }
+  return { ...previous, q, position: next, stepsInEpisode: previous.stepsInEpisode + 1, last };
+}
+
+/** Runs a number of episodes before showing the agent, with a generator derived from the seed. */
+function pretrained(seed: number, episodes: number, learning: Learning): AgentState {
+  let state = freshState();
+  const random = new Random((seed ^ PRETRAIN_SALT) >>> 0);
+  for (let i = 0; state.episodes < episodes && i < MAX_PRETRAIN_STEPS; i += 1) {
+    state = transition(state, [random.uniform(), random.uniform(), random.uniform()], learning);
+  }
+  return state;
 }
 
 function isTerminal(cell: number): boolean {
@@ -88,45 +139,23 @@ export function ReinforcementView({ config, conceptId, title }: ReinforcementVie
   const seed = useSeed(defaultSeed(conceptId, config.semilla));
   const key = `${seed.seed}|${gamma}|${epsilon}|${alpha}`;
   const random = useRandomSource(seed.seed, key);
-  const [state, update] = useResettableState(key, freshState);
+  const learning = useMemo(() => ({ gamma, epsilon, alpha }), [gamma, epsilon, alpha]);
+  const start = useMemo(
+    () => pretrained(seed.seed, initial.episodios ?? 0, learning),
+    [seed.seed, initial.episodios, learning],
+  );
+  const [state, update] = useResettableState(key, () => start);
   const step = () => {
     // Draws happen outside the updater so a repeated updater call cannot advance the generator.
     const generator = random();
-    const [tie, explore, side] = [generator.uniform(), generator.uniform(), generator.uniform()];
-    update((previous) => {
-      const s = previous.position;
-      const values = previous.q[s] ?? [0, 0];
-      const greedy: 0 | 1 = values[1] > values[0] ? 1 : values[0] > values[1] ? 0 : tie < 0.5 ? 0 : 1;
-      const action: 0 | 1 = explore < epsilon ? (side < 0.5 ? 0 : 1) : greedy;
-      const next = s + (action === 1 ? 1 : -1);
-      const reward = REWARDS[next] ?? 0;
-      const future = isTerminal(next) ? 0 : Math.max(...(previous.q[next] ?? [0, 0]));
-      const before = values[action];
-      const target = reward + gamma * future;
-      const after = before + alpha * (target - before);
-      const q = previous.q.map((pair, cell) =>
-        cell === s ? (action === 0 ? [after, pair[1]] : [pair[0], after]) : pair,
-      ) as [number, number][];
-      const last: Update = { state: s, action, reward, next, before, target, after };
-      if (isTerminal(next)) {
-        return {
-          q,
-          position: START,
-          episodes: previous.episodes + 1,
-          stepsInEpisode: 0,
-          lengths: [...previous.lengths, previous.stepsInEpisode + 1],
-          outcomes: [...previous.outcomes, reward],
-          last,
-        };
-      }
-      return { ...previous, q, position: next, stepsInEpisode: previous.stepsInEpisode + 1, last };
-    });
+    const draws = [generator.uniform(), generator.uniform(), generator.uniform()];
+    update((previous) => transition(previous, draws, learning));
   };
   const playback = usePlayback({
     step,
-    reset: () => update(freshState),
+    reset: () => update(() => start),
     rate: STEPS_PER_SECOND,
-    done: state.episodes >= MAX_EPISODES,
+    done: state.episodes >= MAX_EPISODES + (initial.episodios ?? 0),
     autoplay: false,
   });
   const policy = state.q.map((pair, cell) => (isTerminal(cell) ? null : pair[1] > pair[0] ? 'derecha' : pair[0] > pair[1] ? 'izquierda' : 'empate'));
