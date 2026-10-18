@@ -264,4 +264,136 @@ export const PROCESS_EXAMPLES: CatalogExample[] = [
   },
   { component: 'EhrenfestUrns', title: 'Urnas de Ehrenfest', params: {} },
   { component: 'WrightFisher', title: 'Wright-Fisher', params: {} },
+  { component: 'PointProcessTimeline', title: 'Proceso de Poisson', params: { modo: 'poisson' } },
+  {
+    component: 'PointProcessTimeline',
+    title: 'Tiempos entre llegadas',
+    params: { modo: 'entre-llegadas' },
+  },
+  { component: 'PointProcessTimeline', title: 'Superposición', params: { modo: 'superposicion' } },
+  {
+    component: 'PointProcessTimeline',
+    title: 'Descomposición',
+    params: { modo: 'superposicion', operacion: 'separar' },
+  },
+  {
+    component: 'PointProcessTimeline',
+    title: 'Poisson no homogéneo',
+    params: { modo: 'no-homogeneo' },
+  },
+  { component: 'PointProcessTimeline', title: 'Poisson compuesto', params: { modo: 'compuesto' } },
+  { component: 'PointProcessTimeline', title: 'Renovación', params: { modo: 'renovacion' } },
+  {
+    component: 'PointProcessTimeline',
+    title: 'Paradoja de la inspección',
+    params: { modo: 'inspeccion' },
+  },
+  { component: 'PointProcessTimeline', title: 'Hawkes', params: { modo: 'hawkes' } },
+  {
+    component: 'ContinuousMarkovViz',
+    title: 'Cadena de tiempo continuo',
+    params: {
+      modo: 'trayectoria',
+      estados: ['Operando', 'Falla', 'Reparación'],
+      tasas: [
+        [0, 0.2, 0],
+        [0, 0, 1],
+        [0.5, 0, 0],
+      ],
+    },
+  },
+  {
+    component: 'ContinuousMarkovViz',
+    title: 'Relojes en competencia',
+    params: {
+      modo: 'relojes',
+      estados: ['Disponible', 'En llamada', 'Descanso'],
+      tasas: [
+        [0, 2, 0.5],
+        [3, 0, 0],
+        [4, 0, 0],
+      ],
+    },
+  },
+  {
+    component: 'ContinuousMarkovViz',
+    title: 'Permanencias',
+    params: {
+      modo: 'permanencia',
+      estados: ['Despejado', 'Nublado', 'Lluvia'],
+      tasas: [
+        [0, 0.5, 0.1],
+        [0.6, 0, 0.4],
+        [0.5, 1.5, 0],
+      ],
+      inicial: 2,
+    },
+  },
+  {
+    component: 'ContinuousMarkovViz',
+    title: 'Cadena embebida',
+    params: {
+      modo: 'embebida',
+      estados: ['Aeropuerto', 'Centro', 'Suburbios'],
+      tasas: [
+        [0, 0.8, 0.2],
+        [1, 0, 3],
+        [0.5, 1.5, 0],
+      ],
+    },
+  },
+  {
+    component: 'ContinuousMarkovViz',
+    title: 'Ecuaciones de Kolmogorov',
+    params: {
+      modo: 'kolmogorov',
+      estados: ['Básico', 'Premium', 'Pausa'],
+      tasas: [
+        [0, 0.3, 0.2],
+        [0.4, 0, 0.1],
+        [1, 0, 0],
+      ],
+      horizonte: 8,
+    },
+  },
+  {
+    component: 'ContinuousMarkovViz',
+    title: 'Nacimiento y muerte',
+    params: {
+      modo: 'nacimiento-muerte',
+      estados: ['0', '1', '2', '3', '4', '5'],
+      nacimientos: [3, 3, 3, 3, 3, 0],
+      muertes: [0, 2, 2, 2, 2, 2],
+    },
+  },
+  {
+    component: 'ContinuousMarkovViz',
+    title: 'Semi-Markov',
+    params: {
+      modo: 'semi-markov',
+      estados: ['Activo', 'Reposo', 'Carga'],
+      saltos: [
+        [0, 0.8, 0.2],
+        [0.9, 0, 0.1],
+        [1, 0, 0],
+      ],
+      permanencias: [
+        { ley: 'gamma', media: 0.5 },
+        { ley: 'uniforme', media: 2 },
+        { ley: 'constante', media: 1.5 },
+      ],
+    },
+  },
+  { component: 'GaltonWatson', title: 'Árbol de Galton-Watson', params: { modo: 'arbol' } },
+  { component: 'GaltonWatson', title: 'Extinción como punto fijo', params: { modo: 'extincion' } },
+  { component: 'SpatialPointPattern', title: 'Poisson espacial', params: { modo: 'poisson' } },
+  { component: 'SpatialPointPattern', title: 'Patrones de puntos', params: { modo: 'patrones' } },
+  {
+    component: 'SpatialPointPattern',
+    title: 'Función de intensidad',
+    params: { modo: 'intensidad' },
+  },
+  { component: 'SpatialPointPattern', title: 'Proceso de Cox', params: { modo: 'cox' } },
+  { component: 'RandomField', title: 'Campo aleatorio gaussiano', params: {} },
+  { component: 'IsingModel', title: 'Modelo de Ising', params: {} },
 ];
