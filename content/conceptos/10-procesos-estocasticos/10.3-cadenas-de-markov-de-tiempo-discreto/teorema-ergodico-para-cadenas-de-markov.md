@@ -143,7 +143,7 @@ pasos: 600
 - **Confiar en promedios cortos.** Con alta correlación entre pasos, el promedio tarda en acercarse al límite; las primeras decenas de pasos dependen mucho del inicio.
 - **Aplicarlo a cadenas reducibles.** Si hay varias clases cerradas, el límite depende de en cuál termina la trayectoria.
 
-:::figura[Error común: promedios cortos con mucha persistencia. En un modelo de demanda de energía con estados que duran mucho, los promedios de 200 horas todavía dependen de dónde empezaron.]{componente="MarkovAnalysis"}
+:::figura[Error común: promedios cortos con mucha persistencia. En un modelo de demanda de energía con estados que duran mucho, incluso tras 3000 horas los promedios de las tres trayectorias difieren en decenas de megawatts según dónde empezaron.]{componente="MarkovAnalysis"}
 ```yaml
 modo: ergodico
 estados:

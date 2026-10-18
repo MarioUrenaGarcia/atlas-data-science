@@ -74,7 +74,7 @@ El vector $\boldsymbol{\mu}_n$ se multiplica por $\mathbf{P}$ una vez por paso; 
 
 Experimentos sugeridos:
 
-- Observa que en cada paso las barras de caminantes y las calculadas casi coinciden.
+- Observa que en cada paso las barras de caminantes y las calculadas se parecen, con diferencias de unas cuantas centésimas debidas al azar de 400 caminantes.
 - Sigue la gráfica de abajo y observa que las tres curvas se estabilizan en pocos pasos.
 
 ## Ejemplo

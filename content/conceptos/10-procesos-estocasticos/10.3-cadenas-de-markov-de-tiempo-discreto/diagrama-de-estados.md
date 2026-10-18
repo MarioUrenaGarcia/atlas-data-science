@@ -112,7 +112,7 @@ semilla: 21
 - **Lazos.** Un lazo en un estado de una cadena irreducible la vuelve aperiódica.
 - **Estados absorbentes.** Un nodo cuya única flecha es un lazo con probabilidad 1 es absorbente.
 
-:::figura[Propiedad de estructura: un mantenimiento de maquinaria con estados Operando, Falla y Reparación forma un ciclo; las clases dependen solo de qué flechas existen.]{componente="MarkovAnalysis"}
+:::figura[Propiedad de estructura: un mantenimiento de maquinaria con estados Operando, Falla y Reparación forma un ciclo del que se sale hacia Baja; las dos clases, el ciclo y Baja, dependen solo de qué flechas existen.]{componente="MarkovAnalysis"}
 ```yaml
 modo: clases
 estados:

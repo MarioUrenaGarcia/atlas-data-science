@@ -75,7 +75,7 @@ Los controles fijan $N$, la frecuencia inicial y el número de poblaciones.
 
 Experimentos sugeridos:
 
-- Observa que la fracción de poblaciones que fijan el alelo se acerca a la frecuencia inicial, 0.3.
+- Observa que la fracción de poblaciones que fijan el alelo queda cerca de la frecuencia inicial, 0.3, con una variación de unos 6 puntos porcentuales por tratarse de solo 60 poblaciones.
 - Duplica $N$ y observa que la heterocigosidad decae la mitad de rápido y la absorción tarda el doble.
 
 ## Ejemplo
@@ -88,7 +88,7 @@ En lagos aislados con $N = 40$ copias del gen, un alelo neutral empieza con frec
 4. Tiempo esperado hasta que el alelo se fije o se pierda, calculado con la matriz fundamental: 47.2 generaciones. La aproximación de difusión $-2N[p\log p + (1-p)\log(1-p)]$ da 48.9.
 5. En 100 lagos, cerca de 30 terminarán con todos los peces portando el alelo y cerca de 70 sin él.
 
-:::figura[El ejemplo de los lagos: 60 poblaciones de 40 copias con frecuencia inicial 0.3; cerca de 30 % fija el alelo.]{componente="WrightFisher"}
+:::figura[El ejemplo de los lagos: 100 poblaciones de 40 copias con frecuencia inicial 0.3; al final cerca de una de cada cuatro fija el alelo, dentro de la variación esperada alrededor de 30 %.]{componente="WrightFisher"}
 ```yaml
 copias: 40
 frecuencia: 0.3
