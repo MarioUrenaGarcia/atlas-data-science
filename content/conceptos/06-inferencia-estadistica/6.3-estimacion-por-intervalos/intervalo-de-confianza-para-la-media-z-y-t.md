@@ -134,7 +134,7 @@ $$
 \bar{X} \pm z_{1-\alpha/2}\,\frac{\sigma}{\sqrt{n}}
 $$
 
-- $\sigma$: desviación conocida; $z$: cuantil normal.
+- $\bar{X}$: media muestral; $n$: tamaño; $\sigma$: desviación conocida; $z_{1-\alpha/2}$: cuantil normal; $1 - \alpha$: nivel de confianza.
 :::
 
 :::formula[Intervalo t]
@@ -142,7 +142,7 @@ $$
 \bar{X} \pm t_{n-1,\,1-\alpha/2}\,\frac{S}{\sqrt{n}}
 $$
 
-- $S$: desviación muestral; $t$: cuantil de Student con $n - 1$ grados de libertad.
+- $\bar{X}$: media muestral; $n$: tamaño; $S$: desviación muestral; $t_{n-1,\,1-\alpha/2}$: cuantil de Student con $n - 1$ grados de libertad.
 :::
 
 :::formula[Tamaño de muestra]
@@ -150,5 +150,5 @@ $$
 n = \Big(\frac{z_{1-\alpha/2}\,\sigma}{E}\Big)^2
 $$
 
-- $E$: semiancho deseado; se redondea hacia arriba.
+- $E$: semiancho deseado; $\sigma$: desviación conocida; $z_{1-\alpha/2}$: cuantil normal; se redondea hacia arriba.
 :::

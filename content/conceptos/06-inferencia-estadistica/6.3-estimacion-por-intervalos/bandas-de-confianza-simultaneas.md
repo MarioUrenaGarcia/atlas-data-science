@@ -69,7 +69,7 @@ Experimentos sugeridos:
 
 1. Reproducir: la banda simultánea contiene la curva completa al menos el 95 % de las veces; la puntual, muchas menos.
 2. Observar dónde se sale la curva de la banda puntual: suele ser en las colas, donde la banda puntual es muy estrecha.
-3. Subir $n$ a 500: ambas bandas se estrechan, pero la diferencia de cobertura se mantiene.
+3. Subir $n$ a 500: ambas bandas se estrechan, pero la cobertura de la banda puntual baja todavía más, porque hay más puntos donde puede fallar; la diferencia con la simultánea crece.
 
 ## Ejemplo
 

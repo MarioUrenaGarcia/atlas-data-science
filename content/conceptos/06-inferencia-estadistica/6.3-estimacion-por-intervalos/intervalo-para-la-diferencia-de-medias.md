@@ -82,7 +82,7 @@ Rendimiento en t/ha: variedad A en 6 parcelas, $\bar{x}_1 = 12.617$ y $s_1^2 = 0
 
 1. Diferencia: $\bar{x}_1 - \bar{x}_2 = 1.192$.
 2. Combinada: $s_p^2 = (5 \times 0.358 + 7 \times 0.194)/12 = 0.262$, con 12 grados de libertad: $(0.589,\ 1.794)$.
-3. Welch: error estándar $\sqrt{0.358/6 + 0.194/8} = 0.290$, $\nu = 8.84$, intervalo $(0.535,\ 1.848)$.
+3. Welch: error estándar $\sqrt{0.358/6 + 0.194/8} = 0.290$, $\nu = 8.84$, intervalo $(0.535,\ 1.849)$.
 4. Ambos excluyen el 0: la variedad A rinde más, entre medio y casi dos toneladas por hectárea.
 
 :::figura[Grupos de 6 y 8 parcelas con desviaciones parecidas a las del ejemplo, usando Welch.]{componente="IntervalCoverage"}

@@ -74,9 +74,9 @@ Experimentos sugeridos:
 
 Las variedades de trigo del intervalo para la diferencia de medias: $s_1^2 = 0.358$ con $n_1 = 6$ y $s_2^2 = 0.194$ con $n_2 = 8$.
 
-1. Cociente: $s_1^2/s_2^2 = 1.848$.
-2. Cuantiles: $F_{5,7;\,0.025} = 0.146$ y $F_{5,7;\,0.975} = 5.285$.
-3. Intervalo: $(1.848/5.285,\ 1.848/0.146) = (0.350,\ 12.66)$.
+1. Cociente: $s_1^2/s_2^2 = 0.358/0.194 = 1.845$.
+2. Cuantiles: $F_{5,7;\,0.025} = 0.1459$ y $F_{5,7;\,0.975} = 5.285$.
+3. Intervalo: $(1.845/5.285,\ 1.845/0.1459) = (0.349,\ 12.65)$.
 4. El intervalo incluye al 1, pero también razones de 10: con 6 y 8 datos no se puede afirmar casi nada sobre las varianzas.
 
 :::figura[Grupos de 6 y 8 datos con razón verdadera 1.8, como en el ejemplo: intervalos enormes.]{componente="IntervalCoverage"}
@@ -93,7 +93,7 @@ razon: 1.8
 - **Exacto bajo normalidad** de ambas poblaciones.
 - **Recíproco:** el intervalo para $\sigma_2^2/\sigma_1^2$ se obtiene invirtiendo los extremos, usando $F_{a,b;\,q} = 1/F_{b,a;\,1-q}$.
 - **Asimétrico y ancho,** sobre todo con pocos grados de libertad.
-- **Muy sensible a la no normalidad,** igual que el intervalo para una varianza.
+- **Muy sensible a la no normalidad,** igual que el intervalo para una varianza: su derivación depende de que cada cociente $(n - 1)S^2/\sigma^2$ sea ji cuadrada, y con colas pesadas la cobertura real cae por debajo del nivel nominal, como muestra [[intervalo-de-confianza-para-la-varianza]].
 
 :::figura[Cincuenta datos por grupo: los intervalos se concentran alrededor de 2.]{componente="IntervalCoverage"}
 ```yaml

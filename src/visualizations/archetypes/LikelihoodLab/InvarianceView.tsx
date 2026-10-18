@@ -2,6 +2,7 @@ import { scaleLinear } from 'd3-scale';
 import { useMemo, useState } from 'react';
 import { formatNumber } from '../../../lib/format/number.ts';
 import type { Model } from '../../../lib/inference/likelihood.ts';
+import { minimize1d } from '../../../lib/inference/robust.ts';
 import { Random } from '../../../lib/random/index.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { FormulaLine } from '../../core/FormulaLine.tsx';
@@ -20,16 +21,29 @@ export type TransformId = 'media' | 'momios' | 'logaritmo';
 
 interface Transform {
   apply: (theta: number) => number;
+  /** Parameter that corresponds to a value of eta. */
+  invert: (eta: number) => number;
   /** LaTeX of eta as a function of the parameter p. */
   tex: (p: string) => string;
   name: string;
 }
 
 const TRANSFORMS: Record<TransformId, Transform> = {
-  media: { apply: (t) => 1 / t, tex: (p) => `\\frac{1}{${p}}`, name: 'el inverso del parámetro' },
-  momios: { apply: (t) => t / (1 - t), tex: (p) => `\\frac{${p}}{1 - ${p}}`, name: 'los momios' },
+  media: {
+    apply: (t) => 1 / t,
+    invert: (e) => 1 / e,
+    tex: (p) => `\\frac{1}{${p}}`,
+    name: 'el inverso del parámetro',
+  },
+  momios: {
+    apply: (t) => t / (1 - t),
+    invert: (e) => e / (1 + e),
+    tex: (p) => `\\frac{${p}}{1 - ${p}}`,
+    name: 'los momios',
+  },
   logaritmo: {
     apply: (t) => Math.log(t),
+    invert: (e) => Math.exp(e),
     tex: (p) => `\\log ${p}`,
     name: 'el logaritmo del parámetro',
   },
@@ -132,8 +146,12 @@ export function InvarianceView({
   const height = Math.exp(model.logLikelihood(data, point) - peak);
   const eta = transform.apply(point);
   const etaHat = transform.apply(hat);
-  // Maximizing directly over eta on the same grid gives the same answer.
-  const etaArgmax = etas[relative.indexOf(Math.max(...relative))] ?? etaHat;
+  // Independent search over eta, evaluating the likelihood at the parameter each eta maps back to.
+  const etaArgmax = minimize1d(
+    (e) => -model.logLikelihood(data, transform.invert(e)),
+    Math.min(...etas),
+    Math.max(...etas),
+  );
   const p = model.parameter;
   const header = `${p} = ${formatNumber(point, 3)} \\;\\mapsto\\; \\eta = ${transform.tex(formatNumber(point, 3))} = ${formatNumber(eta, 3)},\\quad \\frac{L}{L_{\\max}} = ${formatNumber(height, 3)}${done ? `\\quad\\Rightarrow\\quad \\hat{\\eta} = ${transform.tex(`\\hat{${p}}`)} = ${formatNumber(etaHat, 3)}` : ''}`;
   const description =
@@ -225,7 +243,7 @@ export function InvarianceView({
         },
         { label: 'Transformación del estimador', value: formatNumber(etaHat, 3) },
         {
-          label: 'Punto más alto de la curva en η (misma rejilla)',
+          label: 'Máximo buscado directamente en η',
           value: formatNumber(etaArgmax, 3),
         },
         {

@@ -93,4 +93,73 @@ export const INFERENCE_EXAMPLES: CatalogExample[] = [
   { component: 'IntervalCoverage', title: 'Predicción', params: { modo: 'prediccion' } },
   { component: 'IntervalCoverage', title: 'Región', params: { modo: 'region' } },
   { component: 'IntervalCoverage', title: 'Banda', params: { modo: 'banda' } },
+  { component: 'HypothesisTestViz', title: 'Potencia', params: { modo: 'potencia' } },
+  {
+    component: 'HypothesisTestViz',
+    title: 'Curva de potencia',
+    params: { modo: 'curva-potencia' },
+  },
+  { component: 'HypothesisTestViz', title: 'Valor p', params: { modo: 'valor-p', efecto: 0.3 } },
+  { component: 'HypothesisTestViz', title: 'Dualidad', params: { modo: 'dualidad' } },
+  { component: 'HypothesisTestViz', title: 'Equivalencia', params: { modo: 'equivalencia' } },
+  { component: 'HypothesisTestViz', title: 'Tamaño del efecto', params: { modo: 'efecto' } },
+  { component: 'HypothesisTestViz', title: 'Tres pruebas', params: { modo: 'trinidad' } },
+  { component: 'HypothesisTestViz', title: 'Wilks', params: { modo: 'wilks' } },
+  { component: 'HypothesisTestViz', title: 'Neyman-Pearson', params: { modo: 'neyman-pearson' } },
+  {
+    component: 'HypothesisTestViz',
+    title: 'Prueba t pareada',
+    params: { modo: 't', prueba: 'pareada' },
+  },
+  {
+    component: 'HypothesisTestViz',
+    title: 'Welch',
+    params: { modo: 't', prueba: 'welch', sigma1: 3, n2: 30, diferencia: 0 },
+  },
+  {
+    component: 'HypothesisTestViz',
+    title: 'Bondad de ajuste',
+    params: { modo: 'conteos', prueba: 'bondad', efecto: 0.05 },
+  },
+  {
+    component: 'HypothesisTestViz',
+    title: 'Independencia',
+    params: { modo: 'conteos', prueba: 'independencia', efecto: 0.1 },
+  },
+  {
+    component: 'HypothesisTestViz',
+    title: 'Fisher',
+    params: { modo: 'conteos', prueba: 'fisher', n: 12, efecto: 0.4 },
+  },
+  {
+    component: 'HypothesisTestViz',
+    title: 'McNemar',
+    params: { modo: 'conteos', prueba: 'mcnemar', efecto: 0.1 },
+  },
+  {
+    component: 'HypothesisTestViz',
+    title: 'Normalidad',
+    params: { modo: 'normalidad', poblacion: 'asimetrica' },
+  },
+  {
+    component: 'HypothesisTestViz',
+    title: 'Varianzas',
+    params: { modo: 'varianzas', poblacion: 'colas-pesadas' },
+  },
+  {
+    component: 'HypothesisTestViz',
+    title: 'P-hacking',
+    params: { modo: 'replicacion', escenario: 'p-hacking' },
+  },
+  {
+    component: 'HypothesisTestViz',
+    title: 'Senderos',
+    params: { modo: 'replicacion', escenario: 'senderos' },
+  },
+  {
+    component: 'HypothesisTestViz',
+    title: 'Replicación',
+    params: { modo: 'replicacion', escenario: 'replicacion' },
+  },
+  { component: 'HypothesisTestViz', title: 'Significancia práctica', params: { modo: 'practica' } },
 ];

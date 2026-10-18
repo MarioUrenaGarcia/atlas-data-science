@@ -42,9 +42,11 @@ interface CramerRaoViewProps {
 
 /**
  * For each sample size, the variance of the maximum likelihood estimate over
- * many simulated samples, against the Cramér-Rao bound 1 / (n I(theta)) on
- * log-log axes. Efficient estimators sit on the bound; the exponential rate
- * estimate is biased and lies above it, approaching it as n grows.
+ * many simulated samples, against the Cramér-Rao bound on log-log axes.
+ * Unbiased efficient estimators use 1 / (n I(theta)) and sit on it. The
+ * exponential rate estimate has mean n theta / (n - 1), so its bound is
+ * tau'(theta)^2 / (n I(theta)) with tau' = n / (n - 1); the variance stays
+ * above that bound for small n and approaches it as n grows.
  */
 export function CramerRaoView({ title, model, theta: t0, nMax, seed }: CramerRaoViewProps) {
   const range = THETA_RANGE[model.id];

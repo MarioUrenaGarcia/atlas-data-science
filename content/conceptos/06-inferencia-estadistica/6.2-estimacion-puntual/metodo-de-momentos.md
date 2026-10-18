@@ -61,7 +61,7 @@ $$
 :::nota[Qué significa cada símbolo]
 - $X_1, \dots, X_n$: muestra; $n$: tamaño de muestra.
 - $\boldsymbol{\theta} = (\theta_1, \dots, \theta_p)$: vector de $p$ parámetros; $\tilde{\boldsymbol{\theta}}$: estimador de momentos.
-- $\mu_k(\theta) = \mathbb{E}_\theta[X^k]$: momento teórico de orden $k$; $m_k$: momento muestral de orden $k$.
+- $\mu_k(\boldsymbol{\theta}) = \mathbb{E}_{\boldsymbol{\theta}}[X^k]$: momento teórico de orden $k$; $m_k$: momento muestral de orden $k$.
 - $\alpha$, $\beta$: forma y tasa de la gamma; $\tilde{\alpha}$, $\tilde{\beta}$: sus estimadores.
 - $\bar{X}$: media muestral; $\hat{\sigma}^2$: varianza muestral con divisor $n$.
 :::

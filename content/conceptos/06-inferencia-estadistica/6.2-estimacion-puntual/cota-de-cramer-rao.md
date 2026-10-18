@@ -73,7 +73,7 @@ Para cada tamaño de muestra se simulan 400 muestras exponenciales con tasa 1.2 
 
 Experimentos sugeridos:
 
-1. Observar los tamaños pequeños: la varianza queda por encima de la cota; con $n = 5$ la eficiencia exacta es $0.3125/0.5208 = 0.60$.
+1. Observar los tamaños pequeños: la varianza queda por encima de la cota; con $\lambda = 1.2$ y $n = 5$, la cota es 0.45 y la varianza exacta 0.75, así que la eficiencia exacta es $0.45/0.75 = 0.60$; la simulación da un valor cercano.
 2. Reproducir hasta 200: los puntos se pegan a la recta y la eficiencia tiende a 1.
 3. Cambiar la tasa: la cota escala con $\lambda^2$, pero la eficiencia no cambia.
 

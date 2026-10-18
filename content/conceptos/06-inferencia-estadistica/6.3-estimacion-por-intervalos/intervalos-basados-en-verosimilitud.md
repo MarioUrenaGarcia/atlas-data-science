@@ -4,7 +4,6 @@ titulo: Intervalos basados en verosimilitud
 titulo_en: Likelihood-based confidence intervals
 alias:
   - intervalo de razón de verosimilitudes
-  - intervalo de Wald
   - intervalo score
 modulo: 6
 submodulo: '6.3'
@@ -91,7 +90,7 @@ p: 0.05
 
 ## Propiedades
 
-- **Invariancia:** el intervalo de razón de verosimilitudes para $g(\theta)$ es la imagen del intervalo para $\theta$; el de Wald no.
+- **Invariancia:** si $g$ es biyectiva, el intervalo de razón de verosimilitudes para $g(\theta)$ es la imagen del intervalo para $\theta$; el de Wald no tiene esta propiedad.
 - **Respeta el espacio de parámetros:** nunca incluye valores con verosimilitud cero.
 - **Asimetría:** sigue la forma de la verosimilitud.
 - **Parámetros de estorbo:** con varios parámetros se usa la verosimilitud perfil.

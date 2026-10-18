@@ -37,7 +37,7 @@ publicado: true
 
 ## Intuición
 
-Un fabricante de resistencias quiere publicar un rango que abarque al 90 % de su producción. Si conociera la media y la desviación del proceso, bastaría $\mu \pm 1.645\sigma$. Como solo tiene una muestra, la media y la desviación son estimaciones y el rango $\bar{x} \pm 1.645\,s$ abarcaría menos del 90 % aproximadamente la mitad de las veces. Para garantizar el 90 % con alta confianza hay que ensanchar el rango con un factor $k$ mayor que 1.645.
+Un fabricante de resistencias quiere publicar un rango que abarque al 90 % de su producción. Si conociera la media y la desviación del proceso, bastaría $\mu \pm 1.645\sigma$. Como solo tiene una muestra, la media y la desviación son estimaciones y el rango $\bar{x} \pm 1.645\,s$ abarcaría menos del 90 % más de la mitad de las veces (alrededor del 63 % con 10 datos). Para garantizar el 90 % con alta confianza hay que ensanchar el rango con un factor $k$ mayor que 1.645.
 
 Así, un intervalo de tolerancia lleva dos porcentajes: la **proporción** de la población que debe contener y la **confianza** con la que se garantiza. Es la herramienta adecuada para especificaciones de productos, donde importa la población completa de piezas, no la media ni una sola pieza futura.
 
@@ -70,7 +70,7 @@ Experimentos sugeridos:
 
 1. Reproducir: cerca del 95 % de los intervalos contienen al menos el 90 % de la población.
 2. Bajar el nivel de confianza a 0.5: el factor $k$ baja a cerca de 1.79 y solo alrededor de la mitad de los intervalos alcanzan el 90 %.
-3. Subir $n$ a 200: el factor baja hacia 1.645, porque las estimaciones son precisas.
+3. Subir $n$ a 200: el factor baja a 1.798, en camino hacia 1.645, porque las estimaciones son precisas.
 
 ## Ejemplo
 
@@ -99,7 +99,7 @@ sigma: 5
 - **Unilaterales:** existen límites de tolerancia de un solo lado, útiles para resistencias mínimas o tiempos máximos.
 - **No paramétricos:** basados en estadísticos de orden, sin suponer normalidad, pero requieren más datos.
 
-:::figura[Doscientos datos: el factor de tolerancia se acerca al cuantil normal y los intervalos casi no varían.]{componente="IntervalCoverage"}
+:::figura[Doscientos datos: el factor de tolerancia baja a k = 1.798, todavía 9 % por encima del cuantil normal 1.645, y los intervalos casi no varían.]{componente="IntervalCoverage"}
 ```yaml
 modo: prediccion
 tipo: tolerancia
@@ -136,7 +136,15 @@ $$
 \bar{X} \pm k\,S
 $$
 
-- $k$: factor que depende de $n$, de la proporción $P_0$ y de la confianza $1 - \alpha$.
+- $\bar{X}$, $S$: media y desviación muestrales; $k$: factor que depende de $n$, de la proporción $P_0$ y de la confianza $1 - \alpha$.
+:::
+
+:::formula[Definición]
+$$
+P\Big(\int_{\bar{X} - kS}^{\bar{X} + kS} f(x)\,dx \ge P_0\Big) = 1 - \alpha
+$$
+
+- $f(x)$: densidad de la población; la integral es la proporción de la población que queda dentro del intervalo; $P_0$: proporción exigida; $1 - \alpha$: confianza; $\bar{X}$, $S$: media y desviación muestrales; $k$: factor de tolerancia.
 :::
 
 :::formula[Factor de Howe]
@@ -144,7 +152,7 @@ $$
 k \approx z_{(1+P_0)/2}\sqrt{\frac{(n - 1)(1 + 1/n)}{\chi^2_{n-1,\,\alpha}}}
 $$
 
-- $z$: cuantil normal; $\chi^2_{n-1,\,\alpha}$: cuantil inferior de la ji cuadrada.
+- $n$: tamaño de muestra; $P_0$: proporción exigida; $z_{(1+P_0)/2}$: cuantil normal; $\chi^2_{n-1,\,\alpha}$: cuantil inferior $\alpha$ de la ji cuadrada con $n - 1$ grados de libertad; $1 - \alpha$: confianza.
 :::
 
 :::formula[Proporción contenida]

@@ -140,7 +140,7 @@ $$
 P_\theta\big(L(\mathbf{X}) \le \theta \le U(\mathbf{X})\big) \ge 1 - \alpha
 $$
 
-- $L$, $U$: extremos; $\theta$: parámetro; $1 - \alpha$: nivel de confianza.
+- $\mathbf{X}$: muestra aleatoria; $L(\mathbf{X})$, $U(\mathbf{X})$: extremos calculados con ella; $\theta$: parámetro; $P_\theta$: probabilidad cuando el parámetro vale $\theta$; $\alpha$: probabilidad de error; $1 - \alpha$: nivel de confianza.
 :::
 
 :::formula[Intervalo t para la media]
@@ -148,5 +148,5 @@ $$
 \bar{X} \pm t_{n-1,\,1-\alpha/2}\,\frac{S}{\sqrt{n}}
 $$
 
-- $\bar{X}$: media muestral; $S$: desviación muestral; $n$: tamaño; $t$: cuantil de Student.
+- $\bar{X}$: media muestral; $S$: desviación muestral; $n$: tamaño; $t_{n-1,\,1-\alpha/2}$: cuantil $1 - \alpha/2$ de la $t$ de Student con $n - 1$ grados de libertad.
 :::

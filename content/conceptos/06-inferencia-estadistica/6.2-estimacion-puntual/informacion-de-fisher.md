@@ -52,7 +52,7 @@ $$
 Bajo condiciones de regularidad, también $I(\theta) = -\mathbb{E}_\theta\big[\tfrac{\partial^2}{\partial\theta^2}\log f(X;\, \theta)\big]$. Para una muestra de $n$ observaciones independientes, la información es $I_n(\theta) = n\,I(\theta)$.
 :::
 
-Las condiciones de regularidad piden que el soporte de $f$ no dependa de $\theta$ y que se pueda derivar dos veces bajo el signo de integral. Con varios parámetros, $I(\theta)$ es una matriz.
+Las condiciones de regularidad piden que el soporte de $f$ no dependa de $\theta$ y que se pueda derivar dos veces bajo el signo de integral. Con varios parámetros, $\mathbf{I}(\boldsymbol{\theta})$ es una matriz.
 
 :::nota[Qué significa cada símbolo]
 - $I(\theta)$: información de Fisher de una observación; $I_n(\theta)$: de $n$ observaciones.

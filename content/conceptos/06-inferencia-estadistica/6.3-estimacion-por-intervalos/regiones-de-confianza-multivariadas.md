@@ -106,7 +106,7 @@ rho: 0
 - **Ignorar la correlación.** Un punto puede estar dentro del rectángulo y lejos de los datos en la dirección que importa.
 - **Usar el cuantil normal en cada eje para la elipse.** El cuantil correcto es el de la ji cuadrada con $p$ grados de libertad (o la $F$ de Hotelling).
 
-:::figura[Correlación 0.9: muchas medias caen dentro del rectángulo pero fuera de la elipse.]{componente="IntervalCoverage"}
+:::figura[Correlación 0.9: el rectángulo incluye esquinas que la elipse excluye y, aun así, cubre menos que ella (93 % contra 95 %).]{componente="IntervalCoverage"}
 ```yaml
 modo: region
 n: 10
@@ -125,7 +125,7 @@ $$
 n\,(\bar{\mathbf{x}} - \boldsymbol{\mu})^\top \boldsymbol{\Sigma}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}) \le \chi^2_{p,\,1-\alpha}
 $$
 
-- $\boldsymbol{\Sigma}$: covarianza conocida; $p$: dimensión.
+- $n$: tamaño de muestra; $\bar{\mathbf{x}}$: vector de medias muestrales; $\boldsymbol{\mu}$: vector de medias verdaderas; $\boldsymbol{\Sigma}$: covarianza conocida; $p$: dimensión; $\chi^2_{p,\,1-\alpha}$: cuantil de la ji cuadrada con $p$ grados de libertad.
 :::
 
 :::formula[Región de Hotelling]
@@ -133,7 +133,7 @@ $$
 n\,(\bar{\mathbf{x}} - \boldsymbol{\mu})^\top \mathbf{S}^{-1}(\bar{\mathbf{x}} - \boldsymbol{\mu}) \le \frac{p(n - 1)}{n - p}F_{p,\,n-p;\,1-\alpha}
 $$
 
-- $\mathbf{S}$: covarianza muestral; $F$: cuantil de Snedecor.
+- $n$: tamaño de muestra; $\bar{\mathbf{x}}$: vector de medias muestrales; $\boldsymbol{\mu}$: vector de medias verdaderas; $p$: dimensión; $\mathbf{S}$: covarianza muestral; $F_{p,\,n-p;\,1-\alpha}$: cuantil de Snedecor con $p$ y $n - p$ grados de libertad.
 :::
 
 :::formula[Bonferroni]
@@ -141,7 +141,7 @@ $$
 \bar{x}_j \pm z_{1-\alpha/(2p)}\,\frac{\sigma_j}{\sqrt{n}},\quad j = 1, \dots, p
 $$
 
-- $\sigma_j$: desviación de la coordenada $j$; garantiza cobertura conjunta de al menos $1 - \alpha$.
+- $\bar{x}_j$: media muestral de la coordenada $j$; $\sigma_j$: su desviación; $n$: tamaño; $p$: número de coordenadas; $z_{1-\alpha/(2p)}$: cuantil normal; $1 - \alpha$: cobertura conjunta mínima garantizada.
 :::
 
 :::formula[Caso bivariado con varianzas 1]
