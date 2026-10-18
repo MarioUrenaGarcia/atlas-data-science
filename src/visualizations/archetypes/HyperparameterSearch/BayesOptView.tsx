@@ -34,6 +34,31 @@ function objective(x: number): number {
   );
 }
 
+/**
+ * Gaussian process surrogate of the evaluations so far and the expected
+ * improvement over the grid. The process is fitted to standardized values
+ * so its default signal scale of 1 fits any spread of errors.
+ */
+function surrogate(xs: number[], lengthScale: number) {
+  const ys = xs.map(objective);
+  const best = Math.min(...ys);
+  const mu = ys.reduce((s, y) => s + y, 0) / ys.length;
+  const spread = Math.max(0.05, Math.sqrt(ys.reduce((s, y) => s + (y - mu) ** 2, 0) / ys.length));
+  const gp = gaussianProcess1d(xs, ys.map((y) => (y - mu) / spread), lengthScale);
+  const mean = (x: number) => mu + spread * gp.mean(x);
+  const sd = (x: number) => spread * gp.sd(x);
+  const ei = GRID_X.map((x) => expectedImprovement(mean(x), sd(x), best));
+  const next = GRID_X[ei.indexOf(Math.max(...ei))] ?? 0.5;
+  return { mean, sd, ei, next };
+}
+
+/** The starting points followed by `steps` proposals, so a figure can open partway through the search. */
+function runSearch(lengthScale: number, steps: number): number[] {
+  const xs = START.slice();
+  for (let i = 0; i < steps; i++) xs.push(surrogate(xs, lengthScale).next);
+  return xs;
+}
+
 interface BayesOptViewProps {
   config: HyperparameterConfig;
   title: string;
@@ -59,20 +84,11 @@ export function BayesOptView({ config, title }: BayesOptViewProps) {
   const v = parameters.values as Record<string, number | boolean>;
   const lengthScale = Number(v.escala);
   const showTruth = Boolean(v.verdad);
-  const [xs, update] = useResettableState(`${lengthScale}`, () => START.slice());
+  const presteps = Math.max(0, Math.min(MAX_EVALUATIONS - START.length, Math.round(initial.pasos ?? 0)));
+  const [xs, update] = useResettableState(`${lengthScale}`, () => runSearch(lengthScale, presteps));
   const ys = xs.map(objective);
   const best = Math.min(...ys);
-  const model = useMemo(() => {
-    const mu = ys.reduce((s, y) => s + y, 0) / ys.length;
-    const spread = Math.max(0.05, Math.sqrt(ys.reduce((s, y) => s + (y - mu) ** 2, 0) / ys.length));
-    // The process is fitted to standardized values so the default signal scale of 1 fits.
-    const gp = gaussianProcess1d(xs, ys.map((y) => (y - mu) / spread), lengthScale);
-    const mean = (x: number) => mu + spread * gp.mean(x);
-    const sd = (x: number) => spread * gp.sd(x);
-    const ei = GRID_X.map((x) => expectedImprovement(mean(x), sd(x), best));
-    const next = GRID_X[ei.indexOf(Math.max(...ei))] ?? 0.5;
-    return { mean, sd, ei, next };
-  }, [xs, ys, lengthScale, best]);
+  const model = useMemo(() => surrogate(xs, lengthScale), [xs, lengthScale]);
   const playback = usePlayback({
     step: () => update((list) => [...list, model.next]),
     reset: () => update(() => START.slice()),

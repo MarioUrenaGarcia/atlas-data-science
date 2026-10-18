@@ -173,7 +173,7 @@ $$
 \hat{\mathbf{w}} = \mathbf{X}_p^\top(\mathbf{X}_p\mathbf{X}_p^\top)^{-1}\mathbf{y}
 $$
 
-- $\mathbf{X}_p^\top$: transpuesta; $(\mathbf{X}_p\mathbf{X}_p^\top)^{-1}$: inversa de la matriz de $n$ por $n$, que existe cuando las filas son linealmente independientes; $\lVert \mathbf{w} \rVert$: norma euclidiana. Entre todas las soluciones de $\mathbf{X}_p\mathbf{w} = \mathbf{y}$, es la de menor $\lVert \mathbf{w} \rVert$.
+- $\hat{\mathbf{w}}$: coeficientes estimados; $\mathbf{X}_p$: matriz de $n$ filas, una por ejemplo, y $p$ columnas, una por variable; $\mathbf{y}$: vector de las $n$ salidas; $\mathbf{X}_p^\top$: transpuesta; $(\mathbf{X}_p\mathbf{X}_p^\top)^{-1}$: inversa de la matriz de $n$ por $n$, que existe cuando las filas son linealmente independientes; $\lVert \mathbf{w} \rVert$: norma euclidiana. Entre todas las soluciones de $\mathbf{X}_p\mathbf{w} = \mathbf{y}$, es la de menor $\lVert \mathbf{w} \rVert$.
 :::
 
 :::formula[Límite de ridge]

@@ -57,7 +57,7 @@ La distancia que recorre un auto al frenar crece aproximadamente con el cuadrado
 
 En el otro extremo, un polinomio de grado alto puede pasar por todas las mediciones. Parece perfecto, pero entre una medición y otra hace curvas que no existen en la realidad, porque se ajustó también a los pequeños errores de cada medición. Ante una velocidad nueva, sobre todo fuera del rango medido, predice valores absurdos. Eso es sobreajuste: el modelo memorizó el ruido.
 
-Entre ambos está el modelo con la flexibilidad justa. Una señal práctica para distinguir los tres casos es comparar los errores: en el subajuste ambos son altos y parecidos; en el sobreajuste el de entrenamiento es bajo y el de prueba mucho mayor.
+Entre ambos está el modelo con la flexibilidad justa. Una señal práctica para distinguir los tres casos es comparar los errores: en el subajuste el error de entrenamiento ya es alto; en el sobreajuste el de entrenamiento es bajo y el de prueba mucho mayor.
 
 ## Definición
 
@@ -166,7 +166,7 @@ $$
 
 :::formula[Diagnóstico por errores]
 $$
-\text{subajuste: } \hat R_n \approx R \text{ y ambos altos}, \qquad \text{sobreajuste: } \hat R_n \ll R
+\text{subajuste: } \hat R_n \text{ alto}, \qquad \text{sobreajuste: } \hat R_n \text{ bajo y } \hat R_n \ll R
 $$
 
 - $\hat R_n$: error de entrenamiento; $R$: error en datos nuevos.

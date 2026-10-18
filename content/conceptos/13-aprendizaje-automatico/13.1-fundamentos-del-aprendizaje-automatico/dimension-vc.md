@@ -83,7 +83,6 @@ Para demostrar que la dimensión es $d$ basta encontrar un conjunto de $d$ punto
 :::
 
 :::nota[Qué hace cada parámetro]
-- **Etiquetado mostrado:** cuál de las $2^{n}$ combinaciones se examina; la reproducción las recorre todas.
 - **Posición de los puntos:** se arrastran. Mientras los tres puntos no estén exactamente alineados, los ocho etiquetados siguen teniendo recta, aunque la recta tenga que pasar muy cerca de los puntos; solo con puntos exactamente alineados se pierde el etiquetado en que el del centro difiere de los extremos.
 - **$k$, etiquetado mostrado:** elige cuál de los $2^{n}$ etiquetados se dibuja; sus dígitos en binario son las etiquetas de los puntos. Si aumenta, se recorren los etiquetados en orden.
 :::
@@ -128,7 +127,7 @@ valores:
 - **No es el número de parámetros:** la clase $\{\mathbf{1}\{\sin(\omega x) > 0\}\}$ tiene un solo parámetro y dimensión VC infinita.
 - **Complejidad de muestra:** el número de datos necesario crece en proporción a $d$.
 
-:::figura[Cuatro puntos en cuadrado: catorce de los dieciséis etiquetados tienen recta; los dos en diagonal no, y por eso las rectas no fragmentan cuatro puntos.]{componente="LearningTheoryViz"}
+:::figura[Cuatro puntos en cuadrado: catorce de los dieciséis etiquetados tienen recta; los dos en diagonal no, así que las rectas no fragmentan este conjunto; con cuatro puntos cualesquiera ocurre lo mismo, y la dimensión VC es 3.]{componente="LearningTheoryViz"}
 ```yaml
 modo: fragmentacion
 clase: semiplanos
@@ -166,7 +165,7 @@ $$
 \operatorname{VC}(\mathcal{H}) = \max\{n : \Pi_{\mathcal{H}}(n) = 2^{n}\}
 $$
 
-- $\Pi_{\mathcal{H}}(n)$: mayor número de etiquetados que la clase produce sobre $n$ puntos; $2^{n}$: total posible.
+- $\mathcal{H}$: clase de clasificadores; $\Pi_{\mathcal{H}}(n)$: mayor número de etiquetados que la clase produce sobre $n$ puntos; $2^{n}$: total posible; $\max$: el mayor $n$ que cumple la igualdad.
 :::
 
 :::formula[Lema de Sauer]
@@ -182,7 +181,7 @@ $$
 \mathcal{H} = \{\mathbf{x} \mapsto \mathbf{1}\{\mathbf{w}^\top \mathbf{x} > b\}\},\qquad \operatorname{VC}(\mathcal{H}) = d + 1
 $$
 
-- $\mathbf{w} \in \mathbb{R}^{d}$: vector normal; $b$: umbral; $d$: dimensión del espacio de entradas.
+- $\mathcal{H}$: clase de los semiplanos; $\mathbf{x} \in \mathbb{R}^{d}$: punto de entrada; $\mathbf{w} \in \mathbb{R}^{d}$: vector normal; $\mathbf{w}^\top \mathbf{x}$: producto punto; $b$: umbral; $\mathbf{1}\{\cdot\}$: indicadora, vale 1 si la condición se cumple y 0 si no; $d$: dimensión del espacio de entradas.
 :::
 
 :::formula[Crecimiento de los intervalos]
@@ -190,5 +189,5 @@ $$
 \Pi(n) = \frac{n(n+1)}{2} + 1
 $$
 
-- Número de etiquetados que los intervalos producen sobre $n$ puntos distintos de la recta.
+- $\Pi(n)$: número de etiquetados que los intervalos producen sobre $n$ puntos distintos de la recta; $n$: número de puntos.
 :::

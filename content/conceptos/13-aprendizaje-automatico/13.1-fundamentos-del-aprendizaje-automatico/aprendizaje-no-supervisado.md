@@ -119,11 +119,11 @@ valores:
 
 - **J nunca sube:** cada paso de k-means mantiene o reduce la suma de distancias al cuadrado, así que el algoritmo termina en un número finito de pasos.
 - **Óptimo local:** el resultado depende de los centros iniciales; se suele correr varias veces y quedarse con el menor $J$.
-- **Más grupos, menor J:** $J$ baja al aumentar $k$, hasta valer cero con $k = n$; por eso $J$ no sirve por sí solo para elegir $k$.
+- **Más grupos, menor J:** el menor $J$ posible baja al aumentar $k$, hasta valer cero con $k = n$ si los puntos son distintos; por eso $J$ no sirve por sí solo para elegir $k$.
 - **Sin respuesta única:** distintos algoritmos y distancias producen agrupamientos distintos e igualmente defendibles.
 - **Tareas:** además de agrupar, el aprendizaje no supervisado reduce dimensión, estima densidades y detecta anomalías.
 
-:::figura[Más grupos que los reales: con k = 5 el algoritmo entrega cinco grupos y parte en dos alguno de los tres naturales; J es menor, pero el agrupamiento no es mejor.]{componente="LearningParadigms"}
+:::figura[Más grupos que los reales: con k = 5 el algoritmo entrega cinco grupos y parte uno de los grupos naturales en tres; J es menor, pero el agrupamiento no es mejor.]{componente="LearningParadigms"}
 ```yaml
 modo: no-supervisado
 valores:

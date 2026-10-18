@@ -39,7 +39,7 @@ visualizacion:
         descripcion: 'Con 60 lecturas la complejidad baja a cerca de 0.24: decrece aproximadamente como 1 entre raíz de n.'
         valores: {n: 60}
       - nombre: 'Pocos puntos'
-        descripcion: 'Con 4 lecturas los umbrales imitan 8 de los 16 patrones posibles y la complejidad sube a cerca de 0.75.'
+        descripcion: 'Con 4 lecturas los umbrales imitan 8 de los 16 patrones posibles y la complejidad sube a cerca de 0.71, cerca del valor exacto de 0.75.'
         valores: {n: 4}
 referencias:
   - clave: murphy
@@ -93,7 +93,7 @@ $$
 
 En la vista "Ruido y mejor hipótesis", la fila de círculos son signos al azar sobre los $n$ puntos y la banda de abajo es la regla de la clase que mejor los imita; los recuadros punteados marcan los puntos donde no coincide. Cada paso de la reproducción sortea signos nuevos y el panel promedia la mejor correlación: esa es la complejidad estimada, que se compara con la cota de Massart. La vista "Complejidad contra n" grafica la complejidad de umbrales e intervalos al crecer $n$.
 
-Agrega 100 sorteos y observa cómo se estabiliza la estimación. Cambia a intervalos y luego a todas las funciones. En la segunda vista, compara cómo baja cada curva.
+La vista abre con 200 sorteos; agrega 100 más y observa que la estimación casi no cambia. Cambia a intervalos y luego a todas las funciones. En la segunda vista, compara cómo baja cada curva.
 
 ## Ejemplo
 
@@ -158,7 +158,7 @@ $$
 \hat{\mathfrak{R}}_n(\mathcal{H}) = \mathbb{E}_{\sigma}\Big[\sup_{h \in \mathcal{H}} \frac{1}{n}\sum_{i=1}^{n} \sigma_i h(x_i)\Big]
 $$
 
-- $\sigma_i \in \{-1, 1\}$: signos independientes equiprobables; $h(x_i)$: valor de la regla en el punto $i$; $n$: número de puntos.
+- $\hat{\mathfrak{R}}_n(\mathcal{H})$: complejidad de Rademacher empírica de la clase $\mathcal{H}$ sobre $n$ puntos fijos; $\mathcal{H}$: clase de reglas; $\sigma_i \in \{-1, 1\}$: signos independientes equiprobables; $\mathbb{E}_{\sigma}$: promedio sobre los sorteos de los signos; $\sup_{h \in \mathcal{H}}$: el mayor valor que alcanza alguna regla de la clase; $h(x_i)$: valor de la regla en el punto $i$; $n$: número de puntos.
 :::
 
 :::formula[Lema de Massart]
@@ -166,7 +166,7 @@ $$
 \hat{\mathfrak{R}}_n(\mathcal{H}) \le \sqrt{\frac{2 \ln \Pi}{n}}
 $$
 
-- $\Pi$: número de vectores de valores distintos que la clase produce sobre los $n$ puntos; $\ln$: logaritmo natural.
+- $\hat{\mathfrak{R}}_n(\mathcal{H})$: complejidad de Rademacher empírica; $\Pi$: número de vectores de valores distintos que la clase produce sobre los $n$ puntos; $n$: número de puntos; $\ln$: logaritmo natural.
 :::
 
 :::formula[Cota de generalización]
