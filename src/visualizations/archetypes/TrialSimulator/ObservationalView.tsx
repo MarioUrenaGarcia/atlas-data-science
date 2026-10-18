@@ -130,11 +130,11 @@ export function ObservationalView({
           color: DATA_COLORS.highlight,
         },
         {
-          label: `${config.confusor.nombre} promedio de ${config.tratamiento.toLowerCase()}`,
+          label: `${config.confusor.nombre} promedio de quienes ${config.tratamiento.toLowerCase()}`,
           value: f(zT),
         },
         {
-          label: `${config.confusor.nombre} promedio de ${config.control.toLowerCase()}`,
+          label: `${config.confusor.nombre} promedio de quienes ${config.control.toLowerCase()}`,
           value: f(zC),
         },
         { label: 'Estudios repetidos', value: String(trials.count) },
