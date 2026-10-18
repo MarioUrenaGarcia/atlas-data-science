@@ -6,6 +6,7 @@ import { NUMERICS_EXAMPLES } from './examples/numerics.ts';
 import { INFORMATION_EXAMPLES } from './examples/information.ts';
 import { MEASURE_EXAMPLES } from './examples/measure.ts';
 import { LIMIT_EXAMPLES } from './examples/limits.ts';
+import { SAMPLING_EXAMPLES } from './examples/sampling.ts';
 import { INFERENCE_EXAMPLES } from './examples/inference.ts';
 import { ML_PARADIGM_EXAMPLES } from './examples/mlParadigms.ts';
 
@@ -18,6 +19,52 @@ export interface CatalogExample {
 
 export const CATALOG_EXAMPLES: CatalogExample[] = [
   ...ML_PARADIGM_EXAMPLES,
+  {
+    component: 'InequalityBound',
+    title: 'Markov',
+    params: { modo: 'cola', cota: 'markov', distribucion: 'exponencial', umbral: 3 },
+  },
+  {
+    component: 'InequalityBound',
+    title: 'Chebyshev',
+    params: { modo: 'cola', cota: 'chebyshev', distribucion: 'normal', umbral: 2 },
+  },
+  {
+    component: 'InequalityBound',
+    title: 'Concentración',
+    params: {
+      modo: 'concentracion',
+      p: 0.3,
+      umbral: 0.1,
+      n: 300,
+      cotas: ['chernoff', 'hoeffding', 'chebyshev'],
+    },
+  },
+  {
+    component: 'InequalityBound',
+    title: 'Jensen',
+    params: { modo: 'jensen', funcion: 'cuadrado', valores: [1, 2, 3, 4, 5, 6] },
+  },
+  {
+    component: 'InequalityBound',
+    title: 'Hölder',
+    params: { modo: 'holder', rho: 0.5, exponente: 3 },
+  },
+  {
+    component: 'InequalityBound',
+    title: 'Cota de la unión',
+    params: { modo: 'union', personas: 23 },
+  },
+  {
+    component: 'InequalityBound',
+    title: 'McDiarmid',
+    params: { modo: 'mcdiarmid', bolas: 50, umbral: 5 },
+  },
+  {
+    component: 'InequalityBound',
+    title: 'Concentración de la medida',
+    params: { modo: 'medida', dimension: 100, umbral: 2 },
+  },
   {
     component: 'OrderStatsViz',
     title: 'Estadísticos de orden',
@@ -1299,5 +1346,6 @@ export const CATALOG_EXAMPLES: CatalogExample[] = [
   ...INFORMATION_EXAMPLES,
   ...MEASURE_EXAMPLES,
   ...LIMIT_EXAMPLES,
+  ...SAMPLING_EXAMPLES,
   ...INFERENCE_EXAMPLES,
 ];
