@@ -154,3 +154,11 @@ $$
 
 - $g'$: derivada de $g$; $\operatorname{ee}$: error estándar.
 :::
+
+:::formula[Verosimilitud en el nuevo parámetro, caso biyectivo]
+$$
+L^*(\eta) = L\big(g^{-1}(\eta)\big)
+$$
+
+- $g^{-1}$: inversa de $g$; el máximo de $L^*$ está en $g(\hat{\theta})$.
+:::

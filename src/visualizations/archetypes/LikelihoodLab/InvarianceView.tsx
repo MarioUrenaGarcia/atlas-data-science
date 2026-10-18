@@ -224,7 +224,10 @@ export function InvarianceView({
           color: DATA_COLORS.highlight,
         },
         { label: 'Transformación del estimador', value: formatNumber(etaHat, 3) },
-        { label: 'Máximo buscado directamente en η', value: formatNumber(etaArgmax, 3) },
+        {
+          label: 'Punto más alto de la curva en η (misma rejilla)',
+          value: formatNumber(etaArgmax, 3),
+        },
         {
           label: 'Altura relativa del punto',
           value: formatNumber(height, 3),

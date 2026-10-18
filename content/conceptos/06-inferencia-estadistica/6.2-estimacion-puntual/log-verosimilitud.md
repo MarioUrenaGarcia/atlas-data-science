@@ -150,3 +150,11 @@ $$
 
 - $\lambda$: tasa; $x_i$: duraciones; $n$: número de observaciones.
 :::
+
+:::formula[Aproximación cuadrática]
+$$
+\ell(\theta) \approx \ell(\hat{\theta}) - \tfrac{1}{2}J(\hat{\theta})(\theta - \hat{\theta})^2
+$$
+
+- $J(\hat{\theta})$: información observada en el máximo.
+:::

@@ -45,9 +45,9 @@ La justificación es la ley de los grandes números: con muchos datos, la media 
 ## Definición
 
 :::definicion[Estimador de momentos]
-Sea $X_1, \dots, X_n$ una muestra de una distribución con $p$ parámetros $\theta = (\theta_1, \dots, \theta_p)$ y momentos teóricos $\mu_k(\theta) = \mathbb{E}_\theta[X^k]$. El **estimador de momentos** $\tilde{\theta}$ es la solución del sistema
+Sea $X_1, \dots, X_n$ una muestra de una distribución con $p$ parámetros $\boldsymbol{\theta} = (\theta_1, \dots, \theta_p)$ y momentos teóricos $\mu_k(\boldsymbol{\theta}) = \mathbb{E}_{\boldsymbol{\theta}}[X^k]$. El **estimador de momentos** $\tilde{\boldsymbol{\theta}}$ es la solución del sistema
 $$
-\mu_k(\tilde{\theta}) = m_k = \frac{1}{n}\sum_{i=1}^{n} X_i^k,\qquad k = 1, \dots, p.
+\mu_k(\tilde{\boldsymbol{\theta}}) = m_k = \frac{1}{n}\sum_{i=1}^{n} X_i^k,\qquad k = 1, \dots, p.
 $$
 :::
 
@@ -60,7 +60,7 @@ $$
 
 :::nota[Qué significa cada símbolo]
 - $X_1, \dots, X_n$: muestra; $n$: tamaño de muestra.
-- $\theta = (\theta_1, \dots, \theta_p)$: vector de $p$ parámetros; $\tilde{\theta}$: estimador de momentos.
+- $\boldsymbol{\theta} = (\theta_1, \dots, \theta_p)$: vector de $p$ parámetros; $\tilde{\boldsymbol{\theta}}$: estimador de momentos.
 - $\mu_k(\theta) = \mathbb{E}_\theta[X^k]$: momento teórico de orden $k$; $m_k$: momento muestral de orden $k$.
 - $\alpha$, $\beta$: forma y tasa de la gamma; $\tilde{\alpha}$, $\tilde{\beta}$: sus estimadores.
 - $\bar{X}$: media muestral; $\hat{\sigma}^2$: varianza muestral con divisor $n$.
@@ -73,7 +73,7 @@ Datos de una gamma con forma 3 y tasa 1.5 llegan en tandas. El histograma muestr
 Experimentos sugeridos:
 
 1. Reproducir desde el inicio: con pocos datos la curva ajustada se aleja mucho de la verdadera; con 500 casi coinciden.
-2. Subir la forma a 15: la gamma se parece a una normal y el ajuste se estabiliza antes.
+2. Detener la animación con unos 30 datos y cambiar la semilla: la forma estimada cambia mucho de una muestra a otra.
 3. Bajar la forma a 0.5: la varianza muestral fluctúa mucho por la cola larga y las estimaciones tardan más en asentarse.
 
 ## Ejemplo

@@ -74,13 +74,13 @@ Se simulan 300 datos de una mezcla con 40 % de una normal centrada en -1.5 y 60 
 
 Experimentos sugeridos:
 
-1. Reproducir: los componentes se separan y la log-verosimilitud sube en cada iteración, primero rápido y luego lentamente.
+1. Reproducir: como el arranque es casi simétrico, durante unas diez iteraciones la log-verosimilitud sube muy poco; después los componentes se separan, la log-verosimilitud da un salto y al final se estabiliza.
 2. Subir la separación a 6: los grupos se distinguen fácilmente y el algoritmo converge en pocas iteraciones.
 3. Bajar la separación a 1: los grupos se traslapan, la convergencia es lenta y las estimaciones son inestables.
 
 ## Ejemplo
 
-Un paso de EM con tres datos, 1, 2 y 3, desde $\pi = 0.5$, $\mu_1 = 0$, $\mu_2 = 4$ y $\sigma_1 = \sigma_2 = 1$.
+Un paso de EM con tres datos, 1, 2 y 3, desde $\pi = 0.5$, $\mu_1 = 0$, $\mu_2 = 4$ y $\sigma_1 = \sigma_2 = 1$. Para simplificar, en este ejemplo las desviaciones se mantienen fijas en 1 y solo se actualizan el peso y las medias.
 
 1. Densidades normales: $\phi(1;\, 0, 1) = 0.2420$ y $\phi(1;\, 4, 1) = 0.0044$.
 2. Responsabilidades: $r_1 = 0.2420/(0.2420 + 0.0044) = 0.982$; por simetría $r_2 = 0.5$ y $r_3 = 0.018$.
@@ -105,7 +105,7 @@ separacion: 4
 - **Sencillez:** cada paso M suele tener solución explícita, y los parámetros se mantienen en su espacio (pesos entre 0 y 1, varianzas positivas).
 - **No da errores estándar** directamente; se obtienen con la información observada o con remuestreo.
 
-:::figura[Mil datos con separación 2: la log-verosimilitud nunca baja, aunque la mejora se vuelve lenta.]{componente="LikelihoodLab"}
+:::figura[Mil datos con separación 2: la log-verosimilitud nunca baja de una iteración a la siguiente, aunque su ritmo de mejora cambia.]{componente="LikelihoodLab"}
 ```yaml
 modo: em
 n: 1000
@@ -171,4 +171,12 @@ $$
 $$
 
 - $\ell$: log-verosimilitud de los datos observados.
+:::
+
+:::formula[Actualización de las varianzas]
+$$
+\sigma_1^2 = \frac{\sum_i r_i (x_i - \mu_1)^2}{\sum_i r_i},\qquad \sigma_2^2 = \frac{\sum_i (1 - r_i)(x_i - \mu_2)^2}{\sum_i (1 - r_i)}
+$$
+
+- $r_i$: responsabilidades; $\mu_1$, $\mu_2$: medias actualizadas.
 :::

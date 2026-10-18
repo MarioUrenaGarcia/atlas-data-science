@@ -83,7 +83,7 @@ Tiempos de vida de 50 componentes, exponenciales con tasa $\lambda$; la estimaci
 3. Intervalo aproximado al 95 %: $2.1 \pm 1.96 \times 0.297 = (1.52,\ 2.68)$.
 4. La justificación es asintótica: con $n = 50$ la aproximación es razonable, con $n = 5$ no lo sería.
 
-:::figura[Muestras de 50 duraciones con tasa 2: los estimadores estandarizados ya siguen de cerca la normal estándar.]{componente="LikelihoodLab"}
+:::figura[Muestras de 50 duraciones con tasa 2: los estimadores estandarizados ya se acercan a la normal estándar, con alrededor de 93 % dentro de ±1.96 y una ligera asimetría.]{componente="LikelihoodLab"}
 ```yaml
 modo: asintotica
 modelo: exponencial
@@ -114,7 +114,7 @@ n: 3
 - **Olvidar las condiciones de regularidad.** En la uniforme en $(0, \theta)$, $n(\theta - X_{(n)})$ tiende a una exponencial, no a una normal, y la escala es $n$, no $\sqrt{n}$.
 - **Usar la varianza asintótica para un modelo mal especificado.** Entonces la varianza correcta es la del sándwich, no $1/I(\theta)$.
 
-:::figura[Proporción 0.05 con muestras de 20: el estimador es discreto y está cerca de la frontera, y el histograma no se parece a la normal.]{componente="LikelihoodLab"}
+:::figura[Proporción 0.05 con muestras de 20: el estimador solo toma unos pocos valores cerca de la frontera, así que el histograma es una red de barras aisladas aunque su media y su desviación se parezcan a las de la normal.]{componente="LikelihoodLab"}
 ```yaml
 modo: asintotica
 modelo: bernoulli
@@ -151,4 +151,12 @@ $$
 $$
 
 - $g$: función derivable del parámetro; $g'$: su derivada.
+:::
+
+:::formula[Excepción de la uniforme]
+$$
+n\big(\theta - X_{(n)}\big) \xrightarrow{d} \text{Exponencial con media } \theta
+$$
+
+- $X_{(n)}$: máximo de la muestra; la escala es $n$, no $\sqrt{n}$.
 :::

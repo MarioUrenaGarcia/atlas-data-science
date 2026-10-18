@@ -78,7 +78,7 @@ Tiempos entre llegadas de autobuses, con modelo exponencial: $n = 8$ tiempos que
 2. $\ell''(\lambda) = -8/\lambda^2$, de donde $J(2) = 8/4 = 2$.
 3. Error estándar aproximado: $1/\sqrt{2} = 0.71$ por hora.
 4. Intervalo aproximado al 95 %: $2 \pm 1.96 \times 0.71 = (0.61,\ 3.39)$.
-5. Contraste con un modelo de Cauchy de localización y datos $-1$, $0.5$ y $2$: el máximo está en $\hat{\theta} = 0.5$ y $J(0.5) = 1.527$, mientras que $n\,I = 3 \times 0.5 = 1.5$. En modelos fuera de la familia exponencial las dos informaciones difieren.
+5. Contraste con un modelo de Cauchy de localización y datos $-1$, $0.5$ y $2$: el máximo está en $\hat{\theta} = 0.5$ y $J(0.5) = 1.527$, mientras que $n\,I = 3 \times 0.5 = 1.5$. En modelos fuera de la familia exponencial las dos informaciones pueden diferir.
 
 :::figura[Ocho tiempos simulados con tasa 2, como en el ejemplo: la curvatura es pequeña y el error estándar grande.]{componente="LikelihoodLab"}
 ```yaml
@@ -154,4 +154,20 @@ J(\hat{\lambda}) = \frac{n}{\hat{\lambda}^2}
 $$
 
 - $\hat{\lambda}$: tasa estimada; $n$: número de observaciones.
+:::
+
+:::formula[Intervalo aproximado del ejemplo]
+$$
+\hat{\lambda} \pm 1.96\,J(\hat{\lambda})^{-1/2} = 2 \pm 1.96 \times 0.71 = (0.61,\ 3.39)
+$$
+
+- $\hat{\lambda}$: tasa estimada; $J$: información observada.
+:::
+
+:::formula[Información observada en la Cauchy]
+$$
+J(\hat{\theta}) = -\sum_{i=1}^{n}\frac{2\big[(x_i - \hat{\theta})^2 - 1\big]}{\big[1 + (x_i - \hat{\theta})^2\big]^2},\qquad J(0.5) = 1.527
+$$
+
+- $x_i$: datos $-1$, $0.5$, $2$; $\hat{\theta} = 0.5$.
 :::

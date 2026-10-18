@@ -116,7 +116,7 @@ n: 30
 - **Confundir verosimilitud con probabilidad del parámetro.** $\hat{\theta}$ maximiza la probabilidad de los datos, no la probabilidad de $\theta$.
 - **Resolver $\ell'(\theta) = 0$ sin revisar.** La solución puede ser un mínimo, un máximo local o estar fuera de $\Theta$; en la uniforme el máximo está en $X_{(n)}$, donde $L$ no es derivable.
 
-:::figura[Sesgo del estimador de la tasa exponencial: con muestras pequeñas la media de las estimaciones queda por encima de la tasa verdadera 1.]{componente="LikelihoodLab"}
+:::figura[Sesgo del estimador de la tasa exponencial: la lectura de la media de las estimaciones queda por encima de la tasa verdadera 1 con muestras pequeñas.]{componente="LikelihoodLab"}
 ```yaml
 modo: cramer-rao
 modelo: exponencial
@@ -153,4 +153,20 @@ $$
 $$
 
 - $\lambda$: tasa de la Poisson; $\bar{x}$: media de los conteos.
+:::
+
+:::formula[Normalidad asintótica]
+$$
+\sqrt{n}\,(\hat{\theta} - \theta) \xrightarrow{d} \mathcal{N}\Big(0,\ \frac{1}{I(\theta)}\Big)
+$$
+
+- $I(\theta)$: información de Fisher por observación.
+:::
+
+:::formula[Sesgo del estimador de la tasa exponencial]
+$$
+\mathbb{E}\Big[\frac{n}{\sum X_i}\Big] = \frac{n}{n - 1}\lambda
+$$
+
+- $\lambda$: tasa; $n$: tamaño de muestra.
 :::

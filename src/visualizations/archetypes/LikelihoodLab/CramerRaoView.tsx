@@ -22,6 +22,16 @@ const MIN_SIZE = 5;
 const STEPS_PER_SECOND = 3;
 const BOUND_POINTS = 100;
 
+/**
+ * Cramér-Rao bound for an estimator whose mean is tau(theta). The exponential
+ * rate estimate n / sum(X) has mean n lambda / (n - 1), so its bound carries
+ * the factor tau'(lambda)^2 = (n / (n - 1))^2; the other estimates are unbiased.
+ */
+function correctedBound(model: Model, theta: number, n: number): number {
+  const slope = model.id === 'exponencial' ? n / (n - 1) : 1;
+  return slope * slope * cramerRaoBound(model, theta, n);
+}
+
 interface CramerRaoViewProps {
   title: string;
   model: Model;
@@ -82,18 +92,18 @@ export function CramerRaoView({ title, model, theta: t0, nMax, seed }: CramerRao
   });
   const current = results[shown - 1] ?? results[0];
   const n = current?.n ?? MIN_SIZE;
-  const bound = cramerRaoBound(model, theta, n);
+  const bound = correctedBound(model, theta, n);
   const observedVariance = current?.variance ?? bound;
   const ratio = bound / observedVariance;
   const p = model.parameter;
-  const header = `n = ${n}:\\quad \\operatorname{Var}(\\hat{${p}}) \\approx ${formatNumber(observedVariance, 4)},\\quad \\frac{1}{n\\,I(${p})} = ${formatNumber(bound, 4)},\\quad \\text{eficiencia} \\approx ${formatNumber(ratio, 3)}`;
+  const header = `n = ${n}:\\quad \\operatorname{Var}(\\hat{${p}}) \\approx ${formatNumber(observedVariance, 4)},\\quad \\frac{[\\tau'(${p})]^2}{n\\,I(${p})} = ${formatNumber(bound, 4)}${model.id === 'exponencial' ? `\\ \\big(\\tau(\\lambda) = \\tfrac{n}{n - 1}\\lambda\\big)` : ''},\\quad \\text{eficiencia} \\approx ${formatNumber(ratio, 3)}`;
   const description =
     `Modelo ${MODEL_NAMES[model.id]} con parámetro ${formatNumber(theta, 2)}; ${REPLICATIONS} muestras por tamaño. ` +
     `Con n = ${n} la varianza simulada del estimador es ${formatNumber(observedVariance, 4)} y la cota de Cramér-Rao ${formatNumber(bound, 4)}, ` +
     `una eficiencia de ${formatNumber(ratio, 3)}.`;
   const visible = results.slice(0, shown);
   const all = results
-    .flatMap((r) => [r.variance, cramerRaoBound(model, theta, r.n)])
+    .flatMap((r) => [r.variance, correctedBound(model, theta, r.n)])
     .filter((v) => v > 0);
   const yDomain: [number, number] = [Math.min(...all) * 0.7, Math.max(...all) * 1.4];
 
@@ -111,7 +121,10 @@ export function CramerRaoView({ title, model, theta: t0, nMax, seed }: CramerRao
           color: DATA_COLORS.primary,
         },
         {
-          label: 'Cota de Cramér-Rao',
+          label:
+            model.id === 'exponencial'
+              ? 'Cota para un estimador con media nλ/(n - 1)'
+              : 'Cota de Cramér-Rao',
           value: formatNumber(bound, 4),
           color: DATA_COLORS.secondary,
         },
@@ -120,7 +133,11 @@ export function CramerRaoView({ title, model, theta: t0, nMax, seed }: CramerRao
       ]}
       legend={[
         { label: 'Varianza simulada del estimador', color: DATA_COLORS.primary, shape: 'circle' },
-        { label: 'Cota 1 / (n I(θ))', color: DATA_COLORS.secondary, shape: 'line' },
+        {
+          label: model.id === 'exponencial' ? 'Cota τ′(λ)² / (n I(λ))' : 'Cota 1 / (n I(θ))',
+          color: DATA_COLORS.secondary,
+          shape: 'line',
+        },
       ]}
       description={description}
     >
@@ -142,7 +159,7 @@ export function CramerRaoView({ title, model, theta: t0, nMax, seed }: CramerRao
           const boundLine = Array.from({ length: BOUND_POINTS + 1 }, (_, i) => {
             const m =
               (sizes[0] ?? MIN_SIZE) * (nMax / (sizes[0] ?? MIN_SIZE)) ** (i / BOUND_POINTS);
-            return `${x(m)},${y(cramerRaoBound(model, theta, m))}`;
+            return `${x(m)},${y(correctedBound(model, theta, m))}`;
           }).join(' ');
           return (
             <g>

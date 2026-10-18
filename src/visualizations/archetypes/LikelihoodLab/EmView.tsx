@@ -21,7 +21,7 @@ import { useResettableState, type SeedState } from '../../core/useSeededRandom.t
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './LikelihoodLab.module.css';
 
-const ITERATIONS = 30;
+const ITERATIONS = 60;
 const STEPS_PER_SECOND = 3;
 const TRUE_WEIGHT = 0.4;
 const BINS = 36;

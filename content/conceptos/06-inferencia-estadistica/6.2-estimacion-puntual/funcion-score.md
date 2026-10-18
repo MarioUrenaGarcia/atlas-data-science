@@ -48,7 +48,7 @@ La **función score** es la derivada de la log-verosimilitud:
 $$
 U(\theta) = \ell'(\theta) = \sum_{i=1}^{n} \frac{\partial}{\partial\theta}\log f(x_i;\, \theta).
 $$
-Con varios parámetros es el vector gradiente $\nabla_\theta\,\ell(\theta)$.
+Con varios parámetros es el vector gradiente $\nabla_{\boldsymbol{\theta}}\,\ell(\boldsymbol{\theta})$.
 :::
 
 Bajo condiciones de regularidad (se puede derivar dentro de la integral y el soporte no depende de $\theta$), evaluada en el valor verdadero $\theta_0$ cumple
@@ -60,7 +60,7 @@ El estimador de máxima verosimilitud resuelve la **ecuación score** $U(\hat{\t
 :::nota[Qué significa cada símbolo]
 - $U(\theta)$: función score; $\ell'(\theta)$: derivada de la log-verosimilitud.
 - $f(x;\, \theta)$: densidad o masa del modelo; $x_1, \dots, x_n$: datos; $n$: tamaño.
-- $\nabla_\theta$: gradiente respecto al vector de parámetros.
+- $\nabla_{\boldsymbol{\theta}}$: gradiente respecto al vector de parámetros $\boldsymbol{\theta}$.
 - $\theta_0$: valor verdadero; $\hat{\theta}$: estimador de máxima verosimilitud.
 - $I(\theta)$: información de Fisher de una observación.
 :::
@@ -85,7 +85,7 @@ Accidentes por semana en un cruce durante seis semanas: 2, 0, 1, 3, 1 y 2. Model
 4. $U(2) = 4.5 - 6 = -1.5 < 0$: con $\lambda = 2$ conviene disminuirla.
 5. $U(\lambda) = 0$ en $\hat{\lambda} = 9/6 = 1.5$ accidentes por semana.
 
-:::figura[Seis semanas simuladas con tasa 1.5: la score cruza el cero cerca de la tasa verdadera.]{componente="LikelihoodLab"}
+:::figura[Seis semanas simuladas con tasa 1.5: la score cruza el cero en el estimador de esa muestra, que varía de una muestra a otra alrededor de la tasa verdadera.]{componente="LikelihoodLab"}
 ```yaml
 modo: score
 modelo: poisson
@@ -101,7 +101,7 @@ n: 6
 - **Aditividad:** la score de datos independientes es la suma de las scores individuales, de modo que por el teorema central del límite $U(\theta_0)/\sqrt{n\,I(\theta_0)}$ es aproximadamente normal estándar.
 - **Pendiente negativa en el máximo:** $U'(\hat{\theta}) = \ell''(\hat{\theta}) < 0$.
 
-:::figura[Media de una normal con desviación 1: la score es una recta, proporcional a la diferencia entre la media muestral y mu, que cruza el cero en la media muestral.]{componente="LikelihoodLab"}
+:::figura[Media de una normal con desviación 1: la score es una recta, proporcional a la diferencia entre la media muestral y μ, que cruza el cero en la media muestral.]{componente="LikelihoodLab"}
 ```yaml
 modo: score
 modelo: normal-media
@@ -116,12 +116,10 @@ n: 50
 - **Olvidar que $U(\theta) = 0$ puede tener varias soluciones.** Algunas pueden ser mínimos o máximos locales.
 - **Aplicar $\mathbb{E}[U] = 0$ cuando el soporte depende del parámetro.** En la uniforme en $(0, \theta)$ la regularidad falla y la identidad no se cumple.
 
-:::figura[Proporción de Bernoulli con 30 datos: la score crece sin límite cerca de 0 y de 1, pero solo un cruce es el máximo.]{componente="LikelihoodLab"}
+:::figura[Localización de una Cauchy con datos en dos grupos e inicio en -2: la score se anula en un máximo global (1.453), en un máximo local (-3.530) y en un mínimo (-2.630), y Newton-Raphson termina en este último.]{componente="LikelihoodLab"}
 ```yaml
-modo: score
-modelo: bernoulli
-theta: 0.4
-n: 30
+modo: newton
+inicio: -2
 ```
 :::
 
@@ -153,4 +151,12 @@ U(\lambda) = \frac{\sum x_i}{\lambda} - n
 $$
 
 - $\lambda$: tasa; $x_i$: conteos; $n$: número de observaciones.
+:::
+
+:::formula[Score estandarizada]
+$$
+Z = \frac{U(\theta_0)}{\sqrt{n\,I(\theta_0)}} \;\dot\sim\; \mathcal{N}(0, 1)
+$$
+
+- $U$: score; $I$: información de Fisher por observación; $\theta_0$: valor verdadero.
 :::

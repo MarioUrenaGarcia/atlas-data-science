@@ -81,7 +81,7 @@ Tasa de defectos $p$ en dos líneas de producción, con modelo de Bernoulli y $n
 4. Línea con $p = 0.1$: $I = 11.1$ y $1/\sqrt{100 \times 11.1} = 0.03$.
 5. Lectura: con proporciones cercanas a 0 o 1, cada pieza informa más sobre $p$ y la proporción se estima con menor error absoluto.
 
-:::figura[Línea con tasa de defectos 0.1 y 100 piezas simuladas: la curvatura es alta y el error estándar cercano a 0.03.]{componente="LikelihoodLab"}
+:::figura[Línea con tasa de defectos 0.1 y 100 piezas simuladas: la curvatura es alta y el error estándar ronda 0.03; su valor exacto depende de la muestra.]{componente="LikelihoodLab"}
 ```yaml
 modo: informacion
 modelo: bernoulli
@@ -98,7 +98,7 @@ n: 100
 - **Cota de Cramér-Rao:** ningún estimador insesgado tiene varianza menor que $1/(n\,I(\theta))$.
 - **Varianza asintótica:** el estimador de máxima verosimilitud tiene varianza aproximada $1/(n\,I(\theta))$.
 
-:::figura[Proporción de Bernoulli: la varianza simulada de la proporción muestral coincide con 1/(n I(p)) para todos los tamaños.]{componente="LikelihoodLab"}
+:::figura[Proporción de Bernoulli: la varianza simulada de la proporción muestral queda alrededor de 1/(n I(p)) en todos los tamaños, con error de simulación.]{componente="LikelihoodLab"}
 ```yaml
 modo: cramer-rao
 modelo: bernoulli
@@ -113,7 +113,7 @@ nMaximo: 200
 - **Olvidar que depende del parámetro desconocido.** En la práctica se evalúa en $\hat{\theta}$, lo que añade aproximación con muestras pequeñas.
 - **Usarla cuando no hay regularidad.** En la uniforme en $(0, \theta)$ las dos expresiones no coinciden y la cota de Cramér-Rao no aplica.
 
-:::figura[Proporción 0.1 con 20 piezas: la aproximación normal basada en la información de Fisher todavía es pobre.]{componente="LikelihoodLab"}
+:::figura[Proporción 0.1 con 20 piezas: el histograma de estimadores estandarizados forma una red de valores discretos y asimétrica, lejos de la curva normal.]{componente="LikelihoodLab"}
 ```yaml
 modo: asintotica
 modelo: bernoulli
@@ -158,4 +158,12 @@ I_\eta(\eta) = I_\theta\big(h(\eta)\big)\,h'(\eta)^2
 $$
 
 - $\theta = h(\eta)$: reparametrización; $h'$: su derivada.
+:::
+
+:::formula[Varianza asintótica del estimador]
+$$
+\operatorname{Var}(\hat{\theta}) \approx \frac{1}{n\,I(\theta)}
+$$
+
+- $\hat{\theta}$: estimador de máxima verosimilitud; $n$: tamaño.
 :::

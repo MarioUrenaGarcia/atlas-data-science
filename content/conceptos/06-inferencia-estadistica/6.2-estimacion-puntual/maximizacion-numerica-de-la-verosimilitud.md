@@ -68,7 +68,7 @@ Experimentos sugeridos:
 
 1. Con inicio en 1, el método llega a 1.453, el máximo global, en tres pasos.
 2. Inicio en -4.2: converge a -3.53, un máximo local más bajo que el global.
-3. Inicio en -2 o en 3: la parábola abre hacia arriba y el método termina en -2.63, que es un mínimo local. Inicio en 0: diverge.
+3. Inicio en -2: la parábola abre hacia arriba y el método termina en -2.63, un mínimo local. Inicio en 3: la parábola abre hacia abajo, pero el primer paso salta a -0.91, ya en la zona convexa, y también termina en -2.63. Inicio en 0: diverge.
 
 ## Ejemplo
 
@@ -151,4 +151,12 @@ $$
 $$
 
 - $\theta$: localización; $x_i$: datos; escala igual a 1, constantes omitidas.
+:::
+
+:::formula[Derivadas de la log-verosimilitud de Cauchy]
+$$
+\ell'(\theta) = \sum_{i=1}^{n}\frac{2(x_i - \theta)}{1 + (x_i - \theta)^2},\qquad \ell''(\theta) = \sum_{i=1}^{n}\frac{2\big[(x_i - \theta)^2 - 1\big]}{\big[1 + (x_i - \theta)^2\big]^2}
+$$
+
+- $x_i$: datos; $\theta$: localización; $\ell''$ es positiva lejos de los datos.
 :::
