@@ -80,4 +80,9 @@ export const INFERENCE_EXAMPLES: CatalogExample[] = [
   { component: 'LikelihoodLab', title: 'Momentos', params: { modo: 'momentos' } },
   { component: 'LikelihoodLab', title: 'Perfil', params: { modo: 'perfil' } },
   { component: 'LikelihoodLab', title: 'Cuasi', params: { modo: 'cuasi' } },
+  { component: 'EstimatingEquationsLab', title: 'M-estimador', params: { modo: 'm-estimador' } },
+  { component: 'EstimatingEquationsLab', title: 'GMM', params: { modo: 'gmm', dispersion: 3 } },
+  { component: 'ShrinkageLab', title: 'James-Stein', params: { modo: 'james-stein' } },
+  { component: 'ShrinkageLab', title: 'Riesgo de Stein', params: { modo: 'riesgo' } },
+  { component: 'ShrinkageLab', title: 'Contracción', params: { modo: 'contraccion' } },
 ];
