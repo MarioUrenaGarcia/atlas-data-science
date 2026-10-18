@@ -5,6 +5,7 @@ import { OPTIMIZATION_EXAMPLES } from './examples/optimization.ts';
 import { NUMERICS_EXAMPLES } from './examples/numerics.ts';
 import { LIMIT_EXAMPLES } from './examples/limits.ts';
 import { SAMPLING_EXAMPLES } from './examples/sampling.ts';
+import { EXPERIMENT_EXAMPLES } from './examples/experiments.ts';
 import { INFERENCE_EXAMPLES } from './examples/inference.ts';
 
 /** Sample configurations shown in the development catalog, one or more per visualization. */
@@ -1295,5 +1296,6 @@ export const CATALOG_EXAMPLES: CatalogExample[] = [
   ...NUMERICS_EXAMPLES,
   ...LIMIT_EXAMPLES,
   ...SAMPLING_EXAMPLES,
+  ...EXPERIMENT_EXAMPLES,
   ...INFERENCE_EXAMPLES,
 ];
