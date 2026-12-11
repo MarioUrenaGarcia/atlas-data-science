@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { DATA_COLORS, seriesColor } from '../../core/colors.ts';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 import svgStyles from '../../core/svg/svg.module.css';
-import { containedSet, placeElements, regionAnchors, vennLayout } from './geometry.ts';
+import { containmentChain, placeElements, regionAnchors, vennLayout } from './geometry.ts';
 
 interface VennDiagramProps {
   labels: readonly string[];
@@ -55,9 +55,15 @@ export function VennDiagram({
       margins={{ top: 0, right: 0, bottom: 0, left: 0 }}
     >
       {(box) => {
-        const layout = vennLayout(box.width, box.height, count, count === 2 ? containedSet(masks) : null);
+        const layout = vennLayout(box.width, box.height, count, containmentChain(masks, count));
         const spacing = Math.max(22, Math.min(34, box.width / 22));
-        const positions = placeElements(layout, masks, spacing);
+        const anchors = regionAnchors(layout);
+        const positions = placeElements(
+          layout,
+          masks,
+          spacing,
+          regionText && showElements ? [...anchors.values()] : [],
+        );
         const regions = Array.from({ length: 2 ** count }, (_, mask) => mask);
         const regionShape = (
           mask: number,
@@ -189,7 +195,7 @@ export function VennDiagram({
             </g>
             {regionText && (
               <g aria-hidden="true" pointerEvents="none">
-                {[...regionAnchors(layout)].map(([mask, point]) => (
+                {[...anchors].map(([mask, point]) => (
                   <text
                     key={mask}
                     x={point.x}
