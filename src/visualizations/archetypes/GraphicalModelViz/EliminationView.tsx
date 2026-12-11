@@ -104,7 +104,12 @@ export function EliminationView({ title, network, query, evidence, order }: Elim
           emphasized={new Set([query])}
           label={description}
         />
-        <div className={styles.scroll}>
+        <div
+          className={styles.scroll}
+          tabIndex={0}
+          role="region"
+          aria-label="Pasos de la eliminación"
+        >
           <table className={styles.table}>
             <thead>
               <tr>

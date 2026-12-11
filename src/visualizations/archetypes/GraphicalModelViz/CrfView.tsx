@@ -70,7 +70,7 @@ export function CrfView({ title, words, scores, labels }: CrfViewProps) {
       <FormulaLine
         tex={`P(\\mathbf{y} \\mid \\mathbf{x}) = \\frac{1}{Z(\\mathbf{x})}\\exp\\Big(\\sum_t s_t(y_t) + \\sum_t w\\,[y_{t-1} = y_t] - w\\,[y_{t-1} \\ne y_t]\\Big),\\quad w = ${formatNumber(w, 1)}`}
       />
-      <div className={styles.scroll}>
+      <div className={styles.scroll} tabIndex={0} role="region" aria-label="Tabla de etiquetados">
         <table className={styles.table}>
           <thead>
             <tr>

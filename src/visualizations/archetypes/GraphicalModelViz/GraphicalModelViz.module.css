@@ -33,8 +33,10 @@
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--data-5) 40%, transparent);
 }
 
+/* Muted text instead of opacity keeps pending rows legible at AA contrast. */
 .blocked {
-  opacity: 0.6;
+  color: var(--color-text-muted);
+  border-style: dashed;
 }
 
 .table {
