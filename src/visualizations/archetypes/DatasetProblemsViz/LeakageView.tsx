@@ -215,7 +215,7 @@ export function LeakageView({
                 textAnchor="middle"
                 className={styles.chartText}
               >
-                impago y llamadas de cobranza
+                impago y cobranza
               </text>
               <line
                 x1={cut}

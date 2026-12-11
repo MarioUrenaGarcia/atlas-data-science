@@ -138,7 +138,7 @@ export function DriftDetectionView({
           aspect={0.7}
           minHeight={240}
           maxHeight={340}
-          margins={{ top: 12, right: 12, bottom: 46, left: 48 }}
+          margins={{ top: 12, right: 12, bottom: 46, left: 56 }}
         >
           {(box) => {
             const { left, top, width, height } = box.inner;
@@ -208,7 +208,7 @@ export function DriftDetectionView({
           aspect={0.7}
           minHeight={240}
           maxHeight={340}
-          margins={{ top: 12, right: 12, bottom: 46, left: 48 }}
+          margins={{ top: 12, right: 12, bottom: 46, left: 56 }}
         >
           {(box) => {
             const { left, top, width, height } = box.inner;

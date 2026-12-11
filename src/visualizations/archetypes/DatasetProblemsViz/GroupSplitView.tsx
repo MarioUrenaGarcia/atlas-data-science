@@ -156,7 +156,7 @@ export function GroupSplitView({ title, seed: seed0 }: { title: string; seed: nu
         labels={['Al azar por filas', 'Por paciente']}
         values={done ? [accRandom, accGroup] : [0, 0]}
         highlight={1}
-        axisLabel="Exactitud estimada del modelo que memoriza pacientes"
+        axisLabel="Exactitud del modelo que memoriza"
         decimals={3}
         domain={[0, 1]}
         labelWidth={120}

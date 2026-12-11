@@ -22,6 +22,13 @@ interface HBarsProps {
   labelWidth?: number;
 }
 
+/** Approximate width of one character of the 11 px labels. */
+const CHAR_WIDTH = 6.2;
+/** Widest label column before labels are shortened, so the bars keep room on narrow screens. */
+const MAX_LABEL_WIDTH = 140;
+/** Minimum height per bar so that neighboring labels never overlap. */
+const MIN_ROW = 18;
+
 /** Horizontal bars with the value printed at the end of each bar. */
 export function HBars({
   labels,
@@ -33,17 +40,23 @@ export function HBars({
   progress = 1,
   domain,
   colors,
-  labelWidth = 84,
+  labelWidth,
 }: HBarsProps) {
   const low = domain?.[0] ?? Math.min(0, ...values);
   const high = domain?.[1] ?? Math.max(0, ...values);
+  const longest = Math.max(0, ...labels.map((l) => l.length));
+  const width = labelWidth ?? Math.min(MAX_LABEL_WIDTH, Math.max(60, longest * CHAR_WIDTH + 10));
+  // Labels that do not fit are shortened with an ellipsis; the full text stays in a tooltip.
+  const fit = Math.max(4, Math.floor((width - 10) / CHAR_WIDTH));
+  const shortLabel = (l: string) => (l.length > fit ? `${l.slice(0, fit - 3)}...` : l);
+  const rowsHeight = labels.length * MIN_ROW + 50;
   return (
     <ChartSvg
       label={label}
       aspect={0.5}
-      minHeight={180}
-      maxHeight={300}
-      margins={{ top: 8, right: 56, bottom: 42, left: labelWidth }}
+      minHeight={Math.max(180, rowsHeight)}
+      maxHeight={Math.max(300, rowsHeight)}
+      margins={{ top: 8, right: 56, bottom: 42, left: width }}
     >
       {(box) => {
         const base = scaleLinear().domain([low, high === low ? low + 1 : high]);
@@ -81,7 +94,8 @@ export function HBars({
                       textAnchor="end"
                       className={styles.label}
                     >
-                      {labels[i]}
+                      <title>{labels[i]}</title>
+                      {shortLabel(labels[i] ?? '')}
                     </text>
                     <rect
                       x={x0}
