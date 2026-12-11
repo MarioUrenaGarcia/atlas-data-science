@@ -8,6 +8,7 @@ import { MEASURE_EXAMPLES } from './examples/measure.ts';
 import { LIMIT_EXAMPLES } from './examples/limits.ts';
 import { SAMPLING_EXAMPLES } from './examples/sampling.ts';
 import { INFERENCE_EXAMPLES } from './examples/inference.ts';
+import { MULTIVARIATE_ANALYSIS_EXAMPLES } from './examples/multivariateAnalysis.ts';
 
 /** Sample configurations shown in the development catalog, one or more per visualization. */
 export interface CatalogExample {
@@ -17,6 +18,7 @@ export interface CatalogExample {
 }
 
 export const CATALOG_EXAMPLES: CatalogExample[] = [
+  ...MULTIVARIATE_ANALYSIS_EXAMPLES,
   {
     component: 'InequalityBound',
     title: 'Markov',
