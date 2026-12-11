@@ -161,7 +161,7 @@ n: 12
 - **Olvidar rutas.** La suma recorre todos los estados intermedios, incluidos $i$ y $j$.
 - **Multiplicar en el orden equivocado con cadenas no homogéneas.** Si las matrices cambian con el tiempo, $\mathbf{P}_1\mathbf{P}_2 \ne \mathbf{P}_2\mathbf{P}_1$ en general.
 
-:::figura[Error común: elevar al cuadrado la entrada. En un modelo de rotación de personal con m = 1 y n = 1, la entrada (Junior, Senior) de P² vale 0.6 · 0.2 + 0.2 · 0.3 + 0.2 · 0.8 = 0.34, la suma de las rutas por Junior, Medio y Senior, y no el cuadrado de 0.2.]{componente="MarkovAnalysis"}
+:::figura[Error común: elevar al cuadrado la entrada. En un modelo de rotación de personal con m = 1 y n = 1, la entrada (Junior, Senior) de P² vale 0.6 × 0.2 + 0.2 × 0.3 + 0.2 × 0.8 = 0.34, la suma de las rutas por Junior, Medio y Senior, y no el cuadrado de 0.2.]{componente="MarkovAnalysis"}
 ```yaml
 modo: potencias
 estados:

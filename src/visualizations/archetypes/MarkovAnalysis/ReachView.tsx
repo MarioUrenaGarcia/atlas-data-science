@@ -139,7 +139,7 @@ export function ReachView({ config, title }: ReachViewProps) {
           <MatrixDisplay
             matrix={shown}
             label="Matriz de alcance con el menor número de pasos"
-            format={(value) => (Number.isNaN(value) ? '·' : String(value))}
+            format={(value) => (Number.isNaN(value) ? '-' : String(value))}
             rowLabels={states}
             cellState={(i, j) => {
               const d = lengths[i]?.[j] ?? Infinity;

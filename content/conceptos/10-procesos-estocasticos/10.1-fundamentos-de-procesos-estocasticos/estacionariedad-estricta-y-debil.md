@@ -108,7 +108,7 @@ t: 30
 ```
 :::
 
-:::figura[El ejemplo del agua iniciado en X₀ = 4: la media decae como 4 · 0.8ᵗ y el proceso solo es estacionario en el límite.]{componente="ProcessFoundations"}
+:::figura[El ejemplo del agua iniciado en X₀ = 4: la media decae como 4 × 0.8ᵗ y el proceso solo es estacionario en el límite.]{componente="ProcessFoundations"}
 ```yaml
 modo: estacionariedad
 proceso: ar1-desde-lejos

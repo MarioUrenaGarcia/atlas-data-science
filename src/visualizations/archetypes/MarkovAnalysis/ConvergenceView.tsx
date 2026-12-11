@@ -91,7 +91,7 @@ export function ConvergenceView({ config, title, seed: initialSeed }: Convergenc
       readouts={[
         { label: 'Paso n', value: `${n} de ${steps}` },
         {
-          label: 'd(n) = máxᵢ TV(Pⁿ(i, ·), π)',
+          label: 'd(n) = máxᵢ TV(renglón i de Pⁿ, π)',
           value: formatNumber(d, 5),
           color: DATA_COLORS.primary,
         },

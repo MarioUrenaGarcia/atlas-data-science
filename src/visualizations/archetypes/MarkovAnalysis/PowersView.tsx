@@ -18,7 +18,7 @@ import type { ModeConfig } from './schema.ts';
 const CELLS_PER_SECOND = 0.8;
 const MAX_POWER = 8;
 
-const format3 = (value: number) => (Number.isNaN(value) ? '·' : value.toFixed(3));
+const format3 = (value: number) => (Number.isNaN(value) ? '-' : value.toFixed(3));
 
 interface LayeredPathsProps {
   states: readonly string[];

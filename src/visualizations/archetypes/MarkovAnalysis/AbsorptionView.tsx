@@ -38,7 +38,7 @@ interface Simulation {
   runVisits: number[];
 }
 
-const fmt = (value: number) => (Number.isNaN(value) ? '·' : formatNumber(value, 3));
+const fmt = (value: number) => (Number.isNaN(value) ? '-' : formatNumber(value, 3));
 
 interface AbsorptionViewProps {
   config: ModeConfig<'absorcion'>;
@@ -269,7 +269,7 @@ export function AbsorptionView({ config, title, seed: initialSeed }: AbsorptionV
         })),
         {
           label: 'Tiempo medio hasta la absorción: simulado y exacto',
-          value: `${Number.isNaN(meanTime) ? '·' : formatNumber(meanTime, 2)} y ${formatNumber(exactT, 2)}`,
+          value: `${Number.isNaN(meanTime) ? '-' : formatNumber(meanTime, 2)} y ${formatNumber(exactT, 2)}`,
         },
         {
           label: 'Desviación estándar exacta de T',

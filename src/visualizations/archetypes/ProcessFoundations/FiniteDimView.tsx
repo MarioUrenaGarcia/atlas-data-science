@@ -26,7 +26,7 @@ const DRAWN_PATHS = 60;
 
 const LABELS: Record<FdProcessId, { name: string; symbol: string; rho: string }> = {
   browniano: { name: 'Movimiento browniano', symbol: 'W', rho: '\\sqrt{s/t}' },
-  'raiz-por-normal': { name: 'X_t = √t · Z', symbol: 'X', rho: '1' },
+  'raiz-por-normal': { name: 'X_t = √t Z', symbol: 'X', rho: '1' },
 };
 
 interface FiniteDimViewProps {
