@@ -159,5 +159,5 @@ $$
 P\Big(|Z| \le \frac{1.96}{\sqrt{\phi}}\Big)
 $$
 
-- $Z$: normal estándar; con $\phi = 3$ da aproximadamente 0.74.
+- $Z$: normal estándar; $\phi$: dispersión, la razón entre la varianza y la media; 1.96: cuantil normal del intervalo al 95 %; con $\phi = 3$ da aproximadamente 0.74.
 :::

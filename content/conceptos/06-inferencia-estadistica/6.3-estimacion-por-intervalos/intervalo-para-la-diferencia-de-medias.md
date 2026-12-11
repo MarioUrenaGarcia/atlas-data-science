@@ -145,7 +145,7 @@ $$
 S_p^2 = \frac{(n_1 - 1)S_1^2 + (n_2 - 1)S_2^2}{n_1 + n_2 - 2}
 $$
 
-- $S_1^2$, $S_2^2$: varianzas muestrales; $n_1$, $n_2$: tamaños.
+- $S_p^2$: varianza combinada; $S_1^2$, $S_2^2$: varianzas muestrales; $n_1$, $n_2$: tamaños.
 :::
 
 :::formula[Intervalo combinado]

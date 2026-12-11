@@ -140,7 +140,7 @@ $$
 \hat{\theta}_i^{\text{JS}} = m + \Big(1 - \frac{(p - 2)\,\sigma^2}{\sum_j (X_j - m)^2}\Big)(X_i - m)
 $$
 
-- $X_i$: observación de la media $i$; $m$: punto fijo; $p \ge 3$: número de medias; $\sigma^2$: varianza de cada observación.
+- $\hat{\theta}_i^{\text{JS}}$: estimación de la media $i$; $X_i$: observación de la media $i$; $m$: punto fijo; $p \ge 3$: número de medias; $\sigma^2$: varianza de cada observación.
 :::
 
 :::formula[James-Stein hacia la media]
@@ -148,7 +148,7 @@ $$
 \hat{\theta}_i = \bar{X} + \Big(1 - \frac{(p - 3)\,\sigma^2}{\sum_j (X_j - \bar{X})^2}\Big)(X_i - \bar{X})
 $$
 
-- $X_i$: observaciones; $\bar{X}$: su media; $p \ge 4$: número de medias; $\sigma^2$: varianza de cada observación.
+- $\hat{\theta}_i$: estimación de la media $i$; $X_i$: observaciones; $\bar{X}$: su media; $p \ge 4$: número de medias; $\sigma^2$: varianza de cada observación.
 :::
 
 :::formula[Parte positiva]

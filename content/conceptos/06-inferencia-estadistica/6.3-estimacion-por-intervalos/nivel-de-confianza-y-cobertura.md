@@ -81,7 +81,7 @@ Intervalo de Wald para una proporción con $n = 30$ ensayos y proporción verdad
 3. El resultado es $C(0.1) = 0.81$: el intervalo "al 95 %" acierta solo el 81 % de las veces.
 4. Con el método de Wilson, la cobertura en el mismo caso es 0.97.
 
-:::figura[Wald con 30 ensayos y p = 0.1: la cobertura simulada ronda el 81 % y la curva exacta muestra cómo oscila con p.]{componente="IntervalCoverage"}
+:::figura[Wald con 30 ensayos y p = 0.1: la cobertura exacta es 81 % y la simulación da 79.8 %; la curva exacta muestra cómo oscila con p.]{componente="IntervalCoverage"}
 ```yaml
 modo: proporcion
 metodo: wald

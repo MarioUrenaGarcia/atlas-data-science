@@ -130,7 +130,7 @@ $$
 \big\{\theta : 2[\ell(\hat{\theta}) - \ell(\theta)] \le \chi^2_{1,\,1-\alpha}\big\}
 $$
 
-- $\ell$: log-verosimilitud; $\hat{\theta}$: maximizador; $\chi^2_{1,\,1-\alpha}$: 3.84 para 95 %.
+- $\theta$: valores que entran al intervalo; $\ell$: log-verosimilitud; $\hat{\theta}$: maximizador; $1 - \alpha$: nivel de confianza; $\chi^2_{1,\,1-\alpha}$: 3.84 para 95 %.
 :::
 
 :::formula[Wald]
@@ -154,5 +154,5 @@ $$
 \Big(0,\ 1 - e^{-\chi^2_{1,\,1-\alpha}/(2n)}\Big)
 $$
 
-- $n$: ensayos; $\chi^2_{1,\,1-\alpha}$: cuantil de la ji cuadrada; $e$: base del logaritmo natural; es el intervalo de razón de verosimilitudes cuando no se observa ningún éxito.
+- $n$: ensayos; $1 - \alpha$: nivel de confianza; $\chi^2_{1,\,1-\alpha}$: cuantil de la ji cuadrada; $e$: base del logaritmo natural; es el intervalo de razón de verosimilitudes cuando no se observa ningún éxito.
 :::

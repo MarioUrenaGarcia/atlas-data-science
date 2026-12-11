@@ -1,7 +1,7 @@
 import { scaleLog } from 'd3-scale';
 import { useMemo, useState } from 'react';
 import { formatNumber } from '../../../lib/format/number.ts';
-import { logTicks } from '../../../lib/format/ticks.ts';
+import { formatLogTick, logTicks } from '../../../lib/format/ticks.ts';
 import { cramerRaoBound, type Model } from '../../../lib/inference/likelihood.ts';
 import { Random } from '../../../lib/random/index.ts';
 import { mean, variance } from '../../../lib/stats/index.ts';
@@ -172,7 +172,7 @@ export function CramerRaoView({ title, model, theta: t0, nMax, seed }: CramerRao
                 position={box.inner.left}
                 gridLength={box.inner.width}
                 tickValues={logTicks(yDomain[0], yDomain[1], 5)}
-                format={(v) => formatNumber(v, 3)}
+                format={formatLogTick}
                 label="Varianza (escala log)"
               />
               <Axis

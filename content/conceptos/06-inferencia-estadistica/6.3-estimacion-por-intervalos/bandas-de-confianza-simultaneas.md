@@ -134,7 +134,7 @@ $$
 P\Big(\sup_x \big|\hat{F}_n(x) - F(x)\big| > \varepsilon\Big) \le 2e^{-2n\varepsilon^2}
 $$
 
-- $\hat{F}_n$: distribución empírica; $n$: tamaño; $\varepsilon$: tolerancia.
+- $F$: función de distribución verdadera; $\hat{F}_n$: distribución empírica; $n$: tamaño; $\varepsilon$: tolerancia.
 :::
 
 :::formula[Semiancho de la banda DKW]

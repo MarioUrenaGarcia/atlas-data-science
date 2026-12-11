@@ -159,5 +159,5 @@ $$
 R\big(\mathbf{0}, \hat{\boldsymbol{\theta}}^{\text{JS}}\big) = 2
 $$
 
-- $\mathbf{0}$: vector de medias nulas; $\chi^2_p$: ji cuadrada con $p$ grados de libertad, la distribución de $\|\mathbf{X}\|^2$ cuando $\boldsymbol{\theta} = \mathbf{0}$; su inverso tiene media $1/(p - 2)$.
+- $R$: riesgo, el error cuadrático total esperado; $\hat{\boldsymbol{\theta}}^{\text{JS}}$: estimador de James-Stein; $\mathbf{0}$: vector de medias nulas; $\chi^2_p$: ji cuadrada con $p$ grados de libertad, la distribución de $\|\mathbf{X}\|^2$ cuando $\boldsymbol{\theta} = \mathbf{0}$; su inverso tiene media $1/(p - 2)$.
 :::

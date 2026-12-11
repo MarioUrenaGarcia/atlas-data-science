@@ -170,7 +170,7 @@ $$
 s = 1.4826\,\operatorname{mediana}_i\,|x_i - \operatorname{mediana}(x)|
 $$
 
-- $\operatorname{mediana}$: valor central de los datos ordenados; $x_i$: datos; 1.4826: factor que hace a $s$ consistente para la desviación estándar de una normal.
+- $s$: escala robusta; $\operatorname{mediana}$: valor central de los datos ordenados; $x_i$: datos; 1.4826: factor que hace a $s$ consistente para la desviación estándar de una normal.
 :::
 
 :::formula[Varianza asintótica]
@@ -178,5 +178,5 @@ $$
 \operatorname{Var}\big(\sqrt{n}(\hat{\theta} - \theta)\big) \to s^2\,\frac{\mathbb{E}[\psi(U)^2]}{\big(\mathbb{E}[\psi'(U)]\big)^2}
 $$
 
-- $\hat{\theta}$: M-estimador; $\theta$: valor verdadero; $n$: tamaño; $U$: residuo estandarizado aleatorio; $\psi'$: derivada de $\psi$; $s$: escala que estandariza los residuos.
+- $\hat{\theta}$: M-estimador; $\theta$: valor verdadero; $n$: tamaño; $U$: residuo estandarizado aleatorio; $\psi$: función de influencia; $\psi'$: su derivada; $s$: escala que estandariza los residuos.
 :::
