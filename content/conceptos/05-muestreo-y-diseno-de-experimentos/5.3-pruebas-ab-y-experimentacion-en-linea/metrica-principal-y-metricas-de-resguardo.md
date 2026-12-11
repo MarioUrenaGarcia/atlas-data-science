@@ -171,10 +171,10 @@ metricas:
 - **Interpretar un resguardo "no significativo" como seguro.** Que el deterioro no sea significativo no prueba que sea pequeño; hay que comparar el intervalo con la tolerancia.
 - **Definir resguardos sin tolerancia**, lo que hace imposible decidir con datos finitos.
 
-:::figura[Error de leer un resguardo "no significativo" como seguro: con 10000 usuarios por variante, los errores de pago no cambian en realidad, pero el intervalo de su cambio relativo es tan ancho que no descarta un deterioro mayor que la tolerancia de 15 %.]{componente="ABTestSimulator"}
+:::figura[Error de leer un resguardo "no significativo" como seguro: con 5000 usuarios por variante, los errores de pago no cambian en realidad, pero el intervalo de su cambio relativo es tan ancho que no descarta un deterioro mayor que la tolerancia de 15 %.]{componente="ABTestSimulator"}
 ```yaml
 modo: metricas
-usuariosPorVariante: 10000
+usuariosPorVariante: 5000
 metricas:
   - nombre: Compra
     tipo: principal
@@ -218,6 +218,7 @@ $$
 \operatorname{Var}(\hat{r}) \approx \frac{\operatorname{Var}(\hat{p}_B)}{p_A^2} + \frac{p_B^2\,\operatorname{Var}(\hat{p}_A)}{p_A^4}
 $$
 
+- $\operatorname{Var}(\hat{r})$: varianza aproximada del cambio relativo $\hat{r}$.
 - $\operatorname{Var}(\hat{p}_A)$, $\operatorname{Var}(\hat{p}_B)$: varianzas de las tasas de control y variante.
 - $p_A$, $p_B$: tasas reales, sustituidas por sus estimaciones.
 - El segundo término es la variación que aporta el divisor $\hat{p}_A$.
@@ -228,7 +229,7 @@ $$
 [L_r,\ U_r] = \hat{r} \pm 1.96\,\operatorname{EE}_\delta, \qquad \operatorname{EE}_\delta = \sqrt{\operatorname{Var}(\hat{r})}
 $$
 
-- $L_r$, $U_r$: límites inferior y superior.
+- $L_r$, $U_r$: límites inferior y superior; $\hat{r}$: cambio relativo estimado.
 - $1.96$: cuantil de la normal estándar para 95 % de confianza.
 - $\operatorname{EE}_\delta$: error estándar por el método delta.
 :::

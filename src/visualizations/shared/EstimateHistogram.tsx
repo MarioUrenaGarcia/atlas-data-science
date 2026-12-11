@@ -5,17 +5,17 @@ import { Axis } from '../core/svg/Axis.tsx';
 import { Bars, type Bar } from '../core/svg/Bars.tsx';
 import { ChartSvg } from '../core/svg/ChartSvg.tsx';
 import styles from '../core/svg/svg.module.css';
+import { FitText } from './FitText.tsx';
+import { LABEL_HALO } from './labelHalo.ts';
 
 // Marker labels live in the top margin, one line each, so they never cover the bars.
 const MARKER_TOP = 22;
 const MARKER_LINE = 14;
-/** A background-colored outline behind the text keeps a label legible where it crosses a line. */
-export const LABEL_HALO = {
-  paintOrder: 'stroke',
-  stroke: 'var(--color-bg)',
-  strokeWidth: 3,
-  strokeLinejoin: 'round',
-} as const;
+// About one tick label every 80 px keeps the axis readable on narrow screens.
+const TICK_SPACING = 80;
+// The axis title sits below the tick labels and may wrap to a second line.
+const AXIS_LABEL_OFFSET = 30;
+const AXIS_LABEL_ROOM = 54;
 
 interface Marker {
   value: number;
@@ -91,7 +91,10 @@ export function EstimateHistogram({
       aspect={0.34}
       minHeight={170}
       maxHeight={260}
-      margins={{ top: MARKER_TOP + MARKER_LINE * Math.max(0, visibleMarkers - 1) }}
+      margins={{
+        top: MARKER_TOP + MARKER_LINE * Math.max(0, visibleMarkers - 1),
+        bottom: AXIS_LABEL_ROOM,
+      }}
     >
       {(box) => {
         const x = scaleLinear()
@@ -122,7 +125,22 @@ export function EstimateHistogram({
               ticks={3}
               format={(v) => `${Math.round(v * 100)} %`}
             />
-            <Axis scale={x} orientation="bottom" position={bottom} ticks={7} label={axisLabel} />
+            <Axis
+              scale={x}
+              orientation="bottom"
+              position={bottom}
+              ticks={Math.max(2, Math.floor(box.inner.width / TICK_SPACING))}
+            />
+            <FitText
+              x={box.inner.left + box.inner.width / 2}
+              y={bottom + AXIS_LABEL_OFFSET}
+              text={axisLabel}
+              maxWidth={box.inner.width}
+              fontSize={12}
+              minFontSize={10}
+              verticalAlign="top"
+              className={styles.axisLabel}
+            />
             <Bars bars={bars} xScale={x} yScale={y} color={color} opacity={0.7} animate={false} />
             {outline && (
               <path

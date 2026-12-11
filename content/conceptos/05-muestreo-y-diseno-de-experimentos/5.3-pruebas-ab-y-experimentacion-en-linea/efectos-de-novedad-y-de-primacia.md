@@ -163,7 +163,9 @@ $$
 \bar{\tau}(T) = \tau_\infty + \frac{\tau_0 - \tau_\infty}{T}\sum_{t=0}^{T-1}e^{-t/\lambda}
 $$
 
-- $T$: días transcurridos.
+- $\bar{\tau}(T)$: promedio de los efectos diarios de los primeros $T$ días; $T$: días transcurridos.
+- $\tau_0$: efecto inicial; $\tau_\infty$: efecto estable; $\lambda$: escala de tiempo.
+- $e$: base de los logaritmos naturales; $t$: día, de 0 a $T - 1$.
 :::
 
 :::formula[Clasificación del efecto transitorio]
@@ -171,5 +173,6 @@ $$
 \tau_0 > \tau_\infty \Rightarrow \text{novedad}, \qquad \tau_0 < \tau_\infty \Rightarrow \text{primacía}
 $$
 
-- Compara el efecto inicial con el de largo plazo.
+- $\tau_0$: efecto inicial; $\tau_\infty$: efecto de largo plazo.
+- Si el inicial es mayor hay novedad; si es menor, primacía.
 :::

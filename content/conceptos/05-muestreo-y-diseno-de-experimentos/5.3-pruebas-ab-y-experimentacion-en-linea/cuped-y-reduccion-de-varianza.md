@@ -158,7 +158,8 @@ $$
 Y^{\text{cv}} = Y - \theta\,(X - \bar{X})
 $$
 
-- $Y$: métrica en el experimento; $X$: covariable previa; $\bar{X}$: su media.
+- $Y^{\text{cv}}$: métrica ajustada; $Y$: métrica en el experimento.
+- $\theta$: coeficiente de ajuste; $X$: covariable previa; $\bar{X}$: su media en todos los usuarios.
 :::
 
 :::formula[Coeficiente óptimo]
@@ -166,7 +167,9 @@ $$
 \theta = \frac{\operatorname{Cov}(X, Y)}{\operatorname{Var}(X)}
 $$
 
-- Pendiente de la regresión lineal de $Y$ sobre $X$.
+- $\theta$: coeficiente que minimiza la varianza de la métrica ajustada.
+- $\operatorname{Cov}(X, Y)$: covarianza entre la covariable y la métrica; $\operatorname{Var}(X)$: varianza de la covariable.
+- Es la pendiente de la regresión lineal de $Y$ sobre $X$.
 :::
 
 :::formula[Reducción de varianza]
@@ -174,6 +177,7 @@ $$
 \operatorname{Var}(\bar{Y}^{\text{cv}}) = (1 - \rho^2)\operatorname{Var}(\bar{Y})
 $$
 
+- $\bar{Y}^{\text{cv}}$, $\bar{Y}$: medias de la métrica ajustada y de la original.
 - $\rho$: correlación entre la covariable y la métrica.
 :::
 
@@ -182,5 +186,6 @@ $$
 n_{\text{equivalente}} = \frac{n}{1 - \rho^2}
 $$
 
-- $n$: usuarios por variante con CUPED.
+- $n_{\text{equivalente}}$: usuarios por variante que harían falta sin ajuste para la misma precisión.
+- $n$: usuarios por variante con CUPED; $\rho$: correlación entre la covariable y la métrica.
 :::

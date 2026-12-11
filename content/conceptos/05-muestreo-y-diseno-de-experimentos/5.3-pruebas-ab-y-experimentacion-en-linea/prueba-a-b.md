@@ -76,7 +76,7 @@ Cada día llegan 4000 visitantes que se reparten al azar entre las dos páginas.
 Experimentos sugeridos:
 
 - Observa que en los primeros días las tasas saltan y el intervalo es muy ancho; con el tiempo se estrecha alrededor de la diferencia real.
-- Lleva la mejora real a 0 y observa que el intervalo casi siempre contiene el cero.
+- Lleva la mejora real a 0: la diferencia estimada ronda el cero, pero con esta semilla el intervalo diario lo excluye la mayoría de los días, porque cada día reutiliza los datos acumulados de los anteriores. Quedarse con el día en que sale significativo es justo el problema de espiar resultados.
 - Reduce las visitas diarias a 1000: al terminar los 21 días, el intervalo es unas dos veces más ancho y apenas se separa del cero.
 
 ## Ejemplo
@@ -149,7 +149,8 @@ $$
 \hat{p}_A = \frac{x_A}{n_A}, \qquad \hat{p}_B = \frac{x_B}{n_B}
 $$
 
-- $x$: conversiones; $n$: usuarios de cada versión.
+- $\hat{p}_A$, $\hat{p}_B$: tasas estimadas de cada versión.
+- $x_A$, $x_B$: conversiones; $n_A$, $n_B$: usuarios de cada versión.
 :::
 
 :::formula[Estadístico de dos proporciones]
@@ -157,6 +158,8 @@ $$
 z = \frac{\hat{p}_B - \hat{p}_A}{\sqrt{\hat{p}(1-\hat{p})\left(\frac{1}{n_A} + \frac{1}{n_B}\right)}}, \qquad \hat{p} = \frac{x_A + x_B}{n_A + n_B}
 $$
 
+- $z$: estadístico de la prueba, aproximadamente normal estándar si no hay diferencia.
+- $\hat{p}_A$, $\hat{p}_B$: tasas de cada versión; $n_A$, $n_B$: usuarios; $x_A$, $x_B$: conversiones.
 - $\hat{p}$: tasa combinada, que se usa bajo la hipótesis de igualdad.
 :::
 
@@ -165,7 +168,9 @@ $$
 (\hat{p}_B - \hat{p}_A) \pm z_{1-\alpha/2}\sqrt{\frac{\hat{p}_A(1-\hat{p}_A)}{n_A} + \frac{\hat{p}_B(1-\hat{p}_B)}{n_B}}
 $$
 
-- $z_{1-\alpha/2}$: 1.96 para 95 % de confianza.
+- $\hat{p}_A$, $\hat{p}_B$: tasas de cada versión; $n_A$, $n_B$: usuarios.
+- $z_{1-\alpha/2}$: cuantil de la normal estándar, 1.96 para 95 % de confianza; $\alpha$: uno menos el nivel de confianza.
+- La raíz es el error estándar no agrupado, porque el intervalo no supone que las tasas sean iguales.
 :::
 
 :::formula[Mejora relativa]
@@ -173,5 +178,6 @@ $$
 \text{mejora} = \frac{\hat{p}_B - \hat{p}_A}{\hat{p}_A}
 $$
 
+- $\hat{p}_A$, $\hat{p}_B$: tasas del control y de la variante.
 - Expresa la diferencia como fracción de la tasa del control.
 :::

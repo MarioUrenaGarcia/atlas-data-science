@@ -16,6 +16,7 @@ import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 import { useParameters } from '../../core/useParameters.ts';
 import { useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import { FitText } from '../../shared/FitText.tsx';
 import { EstimateHistogram } from '../../shared/EstimateHistogram.tsx';
 import type { CrossoverConfig } from './schema.ts';
 import styles from './TrialSimulator.module.css';
@@ -23,6 +24,8 @@ import { averageOf, pilotDomain, sdOf, useRepeatedTrials } from './useRepeatedTr
 
 const DEFAULT_REPETITIONS = 300;
 
+// Period labels sit 0.6 of a panel apart within a sequence and 0.4 across sequences.
+const PERIOD_LABEL_SHARE = 0.34;
 const LARGE_SPAN = 5;
 const COARSE_STEP = 0.25;
 const FINE_STEP = 0.05;
@@ -152,7 +155,7 @@ export function CrossoverView({
         aspect={0.5}
         minHeight={240}
         maxHeight={340}
-        margins={{ left: 56, bottom: 36, top: 12, right: 16 }}
+        margins={{ left: 56, bottom: 58, top: 12, right: 16 }}
       >
         {(box) => {
           const all = subjects.flatMap((s) => [s.period1, s.period2]);
@@ -201,18 +204,28 @@ export function CrossoverView({
                       stroke={color}
                       strokeWidth={4}
                     />
-                    <text
+                    <FitText
                       x={x(k, 1)}
-                      y={box.inner.top + box.inner.height + 16}
-                      textAnchor="middle"
+                      y={box.inner.top + box.inner.height + 10}
+                      text={`P1: ${first}`}
+                      maxWidth={panel * PERIOD_LABEL_SHARE}
+                      fontSize={11}
+                      minFontSize={9}
+                      maxLines={3}
+                      verticalAlign="top"
                       className={styles.labelMuted}
-                    >{`P1: ${first}`}</text>
-                    <text
+                    />
+                    <FitText
                       x={x(k, 2)}
-                      y={box.inner.top + box.inner.height + 16}
-                      textAnchor="middle"
+                      y={box.inner.top + box.inner.height + 10}
+                      text={`P2: ${second}`}
+                      maxWidth={panel * PERIOD_LABEL_SHARE}
+                      fontSize={11}
+                      minFontSize={9}
+                      maxLines={3}
+                      verticalAlign="top"
                       className={styles.labelMuted}
-                    >{`P2: ${second}`}</text>
+                    />
                     <text
                       x={box.inner.left + k * panel + panel / 2}
                       y={box.inner.top + 12}

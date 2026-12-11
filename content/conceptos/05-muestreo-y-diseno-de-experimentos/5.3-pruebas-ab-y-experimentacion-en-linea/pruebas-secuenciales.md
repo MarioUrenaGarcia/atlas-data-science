@@ -155,7 +155,9 @@ $$
 P\Big(\bigcup_{k=1}^{K} \{|Z_k| \ge c_k\} \;\Big|\; H_0\Big) = \alpha
 $$
 
-- $K$: revisiones planeadas.
+- $P(\cdot \mid H_0)$: probabilidad cuando no hay efecto; $\bigcup$: que ocurra en alguna revisión.
+- $Z_k$: estadístico acumulado; $c_k$: frontera en la revisión $k$; $K$: revisiones planeadas.
+- $\alpha$: nivel de significancia total del procedimiento.
 :::
 
 :::formula[Fronteras clásicas]
@@ -163,6 +165,8 @@ $$
 c_k^{\text{Pocock}} = c_P, \qquad c_k^{\text{OF}} = c_{OF}\sqrt{\frac{K}{k}}
 $$
 
+- $c_k^{\text{Pocock}}$, $c_k^{\text{OF}}$: fronteras de Pocock y de O'Brien-Fleming en la revisión $k$.
+- $c_P$, $c_{OF}$: constantes que dependen de $K$ y $\alpha$; $K$: revisiones planeadas.
 - Para $K = 5$ y $\alpha = 0.05$: $c_P = 2.413$, $c_{OF} = 2.040$.
 :::
 
@@ -171,5 +175,7 @@ $$
 \operatorname{Cov}(Z_j, Z_k) = \sqrt{\frac{j}{k}}, \qquad j \le k
 $$
 
+- $Z_j$, $Z_k$: estadísticos acumulados en las revisiones $j$ y $k$, con $j \le k$.
+- $\operatorname{Cov}$: covarianza, igual a la correlación porque ambos tienen varianza 1.
 - Válido bajo la hipótesis nula con revisiones igualmente espaciadas.
 :::

@@ -148,8 +148,9 @@ $$
 \text{EMD} = (z_{1-\alpha/2} + z_{1-\beta})\,\sigma\sqrt{\frac{2}{n}}
 $$
 
+- $\text{EMD}$: efecto mínimo detectable, en las unidades de la métrica.
 - $n$: unidades por grupo; $\sigma$: desviación estándar de la métrica.
-- $z_{1-\alpha/2}$, $z_{1-\beta}$: cuantiles de la normal estándar.
+- $z_{1-\alpha/2}$, $z_{1-\beta}$: cuantiles de la normal estándar para el nivel de significancia $\alpha$ y el poder $1 - \beta$.
 :::
 
 :::formula[Desviación estándar de una conversión]
@@ -157,6 +158,7 @@ $$
 \sigma = \sqrt{p(1-p)}
 $$
 
+- $\sigma$: desviación estándar de una variable de Bernoulli.
 - $p$: tasa base de conversión.
 :::
 
@@ -165,7 +167,8 @@ $$
 \text{EMD}_{\text{relativo}} = \frac{\text{EMD}}{p}
 $$
 
-- Expresa el efecto como fracción de la tasa base.
+- $\text{EMD}_{\text{relativo}}$: efecto mínimo como fracción de la tasa base.
+- $\text{EMD}$: efecto mínimo absoluto; $p$: tasa base.
 :::
 
 :::formula[Tamaño necesario para un efecto dado]
@@ -173,5 +176,7 @@ $$
 n = \frac{2\,(z_{1-\alpha/2} + z_{1-\beta})^2\sigma^2}{\delta^2}
 $$
 
-- $\delta$: efecto que se quiere detectar.
+- $n$: unidades por grupo.
+- $z_{1-\alpha/2}$, $z_{1-\beta}$: cuantiles de la normal estándar para el nivel de significancia $\alpha$ y el poder $1 - \beta$.
+- $\sigma$: desviación estándar de la métrica; $\delta$: efecto que se quiere detectar.
 :::

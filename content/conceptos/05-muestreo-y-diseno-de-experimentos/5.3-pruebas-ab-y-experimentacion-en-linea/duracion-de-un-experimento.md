@@ -149,7 +149,8 @@ $$
 \text{días} = \left\lceil \frac{k\,n}{T \cdot f} \right\rceil
 $$
 
-- $k$: variantes; $n$: unidades por variante; $T$: tráfico diario; $f$: fracción en el experimento.
+- $\lceil \cdot \rceil$: redondeo hacia arriba.
+- $k$: variantes; $n$: unidades por variante; $T$: tráfico diario; $f$: fracción del tráfico en el experimento.
 :::
 
 :::formula[Unidades por variante]
@@ -157,7 +158,9 @@ $$
 n = \frac{2\,(z_{1-\alpha/2} + z_{1-\beta})^2\sigma^2}{\delta^2}
 $$
 
-- $\delta$: efecto mínimo; $\sigma$: desviación estándar de la métrica.
+- $n$: unidades por variante.
+- $z_{1-\alpha/2}$, $z_{1-\beta}$: cuantiles de la normal estándar para el nivel de significancia $\alpha$ y el poder $1 - \beta$.
+- $\sigma$: desviación estándar de la métrica; $\delta$: efecto mínimo que se quiere detectar.
 :::
 
 :::formula[Redondeo a semanas]
@@ -165,5 +168,5 @@ $$
 \text{semanas} = \left\lceil \frac{\text{días}}{7} \right\rceil
 $$
 
-- Cada día de la semana queda representado el mismo número de veces.
+- $\lceil \cdot \rceil$: redondeo hacia arriba; así cada día de la semana queda representado el mismo número de veces.
 :::

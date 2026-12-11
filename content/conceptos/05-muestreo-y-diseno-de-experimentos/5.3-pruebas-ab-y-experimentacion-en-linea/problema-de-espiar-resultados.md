@@ -136,7 +136,8 @@ $$
 P\Big(\min_{k \le K} p_k < \alpha \;\Big|\; H_0\Big) > \alpha \quad \text{si } K > 1
 $$
 
-- $p_k$: valor p en la revisión $k$; $K$: número de revisiones.
+- $P(\cdot \mid H_0)$: probabilidad cuando no hay efecto real; $H_0$: hipótesis nula.
+- $p_k$: valor p en la revisión $k$; $K$: número de revisiones; $\alpha$: nivel de significancia.
 :::
 
 :::formula[Estadístico acumulado]
@@ -144,6 +145,7 @@ $$
 Z_k = \frac{\hat{p}_{B,k} - \hat{p}_{A,k}}{\operatorname{EE}_k}
 $$
 
+- $Z_k$: estadístico en la revisión $k$.
 - $\hat{p}_{A,k}$, $\hat{p}_{B,k}$: tasas con los datos hasta la revisión $k$; $\operatorname{EE}_k$: su error estándar.
 :::
 
@@ -152,5 +154,6 @@ $$
 \mathbb{E}[\text{falsos positivos}] = m \cdot P\Big(\min_{k \le K} p_k < \alpha \;\Big|\; H_0\Big)
 $$
 
-- $m$: número de pruebas sin efecto real.
+- $\mathbb{E}[\cdot]$: esperanza; $m$: número de pruebas sin efecto real.
+- $P(\cdot \mid H_0)$: probabilidad de declarar diferencia en alguna de las $K$ revisiones, con $p_k$ el valor p de la revisión $k$ y $\alpha$ el nivel.
 :::

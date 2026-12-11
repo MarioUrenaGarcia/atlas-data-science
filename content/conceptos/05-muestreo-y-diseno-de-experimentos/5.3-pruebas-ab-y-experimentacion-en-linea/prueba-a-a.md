@@ -133,7 +133,8 @@ $$
 P(p \le u) = u, \qquad 0 \le u \le 1
 $$
 
-- $p$: valor p; vale cuando el procedimiento es correcto y no hay efecto real.
+- $P(\cdot)$: probabilidad; $p$: valor p de una prueba A/A.
+- $u$: cualquier número entre 0 y 1; vale cuando el procedimiento es correcto y no hay efecto real.
 :::
 
 :::formula[Falsos positivos esperados]
@@ -141,6 +142,7 @@ $$
 \mathbb{E}[\#\{p < \alpha\}] = m\,\alpha
 $$
 
+- $\mathbb{E}[\cdot]$: esperanza; $\#\{p < \alpha\}$: número de pruebas con valor p menor que $\alpha$.
 - $m$: número de pruebas A/A; $\alpha$: nivel de significancia.
 :::
 
@@ -149,5 +151,6 @@ $$
 \alpha \pm 2\sqrt{\frac{\alpha(1-\alpha)}{m}}
 $$
 
-- Aproximación normal a la distribución binomial del conteo.
+- $\alpha$: nivel de significancia, la proporción esperada de falsos positivos.
+- $m$: número de pruebas A/A; el $\pm 2$ error estándar viene de la aproximación normal a la distribución binomial del conteo.
 :::

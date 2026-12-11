@@ -120,11 +120,11 @@ tasa: 0.08
 - **Corregir el desajuste reponderando a los usuarios**: no arregla el sesgo si los perdidos son distintos de los que quedan.
 - **Revisar solo la proporción total:** a veces el desajuste aparece en un segmento (un navegador, un país) y se diluye en el total.
 
-:::figura[Error de ignorar un desajuste "pequeño": con 20000 visitas diarias, perder solo el 1 % de los usuarios de la variante deja la proporción en A apenas por encima de 50 %, pero el valor p de la prueba de desajuste es diminuto.]{componente="ABTestSimulator"}
+:::figura[Error de ignorar un desajuste "pequeño": con 20000 visitas diarias durante cuatro semanas, perder solo el 1 % de los usuarios de la variante deja la proporción en A apenas por encima de 50 %, pero el valor p de la prueba de desajuste queda por debajo del umbral de 0.001.]{componente="ABTestSimulator"}
 ```yaml
 modo: srm
 visitasDiarias: 20000
-dias: 14
+dias: 28
 perdida: 0.01
 selectividad: 1
 tasa: 0.08
@@ -142,7 +142,8 @@ $$
 \chi^2 = \sum_{j=1}^{k} \frac{(n_j - N\pi_j)^2}{N\pi_j}
 $$
 
-- $n_j$: unidades observadas en la variante $j$; $N\pi_j$: unidades esperadas.
+- $\chi^2$: estadístico de bondad de ajuste.
+- $n_j$: unidades observadas en la variante $j$; $N$: total de unidades; $\pi_j$: proporción planeada; $N\pi_j$: unidades esperadas.
 - $k$: número de variantes; se compara con una chi-cuadrada de $k - 1$ grados de libertad.
 :::
 
@@ -151,5 +152,6 @@ $$
 \chi^2 = \frac{(n_A - n_B)^2}{n_A + n_B}
 $$
 
+- $\chi^2$: estadístico con 1 grado de libertad.
 - $n_A$, $n_B$: usuarios observados en cada variante.
 :::

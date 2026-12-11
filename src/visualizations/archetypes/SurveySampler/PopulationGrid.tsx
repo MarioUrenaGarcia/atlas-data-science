@@ -1,6 +1,7 @@
 import type { GridPopulation } from '../../../lib/sampling/index.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
+import { FitText } from '../../shared/FitText.tsx';
 import styles from './SurveySampler.module.css';
 
 interface PopulationGridProps {
@@ -96,15 +97,16 @@ export function PopulationGrid({
                     stroke={DATA_COLORS.muted}
                     strokeOpacity={0.5}
                   />
-                  <text
+                  <FitText
                     x={left - 8}
                     y={top + ((first + last) / 2) * cell}
+                    text={population.strataNames[h] ?? ''}
+                    maxWidth={LABEL_WIDTH - 12}
+                    fontSize={11}
+                    minFontSize={8}
                     textAnchor="end"
-                    dominantBaseline="middle"
                     className={styles.bandLabel}
-                  >
-                    {population.strataNames[h]}
-                  </text>
+                  />
                 </g>
               ))}
             {values.map((value, unit) => {
@@ -218,11 +220,7 @@ export function PopulationGrid({
                   strokeWidth={2}
                   rx={4}
                 />
-                <text
-                  x={left - pad}
-                  y={top - pad - 5}
-                  className={styles.access}
-                >
+                <text x={left - pad} y={top - pad - 5} className={styles.access}>
                   acceso
                 </text>
               </g>

@@ -12,6 +12,9 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import { axisTicks } from '../../shared/axisTicks.ts';
+import { AxisTitles } from '../../shared/AxisTitles.tsx';
+import { FitText } from '../../shared/FitText.tsx';
 import styles from './ABTestSimulator.module.css';
 import { pct } from './format.ts';
 import type { MetricsConfig } from './schema.ts';
@@ -136,7 +139,7 @@ export function MetricsView({
         aspect={0.12 * metrics.length + 0.1}
         minHeight={180}
         maxHeight={360}
-        margins={{ left: 170, right: 20, top: 12, bottom: 40 }}
+        margins={{ left: 120, right: 20, top: 12, bottom: 54 }}
       >
         {(box) => {
           const extent =
@@ -155,10 +158,10 @@ export function MetricsView({
                 scale={x}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
-                ticks={6}
+                ticks={axisTicks(box.inner.width, 6)}
                 format={(v) => `${Math.round(v * 1000) / 10} %`}
-                label="Cambio relativo de B frente a A"
               />
+              <AxisTitles box={box} x="Cambio relativo de B frente a A" />
               <line
                 x1={x(0)}
                 x2={x(0)}
@@ -173,15 +176,16 @@ export function MetricsView({
                 const tol = r.m.tolerancia;
                 return (
                   <g key={r.m.nombre}>
-                    <text
+                    <FitText
                       x={box.inner.left - 8}
                       y={yy}
+                      text={r.m.nombre}
+                      maxWidth={box.inner.left - 14}
+                      fontSize={12}
+                      minFontSize={9}
                       textAnchor="end"
-                      dominantBaseline="middle"
                       className={styles.label}
-                    >
-                      {r.m.nombre}
-                    </text>
+                    />
                     {r.m.tipo === 'resguardo' && tol !== undefined && (
                       <line
                         x1={x(r.m.menorEsMejor ? tol : -tol)}

@@ -178,7 +178,7 @@ repeticiones: 300
 - **Restringir el sorteo "para que quede parejo"**, por ejemplo volviendo a sortear si una dieta cae toda en un estante. Si se quiere equilibrio, hay que bloquear y analizar con bloques.
 - **Analizar con pruebas t entre todos los pares** en lugar de un análisis de varianza: con muchos tratamientos se multiplican los falsos positivos.
 
-:::figura[Error de no bloquear unidades heterogéneas: las jaulas de los estantes altos reciben más luz y sus ratones ganan hasta 3 g más. El sorteo completo sigue centrado en el efecto real, pero su error estándar es mucho mayor que el de un diseño en bloques por estante, como muestran las lecturas.]{componente="FieldExperiment"}
+:::figura[Error de no bloquear unidades heterogéneas: las jaulas de los estantes altos reciben más luz y sus ratones ganan hasta 6 g más. El sorteo completo sigue centrado en el efecto real, pero su error estándar es mucho mayor que el de un diseño en bloques por estante, como muestran las lecturas.]{componente="FieldExperiment"}
 ```yaml
 diseno: dca
 comparar: bloques
@@ -194,7 +194,7 @@ tratamientos:
   - nombre: Dieta mixta
     efecto: 2
 gradiente:
-  filas: 3
+  filas: 6
   columnas: 0
 ruido: 1
 base: 24

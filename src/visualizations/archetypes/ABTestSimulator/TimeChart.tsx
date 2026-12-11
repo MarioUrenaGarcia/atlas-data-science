@@ -2,7 +2,12 @@ import { scaleLinear } from 'd3-scale';
 import type { ReactNode } from 'react';
 import { Axis } from '../../core/svg/Axis.tsx';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
-import { LABEL_HALO } from '../../shared/EstimateHistogram.tsx';
+import { LABEL_HALO } from '../../shared/labelHalo.ts';
+import { separate } from '../../shared/textFit.ts';
+import { axisTicks } from '../../shared/axisTicks.ts';
+import { AxisTitles } from '../../shared/AxisTitles.tsx';
+
+const REFERENCE_LABEL_GAP = 13;
 
 export interface BandSeries {
   values: readonly number[];
@@ -48,7 +53,7 @@ export function TimeChart({
       aspect={aspect}
       minHeight={200}
       maxHeight={320}
-      margins={{ left: 60, bottom: 42, top: 12, right: 16 }}
+      margins={{ left: 74, bottom: 54, top: 12, right: 16 }}
     >
       {(box) => {
         const x = scaleLinear()
@@ -58,6 +63,11 @@ export function TimeChart({
           .domain(yDomain)
           .range([box.inner.top + box.inner.height, box.inner.top]);
         const clampY = (v: number) => y(Math.max(yDomain[0], Math.min(yDomain[1], v)));
+        // Reference labels share the right edge, so close lines push their labels apart.
+        const referenceLabelY = separate(
+          references.map((r) => clampY(r.value) - 5),
+          REFERENCE_LABEL_GAP,
+        );
         return (
           <g>
             <Axis
@@ -67,15 +77,14 @@ export function TimeChart({
               gridLength={box.inner.width}
               ticks={5}
               {...(format ? { format } : {})}
-              {...(yLabel ? { label: yLabel } : {})}
             />
             <Axis
               scale={x}
               orientation="bottom"
               position={box.inner.top + box.inner.height}
-              ticks={Math.min(8, length)}
-              label={xLabel}
+              ticks={axisTicks(box.inner.width, Math.min(8, length))}
             />
+            <AxisTitles box={box} {...(yLabel ? { y: yLabel } : {})} x={xLabel} />
             {references.map((r, i) => (
               <g key={i}>
                 <line
@@ -90,7 +99,7 @@ export function TimeChart({
                 {r.label && (
                   <text
                     x={box.inner.left + box.inner.width - 4}
-                    y={clampY(r.value) - 5}
+                    y={referenceLabelY[i] ?? clampY(r.value) - 5}
                     textAnchor="end"
                     fontSize={11}
                     fill="var(--color-text-muted)"

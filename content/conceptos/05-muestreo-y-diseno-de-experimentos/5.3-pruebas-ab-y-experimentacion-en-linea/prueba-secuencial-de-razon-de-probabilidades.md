@@ -160,6 +160,7 @@ $$
 \Lambda_n = \sum_{i=1}^{n} \log\frac{f_{\theta_1}(x_i)}{f_{\theta_0}(x_i)}
 $$
 
+- $\Lambda_n$: cuenta acumulada tras $n$ observaciones; $\log$: logaritmo natural.
 - $f_{\theta_0}$, $f_{\theta_1}$: distribuciones bajo cada hipótesis; $x_i$: observación $i$.
 :::
 
@@ -168,6 +169,7 @@ $$
 A = \log\frac{1-\beta}{\alpha}, \qquad B = \log\frac{\beta}{1-\alpha}
 $$
 
+- $A$: umbral superior, que lleva a aceptar $H_1$; $B$: umbral inferior, que lleva a aceptar $H_0$.
 - $\alpha$, $\beta$: errores tipo I y tipo II tolerados.
 :::
 
@@ -185,7 +187,8 @@ $$
 \log\frac{p_1}{p_0} \ \text{por éxito}, \qquad \log\frac{1-p_1}{1-p_0} \ \text{por fracaso}
 $$
 
-- $p_0$, $p_1$: tasas bajo $H_0$ y $H_1$.
+- $p_0$, $p_1$: tasas bajo $H_0$ y $H_1$; $\log$: logaritmo natural.
+- El primero se suma con cada éxito y el segundo con cada fracaso.
 :::
 
 :::formula[Tamaño esperado bajo la alternativa]
@@ -193,5 +196,8 @@ $$
 \mathbb{E}_1[N] \approx \frac{(1-\beta)A + \beta B}{\mathbb{E}_1\big[\log\frac{f_1(X)}{f_0(X)}\big]}
 $$
 
+- $\mathbb{E}_1[N]$: número esperado de observaciones hasta decidir cuando $H_1$ es cierta; $N$: ese número.
+- $A$, $B$: umbrales; $\beta$: error tipo II.
+- $f_0$, $f_1$: distribuciones bajo $H_0$ y $H_1$; $X$: una observación.
 - El denominador es la deriva media de la cuenta por observación bajo $H_1$.
 :::

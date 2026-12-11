@@ -158,7 +158,7 @@ unidad: puntos
 - **Interpretar un efecto grande en resolución III como efecto principal seguro.** Puede ser la interacción confundida con él.
 - **Creer que la resolución lo resume todo:** dos diseños con la misma resolución pueden tener distinta cantidad de palabras cortas; se prefiere el de menor aberración, con menos palabras de longitud mínima.
 
-:::figura[Error de leer un efecto grande en resolución III como efecto principal: en un pan, la columna de la levadura estima C + AB. La levadura apenas cambia la altura (0.6 cm), pero la interacción de temperatura y tiempo sí (4 cm), y la columna sale cerca de 4.6 cm.]{componente="FactorialLab"}
+:::figura[Error de leer un efecto grande en resolución III como efecto principal: en un pan, la columna de la levadura estima C + AB. La levadura apenas cambia la altura (0.6 cm), pero la interacción de temperatura y tiempo sí (4 cm), y la columna sale en 4.8 cm.]{componente="FactorialLab"}
 ```yaml
 modo: fraccionado
 k: 3
