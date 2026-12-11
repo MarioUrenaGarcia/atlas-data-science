@@ -39,7 +39,9 @@ export function useTween(target: readonly number[], duration = 350): number[] {
     const start = performance.now();
     let frame = 0;
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
+      // The frame timestamp can precede the start time read in the effect, so
+      // t is clamped at 0 to keep the eased value between origin and goal.
+      const t = Math.min(1, Math.max(0, (now - start) / duration));
       const eased = easeOutCubic(t);
       const next = goal.map((value, index) => {
         const from = origin[index] ?? value;
