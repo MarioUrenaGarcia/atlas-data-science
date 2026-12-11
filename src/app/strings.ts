@@ -273,6 +273,11 @@ export const strings = {
     play: 'Reproducir',
     pause: 'Pausar',
     step: 'Avanzar un paso',
+    stepBack: 'Retroceder un paso',
+    stepOf: (index: number, count: number) => `Paso ${index} de ${count}`,
+    stepValue: (index: number, count: number, label?: string) =>
+      label ? `Paso ${index} de ${count}: ${label}` : `Paso ${index} de ${count}`,
+    stepList: 'Pasos del proceso',
     skipToEnd: 'Saltar al final',
     restart: 'Reiniciar',
     speed: 'Velocidad',
@@ -294,6 +299,8 @@ export const strings = {
     computing: (percent: number) => `Calculando: ${percent} %`,
     keyboardHint:
       'Con la visualización enfocada: espacio reproduce o pausa, flecha derecha avanza un paso, Fin salta al final y R reinicia.',
+    keyboardHintSteps:
+      'Con la visualización enfocada: espacio reproduce o pausa, las flechas avanzan o retroceden un paso, Inicio va al primer paso, Fin al último y R reinicia.',
     frameLabel: (title: string) => `Visualización interactiva: ${title}`,
     formulaRegion: 'Fórmula de la etapa actual',
     finished: 'Simulación terminada',
