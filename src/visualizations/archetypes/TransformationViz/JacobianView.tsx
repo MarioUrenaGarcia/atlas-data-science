@@ -124,7 +124,8 @@ export function JacobianView({ title, conceptId, config }: JacobianViewProps) {
         { label: 'Muestras de Y', value: String(sim.total) },
       ]}
       legend={[
-        { label: 'Franja y su imagen', color: DATA_COLORS.highlight },
+        { label: 'Franja de x y su imagen', color: DATA_COLORS.highlight },
+        { label: 'Curva y = g(x)', color: DATA_COLORS.text, shape: 'line' },
         { label: 'Histograma simulado de Y', color: DATA_COLORS.secondary },
         { label: 'Densidad por la fórmula', color: DATA_COLORS.text, shape: 'dashed' },
       ]}
@@ -182,7 +183,67 @@ export function JacobianView({ title, conceptId, config }: JacobianViewProps) {
           );
         }}
       </ChartSvg>
+      <ChartSvg label={description} aspect={0.32} minHeight={170} maxHeight={260}>
+        {(box) => {
+          const sx = scaleLinear()
+            .domain(xDomain)
+            .range([box.inner.left, box.inner.left + box.inner.width]);
+          const sy = scaleLinear()
+            .domain(yDomain)
+            .range([box.inner.top + box.inner.height, box.inner.top]);
+          // g leaves the window near singular points, so the drawn curve is clipped to it.
+          const curve = Array.from({ length: CURVE_POINTS + 1 }, (_, i) => {
+            const t = x0 + ((x1 - x0) * i) / CURVE_POINTS;
+            return { x: t, y: transform.g(t) };
+          }).filter((p) => Number.isFinite(p.y) && p.y >= yDomain[0] && p.y <= yDomain[1]);
+          return (
+            <>
+              <Axis
+                scale={sy}
+                orientation="left"
+                position={box.inner.left}
+                gridLength={box.inner.width}
+                ticks={4}
+                label="y = g(x)"
+              />
+              <Axis
+                scale={sx}
+                orientation="bottom"
+                position={box.inner.top + box.inner.height}
+                ticks={6}
+                label="x"
+              />
+              <g aria-hidden="true">
+                <rect
+                  x={sx(left)}
+                  y={sy(yhi)}
+                  width={Math.max(2, sx(right) - sx(left))}
+                  height={Math.max(0, box.inner.top + box.inner.height - sy(yhi))}
+                  fill={DATA_COLORS.highlight}
+                  fillOpacity={0.25}
+                />
+                <rect
+                  x={box.inner.left}
+                  y={sy(yhi)}
+                  width={Math.max(0, sx(right) - box.inner.left)}
+                  height={Math.max(2, sy(ylo) - sy(yhi))}
+                  fill={DATA_COLORS.highlight}
+                  fillOpacity={0.25}
+                />
+              </g>
+              <CurvePath
+                points={curve}
+                xScale={sx}
+                yScale={sy}
+                color={DATA_COLORS.text}
+                animate={false}
+              />
+            </>
+          );
+        }}
+      </ChartSvg>
       <DensityHistogram
+        valueLabel="densidad de Y"
         start={yDomain[0]}
         width={binWidth}
         densities={densities}
@@ -211,9 +272,10 @@ export function JacobianView({ title, conceptId, config }: JacobianViewProps) {
         )}
       </DensityHistogram>
       <p className={styles.caption}>
-        La franja de arriba y su imagen abajo contienen la misma probabilidad. Donde g estira la
-        franja (|g&apos;(x)| grande), la misma probabilidad se reparte en más espacio y la densidad
-        de Y baja.
+        La franja de arriba sube hasta la curva g del panel central (banda vertical) y sale por el
+        eje y con otro ancho (banda horizontal); abajo, ese intervalo de y contiene la misma
+        probabilidad. Donde g estira la franja (|g&apos;(x)| grande), la misma probabilidad se
+        reparte en más espacio y la densidad de Y baja.
       </p>
     </VizFrame>
   );
