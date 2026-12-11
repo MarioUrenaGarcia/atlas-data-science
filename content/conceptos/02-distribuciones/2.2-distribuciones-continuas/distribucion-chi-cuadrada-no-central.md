@@ -176,7 +176,7 @@ muestras: false
 ```
 :::
 
-:::figura[Cuadrados de normales con media 1.29 en cada eje: λ = 3 · 1.29² ≈ 5. El histograma se separa de la chi-cuadrada central (línea punteada).]{componente="ContinuousGenesis"}
+:::figura[Cuadrados de normales con media 1.29 en cada eje: λ = 3 × 1.29² ≈ 5. El histograma se separa de la chi-cuadrada central (línea punteada).]{componente="ContinuousGenesis"}
 ```yaml
 proceso: suma-cuadrados
 valores:

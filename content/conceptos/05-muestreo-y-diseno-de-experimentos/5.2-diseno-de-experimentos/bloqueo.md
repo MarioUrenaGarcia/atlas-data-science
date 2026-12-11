@@ -222,6 +222,7 @@ $$
 y_{ij} = \mu + \tau_j + \beta_i + \varepsilon_{ij}
 $$
 
+- $y_{ij}$: respuesta de la unidad del bloque $i$ con el tratamiento $j$.
 - $\mu$: media general; $\tau_j$: efecto del tratamiento $j$; $\beta_i$: efecto del bloque $i$.
 - $\varepsilon_{ij}$: error experimental.
 :::
@@ -231,6 +232,7 @@ $$
 \operatorname{Var}(\bar{y}_{\cdot B} - \bar{y}_{\cdot A}) = \frac{2\sigma_e^2}{b}
 $$
 
+- $\bar{y}_{\cdot A}$, $\bar{y}_{\cdot B}$: medias de los tratamientos $A$ y $B$ sobre todos los bloques; el punto indica que se promedia sobre los bloques.
 - $\sigma_e^2$: varianza del error dentro de los bloques; $b$: número de bloques.
 :::
 
@@ -239,5 +241,7 @@ $$
 \operatorname{Var}(\bar{y}_{B} - \bar{y}_{A}) \approx \frac{2(\sigma_b^2 + \sigma_e^2)}{b}
 $$
 
-- $\sigma_b^2$: varianza entre bloques, que en este caso se suma al error.
+- $\bar{y}_{A}$, $\bar{y}_{B}$: medias de los tratamientos $A$ y $B$ con asignación completamente aleatoria.
+- $\sigma_b^2$: varianza entre bloques, que en este caso se suma al error; $\sigma_e^2$: varianza dentro de los bloques.
+- $b$: unidades por tratamiento, las mismas que en el diseño con bloques.
 :::

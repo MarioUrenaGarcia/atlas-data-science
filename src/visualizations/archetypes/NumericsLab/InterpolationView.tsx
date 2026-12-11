@@ -31,7 +31,7 @@ interface InterpolationViewProps {
 
 /**
  * The polynomial of degree n - 1 through n points of f. The animation adds
- * nodes one at a time. With equally spaced nodes on the Runge function the
+ * nodes one at a time from 2 to 20 and then shows the chosen n again. With equally spaced nodes on the Runge function the
  * interpolant oscillates more and more near the ends; with Chebyshev nodes,
  * clustered at the ends, the error shrinks.
  */
@@ -49,20 +49,33 @@ export function InterpolationView({ title, id, nodes, n }: InterpolationViewProp
         ],
         default: nodes,
       },
+      {
+        type: 'number' as const,
+        key: 'n',
+        label: 'Número de nodos',
+        symbol: 'n',
+        min: MIN_NODES,
+        max: MAX_NODES,
+        step: 1,
+        default: Math.min(MAX_NODES, Math.max(MIN_NODES, n)),
+      },
     ],
-    [nodes],
+    [nodes, n],
   );
   const parameters = useParameters(definitions);
   const values = parameters.values as Record<string, unknown>;
   const kind = String(values.nodos) as 'equiespaciados' | 'chebyshev';
-  const target = Math.min(MAX_NODES, Math.max(MIN_NODES, n));
-  const [count, setCount] = useState(target);
+  const chosen = Number(values.n);
+  // Playback tours every count from 2 to 20 and then returns to the chosen
+  // one, so the example of the text is what stays on screen.
+  const [sweep, setSweep] = useState<number | null>(null);
   const playback = usePlayback({
-    step: () => setCount((value) => Math.min(MAX_NODES, value + 1)),
-    reset: () => setCount(MIN_NODES),
+    step: () => setSweep((value) => Math.min(MAX_NODES, (value ?? MIN_NODES - 1) + 1)),
+    reset: () => setSweep(null),
     rate: STEPS_PER_SECOND,
-    done: count >= MAX_NODES,
+    done: sweep !== null && sweep >= MAX_NODES,
   });
+  const count = sweep !== null && sweep < MAX_NODES ? sweep : chosen;
   if (!fn) return null;
   const [a, b] = fn.domain;
   const xs = kind === 'chebyshev' ? chebyshevNodes(count, a, b) : equispacedNodes(count, a, b);

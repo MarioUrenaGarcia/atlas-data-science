@@ -89,6 +89,17 @@ export function VizFrame({
     target: rootRef,
   });
 
+  // A new seed or parameter restarts most simulations through their reset
+  // keys, so the step counter of the generic step bar starts over as well.
+  const restartKey = JSON.stringify([seed?.seed, parameters?.values]);
+  const resetTimeline = playback?.resetTimeline;
+  const lastRestartKey = useRef(restartKey);
+  useEffect(() => {
+    if (lastRestartKey.current === restartKey) return;
+    lastRestartKey.current = restartKey;
+    resetTimeline?.();
+  }, [restartKey, resetTimeline]);
+
   useEffect(() => {
     const onChange = () => setFullscreen(document.fullscreenElement === rootRef.current);
     document.addEventListener('fullscreenchange', onChange);

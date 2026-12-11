@@ -63,3 +63,15 @@
   justify-content: center;
   gap: var(--space-3);
 }
+
+/* Principal axis labels sit over the grid and tick labels; the halo keeps them legible. */
+.axisTag {
+  fill: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 650;
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}

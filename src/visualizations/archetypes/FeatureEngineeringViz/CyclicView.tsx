@@ -12,6 +12,11 @@ import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './FeatureEngineeringViz.module.css';
 
+/** Minimum distance between neighboring labels, in pixels. */
+const MIN_LABEL_GAP = 30;
+/** Distance between a point and its label. */
+const LABEL_OFFSET = 13;
+
 const MORPH_STEPS = 30;
 const STEPS_PER_SECOND = 15;
 
@@ -146,6 +151,18 @@ export function CyclicView({
             return [lx + (qx - lx) * t, ly + (qy - ly) * t] as [number, number];
           };
           const values = Array.from({ length: P }, (_, v) => v);
+          // Show every k-th label so that neighboring labels keep a minimum gap on the line and on the circle.
+          const spacing = Math.min((width - 20) / (P - 1), (2 * Math.PI * r) / P);
+          const every = Math.max(1, Math.ceil(MIN_LABEL_GAP / spacing));
+          const labelAt = (v: number) => {
+            const p = pos(v);
+            const [s, c] = cyclicEncode(v, P);
+            // Above the point on the line; outward from the center on the circle.
+            return [
+              p[0] + t * s * LABEL_OFFSET,
+              p[1] - (1 - t) * LABEL_OFFSET - t * c * LABEL_OFFSET + 4 * t,
+            ] as [number, number];
+          };
           const pa = pos(va);
           const pb = pos(vb);
           return (
@@ -184,10 +201,10 @@ export function CyclicView({
                       r={chosen ? 7 : 4}
                       fill={chosen ? DATA_COLORS.negative : DATA_COLORS.primary}
                     />
-                    {(P <= 12 || v % 3 === 0 || chosen) && (
+                    {(v % every === 0 || chosen) && (
                       <text
-                        x={p[0]}
-                        y={p[1] - 10}
+                        x={labelAt(v)[0]}
+                        y={labelAt(v)[1]}
                         textAnchor="middle"
                         className={styles.chartLabel}
                       >

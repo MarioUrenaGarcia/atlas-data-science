@@ -20,6 +20,7 @@ import {
   multiplyWords,
   predictionVariance,
   predictionVarianceFunction,
+  relativeLift,
   randomizedBlocks,
   randomLatinSquare,
   resolution,
@@ -290,5 +291,21 @@ describe('interference', () => {
     };
     expect(avg(false)).toBeCloseTo(1, 1);
     expect(avg(true)).toBeGreaterThan(1.5);
+  });
+});
+
+describe('relative lift', () => {
+  it('uses the delta method, wider than dividing the difference interval by pA', () => {
+    const lift = relativeLift(1600, 40000, 1728, 40000);
+    expect(lift.value).toBeCloseTo(0.08, 10);
+    const pA = 0.04;
+    const pB = 0.0432;
+    const expected = Math.sqrt(
+      (pB * (1 - pB)) / 40000 / pA ** 2 + (pB ** 2 * pA * (1 - pA)) / 40000 / pA ** 4,
+    );
+    expect(lift.se).toBeCloseTo(expected, 12);
+    const naive = Math.sqrt((pA * (1 - pA)) / 40000 + (pB * (1 - pB)) / 40000) / pA;
+    expect(lift.se).toBeGreaterThan(naive);
+    expect(relativeLift(0, 100, 5, 100).se).toBe(Infinity);
   });
 });
