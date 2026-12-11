@@ -1,4 +1,4 @@
-import { Clock, Person, Scene, Shop } from '../../core/illustrations/index.ts';
+import { Clock, Person, Scene, Shop, sceneFont } from '../../core/illustrations/index.ts';
 import { formatNumber } from '../../../lib/format/number.ts';
 
 const WIDTH = 640;
@@ -50,13 +50,7 @@ export function ArrivalScene({
   return (
     <Scene width={WIDTH} height={HEIGHT} floor={FLOOR} label={label}>
       <Clock x={56} y={86} minutes={now} caption={`t = ${formatNumber(now, 1)} ${unit}`} />
-      <Shop
-        x={SHOP_X}
-        y={FLOOR}
-        sign={`${place}: ${arrived} llegadas`}
-        open={doorOpen}
-        size={0.95}
-      />
+      <Shop x={SHOP_X} y={FLOOR} sign={place} open={doorOpen} size={0.95} />
       {walking.map(({ index, progress }) => (
         <Person
           key={index}
@@ -72,7 +66,7 @@ export function ArrivalScene({
           x={WIDTH / 2}
           y={24}
           textAnchor="middle"
-          fontSize={13}
+          style={{ fontSize: sceneFont(13) }}
           fontWeight={600}
           fill="var(--color-text)"
         >

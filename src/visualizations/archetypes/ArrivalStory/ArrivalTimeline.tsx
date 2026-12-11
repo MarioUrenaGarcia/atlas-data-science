@@ -2,13 +2,18 @@ import { scaleLinear } from 'd3-scale';
 import { formatNumber } from '../../../lib/format/number.ts';
 import { useResponsiveSize } from '../../core/useResponsiveSize.ts';
 
-const HEIGHT = 112;
+// Rows from the top: label of the latest wait, brackets, axis, tick numbers, "ahora", axis name.
+const HEIGHT = 126;
 const AXIS_Y = 70;
 const MARGIN_LEFT = 16;
 const MARGIN_RIGHT = 24;
 const BRACKET_Y = 46;
+const NOW_LABEL_Y = 106;
 /** Gaps labeled with their length; older ones keep only the bracket. */
 const LABELED_GAPS = 3;
+/** Narrowest bracket that still holds the label of an older wait. */
+const MIN_LABELED_WIDTH = 34;
+const LATEST_LABEL_Y = 22;
 const TICKS = 6;
 
 interface ArrivalTimelineProps {
@@ -65,9 +70,9 @@ export function ArrivalTimeline({ times, arrived, now, span, unit, label }: Arri
             </g>
           ))}
           <text
-            x={width - MARGIN_RIGHT}
+            x={MARGIN_LEFT}
             y={HEIGHT - 4}
-            textAnchor="end"
+            textAnchor="start"
             fontSize={11}
             fontWeight={600}
             fill="var(--color-text)"
@@ -88,17 +93,32 @@ export function ArrivalTimeline({ times, arrived, now, span, unit, label }: Arri
                   stroke={latest ? 'var(--data-5)' : 'var(--data-grid)'}
                   strokeWidth={latest ? 2 : 1.5}
                 />
-                {order < LABELED_GAPS && right - left > 34 && (
+                {latest ? (
+                  // The latest wait is always written, on its own row and with the index of the
+                  // header, even when the bracket is too narrow to hold it.
                   <text
-                    x={(left + right) / 2}
-                    y={BRACKET_Y - 6}
-                    textAnchor="middle"
-                    fontSize={11}
-                    fontFamily="var(--font-mono)"
+                    x={right}
+                    y={LATEST_LABEL_Y}
+                    textAnchor="end"
+                    fontSize={12}
+                    fontWeight={600}
                     fill="var(--color-text)"
                   >
-                    {`T${index + 1} = ${formatNumber(time - previous, 2)}`}
+                    {`T${index + 1} = ${formatNumber(time - previous, 2)} ${unit}`}
                   </text>
+                ) : (
+                  order < LABELED_GAPS &&
+                  right - left > MIN_LABELED_WIDTH && (
+                    <text
+                      x={(left + right) / 2}
+                      y={BRACKET_Y - 6}
+                      textAnchor="middle"
+                      fontSize={11}
+                      fill="var(--color-text-muted)"
+                    >
+                      {`T${index + 1} = ${formatNumber(time - previous, 2)}`}
+                    </text>
+                  )
                 )}
                 <circle
                   cx={right}
@@ -112,14 +132,14 @@ export function ArrivalTimeline({ times, arrived, now, span, unit, label }: Arri
           <line
             x1={x(now)}
             x2={x(now)}
-            y1={BRACKET_Y - 20}
-            y2={AXIS_Y + 4}
+            y1={BRACKET_Y - 4}
+            y2={NOW_LABEL_Y - 12}
             stroke="var(--color-text)"
             strokeDasharray="3 3"
           />
           <text
-            x={x(now)}
-            y={BRACKET_Y - 24}
+            x={x(now) - 3}
+            y={NOW_LABEL_Y}
             textAnchor="end"
             fontSize={11}
             fill="var(--color-text-muted)"

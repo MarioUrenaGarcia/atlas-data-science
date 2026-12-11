@@ -1,5 +1,6 @@
 import { Placed, type IllustrationProps } from './Placed.tsx';
 import styles from './illustrations.module.css';
+import { sceneFont } from './sceneText.ts';
 import { INK, LINE, PAPER, toneColor } from './tones.ts';
 
 interface SensorProps extends IllustrationProps {
@@ -17,7 +18,7 @@ export function Sensor({ reading, active = false, tone = 0, ...rest }: SensorPro
       <rect x={-21} y={-48} width={42} height={24} rx={4} fill={toneColor(tone)} />
       <rect x={-18} y={-45} width={36} height={14} rx={2} fill={PAPER} />
       {reading && (
-        <text className={styles.value} y={-38} style={{ fontSize: 9 }}>
+        <text className={styles.value} y={-38} style={{ fontSize: sceneFont(9) }}>
           {reading}
         </text>
       )}

@@ -10,7 +10,7 @@
 
 .label {
   font-family: var(--font-sans, Inter, 'Segoe UI', sans-serif);
-  font-size: 12px;
+  font-size: calc(12px * var(--scene-text-scale, 1));
   font-weight: 600;
   fill: var(--color-text);
   text-anchor: middle;
@@ -20,7 +20,7 @@
 .value {
   font-family: var(--font-sans, Inter, 'Segoe UI', sans-serif);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
+  font-size: calc(11px * var(--scene-text-scale, 1));
   font-weight: 600;
   fill: var(--color-text);
   text-anchor: middle;

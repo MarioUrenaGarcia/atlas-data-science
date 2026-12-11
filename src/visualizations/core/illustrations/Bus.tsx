@@ -1,5 +1,6 @@
 import { Placed, type IllustrationProps } from './Placed.tsx';
 import styles from './illustrations.module.css';
+import { sceneFont } from './sceneText.ts';
 import { INK, toneColor, toneLight } from './tones.ts';
 
 interface BusProps extends IllustrationProps {
@@ -25,7 +26,7 @@ export function Bus({ route, tone = 0, ...rest }: BusProps) {
       ))}
       <rect x={27} y={-37} width={13} height={27} rx={2} style={{ fill: toneLight(tone) }} />
       {route && (
-        <text className={styles.value} x={33.5} y={-45} style={{ fontSize: 8 }}>
+        <text className={styles.value} x={33.5} y={-45} style={{ fontSize: sceneFont(8) }}>
           {route}
         </text>
       )}

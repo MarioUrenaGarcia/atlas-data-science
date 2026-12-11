@@ -1,5 +1,6 @@
 import { Placed, type IllustrationProps } from './Placed.tsx';
 import styles from './illustrations.module.css';
+import { sceneFont } from './sceneText.ts';
 import { toneColor, toneLight } from './tones.ts';
 
 interface PackageProps extends IllustrationProps {
@@ -17,7 +18,7 @@ export function Package({ tag, tone = 'neutral', ...rest }: PackageProps) {
         <text
           className={styles.value}
           y={-11}
-          style={{ fill: 'var(--color-surface)', fontSize: 9 }}
+          style={{ fill: 'var(--color-surface)', fontSize: sceneFont(9) }}
         >
           {tag}
         </text>

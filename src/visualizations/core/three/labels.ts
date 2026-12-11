@@ -21,8 +21,11 @@ const TEXTURE_FONT_PX = 64;
 const PADDING_PX = 14;
 const FONT_FAMILY = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif";
 const DEFAULT_SIZE = 0.28;
-/** Smallest text height on screen, in CSS pixels, however far the camera goes. */
-const MIN_SCREEN_PX = 11;
+/**
+ * Smallest font size on screen, in CSS pixels, however far the camera goes.
+ * Digits are about 0.7 of the font size, so 15 px keeps them near 11 px tall.
+ */
+const MIN_SCREEN_PX = 15;
 /** Keeps labels sharp when the camera looks at them at a grazing angle. */
 const TEXTURE_ANISOTROPY = 4;
 

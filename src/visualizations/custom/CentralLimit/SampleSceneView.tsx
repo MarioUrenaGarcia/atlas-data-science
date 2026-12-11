@@ -6,7 +6,7 @@ import { mean, standardDeviation } from '../../../lib/stats/index.ts';
 import { Button } from '../../../components/ui/Button.tsx';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { FormulaLine } from '../../core/FormulaLine.tsx';
-import { Ball, Scene, Urn } from '../../core/illustrations/index.ts';
+import { Ball, Scene, Urn, sceneFont } from '../../core/illustrations/index.ts';
 import type { ParameterDefinition } from '../../core/parameters.ts';
 import { useParameters } from '../../core/useParameters.ts';
 import { useStepTimeline } from '../../core/useStepTimeline.ts';
@@ -24,6 +24,9 @@ const PHASES = 3;
 /** Phases per second at 1x: a full sample takes two seconds. */
 const PHASE_RATE = 1.5;
 const FAST_SAMPLES = 100;
+/** Balls are as large as the tray allows, so their values stay readable on phones. */
+const MAX_BALL_RADIUS = 22;
+const BALL_FILL = 0.42;
 const POPULATION_BALLS = 30;
 /** Pause between consecutive balls leaving the urn, in milliseconds. */
 const BALL_STAGGER_MS = 70;
@@ -154,10 +157,10 @@ export function SampleSceneView({
       ? `\\text{muestra } ${k + 1}:\\quad x = (${shown.slice(0, 6).join(',\\ ')}${shown.length > 6 ? ',\\ \\dots' : ''})`
       : phase === 1
         ? `\\bar{x}_{${k + 1}} = \\frac{${sumText}}{${n}} = ${formatNumber(average, 3)}`
-        : `\\text{${completed} promedios: media } ${formatNumber(mean(recorded), 3)},\\ \\text{desviación } ${formatNumber(recorded.length > 1 ? standardDeviation(recorded) : Number.NaN, 3)}\\ \\text{contra } \\sigma/\\sqrt{n} = ${formatNumber(sigma, 3)}/\\sqrt{${n}} = ${formatNumber(standardError, 3)}`;
+        : `\\bar{x}_{${k + 1}} = ${formatNumber(average, 3)}\\ \\text{se anota en el histograma}`;
 
   const spacing = (TRAY.right - TRAY.left) / Math.max(1, n);
-  const ballRadius = Math.min(16, spacing * 0.42);
+  const ballRadius = Math.min(MAX_BALL_RADIUS, spacing * BALL_FILL);
   const inTray = phase !== 2;
 
   const description =
@@ -238,7 +241,6 @@ export function SampleSceneView({
           y={URN.y}
           size={URN.size}
           balls={Array.from({ length: POPULATION_BALLS }, () => 0)}
-          label="población"
         />
         <rect
           x={TRAY.left - 12}
@@ -252,7 +254,7 @@ export function SampleSceneView({
           x={(TRAY.left + TRAY.right) / 2}
           y={TRAY.y + 30}
           textAnchor="middle"
-          fontSize={12}
+          style={{ fontSize: sceneFont(12) }}
           fill="var(--color-text-muted)"
         >
           {`muestra ${k + 1} (n = ${n})`}
@@ -285,7 +287,7 @@ export function SampleSceneView({
           <text
             x={(TRAY.left + TRAY.right) / 2 + 34}
             y={TRAY.y - 64}
-            fontSize={13}
+            style={{ fontSize: sceneFont(13) }}
             fontWeight={600}
             fill="var(--color-text)"
           >

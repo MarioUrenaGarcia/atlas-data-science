@@ -14,6 +14,7 @@ export { Person } from './Person.tsx';
 export { PersonRow } from './PersonRow.tsx';
 export { Placed, type IllustrationProps } from './Placed.tsx';
 export { Scene } from './Scene.tsx';
+export { sceneFont } from './sceneText.ts';
 export { ScoreCard } from './ScoreCard.tsx';
 export { Sensor } from './Sensor.tsx';
 export { Server } from './Server.tsx';

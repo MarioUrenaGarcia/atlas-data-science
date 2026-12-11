@@ -70,6 +70,7 @@ const LABEL_SIZE = 0.26;
 const LABEL_OFFSET = 0.3;
 const POINT_RADIUS = 0.07;
 const GRID_OPACITY = 0.35;
+const CUBE_OPACITY = 0.8;
 const FILL_OPACITY = 0.18;
 const PLANE_OPACITY = 0.2;
 const TICK_SIZE = 0.2;
@@ -156,6 +157,17 @@ export const linearBuilder: SceneBuilder<LinearSpaceSpec> = ({ root, labels }) =
       }
     });
     next.add(segments(axes, palette.axis), segments(ticks, palette.axis));
+    // Faint outline of the visible cube, which is also where planes are clipped.
+    next.add(
+      new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(2 * half, 2 * half, 2 * half)),
+        new THREE.LineBasicMaterial({
+          color: palette.grid,
+          transparent: true,
+          opacity: CUBE_OPACITY,
+        }),
+      ),
+    );
 
     if (spec.grid) {
       const lines: number[] = [];

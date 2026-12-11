@@ -61,7 +61,7 @@ export interface StageHandle<P> {
 /** A narrow field of view keeps perspective mild, so heights at the back still compare with the front. */
 const FIELD_OF_VIEW = 26;
 /** World width kept in view when a camera view does not say otherwise: the chart box and its labels. */
-const DEFAULT_FIT_WIDTH = 10.5;
+const DEFAULT_FIT_WIDTH = 12.5;
 const MAX_PIXEL_RATIO = 2;
 const MAX_FRAME_SECONDS = 0.1;
 const VIEW_TRANSITION_SECONDS = 0.6;
