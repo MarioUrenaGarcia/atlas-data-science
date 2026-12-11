@@ -8,7 +8,7 @@ import { Axis } from '../../core/svg/Axis.tsx';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 import { useParameters } from '../../core/useParameters.ts';
 import { usePlayback } from '../../core/usePlayback.ts';
-import { useRandomState, type SeedState } from '../../core/useSeededRandom.ts';
+import { useRandomSource, useResettableState, type SeedState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './IntervalCoverage.module.css';
 import type { ModeSpec, Replicate, Values } from './modes.ts';
@@ -44,13 +44,15 @@ export function CoverageView({ title, spec, proportionCurve, seed }: CoverageVie
   const key = JSON.stringify(values);
   const [run, setRun] = useState(0);
   const runKey = `${key}|${run}`;
-  const [sim, update] = useRandomState<Sim>(runKey, seed.seed, () => ({
+  const random = useRandomSource(seed.seed, runKey);
+  const [sim, update] = useResettableState<Sim>(`${runKey}|${seed.seed}`, () => ({
     replicates: [],
     covered: 0,
     widthTotal: 0,
   }));
   const draw = (count: number) => {
-    update((prev, g) => {
+    const g = random();
+    update((prev) => {
       const fresh: Replicate[] = [];
       let covered = prev.covered;
       let widthTotal = prev.widthTotal;

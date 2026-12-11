@@ -14,6 +14,10 @@ const VIEWS = [
   'regiones-de-confianza-multivariadas',
   'cuasi-verosimilitud',
   'estimador-de-james-stein',
+  'malinterpretaciones-del-valor-p',
+  'analisis-de-potencia-y-tamano-de-muestra',
+  'teorema-de-de-finetti',
+  'matrices-estocasticas',
 ];
 
 const STEPS = 12;

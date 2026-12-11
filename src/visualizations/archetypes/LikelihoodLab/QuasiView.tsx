@@ -10,7 +10,7 @@ import { Axis } from '../../core/svg/Axis.tsx';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 import { useParameters } from '../../core/useParameters.ts';
 import { usePlayback } from '../../core/usePlayback.ts';
-import { useRandomState, type SeedState } from '../../core/useSeededRandom.ts';
+import { useRandomSource, useResettableState, type SeedState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './LikelihoodLab.module.css';
 
@@ -80,7 +80,8 @@ export function QuasiView({ title, lambda, n: n0, dispersion: d0, seed }: QuasiV
   const n = Number(parameters.values.n);
   const [run, setRun] = useState(0);
   const runKey = `${phi}|${n}|${run}`;
-  const [sim, update] = useRandomState<Sim>(runKey, seed.seed, () => ({
+  const random = useRandomSource(seed.seed, runKey);
+  const [sim, update] = useResettableState<Sim>(`${runKey}|${seed.seed}`, () => ({
     intervals: [],
     coveredPoisson: 0,
     coveredQuasi: 0,
@@ -89,7 +90,8 @@ export function QuasiView({ title, lambda, n: n0, dispersion: d0, seed }: QuasiV
   // Gamma-mixed Poisson counts have mean lambda and variance phi times lambda.
   const shape = phi > 1 ? lambda / (phi - 1) : Number.POSITIVE_INFINITY;
   const draw = (count: number) => {
-    update((prev, g) => {
+    const g = random();
+    update((prev) => {
       const fresh: Interval[] = [];
       let cp = prev.coveredPoisson;
       let cq = prev.coveredQuasi;

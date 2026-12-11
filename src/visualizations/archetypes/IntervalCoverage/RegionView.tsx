@@ -10,7 +10,7 @@ import { Axis } from '../../core/svg/Axis.tsx';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 import { useParameters } from '../../core/useParameters.ts';
 import { usePlayback } from '../../core/usePlayback.ts';
-import { useRandomState, type SeedState } from '../../core/useSeededRandom.ts';
+import { useRandomSource, useResettableState, type SeedState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 
 const MAX_REPLICATES = 500;
@@ -92,13 +92,15 @@ export function RegionView({ title, n: n0, rho: r0, level: l0, seed }: RegionVie
   const se = 1 / Math.sqrt(n);
   const [run, setRun] = useState(0);
   const runKey = `${rho}|${n}|${level}|${run}`;
-  const [sim, update] = useRandomState<Sim>(runKey, seed.seed, () => ({
+  const random = useRandomSource(seed.seed, runKey);
+  const [sim, update] = useResettableState<Sim>(`${runKey}|${seed.seed}`, () => ({
     centers: [],
     ellipse: 0,
     rectangle: 0,
   }));
   const draw = (count: number) => {
-    update((prev, g) => {
+    const g = random();
+    update((prev) => {
       const fresh: Center[] = [];
       let e = prev.ellipse;
       let r = prev.rectangle;

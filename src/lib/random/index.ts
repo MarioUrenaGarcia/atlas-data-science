@@ -39,17 +39,6 @@ export function randomSeed(): number {
  * Every visualization draws from an instance of this class so that a seed
  * reproduces the exact same simulation.
  */
-/**
- * Complete state of a generator: its four state words, the cached second
- * normal of the polar method and the seed it started from. Plain data, so it
- * can live inside React state and be copied without sharing.
- */
-export interface RandomSnapshot {
-  readonly seed: number;
-  readonly words: readonly [number, number, number, number];
-  readonly spareNormal: number | null;
-}
-
 export class Random {
   private s0 = 0;
   private s1 = 0;
@@ -67,23 +56,6 @@ export class Random {
     this.s3 = mix();
     // An all-zero state would produce only zeros; splitmix output makes it vanishingly rare.
     if ((this.s0 | this.s1 | this.s2 | this.s3) === 0) this.s0 = 1;
-  }
-
-  /** Copy of the current state; restoring it repeats the same draws from here on. */
-  snapshot(): RandomSnapshot {
-    return {
-      seed: this.seed,
-      words: [this.s0, this.s1, this.s2, this.s3],
-      spareNormal: this.spareNormal,
-    };
-  }
-
-  /** A new generator that continues exactly where the snapshot was taken. */
-  static fromSnapshot(snapshot: RandomSnapshot): Random {
-    const generator = new Random(snapshot.seed);
-    [generator.s0, generator.s1, generator.s2, generator.s3] = snapshot.words;
-    generator.spareNormal = snapshot.spareNormal;
-    return generator;
   }
 
   /** Next raw 32-bit unsigned integer. */
