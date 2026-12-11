@@ -25,6 +25,8 @@ const ROW_HEIGHT = 22;
 const ERROR_WIDTH = 120;
 /** Below this width the error bars move under the grid and the row labels shrink. */
 const COMPACT_WIDTH = 480;
+/** Left margin in the compact layout when the rows have their own names, such as nested folds. */
+const COMPACT_NAMED_LEFT = 78;
 /** Height of each error bar row in the compact layout. */
 const COMPACT_BAR_ROW = 16;
 /** Narrower cells than this are merged into runs of the same fold, so the pattern stays visible. */
@@ -34,10 +36,16 @@ const SUPERSCRIPT_DIGITS = ['\u2070', '\u00b9', '\u00b2', '\u00b3', '\u2074', '\
 
 /** Short label for a fold error: tiny errors as a bound and huge ones in powers of ten, so they fit the column. */
 function formatError(value: number): string {
+  if (value === 0) return '0';
   if (value < 0.001) return '< 0.001';
   if (value < 10000) return formatNumber(value, 3);
-  const exponent = Math.floor(Math.log10(value));
-  const mantissa = value / 10 ** exponent;
+  let exponent = Math.floor(Math.log10(value));
+  let mantissa = value / 10 ** exponent;
+  // Rounding 9.96 to one decimal gives 10.0; carry it into the exponent.
+  if (mantissa.toFixed(1) === '10.0') {
+    exponent += 1;
+    mantissa = 1;
+  }
   const power = String(exponent)
     .split('')
     .map((d) => SUPERSCRIPT_DIGITS[Number(d)] ?? d)
@@ -76,12 +84,13 @@ export function FoldGrid({ label, assignment, folds, active, errors, sampleColor
   // Bars are scaled to the folds on screen, so one huge hidden error does not flatten the visible ones.
   const maxError = Math.max(1e-9, ...(errors ? errors.slice(first, first + rows) : [0]));
   const margins = compact
-    ? { left: 44, right: 10, top: 22, bottom: footer + barsBlock }
+    ? { left: rowLabels ? COMPACT_NAMED_LEFT : 44, right: 10, top: 22, bottom: footer + barsBlock }
     : { left: 92, right: errors ? ERROR_WIDTH + 20 : 12, top: 22, bottom: footer };
   const rowName = (fold: number) => rowLabels?.[fold] ?? (compact ? `P${fold + 1}` : `pliegue ${fold + 1}`);
   return (
     <div ref={ref}>
-      <ChartSvg label={label} aspect={height / 640} minHeight={Math.min(height, 120)} maxHeight={height + 20} margins={margins}>
+      {/* The height is fixed by the content (rows, strip and bars), not by the width. */}
+      <ChartSvg label={label} aspect={1} minHeight={height} maxHeight={height} margins={margins}>
         {(box) => {
           const n = assignment.length;
           const cell = box.inner.width / n;

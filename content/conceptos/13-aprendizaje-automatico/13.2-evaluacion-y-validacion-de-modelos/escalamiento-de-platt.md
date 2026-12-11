@@ -91,7 +91,7 @@ Cuando las puntuaciones ya son probabilidades, se aplica a su logaritmo de momio
 
 ## Cómo usar la visualización
 
-El diagrama de confiabilidad muestra la calibración del modelo después de aplicar la corrección elegida, en la mitad de los datos que no se usó para ajustarla. La curva azul es la propia corrección: transforma cada probabilidad original del eje horizontal en la calibrada del vertical. La fórmula muestra los parámetros ajustados. El panel compara el error de calibración con el del modelo sin corregir.
+El diagrama de confiabilidad muestra la calibración del modelo después de aplicar la corrección elegida, en la mitad de los datos que no se usó para ajustarla. La curva azul es la propia corrección: transforma cada probabilidad original del eje horizontal en la calibrada del vertical. La fórmula muestra los parámetros ajustados. El panel compara el error de calibración con el del modelo sin corregir. La vista abre con todos los casos de evaluación; con el botón de reinicio, la reproducción los agrega por lotes.
 
 Con el modelo sobreconfiado, alterna entre "sin recalibrar" y Platt y compara los puntos. Observa que la curva de corrección es más plana que la diagonal. Cambia al modelo subconfiado y observa que ahora la curva es más empinada.
 
