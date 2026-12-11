@@ -12,6 +12,8 @@ orden: 13
 nivel: intermedio
 prerrequisitos:
   - muestreo-con-probabilidad-proporcional-al-tamano
+  - linealidad-de-la-esperanza
+  - variables-indicadoras
 relaciones:
   - tipo: generaliza
     id: muestreo-aleatorio-simple
