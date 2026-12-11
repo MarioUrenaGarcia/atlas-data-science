@@ -7,7 +7,9 @@ import { INFORMATION_EXAMPLES } from './examples/information.ts';
 import { MEASURE_EXAMPLES } from './examples/measure.ts';
 import { LIMIT_EXAMPLES } from './examples/limits.ts';
 import { SAMPLING_EXAMPLES } from './examples/sampling.ts';
+import { EXPERIMENT_EXAMPLES } from './examples/experiments.ts';
 import { INFERENCE_EXAMPLES } from './examples/inference.ts';
+import { ML_EXAMPLES } from './examples/ml.ts';
 
 /** Sample configurations shown in the development catalog, one or more per visualization. */
 export interface CatalogExample {
@@ -1345,5 +1347,7 @@ export const CATALOG_EXAMPLES: CatalogExample[] = [
   ...MEASURE_EXAMPLES,
   ...LIMIT_EXAMPLES,
   ...SAMPLING_EXAMPLES,
+  ...EXPERIMENT_EXAMPLES,
   ...INFERENCE_EXAMPLES,
+  ...ML_EXAMPLES,
 ];
