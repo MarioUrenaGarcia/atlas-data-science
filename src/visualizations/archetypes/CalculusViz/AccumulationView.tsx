@@ -22,6 +22,8 @@ interface AccumulationViewProps {
   id: string;
   from: number;
   to: number;
+  /** Lower limit of the integral, inside [from, to]; F(origin) = 0. */
+  origin: number;
   scale: number;
   name: string;
 }
@@ -31,7 +33,15 @@ interface AccumulationViewProps {
  * a to x is drawn below as x advances. The slope of F at x equals the height
  * f(x), and the area between two points is the difference of F.
  */
-export function AccumulationView({ title, id, from, to, scale, name }: AccumulationViewProps) {
+export function AccumulationView({
+  title,
+  id,
+  from,
+  to,
+  origin,
+  scale,
+  name,
+}: AccumulationViewProps) {
   const fn = CALC_FUNCTIONS[id] ?? CALC_FUNCTIONS.coseno;
   const [step, setStep] = useState(0);
   const playback = usePlayback({
@@ -55,7 +65,7 @@ export function AccumulationView({ title, id, from, to, scale, name }: Accumulat
     return points;
   }, [fn, from, to, scale]);
   if (!fn) return null;
-  const F = (x: number) => {
+  const fromLeft = (x: number) => {
     const position = ((x - from) / (to - from)) * GRID;
     const i = Math.max(0, Math.min(GRID - 1, Math.floor(position)));
     const p0 = table[i];
@@ -63,12 +73,17 @@ export function AccumulationView({ title, id, from, to, scale, name }: Accumulat
     if (!p0 || !p1) return NaN;
     return p0.F + (p1.F - p0.F) * (position - i);
   };
+  // Measured from the origin: to its left the area is traversed backwards and counts with the opposite sign.
+  const base = fromLeft(origin);
+  const F = (x: number) => fromLeft(x) - base;
+  const subtracts = origin > from || table.some((point) => fn.f(point.x) < 0);
   const x = from + ((to - from) * step) / SWEEP_STEPS;
   const height = scale * fn.f(x);
   const value = F(x);
   const Fdomain = autoYDomain([{ f: F, color: '' }], [from, to]);
   const description =
-    `${name}(x) acumula el área bajo ${scale === 1 ? 'f' : `${formatNumber(scale, 3)} f`} desde ${formatNumber(from, 2)}. ` +
+    `${name}(x) acumula el área bajo ${scale === 1 ? 'f' : `${formatNumber(scale, 3)} f`} desde ${formatNumber(origin, 2)}` +
+    (origin > from ? '; a la izquierda de ese punto el área cuenta con signo contrario. ' : '. ') +
     `En x = ${formatNumber(x, 2)}: ${name}(x) = ${formatNumber(value, 4)} y su pendiente es ${formatNumber(height, 4)}, la altura de la función en ese punto.`;
   const scaleLatex = scale === 1 ? '' : `${formatNumber(scale, 4)}`;
   // Multi-letter names are operators, not products of variables; the integrand keeps only its left-hand name.
@@ -94,18 +109,19 @@ export function AccumulationView({ title, id, from, to, scale, name }: Accumulat
       ]}
       legend={[
         { label: 'Función integrada', color: DATA_COLORS.primary, shape: 'line' },
-        { label: 'Área acumulada', color: DATA_COLORS.primary },
+        { label: subtracts ? 'Área que suma' : 'Área acumulada', color: DATA_COLORS.primary },
+        ...(subtracts ? [{ label: 'Área que resta', color: DATA_COLORS.quaternary }] : []),
         { label: `${name}(x)`, color: DATA_COLORS.secondary, shape: 'line' },
       ]}
       description={description}
     >
       <p className={styles.formula}>
         <Latex
-          tex={`${nameLatex}(x) = ${scaleLatex}\\int_{${formatNumber(from, 2)}}^{x} ${integrandLatex}\\,dt,\\qquad ${nameLatex}(${formatNumber(x, 2)}) = ${formatNumber(value, 4)},\\quad ${nameLatex}'(${formatNumber(x, 2)}) = ${formatNumber(height, 4)}`}
+          tex={`${nameLatex}(x) = ${scaleLatex}\\int_{${formatNumber(origin, 2)}}^{x} ${integrandLatex}\\,dt,\\qquad ${nameLatex}(${formatNumber(x, 2)}) = ${formatNumber(value, 4)},\\quad ${nameLatex}'(${formatNumber(x, 2)}) = ${formatNumber(height, 4)}`}
         />
       </p>
       <p className={styles.panelTitle}>
-        La función y el área desde {formatNumber(from, 2)} hasta x
+        La función y el área desde {formatNumber(origin, 2)} hasta x
       </p>
       <FunctionPlot
         xDomain={[from, to]}
@@ -118,13 +134,27 @@ export function AccumulationView({ title, id, from, to, scale, name }: Accumulat
         background={({ x: sx, y: sy }) => (
           <g aria-hidden="true">
             <polygon
-              points={areaPoints((t) => scale * fn.f(t), from, x, sx, sy, 1)}
-              fill={DATA_COLORS.primary}
+              points={areaPoints(
+                (t) => scale * fn.f(t),
+                Math.min(origin, x),
+                Math.max(origin, x),
+                sx,
+                sy,
+                1,
+              )}
+              fill={x >= origin ? DATA_COLORS.primary : DATA_COLORS.quaternary}
               fillOpacity={0.3}
             />
             <polygon
-              points={areaPoints((t) => scale * fn.f(t), from, x, sx, sy, -1)}
-              fill={DATA_COLORS.quaternary}
+              points={areaPoints(
+                (t) => scale * fn.f(t),
+                Math.min(origin, x),
+                Math.max(origin, x),
+                sx,
+                sy,
+                -1,
+              )}
+              fill={x >= origin ? DATA_COLORS.quaternary : DATA_COLORS.primary}
               fillOpacity={0.3}
             />
           </g>
