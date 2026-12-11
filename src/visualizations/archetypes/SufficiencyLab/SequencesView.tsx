@@ -154,7 +154,7 @@ export function SequencesView({ title, n: n0, partition: part0 }: SequencesViewP
         aspect={0.7}
         minHeight={rows * ROW * 0.5 + 40}
         maxHeight={rows * ROW + 40}
-        margins={{ top: 20, right: 12, bottom: 8, left: 12 }}
+        margins={{ top: 40, right: 12, bottom: 8, left: 12 }}
       >
         {(box) => {
           const rowH = Math.min(ROW, box.inner.height / rows);
@@ -165,11 +165,12 @@ export function SequencesView({ title, n: n0, partition: part0 }: SequencesViewP
           let y = box.inner.top;
           return (
             <g>
-              <text x={barX} y={box.inner.top - 6} className={styles.chartLabel}>
-                P(secuencia), relativa a la mayor
+              {/* Column titles are stacked at the left edge so they fit on narrow screens. */}
+              <text x={box.inner.left} y={box.inner.top - 22} className={styles.chartLabel}>
+                Barras grises: P(secuencia), relativa a la mayor
               </text>
-              <text x={barX + barW + 16} y={box.inner.top - 6} className={styles.chartLabel}>
-                P(secuencia | grupo)
+              <text x={box.inner.left} y={box.inner.top - 6} className={styles.chartLabel}>
+                Barras de color: P(secuencia | grupo)
               </text>
               {groups.map(([key, list], gi) => {
                 const total = list.reduce((t, s) => t + sequenceProbability(s, p), 0);

@@ -135,10 +135,10 @@ El método se apoya en los [[momentos]] y en la [[ley-debil-de-los-grandes-numer
 
 :::formula[Ecuaciones de momentos]
 $$
-\mu_k(\tilde{\theta}) = \frac{1}{n}\sum_{i=1}^{n} X_i^k,\qquad k = 1, \dots, p
+\mu_k(\tilde{\boldsymbol{\theta}}) = \frac{1}{n}\sum_{i=1}^{n} X_i^k,\qquad k = 1, \dots, p
 $$
 
-- $\mu_k(\theta)$: momento teórico de orden $k$; $\tilde{\theta}$: estimador; $X_i$: observaciones; $n$: tamaño; $p$: número de parámetros.
+- $\mu_k(\boldsymbol{\theta})$: momento teórico de orden $k$; $\tilde{\boldsymbol{\theta}}$: vector de estimadores; $X_i$: observaciones; $n$: tamaño; $p$: número de parámetros.
 :::
 
 :::formula[Gamma por momentos]
