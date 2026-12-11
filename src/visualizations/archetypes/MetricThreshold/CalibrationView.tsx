@@ -16,7 +16,8 @@ import { FormulaLine } from '../../core/FormulaLine.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
 import { FunctionPlot } from '../../core/svg/FunctionPlot.tsx';
 import { useParameters } from '../../core/useParameters.ts';
-import { useSeed } from '../../core/useSeededRandom.ts';
+import { usePlayback } from '../../core/usePlayback.ts';
+import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { CasePanel } from '../MultivariateExplorer/CasePanel.tsx';
 import { loadPreset, num } from '../MultivariateExplorer/shared.ts';
@@ -38,6 +39,10 @@ const METHOD_LABELS: Record<MethodId, string> = {
   isotonica: 'regresión isotónica',
 };
 const f3 = (x: number) => formatNumber(x, 3);
+/** Evaluation cases shown after a restart, and batches per full replay. */
+const START_CASES = 40;
+const BATCHES = 30;
+const BATCHES_PER_SECOND = 4;
 
 interface CalibrationViewProps {
   config: MetricThresholdConfig;
@@ -94,7 +99,19 @@ export function CalibrationView({ config, conceptId, title }: CalibrationViewPro
   }, [seed.seed, n, model]);
   const half = Math.floor(n / 2);
   const fitPart = data.slice(0, half);
-  const evalPart = data.slice(half);
+  const allEval = data.slice(half);
+  // The view opens with every evaluation case; a restart replays them in batches so the
+  // reliability points can be seen settling as cases accumulate.
+  const [shown, setShown] = useResettableState(`${seed.seed}|${n}|${model}|${method}|${bins}`, () => allEval.length);
+  const evalPart = allEval.slice(0, Math.min(shown, allEval.length));
+  const batch = Math.max(1, Math.ceil(allEval.length / BATCHES));
+  const playback = usePlayback({
+    step: () => setShown((c) => Math.min(allEval.length, c + batch)),
+    reset: () => setShown(() => Math.min(START_CASES, allEval.length)),
+    rate: BATCHES_PER_SECOND,
+    done: shown >= allEval.length,
+    autoplay: false,
+  });
   const mapping = useMemo(() => {
     if (method === 'platt') {
       // Platt works on the raw log odds so that a calibrated model is a fixed point.
@@ -124,6 +141,7 @@ export function CalibrationView({ config, conceptId, title }: CalibrationViewPro
   return (
     <VizFrame
       title={title}
+      playback={playback}
       seed={seed}
       parameters={{ ...parameters, values: v }}
       readouts={[
@@ -131,7 +149,7 @@ export function CalibrationView({ config, conceptId, title }: CalibrationViewPro
         { label: 'Sin recalibrar', value: f3(rawEce) },
         { label: 'Pérdida logarítmica', value: f3(ll) },
         { label: 'Puntuación de Brier', value: f3(brier) },
-        { label: 'Casos de ajuste / evaluación', value: `${fitPart.length} / ${evalPart.length}` },
+        { label: 'Casos de ajuste / evaluación', value: `${fitPart.length} / ${evalPart.length} de ${allEval.length}` },
       ]}
       legend={[
         { label: 'Frecuencia observada por intervalo', color: DATA_COLORS.secondary, shape: 'circle' as const },

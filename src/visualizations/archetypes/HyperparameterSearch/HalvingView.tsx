@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { successiveHalving } from '../../../lib/ml/validation.ts';
 import { formatNumber } from '../../../lib/format/number.ts';
 import { Random } from '../../../lib/random/index.ts';
@@ -9,13 +9,17 @@ import type { ParameterDefinition } from '../../core/parameters.ts';
 import { FunctionPlot } from '../../core/svg/FunctionPlot.tsx';
 import { useParameters } from '../../core/useParameters.ts';
 import { usePlayback } from '../../core/usePlayback.ts';
-import { useSeed } from '../../core/useSeededRandom.ts';
+import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { CasePanel } from '../MultivariateExplorer/CasePanel.tsx';
 import { loadPreset, num } from '../MultivariateExplorer/shared.ts';
 import type { HyperparameterConfig } from './schema.ts';
 
 const ROUNDS_PER_SECOND = 0.7;
+/** Points per drawn loss curve. */
+const CURVE_SAMPLES = 24;
+/** Upper end of the loss axis: floor at most 0.5 plus scale at most 1 at budget 1. */
+const Y_MAX = 1.55;
 const f3 = (x: number) => formatNumber(x, 3);
 
 interface Curve {
@@ -60,11 +64,12 @@ export function HalvingView({ config, conceptId, title }: HalvingViewProps) {
     return Array.from({ length: configs }, (): Curve => ({ floor: random.uniform(0.1, 0.5), scale: random.uniform(0.1, 1) }));
   }, [seed.seed, configs]);
   const rounds = useMemo(() => successiveHalving(configs, 1, eta, (c, b) => loss(curves[c] ?? { floor: 1, scale: 1 }, b)), [configs, eta, curves]);
-  const [shown, setShown] = useState(1);
+  // Opens on the last round so the budget readouts match the drawing; restarting replays from the first round.
+  const [shown, setShown] = useResettableState(`${configs}|${eta}|${seed.seed}`, () => rounds.length);
   const visible = Math.min(shown, rounds.length);
   const playback = usePlayback({
     step: () => setShown((s) => Math.min(rounds.length, s + 1)),
-    reset: () => setShown(1),
+    reset: () => setShown(() => 1),
     rate: ROUNDS_PER_SECOND,
     done: visible >= rounds.length,
     autoplay: false,
@@ -93,7 +98,7 @@ export function HalvingView({ config, conceptId, title }: HalvingViewProps) {
         { label: 'Sobrevivientes y presupuesto de la ronda', value: `${current?.survivors.length ?? 0} con ${current?.budget ?? 0}` },
         { label: 'Presupuesto usado', value: `${used} de ${full}`, color: DATA_COLORS.secondary },
         { label: 'Ganadora / mejor real', value: visible === rounds.length ? `${winner + 1} / ${trueBest + 1}` : 'en curso' },
-        { label: 'Pérdida final de la ganadora', value: f3(curves[winner]?.floor ?? 0) },
+        { label: 'Pérdida final de la ganadora', value: visible === rounds.length ? f3(curves[winner]?.floor ?? 0) : 'en curso' },
         { label: 'Mejor pérdida final posible', value: f3(curves[trueBest]?.floor ?? 0) },
       ]}
       legend={[
@@ -112,7 +117,7 @@ export function HalvingView({ config, conceptId, title }: HalvingViewProps) {
       />
       <FunctionPlot
         xDomain={[0, Math.log(maxBudget) / Math.log(eta) + 0.05]}
-        yDomain={[0, 1.2]}
+        yDomain={[0, Y_MAX]}
         xLabel={`log en base ${eta} del presupuesto`}
         label={description}
         curves={[]}
@@ -123,14 +128,25 @@ export function HalvingView({ config, conceptId, title }: HalvingViewProps) {
               const last = reach.get(c);
               if (last === undefined) return null;
               const alive = (rounds[visible - 1]?.survivors ?? []).includes(c);
-              const points = rounds
-                .slice(0, visible)
-                .filter((r) => r.budget <= last)
-                .map((r) => `${x(Math.log(r.budget) / Math.log(eta))},${y(loss(curve, r.budget))}`);
+              // The loss curve is drawn continuously from budget 1 to the last budget the configuration
+              // received, so configurations cut in the first round still show as a short stroke.
+              const span = Math.log(last) / Math.log(eta);
+              const points = Array.from({ length: CURVE_SAMPLES + 1 }, (_, k) => {
+                const position = (span * k) / CURVE_SAMPLES;
+                return `${x(position)},${y(loss(curve, eta ** position))}`;
+              });
+              const color = c === trueBest ? DATA_COLORS.tertiary : alive ? DATA_COLORS.secondary : DATA_COLORS.muted;
               return (
                 <g key={c}>
-                  <polyline points={points.join(' ')} fill="none" stroke={alive ? DATA_COLORS.secondary : DATA_COLORS.muted} strokeOpacity={alive ? 1 : 0.4} strokeWidth={alive ? 2 : 1} strokeDasharray={c === trueBest ? '5 3' : undefined} />
-                  {c === trueBest && <polyline points={points.join(' ')} fill="none" stroke={DATA_COLORS.tertiary} strokeWidth={2.5} strokeDasharray="5 3" />}
+                  <polyline
+                    points={points.join(' ')}
+                    fill="none"
+                    stroke={color}
+                    strokeOpacity={alive || c === trueBest ? 1 : 0.45}
+                    strokeWidth={c === trueBest ? 2.5 : alive ? 2 : 1}
+                    strokeDasharray={c === trueBest ? '5 3' : undefined}
+                  />
+                  <circle cx={x(span)} cy={y(loss(curve, last))} r={c === trueBest ? 4.5 : 2.5} fill={color} fillOpacity={alive || c === trueBest ? 1 : 0.6} />
                 </g>
               );
             })}

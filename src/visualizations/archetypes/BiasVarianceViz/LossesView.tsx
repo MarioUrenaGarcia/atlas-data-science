@@ -16,6 +16,8 @@ const STEP = 0.1;
 const MARGIN_RANGE: [number, number] = [-2, 3];
 const RESIDUAL_RANGE: [number, number] = [-3, 3];
 const STEPS_PER_SECOND = 6;
+/** Width in pixels the marker label needs to the right of the marker line. */
+const MARKER_LABEL_ROOM = 60;
 
 interface LossCurve {
   label: string;
@@ -130,7 +132,13 @@ export function LossesView({ config, title }: LossesViewProps) {
             {values.map((item) => (
               <circle key={item.label} cx={x(t)} cy={y(Math.min(yMax, item.value))} r={5} fill={item.color} stroke="var(--color-surface)" strokeWidth={1.5} />
             ))}
-            <text x={x(t) + 6} y={box.inner.top + 14} fontSize={12} fill="var(--color-text-muted)">
+            <text
+              x={x(t) + (x(t) > box.inner.left + box.inner.width - MARKER_LABEL_ROOM ? -6 : 6)}
+              y={box.inner.top + 14}
+              fontSize={12}
+              textAnchor={x(t) > box.inner.left + box.inner.width - MARKER_LABEL_ROOM ? 'end' : 'start'}
+              fill="var(--color-text-muted)"
+            >
               {`${symbol} = ${formatNumber(t, 1)}`}
             </text>
           </g>
