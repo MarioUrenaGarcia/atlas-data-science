@@ -70,6 +70,15 @@ const MAX_DISTANCE_FACTOR = 2.4;
 /** Keeps the camera above the floor so the chart is never seen from below. */
 const MAX_POLAR_ANGLE = Math.PI * 0.49;
 
+/** Soft white light from above and a gray bounce from the floor keep data colors faithful. */
+const SKY = 0xffffff;
+const GROUND = 0x7d8580;
+const LIGHT_INTENSITY = 1.6;
+/** Sun at the front right and high, so bar and surface faces toward the camera are lit. */
+const SUN_POSITION: Vec3 = [4, -6, 9];
+/** Distance in world units within which the pointer counts as touching a line. */
+const LINE_PICK_THRESHOLD = 0.06;
+
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
 /**
@@ -81,7 +90,13 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 export function createStage<P>(
   canvas: HTMLCanvasElement,
   builder: SceneBuilder<P>,
-  options: { view: CameraView; reducedMotion: boolean; palette: ScenePalette },
+  options: {
+    view: CameraView;
+    reducedMotion: boolean;
+    palette: ScenePalette;
+    /** Called when the browser takes the WebGL context away and the scene cannot be drawn. */
+    onContextLost?: () => void;
+  },
 ): StageHandle<P> {
   // preserveDrawingBuffer keeps the last frame readable, so the PNG download
   // of the frame captures exactly what is on screen.
@@ -120,12 +135,11 @@ export function createStage<P>(
   const onWheel = (event: WheelEvent) => {
     if (!event.ctrlKey && !event.metaKey) event.stopPropagation();
   };
-  host.addEventListener('wheel', onWheel, { capture: true });
 
-  const hemisphere = new THREE.HemisphereLight(0xffffff, 0x7d8580, 1.6);
+  const hemisphere = new THREE.HemisphereLight(SKY, GROUND, LIGHT_INTENSITY);
   hemisphere.position.set(0, 0, 1);
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-  sun.position.set(4, -6, 9);
+  const sun = new THREE.DirectionalLight(SKY, LIGHT_INTENSITY);
+  sun.position.set(...SUN_POSITION);
   scene.add(hemisphere, sun);
 
   let palette = options.palette;
@@ -140,7 +154,7 @@ export function createStage<P>(
   let last: number | null = null;
   let transition: { from: CameraView3; to: CameraView3; t: number } | null = null;
   const raycaster = new THREE.Raycaster();
-  raycaster.params.Line = { threshold: 0.06 };
+  raycaster.params.Line = { threshold: LINE_PICK_THRESHOLD };
 
   const requestRender = () => {
     if (frameId !== 0 || !active) return;
@@ -156,6 +170,22 @@ export function createStage<P>(
     requestRender,
   };
   const content = builder(context);
+  // Listeners go on only after the content exists, so a builder that throws leaves nothing behind.
+  host.addEventListener('wheel', onWheel, { capture: true });
+  const onLost = (event: Event) => {
+    event.preventDefault();
+    options.onContextLost?.();
+  };
+  const onRestored = () => requestRender();
+  canvas.addEventListener('webglcontextlost', onLost);
+  canvas.addEventListener('webglcontextrestored', onRestored);
+  let disposed = false;
+  // Labels are painted before the web fonts may have loaded; repaint once they are ready.
+  void document.fonts?.ready.then(() => {
+    if (disposed) return;
+    labels.repaint(palette);
+    requestRender();
+  });
 
   function applyBackground() {
     renderer.setClearColor(palette.surface, 1);
@@ -272,11 +302,16 @@ export function createStage<P>(
       if (frameId !== 0) cancelAnimationFrame(frameId);
       document.removeEventListener('visibilitychange', onVisibility);
       host.removeEventListener('wheel', onWheel, { capture: true });
+      canvas.removeEventListener('webglcontextlost', onLost);
+      canvas.removeEventListener('webglcontextrestored', onRestored);
+      disposed = true;
       content.dispose?.();
       labels.clear();
       disposeGroup(root);
       controls.dispose();
       renderer.dispose();
+      // Browsers cap live WebGL contexts; releasing it keeps navigation between 3D concepts safe.
+      renderer.forceContextLoss();
     },
   };
 }

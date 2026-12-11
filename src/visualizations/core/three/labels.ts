@@ -23,6 +23,8 @@ const FONT_FAMILY = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif";
 const DEFAULT_SIZE = 0.28;
 /** Smallest text height on screen, in CSS pixels, however far the camera goes. */
 const MIN_SCREEN_PX = 11;
+/** Keeps labels sharp when the camera looks at them at a grazing angle. */
+const TEXTURE_ANISOTROPY = 4;
 
 export interface Label {
   readonly sprite: THREE.Sprite;
@@ -161,7 +163,7 @@ export class LabelSet {
     entry.texture?.dispose();
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 4;
+    texture.anisotropy = TEXTURE_ANISOTROPY;
     entry.texture = texture;
     entry.sprite.material.map = texture;
     entry.sprite.material.needsUpdate = true;

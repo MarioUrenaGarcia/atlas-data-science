@@ -116,9 +116,14 @@ export function buildAxes(spec: AxesSpec, labels: LabelSet, palette: ScenePalett
   return group;
 }
 
-/** Releases the geometries and materials of a group and removes it from its parent. */
+/**
+ * Releases the geometries, materials and instance buffers of a group and
+ * removes it from its parent.
+ */
 export function disposeGroup(group: THREE.Object3D): void {
   group.traverse((object) => {
+    // Instanced meshes own their matrix and color buffers on the GPU besides the geometry.
+    if ((object as THREE.InstancedMesh).isInstancedMesh) (object as THREE.InstancedMesh).dispose();
     const mesh = object as THREE.Mesh;
     mesh.geometry?.dispose();
     const material = mesh.material as THREE.Material | THREE.Material[] | undefined;

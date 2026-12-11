@@ -12,7 +12,8 @@ interface SceneProps {
 
 /**
  * SVG canvas for illustrated scenes: a viewBox that scales with the
- * container, a floor line and an accessible description. It carries
+ * container, a floor line and an accessible description. The root is a
+ * labelled group, so the names of the elements inside stay reachable. It carries
  * data-viz, so the frame downloads it like any chart.
  */
 export function Scene({ width, height, label, floor = null, children }: SceneProps) {
@@ -20,7 +21,7 @@ export function Scene({ width, height, label, floor = null, children }: ScenePro
     <svg
       data-viz=""
       viewBox={`0 0 ${width} ${height}`}
-      role="img"
+      role="group"
       aria-label={label}
       style={{ width: '100%', height: 'auto', display: 'block', overflow: 'visible' }}
     >

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { formatNumber } from '../../../lib/format/number.ts';
 import { Random } from '../../../lib/random/index.ts';
 import {
@@ -12,7 +12,7 @@ import { defaultSeed } from '../../core/defaultSeed.ts';
 import { FormulaLine } from '../../core/FormulaLine.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import type { VisualizationProps } from '../../types.ts';
@@ -76,17 +76,14 @@ export default function ArrivalStory({ params, conceptId, title }: Visualization
 
   // Time restarts whenever the process changes, so the scene always starts empty.
   const processKey = `${seed.seed}|${rate}|${total}`;
-  const [clock, setClock] = useState({ key: processKey, now: 0 });
-  const now = clock.key === processKey ? clock.now : 0;
-  const advance = (steps: number) =>
-    setClock({ key: processKey, now: Math.min(end, now + steps * STEP_IN_GAPS * mean) });
-  const playback = usePlayback({
-    step: () => advance(1),
-    stepMany: advance,
-    reset: () => setClock({ key: processKey, now: 0 }),
+  const stepLength = STEP_IN_GAPS * mean;
+  // The clock is the step index times the step length, so stepping back replays the same street.
+  const { index, playback } = useStepTimeline({
+    count: Math.ceil(end / stepLength),
     rate: STEPS_PER_SECOND,
-    done: now >= end,
+    resetKey: processKey,
   });
+  const now = Math.min(end, index * stepLength);
 
   const arrived = countUpTo(times, now);
   const observed = gaps.slice(0, arrived);

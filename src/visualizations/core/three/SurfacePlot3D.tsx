@@ -63,6 +63,8 @@ export function SurfacePlot3D({
     describe,
     selectable,
   } = spec;
+  // A new inline handler on every render must not rebuild the scene; only its presence matters.
+  const hasHandler = Boolean(onSelect);
   const props = useMemo<SurfaceSpec>(
     () => ({
       f,
@@ -76,7 +78,7 @@ export function SurfacePlot3D({
       slice,
       path,
       describe,
-      selectable: selectable ?? Boolean(onSelect),
+      selectable: selectable ?? hasHandler,
     }),
     [
       f,
@@ -91,7 +93,7 @@ export function SurfacePlot3D({
       path,
       describe,
       selectable,
-      onSelect,
+      hasHandler,
     ],
   );
   const clipped = useMemo(() => hasClippedPeaks({ f, x, y, z }), [f, x, y, z]);

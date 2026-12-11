@@ -1,8 +1,13 @@
 import { useMemo, type ReactNode } from 'react';
+import { formatAxisValue } from './builders/format.ts';
+import styles from './three.module.css';
 import type { CloudSpec } from './builders/cloud.ts';
 import type { CameraView } from './runtime.ts';
 import { ThreeStage } from './ThreeStage.tsx';
 import { DEFAULT_VIEW } from './views.ts';
+
+/** Rows of the table shown without WebGL; enough to read the shape of the cloud. */
+const FALLBACK_ROWS = 40;
 
 const loadCloud = () => import('./builders/cloud.ts').then((module) => module.cloudBuilder);
 
@@ -48,7 +53,32 @@ export function PointCloud3D({
       overlay={overlay}
       note={note}
       onSelect={onSelect ? (value) => onSelect(value as number) : undefined}
-      fallback={fallback}
+      fallback={
+        fallback ?? (
+          <div className={styles.fallbackTable} role="region" aria-label={label} tabIndex={0}>
+            <table>
+              <thead>
+                <tr>
+                  {groups && <th scope="col">grupo</th>}
+                  <th scope="col">{x.name}</th>
+                  <th scope="col">{y.name}</th>
+                  <th scope="col">{z.name}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {points.slice(0, FALLBACK_ROWS).map((point, index) => (
+                  <tr key={index}>
+                    {groups && <td>{groups[point.group ?? 0] ?? ''}</td>}
+                    <td>{formatAxisValue(point.x)}</td>
+                    <td>{formatAxisValue(point.y)}</td>
+                    <td>{formatAxisValue(point.z)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
+      }
     />
   );
 }

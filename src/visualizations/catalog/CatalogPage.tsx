@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
+import { strings } from '../../app/strings.ts';
 import { VisualizationSlot } from '../../components/concept/VisualizationSlot.tsx';
 import { PageHeader } from '../../components/ui/PageHeader.tsx';
 import { visualizationNames } from '../registry.ts';
@@ -15,7 +16,7 @@ export default function CatalogPage() {
   if (params.get('vista') === 'motor') {
     return (
       <>
-        <PageHeader title="Motor visual" intro="Componentes 3D y elementos ilustrados del núcleo." />
+        <PageHeader title={strings.catalog.engineTitle} intro={strings.catalog.engineIntro} />
         <EngineGallery />
       </>
     );

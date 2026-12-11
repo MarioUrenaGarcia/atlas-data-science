@@ -306,12 +306,17 @@ export const strings = {
     finished: 'Simulación terminada',
   },
 
+  catalog: {
+    engineTitle: 'Motor visual',
+    engineIntro: 'Componentes 3D y elementos ilustrados del núcleo.',
+  },
+
   viz3d: {
     loading: 'Preparando la vista 3D',
-    unsupported: (flat: boolean) =>
-      `Este navegador no puede dibujar gráficos 3D (WebGL 2 no está disponible). ${flat ? 'Debajo se muestra una vista plana equivalente; ' : ''}los valores y la tabla de datos del panel siguen disponibles.`,
-    failed: (flat: boolean) =>
-      `No se pudo iniciar la vista 3D. ${flat ? 'Debajo se muestra una vista plana equivalente; ' : ''}los valores y la tabla de datos del panel siguen disponibles.`,
+    unsupported:
+      'Este navegador no puede dibujar gráficos 3D (WebGL 2 no está disponible). Debajo se muestran los mismos datos en una vista plana.',
+    failed:
+      'No se pudo iniciar la vista 3D. Debajo se muestran los mismos datos en una vista plana.',
     camera: 'Cámara de la vista 3D',
     rotateLeft: 'Girar a la izquierda',
     rotateRight: 'Girar a la derecha',

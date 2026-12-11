@@ -53,3 +53,15 @@ describe('normalEllipsoid', () => {
     expect(e.radii[0]).toBeCloseTo(Math.sqrt(6.251389 * 1.8), 3);
   });
 });
+
+describe('normalEllipsoid validation', () => {
+  it('rejects probabilities outside (0, 1)', () => {
+    const identity = [
+      [1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1],
+    ];
+    expect(() => normalEllipsoid([0, 0, 0], identity, 0)).toThrow(RangeError);
+    expect(() => normalEllipsoid([0, 0, 0], identity, 1)).toThrow(RangeError);
+  });
+});

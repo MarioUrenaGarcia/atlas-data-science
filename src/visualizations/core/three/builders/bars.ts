@@ -33,6 +33,9 @@ const MIN_HEIGHT = 0.002;
 /** Fraction of the remaining height covered per second while bars grow. */
 const GROWTH_RATE = 7;
 const SETTLED = 1e-3;
+/** Values written on top of bars: height above the bar and text size, in world units. */
+const VALUE_LIFT = 0.28;
+const VALUE_SIZE = 0.22;
 
 /**
  * Bars on a grid of categories: one row for a PMF, several rows for a joint
@@ -156,8 +159,8 @@ export const barsBuilder: SceneBuilder<BarsSpec> = ({ root, labels, reducedMotio
           const at = center(row, column, columns, rows);
           const value = spec.values[row]?.[column] ?? 0;
           valueTexts.push(
-            labels.add(format(value), [at.x, at.y, (targets[index] ?? 0) + 0.28], {
-              size: 0.22,
+            labels.add(format(value), [at.x, at.y, (targets[index] ?? 0) + VALUE_LIFT], {
+              size: VALUE_SIZE,
               weight: 600,
               plate: true,
             }),

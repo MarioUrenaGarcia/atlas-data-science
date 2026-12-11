@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { formatNumber } from '../../../lib/format/number.ts';
 import { CLT_POPULATIONS, type CltPopulationId } from '../../../lib/limits/clt.ts';
 import { Random } from '../../../lib/random/index.ts';
@@ -9,7 +9,7 @@ import { FormulaLine } from '../../core/FormulaLine.tsx';
 import { Ball, Scene, Urn } from '../../core/illustrations/index.ts';
 import type { ParameterDefinition } from '../../core/parameters.ts';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { DensityHistogram } from '../../shared/DensityHistogram.tsx';
@@ -112,18 +112,14 @@ export function SampleSceneView({
   );
 
   const processKey = `${seed.seed}|${n}|${selected}`;
-  const [position, setPosition] = useState({ key: processKey, index: 0 });
-  const index = position.key === processKey ? position.index : 0;
   const lastIndex = MAX_SAMPLES * PHASES - 1;
-  const move = (steps: number) =>
-    setPosition({ key: processKey, index: Math.min(lastIndex, index + steps) });
-  const playback = usePlayback({
-    step: () => move(1),
-    stepMany: move,
-    reset: () => setPosition({ key: processKey, index: 0 }),
+  // The state is a function of the step index, so the bar can step back and jump anywhere.
+  const { index, playback } = useStepTimeline({
+    count: lastIndex,
     rate: PHASE_RATE,
-    done: index >= lastIndex,
+    resetKey: processKey,
   });
+  const move = (steps: number) => playback.timeline?.goTo(index + steps);
 
   const k = Math.floor(index / PHASES);
   const phase = index % PHASES;

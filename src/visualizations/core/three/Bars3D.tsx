@@ -45,6 +45,8 @@ export function Bars3D({
     describe,
     selectable,
   } = spec;
+  // A new inline handler on every render must not rebuild the scene; only its presence matters.
+  const hasHandler = Boolean(onSelect);
   const props = useMemo<BarsSpec>(
     () => ({
       columns,
@@ -58,7 +60,7 @@ export function Bars3D({
       valueLabels,
       format,
       describe,
-      selectable: selectable ?? Boolean(onSelect),
+      selectable: selectable ?? hasHandler,
     }),
     [
       columns,
@@ -73,7 +75,7 @@ export function Bars3D({
       format,
       describe,
       selectable,
-      onSelect,
+      hasHandler,
     ],
   );
   const show = format ?? formatAxisValue;
