@@ -133,7 +133,9 @@ export const barsBuilder: SceneBuilder<BarsSpec> = ({ root, labels, reducedMotio
         const value = spec.values[row]?.[column] ?? 0;
         targets[index] = Math.max(0, Math.min(WORLD.height, zMap(Math.min(spec.z.max, value))));
         const base =
-          spec.colorBy === 'row' ? paletteSeries(palette, row) : (palette.series[0] ?? palette.text);
+          spec.colorBy === 'row'
+            ? paletteSeries(palette, row)
+            : (palette.series[0] ?? palette.text);
         tint.set(marked.has(index) ? palette.highlight : base);
         mesh.setColorAt(index, tint);
       }

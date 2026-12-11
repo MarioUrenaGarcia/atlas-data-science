@@ -12,7 +12,14 @@ interface PersonRowProps {
 }
 
 /** People standing in a row on the same floor line, such as a queue or a sample. */
-export function PersonRow({ x = 0, y = 0, people, gap = 26, size = 1, animate = false }: PersonRowProps) {
+export function PersonRow({
+  x = 0,
+  y = 0,
+  people,
+  gap = 26,
+  size = 1,
+  animate = false,
+}: PersonRowProps) {
   return (
     <g>
       {people.map((person, index) => (

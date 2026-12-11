@@ -17,7 +17,12 @@ export function GasPump({ reading, tone = 2, ...rest }: GasPumpProps) {
           {reading}
         </text>
       )}
-      <path d="M 11 -30 Q 20 -30 20 -20 L 20 -8 Q 20 -4 16 -4" fill="none" stroke={INK} strokeWidth={2} />
+      <path
+        d="M 11 -30 Q 20 -30 20 -20 L 20 -8 Q 20 -4 16 -4"
+        fill="none"
+        stroke={INK}
+        strokeWidth={2}
+      />
       <rect x={13} y={-35} width={5} height={8} rx={1} fill={INK} />
     </Placed>
   );

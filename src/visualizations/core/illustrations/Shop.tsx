@@ -24,9 +24,24 @@ export function Shop({ sign, open = 0, tone = 0, ...rest }: ShopProps) {
           style={{ fill: index % 2 === 0 ? toneColor(tone) : toneLight(tone) }}
         />
       ))}
-      <rect x={-50} y={-56} width={36} height={26} rx={2} style={{ fill: toneLight(tone) }} opacity={0.6} />
+      <rect
+        x={-50}
+        y={-56}
+        width={36}
+        height={26}
+        rx={2}
+        style={{ fill: toneLight(tone) }}
+        opacity={0.6}
+      />
       <rect x={10} y={-56} width={30} height={56} fill={INK} opacity={0.12} />
-      <rect x={10} y={-56} width={doorWidth} height={56} style={{ fill: toneLight(tone) }} stroke={LINE} />
+      <rect
+        x={10}
+        y={-56}
+        width={doorWidth}
+        height={56}
+        style={{ fill: toneLight(tone) }}
+        stroke={LINE}
+      />
       {sign && (
         <text className={styles.label} y={-88}>
           {sign}

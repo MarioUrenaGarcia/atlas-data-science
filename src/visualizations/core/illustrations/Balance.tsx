@@ -31,7 +31,15 @@ export function Balance({ tilt = 0, left, right, tone = 0, ...rest }: BalancePro
   return (
     <Placed {...rest}>
       <path d="M -12 0 L 12 0 L 3 -6 L 2 -44 L -2 -44 L -3 -6 Z" fill={INK} opacity={0.7} />
-      <line x1={-dx} y1={-44 - dy} x2={dx} y2={-44 + dy} stroke={INK} strokeWidth={2.5} strokeLinecap="round" />
+      <line
+        x1={-dx}
+        y1={-44 - dy}
+        x2={dx}
+        y2={-44 + dy}
+        stroke={INK}
+        strokeWidth={2.5}
+        strokeLinecap="round"
+      />
       {pan(-dx, -44 - dy, left)}
       {pan(dx, -44 + dy, right)}
     </Placed>

@@ -87,7 +87,9 @@ export function Bars3D({
       aspect={aspect}
       overlay={overlay}
       note={note}
-      onSelect={onSelect ? (value) => onSelect(value as { row: number; column: number }) : undefined}
+      onSelect={
+        onSelect ? (value) => onSelect(value as { row: number; column: number }) : undefined
+      }
       fallback={
         <div className={styles.fallbackTable} role="region" aria-label={label} tabIndex={0}>
           <table>
@@ -108,7 +110,10 @@ export function Bars3D({
                 <tr key={row}>
                   <th scope="row">{row}</th>
                   {columns.map((column, c) => (
-                    <td key={column} className={marked.has(`${r}:${c}`) ? styles.marked : undefined}>
+                    <td
+                      key={column}
+                      className={marked.has(`${r}:${c}`) ? styles.marked : undefined}
+                    >
                       {show(values[r]?.[c] ?? 0)}
                     </td>
                   ))}

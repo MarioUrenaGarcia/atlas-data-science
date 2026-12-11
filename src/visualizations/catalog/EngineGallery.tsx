@@ -165,7 +165,11 @@ export function EngineGallery() {
           <PersonRow
             x={30}
             y={120}
-            people={[{ stature: 0.9 }, { stature: 1.1, tone: 1 }, { stature: 1, tone: 'highlight' }]}
+            people={[
+              { stature: 0.9 },
+              { stature: 1.1, tone: 1 },
+              { stature: 1, tone: 'highlight' },
+            ]}
           />
           <Person x={120} y={120} walking tone={2} />
           <Coin x={160} y={120} />

@@ -222,7 +222,10 @@ export const surfaceBuilder: SceneBuilder<SurfaceSpec> = ({ root, labels }) => {
     if (spec.slice) {
       const { axis, value } = spec.slice;
       const plane = new THREE.Mesh(
-        new THREE.PlaneGeometry(2 * (axis === 'x' ? WORLD.halfDepth : WORLD.halfWidth), WORLD.height),
+        new THREE.PlaneGeometry(
+          2 * (axis === 'x' ? WORLD.halfDepth : WORLD.halfWidth),
+          WORLD.height,
+        ),
         new THREE.MeshBasicMaterial({
           color: accent,
           transparent: true,

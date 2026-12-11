@@ -15,13 +15,27 @@ export function Part({ defective = false, tone = 0, ...rest }: PartProps) {
     <Placed {...rest}>
       <g transform="translate(0 -15)">
         {Array.from({ length: TEETH }, (_, index) => (
-          <rect key={index} x={-3} y={-15} width={6} height={7} rx={1} fill={fill}
-            transform={`rotate(${(360 / TEETH) * index})`} />
+          <rect
+            key={index}
+            x={-3}
+            y={-15}
+            width={6}
+            height={7}
+            rx={1}
+            fill={fill}
+            transform={`rotate(${(360 / TEETH) * index})`}
+          />
         ))}
         <circle r={10.5} fill={fill} />
         <circle r={4} fill={PAPER} />
         {defective && (
-          <path d="M 3 -10 L 0 -4 L 4 1 L 1 8" fill="none" stroke={INK} strokeWidth={1.6} strokeLinecap="round" />
+          <path
+            d="M 3 -10 L 0 -4 L 4 1 L 1 8"
+            fill="none"
+            stroke={INK}
+            strokeWidth={1.6}
+            strokeLinecap="round"
+          />
         )}
       </g>
     </Placed>

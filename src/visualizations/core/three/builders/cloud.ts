@@ -58,7 +58,13 @@ export const cloudBuilder: SceneBuilder<CloudSpec> = ({ root, labels }) => {
     maps = m;
     // Axes and their labels are rebuilt only when they change, so a growing cloud stays cheap.
     const key = frameKey;
-    if (!key || key.x !== spec.x || key.y !== spec.y || key.z !== spec.z || key.palette !== palette) {
+    if (
+      !key ||
+      key.x !== spec.x ||
+      key.y !== spec.y ||
+      key.z !== spec.z ||
+      key.palette !== palette
+    ) {
       if (frame) disposeGroup(frame);
       labels.clear();
       frame = buildAxes({ x: spec.x, y: spec.y, z: spec.z, maps: m }, labels, palette);

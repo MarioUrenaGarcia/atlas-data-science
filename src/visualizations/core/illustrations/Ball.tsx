@@ -13,7 +13,13 @@ export function Ball({ mark, radius = 8, tone = 0, ...rest }: BallProps) {
   return (
     <Placed {...rest}>
       <circle cy={-radius} r={radius} fill={toneColor(tone)} />
-      <circle cx={-radius * 0.35} cy={-radius * 1.35} r={radius * 0.28} fill={PAPER} opacity={0.45} />
+      <circle
+        cx={-radius * 0.35}
+        cy={-radius * 1.35}
+        r={radius * 0.28}
+        fill={PAPER}
+        opacity={0.45}
+      />
       {mark && (
         <text className={styles.value} y={-radius} style={{ fontSize: radius * 1.05 }}>
           {mark}

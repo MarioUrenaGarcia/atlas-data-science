@@ -105,7 +105,10 @@ function actorMesh(kind: ActorKind, tint: string, palette: ScenePalette): THREE.
       break;
     }
     case 'coin': {
-      const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.06, 36), standard(tint, 0.3));
+      const coin = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.28, 0.28, 0.06, 36),
+        standard(tint, 0.3),
+      );
       coin.rotation.x = Math.PI / 2;
       coin.position.z = 0.03;
       const rim = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.02, 8, 36), standard(light, 0.3));
@@ -168,7 +171,10 @@ function propMesh(prop: StoryProp, palette: ScenePalette): THREE.Object3D {
         post.position.set((side * w) / 2, 0, h / 2);
         group.add(post);
       }
-      const lintel = new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, 0.14, 0.14), standard(palette.muted));
+      const lintel = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.14, 0.14, 0.14),
+        standard(palette.muted),
+      );
       lintel.position.z = h;
       group.add(lintel);
       break;
@@ -183,13 +189,19 @@ function propMesh(prop: StoryProp, palette: ScenePalette): THREE.Object3D {
       break;
     }
     case 'shelf': {
-      const shelf = new THREE.Mesh(new THREE.BoxGeometry(w, d, 0.08), standard(palette.border, 0.7));
+      const shelf = new THREE.Mesh(
+        new THREE.BoxGeometry(w, d, 0.08),
+        standard(palette.border, 0.7),
+      );
       shelf.position.z = h;
       group.add(shelf);
       break;
     }
     case 'post': {
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, h, 12), standard(palette.muted));
+      const post = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.05, 0.05, h, 12),
+        standard(palette.muted),
+      );
       post.rotation.x = Math.PI / 2;
       post.position.z = h / 2;
       group.add(post);
@@ -280,14 +292,21 @@ export const storyBuilder: SceneBuilder<StorySpec> = ({ root, labels, reducedMot
             state.spec.tone !== actor.tone ||
             state.spec.scale !== actor.scale);
         if (!state || changedLook) {
-          const start = state?.group.position.clone() ?? new THREE.Vector3(...(actor.from ?? actor.at));
+          const start =
+            state?.group.position.clone() ?? new THREE.Vector3(...(actor.from ?? actor.at));
           if (state) removeActor(state);
           const group = actorMesh(actor.kind, toneColor(colors, actor.tone), colors);
           group.scale.setScalar(actor.scale ?? 1);
           group.position.copy(start);
           group.userData.actorId = actor.id;
           root.add(group);
-          state = { spec: actor, group, label: null, target: new THREE.Vector3(), phase: actors.size * 0.7 };
+          state = {
+            spec: actor,
+            group,
+            label: null,
+            target: new THREE.Vector3(),
+            phase: actors.size * 0.7,
+          };
           actors.set(actor.id, state);
         }
         state.spec = actor;
@@ -295,7 +314,11 @@ export const storyBuilder: SceneBuilder<StorySpec> = ({ root, labels, reducedMot
         if (reducedMotion()) state.group.position.copy(state.target);
         if (actor.label) {
           if (!state.label) {
-            state.label = labels.add(actor.label, [0, 0, 0], { size: 0.24, weight: 600, plate: true });
+            state.label = labels.add(actor.label, [0, 0, 0], {
+              size: 0.24,
+              weight: 600,
+              plate: true,
+            });
           } else state.label.setText(actor.label);
         } else if (state.label) {
           labels.remove(state.label);

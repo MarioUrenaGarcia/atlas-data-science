@@ -21,8 +21,22 @@ export function Sensor({ reading, active = false, tone = 0, ...rest }: SensorPro
           {reading}
         </text>
       )}
-      <circle cx={11} cy={-28} r={2.2} fill={active ? 'var(--data-5)' : INK} opacity={active ? 1 : 0.35} />
-      <line x1={-10} y1={-48} x2={-14} y2={-56} stroke={INK} strokeWidth={1.4} strokeLinecap="round" />
+      <circle
+        cx={11}
+        cy={-28}
+        r={2.2}
+        fill={active ? 'var(--data-5)' : INK}
+        opacity={active ? 1 : 0.35}
+      />
+      <line
+        x1={-10}
+        y1={-48}
+        x2={-14}
+        y2={-56}
+        stroke={INK}
+        strokeWidth={1.4}
+        strokeLinecap="round"
+      />
     </Placed>
   );
 }

@@ -17,7 +17,11 @@ export interface Ellipsoid {
  * with 3 degrees of freedom, so c is its quantile, and each semi-axis is
  * sqrt(c λᵢ) along the eigenvector of λᵢ.
  */
-export function normalEllipsoid(center: Triple, covariance: Matrix, probability: number): Ellipsoid {
+export function normalEllipsoid(
+  center: Triple,
+  covariance: Matrix,
+  probability: number,
+): Ellipsoid {
   const c = chiSquare(3).quantile(probability);
   const { values, vectors } = eigenSymmetric(covariance);
   const column = (k: number): Triple => [

@@ -78,7 +78,21 @@ export function SurfacePlot3D({
       describe,
       selectable: selectable ?? Boolean(onSelect),
     }),
-    [f, x, y, z, resolution, levels, highlightLevel, point, slice, path, describe, selectable, onSelect],
+    [
+      f,
+      x,
+      y,
+      z,
+      resolution,
+      levels,
+      highlightLevel,
+      point,
+      slice,
+      path,
+      describe,
+      selectable,
+      onSelect,
+    ],
   );
   const clipped = useMemo(() => hasClippedPeaks({ f, x, y, z }), [f, x, y, z]);
   const domain = useMemo<[[number, number], [number, number]]>(

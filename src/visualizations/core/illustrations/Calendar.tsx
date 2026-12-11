@@ -12,10 +12,26 @@ interface CalendarProps extends IllustrationProps {
 export function Calendar({ day, header, tone = 1, ...rest }: CalendarProps) {
   return (
     <Placed {...rest}>
-      <rect x={-18} y={-40} width={36} height={40} rx={4} fill={PAPER} stroke={LINE} strokeWidth={1.5} />
-      <path d="M -18 -36 Q -18 -40 -14 -40 L 14 -40 Q 18 -40 18 -36 L 18 -29 L -18 -29 Z" fill={toneColor(tone)} />
+      <rect
+        x={-18}
+        y={-40}
+        width={36}
+        height={40}
+        rx={4}
+        fill={PAPER}
+        stroke={LINE}
+        strokeWidth={1.5}
+      />
+      <path
+        d="M -18 -36 Q -18 -40 -14 -40 L 14 -40 Q 18 -40 18 -36 L 18 -29 L -18 -29 Z"
+        fill={toneColor(tone)}
+      />
       {header && (
-        <text className={styles.value} y={-34.5} style={{ fontSize: 7, fill: 'var(--color-surface)' }}>
+        <text
+          className={styles.value}
+          y={-34.5}
+          style={{ fontSize: 7, fill: 'var(--color-surface)' }}
+        >
           {header}
         </text>
       )}

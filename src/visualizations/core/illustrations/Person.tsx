@@ -16,13 +16,43 @@ export function Person({ stature = 1, walking = false, tone = 0, ...rest }: Pers
   return (
     <Placed {...rest}>
       <g style={{ transform: `translate(0px, ${hip}px)` }}>
-        <rect x={-7} y={0} width={5} height={-hip} rx={2} fill={INK} opacity={0.75}
-          style={{ transform: `rotate(${swing}deg)`, transformOrigin: '-4.5px 0px' }} />
-        <rect x={2} y={0} width={5} height={-hip} rx={2} fill={INK} opacity={0.75}
-          style={{ transform: `rotate(${-swing}deg)`, transformOrigin: '4.5px 0px' }} />
+        <rect
+          x={-7}
+          y={0}
+          width={5}
+          height={-hip}
+          rx={2}
+          fill={INK}
+          opacity={0.75}
+          style={{ transform: `rotate(${swing}deg)`, transformOrigin: '-4.5px 0px' }}
+        />
+        <rect
+          x={2}
+          y={0}
+          width={5}
+          height={-hip}
+          rx={2}
+          fill={INK}
+          opacity={0.75}
+          style={{ transform: `rotate(${-swing}deg)`, transformOrigin: '4.5px 0px' }}
+        />
       </g>
-      <rect x={-9.5} y={shoulder} width={19} height={hip - shoulder + 3} rx={7} fill={toneColor(tone)} />
-      <circle cx={0} cy={shoulder - 8} r={7} style={{ fill: toneLight(tone) }} stroke={toneColor(tone)} strokeWidth={1.5} />
+      <rect
+        x={-9.5}
+        y={shoulder}
+        width={19}
+        height={hip - shoulder + 3}
+        rx={7}
+        fill={toneColor(tone)}
+      />
+      <circle
+        cx={0}
+        cy={shoulder - 8}
+        r={7}
+        style={{ fill: toneLight(tone) }}
+        stroke={toneColor(tone)}
+        strokeWidth={1.5}
+      />
     </Placed>
   );
 }

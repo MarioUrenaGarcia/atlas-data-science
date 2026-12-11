@@ -13,7 +13,15 @@ export function Bus({ route, tone = 0, ...rest }: BusProps) {
     <Placed {...rest}>
       <rect x={-48} y={-42} width={96} height={34} rx={7} fill={toneColor(tone)} />
       {[-40, -24, -8, 8].map((x) => (
-        <rect key={x} x={x} y={-37} width={13} height={12} rx={2} style={{ fill: toneLight(tone) }} />
+        <rect
+          key={x}
+          x={x}
+          y={-37}
+          width={13}
+          height={12}
+          rx={2}
+          style={{ fill: toneLight(tone) }}
+        />
       ))}
       <rect x={27} y={-37} width={13} height={27} rx={2} style={{ fill: toneLight(tone) }} />
       {route && (
