@@ -114,6 +114,12 @@ export function VizFrame({
     } else if (event.key === 'ArrowRight') {
       event.preventDefault();
       playback.stepOnce();
+    } else if (event.key === 'ArrowLeft' && playback.timeline) {
+      event.preventDefault();
+      playback.timeline.stepBack();
+    } else if (event.key === 'Home' && playback.timeline) {
+      event.preventDefault();
+      playback.timeline.goTo(0);
     } else if (event.key === 'End' && playback.skipToEnd) {
       event.preventDefault();
       playback.skipToEnd();
@@ -231,7 +237,7 @@ export function VizFrame({
       </p>
       {playback && (
         <p id={`${fileName}-atajos`} className="visually-hidden">
-          {strings.viz.keyboardHint}
+          {playback?.timeline ? strings.viz.keyboardHintSteps : strings.viz.keyboardHint}
         </p>
       )}
       {dataTable && <DataTable data={dataTable} />}
