@@ -193,7 +193,9 @@ $$
 P(\text{asignación } a) = \frac{n_1!\cdots n_t!}{N!}
 $$
 
-- $N$: unidades experimentales; $n_j$: unidades del tratamiento $j$.
+- $P(\cdot)$: probabilidad; $a$: una asignación concreta de tratamientos a unidades.
+- $N$: unidades experimentales; $n_j$: unidades del tratamiento $j$; $t$: número de tratamientos.
+- $n!$: factorial de $n$; el cociente es uno entre el número de asignaciones posibles.
 :::
 
 :::formula[Equilibrio esperado]
@@ -201,6 +203,7 @@ $$
 \mathbb{E}[\bar{f}_j] = \bar{F}
 $$
 
+- $\mathbb{E}[\cdot]$: esperanza sobre todos los sorteos posibles.
 - $f_i$: característica de la unidad $i$; $\bar{f}_j$: su media en el tratamiento $j$; $\bar{F}$: su media global.
 :::
 
@@ -209,5 +212,7 @@ $$
 P(\text{la unidad } i \text{ recibe } j) = \frac{n_j}{N}
 $$
 
-- Igual para todas las unidades, cualesquiera que sean sus características.
+- $P(\cdot)$: probabilidad sobre el sorteo; $i$: una unidad; $j$: un tratamiento.
+- $n_j$: unidades asignadas al tratamiento $j$; $N$: total de unidades.
+- La probabilidad es igual para todas las unidades, cualesquiera que sean sus características.
 :::

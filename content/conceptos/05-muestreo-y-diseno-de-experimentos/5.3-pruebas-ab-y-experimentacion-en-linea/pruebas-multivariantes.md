@@ -88,7 +88,7 @@ La cuadrícula muestra las cuatro combinaciones de título y botón; cada celda 
 
 Experimentos sugeridos:
 
-- Observa que con los primeros lotes los márgenes superan un punto porcentual y la interacción puede salir incluso negativa; con todo el tráfico el margen baja a cerca de 0.3 puntos.
+- Observa que con los primeros lotes los márgenes superan un punto porcentual, más del doble de la interacción real de 0.45 puntos; con todo el tráfico el margen baja a cerca de 0.3 puntos.
 - Compara el efecto del título, cercano a un punto porcentual, con su margen: queda claramente separado de cero.
 - Reinicia con otra semilla: las tasas cambian un poco, los efectos principales siguen claramente positivos y la interacción, más pequeña, varía más en relación con su tamaño.
 

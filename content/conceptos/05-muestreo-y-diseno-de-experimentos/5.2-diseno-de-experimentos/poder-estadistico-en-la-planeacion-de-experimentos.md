@@ -25,7 +25,7 @@ resumen: >
   Probabilidad de que un experimento detecte un efecto de un tamaño dado. Se calcula antes de correrlo
   para elegir cuántas unidades por tratamiento hacen falta y evitar experimentos que no pueden encontrar
   lo que buscan.
-formula: '1 - \beta = \Phi\!\left(\frac{\delta}{\sigma\sqrt{2/n}} - z_{1-\alpha/2}\right), \qquad n = \frac{2\,(z_{1-\alpha/2} + z_{1-\beta})^2\sigma^2}{\delta^2}'
+formula: '1 - \beta \approx \Phi\!\left(\frac{\delta}{\sigma\sqrt{2/n}} - z_{1-\alpha/2}\right), \qquad n \approx \frac{2\,(z_{1-\alpha/2} + z_{1-\beta})^2\sigma^2}{\delta^2}'
 visualizacion:
   componente: PowerAnalysis
   parametros:
@@ -64,9 +64,9 @@ Para la comparación de dos medias con $n$ unidades por grupo, desviación está
 $$
 1 - \beta \approx \Phi\!\left(\frac{\delta}{\sigma\sqrt{2/n}} - z_{1-\alpha/2}\right).
 $$
-Despejando $n$ para un poder deseado:
+Despejando $n$ para un poder deseado y redondeando hacia arriba:
 $$
-n = \frac{2\,(z_{1-\alpha/2} + z_{1-\beta})^2\sigma^2}{\delta^2}.
+n \approx \frac{2\,(z_{1-\alpha/2} + z_{1-\beta})^2\sigma^2}{\delta^2}.
 $$
 El poder crece con $n$, con $\delta$ y con $\alpha$, y disminuye con $\sigma$.
 
@@ -95,7 +95,7 @@ Con $\delta = 5$, $\sigma = 15$ y $\alpha = 0.05$:
 
 1. Con $n = 60$: error estándar $15\sqrt{2/60} = 2.74$; $\frac{5}{2.74} = 1.83$; poder $\approx \Phi(1.83 - 1.96) = \Phi(-0.13) = 0.45$.
 2. Para poder de 80 %: $z_{0.975} = 1.96$ y $z_{0.80} = 0.84$; $n = \frac{2(1.96 + 0.84)^2 \cdot 225}{25} = \frac{2 \cdot 7.84 \cdot 225}{25} = 141.1$, es decir, 142 alumnos por grupo.
-3. Para poder de 90 %: $z_{0.90} = 1.28$; $n = \frac{2(3.24)^2 \cdot 225}{25} \approx 189.1$, es decir, 190 alumnos por grupo.
+3. Para poder de 90 %: $z_{0.90} = 1.28$; $n = \frac{2(1.96 + 1.28)^2 \cdot 225}{25} = 2 \cdot 3.24^2 \cdot 9 = 188.96$. Con los cuantiles sin redondear, $1.9600 + 1.2816 = 3.2416$, se obtiene 189.13, así que se necesitan 190 alumnos por grupo.
 4. Si el efecto real fuera de 10 puntos, con 60 por grupo el poder sería $\Phi(3.65 - 1.96) = 0.95$.
 
 :::figura[Planeación de un ensayo agrícola: detectar 0.3 t/ha de diferencia entre dos variedades con desviación estándar de 0.5 t/ha. Con 20 parcelas por variedad el poder es bajo; hace falta mover n.]{componente="PowerAnalysis"}
@@ -137,6 +137,19 @@ unidad: puntos
 - **Calcular el poder con el efecto observado** después del experimento ("poder post hoc"): está determinado por el valor p y no agrega información.
 - **Usar un efecto optimista para justificar una muestra pequeña.** Si el efecto real es menor, el experimento tendrá poco poder y los resultados significativos tenderán a exagerar el efecto.
 
+:::figura[Error de concluir que no hay efecto con poco poder: con 20 alumnos por grupo, un método que mejora 5 puntos se detecta con probabilidad cercana a 20 %. Cuatro de cada cinco experimentos así no encontrarían nada, aunque el efecto existe.]{componente="PowerAnalysis"}
+```yaml
+modo: potencia
+efecto: 5
+n: 20
+nMaximo: 400
+alfa: 0.05
+desviacion: 15
+variable: Calificación
+unidad: puntos
+```
+:::
+
 ## Conexiones
 
 El poder determina cuánta [[replicacion]] necesita un experimento y se calcula con la [[normal-estandar-y-puntuacion-z|distribución normal estándar]]. Es la contraparte, para comparaciones, del [[calculo-del-tamano-de-muestra]] en encuestas, que fija la precisión en lugar de la probabilidad de detección. Las técnicas que reducen la varianza, como el [[bloqueo]], aumentan el poder; en la experimentación en línea, el mismo cálculo da el efecto mínimo detectable y la duración de un experimento.
@@ -148,16 +161,19 @@ $$
 1 - \beta \approx \Phi\!\left(\frac{\delta}{\sigma\sqrt{2/n}} - z_{1-\alpha/2}\right)
 $$
 
+- $1 - \beta$: poder; $\beta$: probabilidad de error tipo II.
 - $\delta$: efecto; $\sigma$: desviación estándar; $n$: unidades por grupo.
-- $\Phi$: distribución normal estándar; $z_{1-\alpha/2}$: valor crítico bilateral.
+- $\Phi$: función de distribución normal estándar; $z_{1-\alpha/2}$: valor crítico bilateral; $\alpha$: nivel de significancia.
 :::
 
 :::formula[Tamaño por grupo para un poder deseado]
 $$
-n = \frac{2\,(z_{1-\alpha/2} + z_{1-\beta})^2\sigma^2}{\delta^2}
+n \approx \frac{2\,(z_{1-\alpha/2} + z_{1-\beta})^2\sigma^2}{\delta^2}
 $$
 
-- $z_{1-\beta}$: cuantil de la normal estándar para el poder deseado, por ejemplo 0.84 para 80 %.
+- $n$: unidades por grupo, redondeadas hacia arriba.
+- $z_{1-\alpha/2}$: valor crítico bilateral para el nivel $\alpha$; $z_{1-\beta}$: cuantil para el poder deseado, por ejemplo 0.84 para 80 %.
+- $\sigma$: desviación estándar; $\delta$: efecto que se quiere detectar.
 :::
 
 :::formula[Error estándar de la diferencia]
@@ -165,5 +181,6 @@ $$
 \operatorname{EE}(\bar{y}_B - \bar{y}_A) = \sigma\sqrt{\frac{2}{n}}
 $$
 
-- Disminuye con la raíz de $n$.
+- $\operatorname{EE}$: error estándar; $\bar{y}_A$, $\bar{y}_B$: medias de los dos grupos.
+- $\sigma$: desviación estándar de la respuesta; $n$: unidades por grupo. Disminuye con la raíz de $n$.
 :::

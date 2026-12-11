@@ -158,6 +158,25 @@ unidad: puntos
 - **Interpretar un efecto grande en resolución III como efecto principal seguro.** Puede ser la interacción confundida con él.
 - **Creer que la resolución lo resume todo:** dos diseños con la misma resolución pueden tener distinta cantidad de palabras cortas; se prefiere el de menor aberración, con menos palabras de longitud mínima.
 
+:::figura[Error de leer un efecto grande en resolución III como efecto principal: en un pan, la columna de la levadura estima C + AB. La levadura apenas cambia la altura (0.6 cm), pero la interacción de temperatura y tiempo sí (4 cm), y la columna sale cerca de 4.6 cm.]{componente="FactorialLab"}
+```yaml
+modo: fraccionado
+k: 3
+generadores:
+  - ['C=AB']
+nombresFactores: [Temperatura del horno, Tiempo de horneado, Levadura]
+modelo:
+  A: 1.5
+  B: 1
+  C: 0.3
+  AB: 2
+media: 6
+ruido: 0.2
+variable: Altura del pan
+unidad: cm
+```
+:::
+
 ## Conexiones
 
 La confusión es la consecuencia inevitable de los [[disenos-factoriales-fraccionados]], y la resolución resume cuáles [[efectos-principales-e-interacciones]] quedan separados. Algebraicamente, las palabras de la relación definitoria forman un grupo bajo la multiplicación con cancelación de letras repetidas, y los alias son las clases de ese grupo. La misma idea de confundir deliberadamente efectos poco importantes se usa para dividir un factorial en bloques.
@@ -169,6 +188,7 @@ $$
 R = \min\{|w| : w \in \text{relación definitoria}\}
 $$
 
+- $R$: resolución del diseño, que se escribe con números romanos (III, IV, V).
 - $w$: palabra de la relación definitoria; $|w|$: su número de letras.
 :::
 
@@ -177,7 +197,8 @@ $$
 w_1 \text{ y } w_2 \text{ confundidos} \iff w_1 w_2 \in \text{relación definitoria}
 $$
 
-- El producto de palabras cancela las letras repetidas.
+- $w_1$, $w_2$: palabras que nombran dos efectos, por ejemplo $A$ y $BD$.
+- El producto de palabras cancela las letras repetidas, porque cada columna al cuadrado es la columna de unos $I$.
 :::
 
 :::formula[Relación definitoria con dos generadores]
@@ -185,5 +206,7 @@ $$
 I = W_1 = W_2 = W_1 W_2
 $$
 
+- $I$: columna de unos, la identidad del producto de columnas.
 - $W_1$, $W_2$: palabras básicas obtenidas de cada generador, por ejemplo $D = AB \Rightarrow W_1 = ABD$.
+- $W_1 W_2$: su producto, con las letras repetidas canceladas.
 :::

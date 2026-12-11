@@ -28,7 +28,7 @@ visualizacion:
   componente: ABTestSimulator
   parametros:
     modo: espiar
-    experimentos: 100
+    experimentos: 400
     revisiones: 20
     usuariosPorRevision: 500
     tasa: 0.1
@@ -71,7 +71,7 @@ Experimentos sugeridos:
 
 - Al terminar, compara los dos conteos: espiando, la proporción de falsos positivos es varias veces 5 %.
 - Reduce las revisiones a 1: los dos conteos coinciden y rondan el 5 %.
-- Pon una mejora real de 10 %: espiar también aumenta las detecciones, pero ya no se distinguen de las falsas.
+- Pon una mejora real de 10 %: espiando, las diferencias reales se detectan antes, pero el mismo procedimiento habría declarado ganador a uno de cada cuatro cambios sin efecto.
 
 ## Ejemplo
 
@@ -114,6 +114,16 @@ tasa: 0.1
 - **"Solo miro, no decido":** si mirar puede llevar a detener, ya es una decisión.
 - **Creer que con muchos usuarios el problema desaparece:** depende del número de revisiones, no del tamaño de la muestra.
 - **Corregir solo bajando el umbral a ojo** (por ejemplo 0.01): reduce el problema sin controlarlo; las fronteras secuenciales lo hacen de forma exacta.
+
+:::figura[Error de creer que con muchos usuarios el problema desaparece: con 5000 usuarios por revisión, diez veces más, la proporción de falsos positivos al espiar en 20 revisiones sigue siendo varias veces 5 %.]{componente="ABTestSimulator"}
+```yaml
+modo: espiar
+experimentos: 400
+revisiones: 20
+usuariosPorRevision: 5000
+tasa: 0.1
+```
+:::
 
 ## Conexiones
 

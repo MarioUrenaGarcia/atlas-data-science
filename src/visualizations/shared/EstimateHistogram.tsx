@@ -6,6 +6,17 @@ import { Bars, type Bar } from '../core/svg/Bars.tsx';
 import { ChartSvg } from '../core/svg/ChartSvg.tsx';
 import styles from '../core/svg/svg.module.css';
 
+// Marker labels live in the top margin, one line each, so they never cover the bars.
+const MARKER_TOP = 22;
+const MARKER_LINE = 14;
+/** A background-colored outline behind the text keeps a label legible where it crosses a line. */
+export const LABEL_HALO = {
+  paintOrder: 'stroke',
+  stroke: 'var(--color-bg)',
+  strokeWidth: 3,
+  strokeLinejoin: 'round',
+} as const;
+
 interface Marker {
   value: number;
   label: string;
@@ -56,6 +67,9 @@ export function EstimateHistogram({
   band,
 }: EstimateHistogramProps) {
   const [lo, hi] = domain;
+  const visibleMarkers = markers.filter(
+    (m) => Number.isFinite(m.value) && m.value >= lo && m.value <= hi,
+  ).length;
   const width = (hi - lo) / bins;
   const bars = useMemo<Bar[]>(
     () =>
@@ -72,7 +86,13 @@ export function EstimateHistogram({
   }, [compare, lo, hi, bins]);
   const yMax = Math.max(0.05, ...bars.map((bar) => bar.value), ...(outline ?? [])) * 1.15;
   return (
-    <ChartSvg label={label} aspect={0.34} minHeight={170} maxHeight={260} margins={{ top: 22 }}>
+    <ChartSvg
+      label={label}
+      aspect={0.34}
+      minHeight={170}
+      maxHeight={260}
+      margins={{ top: MARKER_TOP + MARKER_LINE * Math.max(0, visibleMarkers - 1) }}
+    >
       {(box) => {
         const x = scaleLinear()
           .domain([lo, hi])
@@ -127,7 +147,7 @@ export function EstimateHistogram({
                   <line
                     x1={x(m.value)}
                     x2={x(m.value)}
-                    y1={box.inner.top - 4}
+                    y1={box.inner.top - 4 - MARKER_LINE * i}
                     y2={bottom}
                     stroke={m.color}
                     strokeWidth={2.5}
@@ -135,12 +155,13 @@ export function EstimateHistogram({
                   />
                   <text
                     x={x(m.value)}
-                    y={box.inner.top + (i === 0 ? -8 : 8 + 13 * (i - 1))}
+                    y={box.inner.top - 8 - MARKER_LINE * i}
                     textAnchor={
                       x(m.value) > box.inner.left + box.inner.width * 0.7 ? 'end' : 'start'
                     }
                     dx={x(m.value) > box.inner.left + box.inner.width * 0.7 ? -5 : 5}
                     className={styles.label}
+                    style={LABEL_HALO}
                   >
                     {m.label}
                   </text>

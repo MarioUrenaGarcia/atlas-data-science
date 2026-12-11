@@ -120,6 +120,17 @@ tasa: 0.08
 - **Corregir el desajuste reponderando a los usuarios**: no arregla el sesgo si los perdidos son distintos de los que quedan.
 - **Revisar solo la proporción total:** a veces el desajuste aparece en un segmento (un navegador, un país) y se diluye en el total.
 
+:::figura[Error de ignorar un desajuste "pequeño": con 20000 visitas diarias, perder solo el 1 % de los usuarios de la variante deja la proporción en A apenas por encima de 50 %, pero el valor p de la prueba de desajuste es diminuto.]{componente="ABTestSimulator"}
+```yaml
+modo: srm
+visitasDiarias: 20000
+dias: 14
+perdida: 0.01
+selectividad: 1
+tasa: 0.08
+```
+:::
+
 ## Conexiones
 
 El desajuste de proporción de muestra es una forma de [[sesgo-de-seleccion]] dentro de una [[prueba-a-b]]: la aleatorización funcionó, pero la muestra observada ya no es la asignada. Se detecta con una prueba de bondad de ajuste cuyo estadístico sigue una [[distribucion-chi-cuadrada]]. Se relaciona con el [[sesgo-de-no-respuesta]] de las encuestas, donde también quienes faltan pueden ser distintos de quienes se observan.

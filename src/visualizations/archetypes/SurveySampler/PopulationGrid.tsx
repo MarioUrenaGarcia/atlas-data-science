@@ -26,6 +26,10 @@ interface PopulationGridProps {
 const LABEL_WIDTH = 64;
 const MIN_OPACITY = 0.12;
 const BAND_OPACITY = 0.06;
+// Room above the grid for the access label, so it never sits on top of the units.
+const ACCESS_MARGIN = 22;
+// The outline sits in the gap between circles (radius 0.36 of a cell), never on a neighbor.
+const ACCESS_PADDING_SHARE = 0.1;
 
 /** The population as a grid of units, with strata bands, cluster blocks and the current sample. */
 export function PopulationGrid({
@@ -54,7 +58,12 @@ export function PopulationGrid({
       aspect={rows / columns}
       minHeight={200}
       maxHeight={460}
-      margins={{ top: 8, right: 8, bottom: 8, left: showStrata ? LABEL_WIDTH : 8 }}
+      margins={{
+        top: showAccess ? ACCESS_MARGIN : 8,
+        right: 8,
+        bottom: 8,
+        left: showStrata ? LABEL_WIDTH : 8,
+      }}
     >
       {(box) => {
         const cell = Math.min(box.inner.width / columns, box.inner.height / rows);
@@ -64,6 +73,7 @@ export function PopulationGrid({
           x: left + (unit % columns) * cell + cell / 2,
           y: top + Math.floor(unit / columns) * cell + cell / 2,
         });
+        const pad = cell * ACCESS_PADDING_SHARE;
         const [bw, bh] = clusterBlock;
         const blocksPerRow = Math.ceil(columns / bw);
         const bands = Array.from({ length: strataCount }, (_, h) => {
@@ -199,16 +209,20 @@ export function PopulationGrid({
             {showAccess && (
               <g aria-hidden="true">
                 <rect
-                  x={left - 2}
-                  y={top - 2}
-                  width={cell * 1.6}
-                  height={cell * 1.6}
+                  x={left - pad}
+                  y={top - pad}
+                  width={cell + 2 * pad}
+                  height={cell + 2 * pad}
                   fill="none"
                   stroke={DATA_COLORS.negative}
-                  strokeWidth={2.5}
+                  strokeWidth={2}
                   rx={4}
                 />
-                <text x={left + cell * 1.9} y={top + cell * 0.6} className={styles.access}>
+                <text
+                  x={left - pad}
+                  y={top - pad - 5}
+                  className={styles.access}
+                >
                   acceso
                 </text>
               </g>

@@ -133,6 +133,20 @@ repeticiones: 400
 - **Estimar $\theta$ por separado en cada grupo** con muestras pequeñas: se introduce variación adicional; conviene usar todos los datos juntos.
 - **Esperar ganancias con métricas sin historia**, como la conversión de usuarios nuevos.
 
+:::figura[Error de esperar ganancias sin historia útil: si la métrica previa no se relaciona con la del experimento (correlación 0), la pendiente estimada es casi cero, CUPED no cambia nada y la reducción de varianza observada ronda 0 %.]{componente="ABTestSimulator"}
+```yaml
+modo: cuped
+usuariosPorVariante: 500
+efecto: 2
+correlacion: 0
+media: 50
+desviacion: 15
+metrica: Minutos de uso semanal
+unidad: min
+repeticiones: 400
+```
+:::
+
 ## Conexiones
 
 CUPED usa la [[covarianza-muestral]] entre el periodo previo y el experimento, y su ganancia es el cuadrado del [[coeficiente-de-correlacion-de-pearson]]. Reduce el [[efecto-minimo-detectable]] de una [[prueba-a-b]] sin agregar usuarios, y es la versión para experimentos en línea del análisis de covarianza y de las variables de control usadas en simulación Monte Carlo.

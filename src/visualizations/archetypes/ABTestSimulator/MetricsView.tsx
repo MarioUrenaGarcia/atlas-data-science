@@ -1,6 +1,6 @@
 import { scaleLinear } from 'd3-scale';
 import { useMemo, useState } from 'react';
-import { twoProportionTest } from '../../../lib/experiments/index.ts';
+import { relativeLift } from '../../../lib/experiments/index.ts';
 import { formatNumber } from '../../../lib/format/number.ts';
 import { Random } from '../../../lib/random/index.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
@@ -67,13 +67,7 @@ export function MetricsView({
   const results = metrics.map((m, k) => {
     const sA = batches.slice(0, step).reduce((a, b) => a + (b[k]?.[0] ?? 0), 0);
     const sB = batches.slice(0, step).reduce((a, b) => a + (b[k]?.[1] ?? 0), 0);
-    const test = twoProportionTest(sA, n, sB, n);
-    const base = test.pA || m.tasaBase;
-    const rel = {
-      value: test.difference / base,
-      lower: test.lower / base,
-      upper: test.upper / base,
-    };
+    const rel = relativeLift(sA, n, sB, n);
     const sign = m.menorEsMejor ? -1 : 1;
     let verdict: Verdict;
     if (m.tipo === 'principal') {
@@ -100,7 +94,7 @@ export function MetricsView({
         ? 'no lanzar todavía: un resguardo no está asegurado'
         : 'no hay evidencia suficiente';
   const header = primary
-    ? `\\frac{\\hat{p}_B - \\hat{p}_A}{\\hat{p}_A}\\ \\text{(${primary.m.nombre})} = ${formatNumber(primary.rel.value * 100, 2)}\\,\\%\\ \\ [${formatNumber(primary.rel.lower * 100, 2)},\\ ${formatNumber(primary.rel.upper * 100, 2)}]`
+    ? `\\hat{r} = \\frac{\\hat{p}_B}{\\hat{p}_A} - 1\\ \\text{(${primary.m.nombre})} = ${formatNumber(primary.rel.value * 100, 2)}\\,\\%,\\quad \\operatorname{EE}_\\delta = ${formatNumber(primary.rel.se * 100, 2)}\\,\\%,\\quad \\hat{r} \\pm 1.96\\,\\operatorname{EE}_\\delta = [${formatNumber(primary.rel.lower * 100, 2)},\\ ${formatNumber(primary.rel.upper * 100, 2)}]\\,\\%`
     : '';
   const description =
     `${n} usuarios por variante. ` +

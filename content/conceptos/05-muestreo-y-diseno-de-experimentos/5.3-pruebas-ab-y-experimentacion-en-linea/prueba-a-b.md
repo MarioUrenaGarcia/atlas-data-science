@@ -86,8 +86,9 @@ Durante dos semanas, 8000 usuarios vieron la página actual y 8000 la nueva.
 1. Conversiones: 400 en $A$ y 460 en $B$; $\hat{p}_A = 0.0500$ y $\hat{p}_B = 0.0575$.
 2. Diferencia: $0.0075$, una mejora relativa de 15 %.
 3. Tasa combinada: $\hat{p} = 860/16000 = 0.05375$; error estándar combinado $\sqrt{0.05375 \cdot 0.94625 \cdot 2/8000} = 0.00357$.
-4. Estadístico: $z = 0.0075/0.00357 = 2.10$; valor p bilateral $0.036$.
-5. Intervalo de 95 %: $0.0075 \pm 1.96 \cdot 0.00357 = [0.0005,\ 0.0145]$: la página nueva mejora la conversión, aunque la mejora podría ser desde casi nada hasta 1.45 puntos.
+4. Estadístico: $z = 0.0075/0.00357 = 2.10$; valor p bilateral $0.035$.
+5. Error estándar no agrupado, el que usa el intervalo: $\sqrt{0.05 \cdot 0.95/8000 + 0.0575 \cdot 0.9425/8000} = 0.00357$; con tasas tan parecidas coincide con el agrupado hasta la quinta cifra decimal.
+6. Intervalo de 95 %: $0.0075 \pm 1.96 \cdot 0.00357 = [0.0005,\ 0.0145]$: la página nueva mejora la conversión, aunque la mejora podría ser desde casi nada hasta 1.45 puntos.
 
 :::figura[Una prueba A/B de un correo de bienvenida con un asunto nuevo: con 1500 envíos diarios durante 14 días, la diferencia de apertura se estima con un intervalo que todavía es amplio.]{componente="ABTestSimulator"}
 ```yaml
@@ -126,6 +127,16 @@ variantes: [Página actual, Página nueva]
 - **Detener la prueba en cuanto el valor p baja de 0.05**: revisar los resultados repetidamente infla los falsos positivos.
 - **Elegir la métrica después de ver los datos**, entre decenas de métricas posibles: alguna saldrá significativa por azar.
 - **Asignar por algo distinto del azar**, por ejemplo mostrar la variante solo a usuarios nuevos, que no son comparables con los recurrentes.
+
+:::figura[Error de detener la prueba en cuanto el valor p baja de 0.05: en 400 pruebas sin ninguna diferencia real, revisadas en 21 días, la proporción que en algún momento muestra p menor que 0.05 es varias veces el 5 % nominal.]{componente="ABTestSimulator"}
+```yaml
+modo: espiar
+experimentos: 400
+revisiones: 21
+usuariosPorRevision: 4000
+tasa: 0.05
+```
+:::
 
 ## Conexiones
 

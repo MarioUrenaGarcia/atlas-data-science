@@ -122,7 +122,19 @@ efectoRelativo: 0.1
 
 - **Agregar revisiones no planeadas** sin una función de gasto de $\alpha$: el control del error se pierde.
 - **Reportar la estimación del efecto de un experimento detenido temprano sin corregir:** tiende a exagerar el efecto.
-- **Usar la frontera final de O'Brien-Fleming como si fuera 1.96** en un análisis de tamaño fijo posterior.
+- **Comparar el estadístico de la última revisión con 1.96 en lugar de con la frontera de O'Brien-Fleming.** Con 5 revisiones, la frontera final es 2.04: un estadístico de 2.0 parece significativo contra 1.96, pero el diseño secuencial ya gastó parte de $\alpha$ en las revisiones intermedias y no lo declara significativo.
+
+:::figura[Error de revisar sin frontera: con 10 revisiones comparadas siempre contra 1.96, la proporción de falsos positivos en experimentos sin efecto sube muy por encima de 5 %.]{componente="ABTestSimulator"}
+```yaml
+modo: secuencial
+frontera: ninguna
+revisiones: 10
+experimentos: 400
+usuariosPorRevision: 4000
+tasa: 0.1
+efectoRelativo: 0
+```
+:::
 
 ## Conexiones
 

@@ -23,6 +23,10 @@ import { averageOf, pilotDomain, sdOf, useRepeatedTrials } from './useRepeatedTr
 
 const DEFAULT_REPETITIONS = 300;
 
+const LARGE_SPAN = 5;
+const COARSE_STEP = 0.25;
+const FINE_STEP = 0.05;
+
 /** Two-sequence, two-period crossover: each subject receives both treatments, in random order. */
 export function CrossoverView({
   config,
@@ -33,7 +37,9 @@ export function CrossoverView({
   title: string;
   conceptId: string;
 }) {
-  const span = Math.max(2, Math.abs(config.efecto) * 1.5);
+  // A whole-number range with a round step keeps typical values such as -4 reachable.
+  const span = Math.max(2, Math.ceil(Math.abs(config.efecto) * 1.5));
+  const step = span >= LARGE_SPAN ? COARSE_STEP : FINE_STEP;
   const definitions = useMemo<ParameterDefinition[]>(
     () => [
       {
@@ -43,12 +49,12 @@ export function CrossoverView({
         symbol: 'λ',
         min: -span,
         max: span,
-        step: span / 40,
+        step,
         default: config.arrastre,
         digits: 2,
       },
     ],
-    [span, config.arrastre],
+    [span, step, config.arrastre],
   );
   const parameters = useParameters(definitions);
   const carryover = Number(parameters.values.arrastre);

@@ -128,6 +128,16 @@ variable: Conversión a compra
 - **Alargarlo indefinidamente esperando significancia**: con suficiente tiempo cualquier diferencia diminuta se vuelve significativa, y la prueba pierde su propósito.
 - **Ignorar la novedad:** en la primera semana los usuarios pueden reaccionar al cambio por curiosidad; una duración corta mide ese efecto pasajero.
 
+:::figura[Error de detener en cuanto se ve significancia: en 400 pruebas A/A revisadas cada día durante 20 días, muchas más que el 5 % cruzan alguna vez el umbral de 0.05.]{componente="ABTestSimulator"}
+```yaml
+modo: espiar
+experimentos: 400
+revisiones: 20
+usuariosPorRevision: 1000
+tasa: 0.05
+```
+:::
+
 ## Conexiones
 
 La duración traduce el [[efecto-minimo-detectable]] en tiempo, usando el tráfico disponible. Los ciclos semanales son un caso de estructura temporal como la de los [[datos-transversales-longitudinales-y-de-panel|datos longitudinales]]. Detener antes de tiempo es el problema de espiar resultados, que las pruebas secuenciales resuelven con fronteras de detención diseñadas para mirar los datos varias veces.

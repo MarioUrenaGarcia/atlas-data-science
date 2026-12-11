@@ -2,6 +2,7 @@ import { scaleLinear } from 'd3-scale';
 import type { ReactNode } from 'react';
 import { Axis } from '../../core/svg/Axis.tsx';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
+import { LABEL_HALO } from '../../shared/EstimateHistogram.tsx';
 
 export interface BandSeries {
   values: readonly number[];
@@ -93,6 +94,7 @@ export function TimeChart({
                     textAnchor="end"
                     fontSize={11}
                     fill="var(--color-text-muted)"
+                    style={LABEL_HALO}
                   >
                     {r.label}
                   </text>

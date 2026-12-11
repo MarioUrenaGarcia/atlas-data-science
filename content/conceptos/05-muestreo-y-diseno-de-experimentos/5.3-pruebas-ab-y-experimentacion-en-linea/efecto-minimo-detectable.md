@@ -125,6 +125,18 @@ variable: Conversión a suscripción anual
 - **Interpretar un resultado no significativo como "el efecto es menor que el EMD".** Solo indica que no se detectó; el intervalo de confianza dice qué efectos siguen siendo compatibles con los datos.
 - **Confundir efecto absoluto con relativo** al planear: 1 punto porcentual sobre 5 % es 20 % relativo.
 
+:::figura[Error de confundir efecto absoluto con relativo: con una conversión base de 5 % y 5000 usuarios por grupo, el efecto mínimo detectable es de 1.2 puntos porcentuales, que es casi 25 % relativo, no 1.2 %.]{componente="PowerAnalysis"}
+```yaml
+modo: efecto-minimo
+n: 5000
+nMaximo: 200000
+tasaBase: 0.05
+alfa: 0.05
+potencia: 0.8
+variable: Conversión a compra
+```
+:::
+
 ## Conexiones
 
 El efecto mínimo detectable es el [[poder-estadistico-en-la-planeacion-de-experimentos|análisis de poder]] despejado para el efecto en una [[prueba-a-b]]. Es el análogo, para comparaciones, del margen de error en el [[calculo-del-tamano-de-muestra]] de encuestas. Junto con el tráfico disponible determina la duración de un experimento, y las técnicas de reducción de varianza lo disminuyen sin más usuarios.

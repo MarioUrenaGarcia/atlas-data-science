@@ -78,8 +78,8 @@ Una línea muestra el efecto real de cada día y otra, más delgada, el efecto m
 Experimentos sugeridos:
 
 - Observa que en la primera semana la estimación acumulada está muy por encima del efecto de largo plazo.
-- Aumenta los días que tarda en desvanecerse el efecto inicial a 15: ni siquiera a los 28 días la estimación acumulada llega al efecto estable.
-- Reduce ese tiempo a 1 día: la novedad desaparece casi de inmediato y la estimación acumulada queda mucho más cerca del efecto estable.
+- Aumenta $\lambda$ a 15 días: la parte transitoria tarda 15 días en bajar a 37 % de su valor inicial, y a los 28 días la estimación acumulada sigue lejos del efecto estable.
+- Reduce $\lambda$ a 1 día: la novedad desaparece casi de inmediato y la estimación acumulada queda mucho más cerca del efecto estable.
 
 ## Ejemplo
 
@@ -110,7 +110,7 @@ metrica: Tareas completadas por usuario
 - **La duración del experimento debe ser varias veces $\lambda$** para que el efecto transitorio pese poco.
 - **Los efectos transitorios se ven en el efecto por día o por cohorte**, no en el acumulado.
 
-:::figura[Propiedad de la adaptación lenta: si la novedad tarda 15 días en desvanecerse, a los 28 días la estimación acumulada todavía está lejos del efecto de largo plazo.]{componente="ABTestSimulator"}
+:::figura[Propiedad de la adaptación lenta: con λ = 15 días, la novedad tarda 15 días en bajar a 37 % de su valor inicial y a los 28 días la estimación acumulada todavía está lejos del efecto de largo plazo.]{componente="ABTestSimulator"}
 ```yaml
 modo: novedad
 tipo: novedad
@@ -153,7 +153,9 @@ $$
 \tau(t) = \tau_\infty + (\tau_0 - \tau_\infty)\,e^{-t/\lambda}
 $$
 
-- $\tau_0$: efecto inicial; $\tau_\infty$: efecto estable; $\lambda$: escala de tiempo.
+- $\tau(t)$: efecto en el día $t$; $t$: días desde el inicio de la exposición.
+- $\tau_0$: efecto inicial; $\tau_\infty$: efecto estable.
+- $\lambda$: escala de tiempo; en $\lambda$ días la parte transitoria baja a $e^{-1} \approx 37$ % de su valor.
 :::
 
 :::formula[Estimación acumulada]

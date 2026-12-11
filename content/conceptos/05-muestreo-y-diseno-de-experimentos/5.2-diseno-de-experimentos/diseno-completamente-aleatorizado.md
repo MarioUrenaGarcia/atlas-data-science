@@ -88,7 +88,7 @@ El estadístico $F = \frac{\mathrm{SC}_{\text{trat}}/(t-1)}{\mathrm{SC}_{\text{e
 
 ## Cómo usar la visualización
 
-Las 20 jaulas están en un cuarto homogéneo, por eso todas tienen el mismo tono. Al reproducir, el sorteo asigna cinco jaulas a cada dieta, y el encabezado compara la dieta mixta (D) con la estándar (A). El histograma acumula esa comparación en 300 sorteos alrededor del efecto real de 2 g.
+Las 20 jaulas están en un cuarto homogéneo: el tono de cada jaula muestra su variación natural, sin ningún gradiente ni patrón espacial. Al reproducir, el sorteo asigna cinco jaulas a cada dieta, y el encabezado compara la dieta mixta (D) con la estándar (A). El histograma acumula esa comparación en 300 sorteos alrededor del efecto real de 2 g.
 
 Experimentos sugeridos:
 
@@ -178,6 +178,34 @@ repeticiones: 300
 - **Restringir el sorteo "para que quede parejo"**, por ejemplo volviendo a sortear si una dieta cae toda en un estante. Si se quiere equilibrio, hay que bloquear y analizar con bloques.
 - **Analizar con pruebas t entre todos los pares** en lugar de un análisis de varianza: con muchos tratamientos se multiplican los falsos positivos.
 
+:::figura[Error de no bloquear unidades heterogéneas: las jaulas de los estantes altos reciben más luz y sus ratones ganan hasta 3 g más. El sorteo completo sigue centrado en el efecto real, pero su error estándar es mucho mayor que el de un diseño en bloques por estante, como muestran las lecturas.]{componente="FieldExperiment"}
+```yaml
+diseno: dca
+comparar: bloques
+filas: 5
+columnas: 4
+tratamientos:
+  - nombre: Dieta estándar
+    efecto: 0
+  - nombre: Dieta alta en fibra
+    efecto: 0.8
+  - nombre: Dieta alta en proteína
+    efecto: 1.4
+  - nombre: Dieta mixta
+    efecto: 2
+gradiente:
+  filas: 3
+  columnas: 0
+ruido: 1
+base: 24
+variable: Ganancia de peso del ratón
+unidad: g
+nombreUnidad: Jaula
+nombreBloque: Estante
+repeticiones: 300
+```
+:::
+
 ## Conexiones
 
 El diseño completamente aleatorizado aplica la [[aleatorizacion]] sin restricciones y la [[replicacion]] en cada tratamiento. Se contrasta con el [[bloqueo]], que restringe el sorteo para ganar precisión. Su análisis es el análisis de varianza de un factor, cuyo estadístico sigue la [[distribucion-f-de-snedecor]] cuando no hay efecto de los tratamientos.
@@ -189,6 +217,7 @@ $$
 y_{ij} = \mu + \tau_j + \varepsilon_{ij}
 $$
 
+- $y_{ij}$: respuesta de la unidad $i$ con el tratamiento $j$.
 - $\mu$: media general; $\tau_j$: efecto del tratamiento $j$; $\varepsilon_{ij}$: error con varianza $\sigma^2$.
 :::
 
@@ -197,8 +226,10 @@ $$
 \mathrm{SC}_{\text{total}} = \mathrm{SC}_{\text{trat}} + \mathrm{SC}_{\text{error}}
 $$
 
+- $\mathrm{SC}_{\text{total}} = \sum_j\sum_i (y_{ij} - \bar{y}_{\cdot\cdot})^2$: variación total.
 - $\mathrm{SC}_{\text{trat}} = \sum_j n_j(\bar{y}_{\cdot j} - \bar{y}_{\cdot\cdot})^2$: variación entre tratamientos.
 - $\mathrm{SC}_{\text{error}} = \sum_j\sum_i (y_{ij} - \bar{y}_{\cdot j})^2$: variación dentro de los tratamientos.
+- $\bar{y}_{\cdot j}$: media del tratamiento $j$; $\bar{y}_{\cdot\cdot}$: media general; $n_j$: unidades del tratamiento $j$.
 :::
 
 :::formula[Estadístico F]
@@ -206,5 +237,7 @@ $$
 F = \frac{\mathrm{SC}_{\text{trat}}/(t-1)}{\mathrm{SC}_{\text{error}}/(N-t)}
 $$
 
+- $F$: estadístico de la prueba; bajo la hipótesis de efectos nulos sigue una distribución $F$ de Snedecor.
+- $t$: número de tratamientos; $N$: número total de unidades.
 - $t - 1$ y $N - t$: grados de libertad del numerador y del denominador.
 :::

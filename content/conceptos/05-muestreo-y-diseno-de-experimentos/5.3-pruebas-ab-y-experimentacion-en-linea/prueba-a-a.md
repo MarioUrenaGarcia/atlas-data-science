@@ -113,6 +113,15 @@ tasa: 0.3
 - **Juzgar la plataforma con una sola prueba A/A.** Un resultado significativo aislado no indica nada; hace falta la distribución de muchos.
 - **Analizar por una unidad distinta de la que se aleatoriza**, como visitas o páginas vistas cuando se asignan usuarios.
 
+:::figura[Error de juzgar con pocas pruebas: con solo 20 pruebas A/A el histograma de valores p es irregular aunque la plataforma funcione bien; la forma uniforme solo aparece con cientos de pruebas.]{componente="ABTestSimulator"}
+```yaml
+modo: aa
+experimentos: 20
+usuariosPorVariante: 2000
+tasa: 0.1
+```
+:::
+
 ## Conexiones
 
 La prueba A/A es una [[prueba-a-b]] sin tratamiento, usada como control de calidad. El error más común que revela es tratar como independientes observaciones de la misma unidad, la confusión entre [[unidades-experimentales-y-unidades-de-observacion]]. La uniformidad del valor p bajo la hipótesis nula se relaciona con la [[transformada-integral-de-probabilidad]], y el conteo de falsos positivos sigue una [[distribucion-binomial]].

@@ -35,7 +35,8 @@ export function NoveltyView({
       {
         type: 'number',
         key: 'vida',
-        label: 'Días que tarda en desvanecerse el efecto inicial',
+        label: 'Días para que la parte transitoria baje a 37 %',
+        symbol: 'λ',
         min: 0.5,
         max: 20,
         step: 0.5,
