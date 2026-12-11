@@ -45,6 +45,15 @@ const CHART_MARGINS = { top: 24, bottom: 50, left: 60 };
 const MAX_LABELLED_BARS = 16;
 /** Smallest bar height, in pixels, that gets a value label. */
 const MIN_LABELLED_HEIGHT = 2;
+/** Narrowest space per bar, in pixels, where a three-decimal value fits without touching its neighbors. */
+const MIN_LABEL_SLOT = 30;
+/** Half the width and the height of a bar value label, in pixels. */
+const VALUE_HALF_WIDTH = 15;
+const VALUE_HEIGHT = 11;
+/** Width of the strip, left of the quantile line, taken by its vertical label. */
+const QUANTILE_STRIP = 16;
+/** Approximate advance of an 11 px annotation character. */
+const CHAR_WIDTH = 6.2;
 
 export function DistributionChart({
   distribution,
@@ -157,10 +166,6 @@ export function DistributionChart({
       : discrete
         ? 'P(X = k)'
         : 'Densidad f(x)';
-  const referencePeak = referenceCurve?.reduce<XY | null>(
-    (best, point) => (best === null || point.y > best.y ? point : best),
-    null,
-  );
   const regionLo = Math.min(from, to);
   const regionHi = Math.max(from, to);
   const regionCenter =
@@ -175,6 +180,7 @@ export function DistributionChart({
   // draws its own markers over the same tops.
   const labelBars =
     discrete && view === 'densidad' && reference === null && integers.length <= MAX_LABELLED_BARS;
+  const quantileText = `cuantil ${formatNumber(probability, 2)}: ${formatNumber(quantile, 2)}`;
 
   return (
     <ChartSvg label={label} aspect={0.55} margins={CHART_MARGINS} interactive={view === 'densidad'}>
@@ -198,6 +204,7 @@ export function DistributionChart({
           if (!run || gap) shadedRuns.push([point]);
           else run.push(point);
         }
+        const slot = box.inner.width / Math.max(1, integers.length);
         const stemWidth = Math.max(
           2,
           Math.min(18, (box.inner.width / Math.max(1, integers.length)) * 0.5),
@@ -251,7 +258,21 @@ export function DistributionChart({
                   integers.map((k) => {
                     const mass = density(distribution, k);
                     const top = y(mass);
-                    if (!inRegion(region, from, to, k) || baseline - top < MIN_LABELLED_HEIGHT)
+                    // The bar under the quantile line keeps the line's own label instead.
+                    // The vertical quantile label occupies a strip just left of its line,
+                    // from the top of the plot down; a value inside that strip would cross it.
+                    const dx = x(k) - x(quantile);
+                    const underQuantile =
+                      Number.isFinite(quantile) &&
+                      dx > -VALUE_HALF_WIDTH - QUANTILE_STRIP &&
+                      dx < VALUE_HALF_WIDTH &&
+                      top - 5 - VALUE_HEIGHT < box.inner.top + quantileText.length * CHAR_WIDTH;
+                    if (
+                      slot < MIN_LABEL_SLOT ||
+                      !inRegion(region, from, to, k) ||
+                      underQuantile ||
+                      baseline - top < MIN_LABELLED_HEIGHT
+                    )
                       return null;
                     return (
                       <text
@@ -363,15 +384,13 @@ export function DistributionChart({
                   stroke={DATA_COLORS.secondary}
                   strokeDasharray="5 4"
                 />
+                {/* Vertical along its own line, so it never competes with bar values for width. */}
                 <text
-                  x={x(quantile) + (x(quantile) > box.inner.left + box.inner.width * 0.75 ? -5 : 5)}
-                  y={box.inner.top + 12}
-                  textAnchor={
-                    x(quantile) > box.inner.left + box.inner.width * 0.75 ? 'end' : 'start'
-                  }
+                  transform={`translate(${x(quantile) - 4},${box.inner.top + 2}) rotate(-90)`}
+                  textAnchor="end"
                   className={local.annotation}
                 >
-                  {`cuantil ${formatNumber(probability, 2)}: ${formatNumber(quantile, 2)}`}
+                  {quantileText}
                 </text>
               </g>
             )}
@@ -394,20 +413,6 @@ export function DistributionChart({
                   </text>
                 </g>
               )}
-
-            {referenceCurve && referencePeak && (
-              <text
-                x={Math.min(x(referencePeak.x) + 8, box.inner.left + box.inner.width)}
-                y={Math.max(box.inner.top + 28, y(referencePeak.y) - 8)}
-                textAnchor={
-                  x(referencePeak.x) > box.inner.left + box.inner.width * 0.7 ? 'end' : 'start'
-                }
-                className={local.referenceLabel}
-                aria-hidden="true"
-              >
-                {reference?.label}
-              </text>
-            )}
 
             {view === 'densidad' && (
               <text
