@@ -104,7 +104,7 @@ diferencia: 1.2
 - **Grados de libertad de Welch** entre $\min(n_1, n_2) - 1$ y $n_1 + n_2 - 2$.
 - **Datos pareados:** si las observaciones vienen en pares, se usa el intervalo $t$ de una muestra sobre las diferencias, no este.
 
-:::figura[Varianzas iguales y grupos de 10: el intervalo combinado cubre exactamente el 95 %.]{componente="IntervalCoverage"}
+:::figura[Varianzas iguales y grupos de 10: la cobertura del intervalo combinado es exactamente 95 % (93.4 % en estas 500 muestras simuladas).]{componente="IntervalCoverage"}
 ```yaml
 modo: diferencia
 combinada: true

@@ -106,7 +106,7 @@ rho: 0
 - **Ignorar la correlación.** Un punto puede estar dentro del rectángulo y lejos de los datos en la dirección que importa.
 - **Usar el cuantil normal en cada eje para la elipse.** El cuantil correcto es el de la ji cuadrada con $p$ grados de libertad (o la $F$ de Hotelling).
 
-:::figura[Correlación 0.9: el rectángulo incluye esquinas que la elipse excluye y, aun así, cubre menos que ella (93 % contra 95 %).]{componente="IntervalCoverage"}
+:::figura[Correlación 0.9: el rectángulo incluye esquinas que la elipse excluye y, aun así, cubre menos que ella (en esta simulación, 94 % contra 95 %).]{componente="IntervalCoverage"}
 ```yaml
 modo: region
 n: 10
