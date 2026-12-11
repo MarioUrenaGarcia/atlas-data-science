@@ -6,6 +6,7 @@ import { NUMERICS_EXAMPLES } from './examples/numerics.ts';
 import { INFORMATION_EXAMPLES } from './examples/information.ts';
 import { MEASURE_EXAMPLES } from './examples/measure.ts';
 import { LIMIT_EXAMPLES } from './examples/limits.ts';
+import { SAMPLING_EXAMPLES } from './examples/sampling.ts';
 import { INFERENCE_EXAMPLES } from './examples/inference.ts';
 import { ML_EXAMPLES } from './examples/ml.ts';
 
@@ -1344,6 +1345,7 @@ export const CATALOG_EXAMPLES: CatalogExample[] = [
   ...INFORMATION_EXAMPLES,
   ...MEASURE_EXAMPLES,
   ...LIMIT_EXAMPLES,
+  ...SAMPLING_EXAMPLES,
   ...INFERENCE_EXAMPLES,
   ...ML_EXAMPLES,
 ];
