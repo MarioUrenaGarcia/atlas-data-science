@@ -22,6 +22,8 @@ export const parametersSchema = z.discriminatedUnion('modo', [
       modo: z.literal('intensidad'),
       forma: z.enum(INTENSITY_SHAPES).optional(),
       puntos: expected,
+      /** Cells per side used to count the accepted points; 0 or absent hides the grid. */
+      celdas: z.number().int().min(2).max(8).optional(),
       semilla: seed,
     })
     .strict(),

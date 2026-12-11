@@ -99,7 +99,7 @@ semilla: 13
 
 - **Ley de varianza total.** $\operatorname{Var}(N) = \mathbb{E}[\Lambda] + \operatorname{Var}(\Lambda) \ge \mathbb{E}[N]$: siempre hay sobredispersión, salvo que $\Lambda$ sea determinista.
 - **Mezcla gamma.** Si $\Lambda(B) \sim \operatorname{Gamma}$, $N(B)$ es binomial negativa.
-- **Agregación.** La función $K$ de un proceso de Cox estacionario está por encima de $\pi r^2$.
+- **Agregación.** Si la covarianza del campo director es no negativa a las distancias consideradas, la función $K$ de un proceso de Cox estacionario está por encima de $\pi r^2$.
 - **Casos particulares.** Con $\Lambda$ constante es Poisson; con $\Lambda(\mathbf{x}) = \exp(Z(\mathbf{x}))$ para un campo gaussiano $Z$ es el proceso log gaussiano de Cox.
 
 :::figura[Propiedad de varianza total: con un solo foco de intensidad, contagios de una plaga en un huerto con media 50 por temporada tienen varianza 50 + 2500.]{componente="SpatialPointPattern"}
@@ -137,9 +137,9 @@ $$
 N(B) \mid \Lambda \sim \text{Poisson}\Big(\int_B \Lambda(\mathbf{x})\,d\mathbf{x}\Big)
 $$
 
-- $N(B)$: número de puntos en $B$.
-- $\Lambda(\mathbf{x})$: intensidad aleatoria.
-- $\int_B \Lambda(\mathbf{x})\,d\mathbf{x} = \Lambda(B)$: intensidad integrada.
+- $N(B)$: número de puntos en la región $B$.
+- $\Lambda(\mathbf{x})$: intensidad aleatoria en el lugar $\mathbf{x}$.
+- $\int_B \Lambda(\mathbf{x})\,d\mathbf{x} = \Lambda(B)$: intensidad integrada sobre $B$.
 :::
 
 :::formula[Media y varianza]
@@ -147,8 +147,9 @@ $$
 \mathbb{E}[N(B)] = \mathbb{E}[\Lambda(B)], \qquad \operatorname{Var}(N(B)) = \mathbb{E}[\Lambda(B)] + \operatorname{Var}(\Lambda(B))
 $$
 
-- $\mathbb{E}[\Lambda(B)]$: intensidad integrada media.
-- $\operatorname{Var}(\Lambda(B))$: varianza de la intensidad integrada.
+- $N(B)$: número de puntos en $B$.
+- $\Lambda(B)$: intensidad integrada, aleatoria.
+- $\mathbb{E}[\Lambda(B)]$: su media; $\operatorname{Var}(\Lambda(B))$: su varianza.
 :::
 
 :::formula[Focos con alturas exponenciales]
@@ -156,9 +157,9 @@ $$
 \operatorname{Var}(N(A)) = \lambda + \frac{\lambda^2}{k}
 $$
 
+- $N(A)$: número total de puntos en la región completa $A$.
 - $\lambda$: número esperado de puntos.
 - $k$: número de focos.
-- $A$: región completa.
 :::
 
 :::formula[Mezcla gamma]
@@ -166,7 +167,9 @@ $$
 \Lambda \sim \operatorname{Gamma}(k, \text{escala } \lambda/k) \ \Longrightarrow\ N \sim \operatorname{BinNeg}\Big(k,\ \frac{k}{k + \lambda}\Big)
 $$
 
-- $k$: forma de la gamma.
-- $\lambda/k$: escala de la gamma.
+- $\Lambda$: intensidad integrada total.
+- $k$: forma de la gamma; $\lambda/k$: su escala.
+- $\lambda$: número esperado de puntos.
+- $N$: número total de puntos.
 - $\operatorname{BinNeg}(k, p)$: número de fracasos antes del éxito $k$ con probabilidad de éxito $p$.
 :::

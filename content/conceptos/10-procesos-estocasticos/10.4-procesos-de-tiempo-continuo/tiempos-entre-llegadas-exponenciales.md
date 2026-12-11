@@ -139,9 +139,11 @@ P(T_n > t) = e^{-\lambda t}, \qquad f_T(t) = \lambda e^{-\lambda t}
 $$
 
 - $T_n$: tiempo entre la llegada $n - 1$ y la $n$.
-- $\lambda$: tasa.
+- $n$: número de la llegada.
+- $\lambda$: tasa del proceso.
 - $t$: tiempo, $t \ge 0$.
-- $f_T$: densidad.
+- $f_T$: densidad de los tiempos entre llegadas.
+- $e$: base del logaritmo natural.
 :::
 
 :::formula[Pérdida de memoria]
@@ -149,8 +151,10 @@ $$
 P(T > s + t \mid T > s) = P(T > t)
 $$
 
+- $T$: tiempo hasta la siguiente llegada.
 - $s$: tiempo ya esperado.
 - $t$: tiempo adicional.
+- $P(\cdot \mid T > s)$: probabilidad condicionada a que ya pasaron $s$ unidades sin llegadas.
 :::
 
 :::formula[Instante de la llegada n]
@@ -159,8 +163,11 @@ S_n = T_1 + \cdots + T_n \sim \operatorname{Gamma}(n, \lambda), \qquad \mathbb{E
 $$
 
 - $S_n$: instante de la llegada $n$.
+- $T_1, \dots, T_n$: tiempos entre llegadas sucesivas.
 - $n$: número de llegadas.
 - $\lambda$: tasa.
+- $\operatorname{Gamma}(n, \lambda)$: gamma de forma $n$ y tasa $\lambda$.
+- $\mathbb{E}[S_n]$: instante medio de la llegada $n$.
 :::
 
 :::formula[Simulación por transformada inversa]
@@ -168,6 +175,8 @@ $$
 T = -\frac{\log U}{\lambda}
 $$
 
-- $U$: uniforme en $(0, 1)$.
+- $T$: tiempo entre llegadas simulado.
+- $U$: variable uniforme en $(0, 1)$.
 - $\log$: logaritmo natural.
+- $\lambda$: tasa.
 :::

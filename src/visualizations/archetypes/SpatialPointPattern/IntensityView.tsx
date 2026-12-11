@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { formatNumber } from '../../../lib/format/number.ts';
 import { Random } from '../../../lib/random/index.ts';
-import { thinnedPattern } from '../../../lib/stochastic/spatial.ts';
+import { quadratCounts, thinnedPattern } from '../../../lib/stochastic/spatial.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { FormulaLine } from '../../core/FormulaLine.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
@@ -13,7 +13,9 @@ import { PointField } from './PointField.tsx';
 import { INTENSITY_SHAPES, type IntensityShape } from './schema.ts';
 
 const SWEEP_SECONDS = 8;
-const GRID = 60;
+/** Height of one half period of the striped intensity: a row spans y < 1/6. */
+const STRIP = 1 / 6;
+const GRID = 120;
 const SPOT_SPREAD = 0.15;
 const BASE = 0.05;
 
@@ -41,7 +43,25 @@ interface IntensityViewProps {
   title: string;
   shape: IntensityShape;
   maxRate: number;
+  /** Cells per side of the counting grid; 0 hides it. */
+  cells: number;
   seed: number;
+}
+
+/** Expected number of points, the integral of the intensity over the cells that satisfy `inside`. */
+function expectedIn(
+  shape: IntensityShape,
+  lambdaMax: number,
+  inside: (x: number, y: number) => boolean,
+): number {
+  let total = 0;
+  for (let i = 0; i < GRID; i += 1)
+    for (let j = 0; j < GRID; j += 1) {
+      const x = (i + 0.5) / GRID;
+      const y = (j + 0.5) / GRID;
+      if (inside(x, y)) total += relativeIntensity(shape, x, y);
+    }
+  return (lambdaMax * total) / (GRID * GRID);
 }
 
 /**
@@ -54,6 +74,7 @@ export function IntensityView({
   title,
   shape: initialShape,
   maxRate: initialRate,
+  cells,
   seed: initialSeed,
 }: IntensityViewProps) {
   const definitions = useMemo<ParameterDefinition[]>(
@@ -94,13 +115,19 @@ export function IntensityView({
       ),
     [shape, lambdaMax, seed.seed],
   );
-  const integral = useMemo(() => {
-    let total = 0;
-    for (let i = 0; i < GRID; i += 1)
-      for (let j = 0; j < GRID; j += 1)
-        total += relativeIntensity(shape, (i + 0.5) / GRID, (j + 0.5) / GRID);
-    return (lambdaMax * total) / (GRID * GRID);
-  }, [shape, lambdaMax]);
+  const integral = useMemo(() => expectedIn(shape, lambdaMax, () => true), [shape, lambdaMax]);
+  const expectedWest = useMemo(
+    () => expectedIn(shape, lambdaMax, (x) => x < 0.5),
+    [shape, lambdaMax],
+  );
+  const expectedOnRow = useMemo(
+    () => expectedIn(shape, lambdaMax, (_, y) => y < STRIP),
+    [shape, lambdaMax],
+  );
+  const expectedBetween = useMemo(
+    () => expectedIn(shape, lambdaMax, (_, y) => y >= STRIP && y < 2 * STRIP),
+    [shape, lambdaMax],
+  );
   const { shown, playback } = useReveal(
     candidates.length,
     Math.max(1, candidates.length / SWEEP_SECONDS),
@@ -109,7 +136,13 @@ export function IntensityView({
   );
   const visible = candidates.slice(0, shown);
   const accepted = visible.filter((c) => c.accepted).length;
-  const leftHalf = candidates.filter((c) => c.accepted && c.point.x < 0.5).length;
+  const kept = candidates.filter((c) => c.accepted).map((c) => c.point);
+  const leftHalf = kept.filter((point) => point.x < 0.5).length;
+  const onRow = kept.filter((point) => point.y < STRIP).length;
+  const between = kept.filter((point) => point.y >= STRIP && point.y < 2 * STRIP).length;
+  const shownKept = visible.filter((c) => c.accepted).map((c) => c.point);
+  const counts = cells > 0 ? quadratCounts(shownKept, cells, 1, 1) : [];
+  const sparseCells = counts.filter((count) => count <= 1).length;
 
   const description =
     `${SHAPE_LABELS[shape]}. De ${shown} candidatos con tasa ${lambdaMax} se aceptaron ${accepted}. ` +
@@ -129,7 +162,32 @@ export function IntensityView({
           label: 'Fracción aceptada esperada Λ(A)/λ*',
           value: formatNumber(integral / lambdaMax, 3),
         },
-        { label: 'Puntos en la mitad oeste (patrón completo)', value: String(leftHalf) },
+        {
+          label: 'Mitad oeste (patrón completo): observado y esperado',
+          value: `${leftHalf} y ${formatNumber(expectedWest, 1)}`,
+        },
+        ...(shape === 'franjas'
+          ? [
+              {
+                label: 'Sobre el primer surco, y < 1/6: observado y esperado',
+                value: `${onRow} y ${formatNumber(expectedOnRow, 1)}`,
+                color: DATA_COLORS.primary,
+              },
+              {
+                label: 'Entre surcos, 1/6 ≤ y < 1/3: observado y esperado',
+                value: `${between} y ${formatNumber(expectedBetween, 1)}`,
+              },
+            ]
+          : []),
+        ...(cells > 0
+          ? [
+              {
+                label: 'Celdas con 0 o 1 puntos',
+                value: `${sparseCells} de ${cells * cells}`,
+                color: DATA_COLORS.secondary,
+              },
+            ]
+          : []),
       ]}
       legend={[
         { label: 'Punto aceptado', color: DATA_COLORS.primary, shape: 'circle' },
@@ -148,6 +206,8 @@ export function IntensityView({
           faded: !c.accepted,
         }))}
         shade={(x, y) => relativeIntensity(shape, x, y)}
+        cells={cells}
+        counts={counts}
         label={`Patrón de Poisson no homogéneo con ${accepted} puntos sobre el mapa de intensidad`}
         maxHeight={420}
       />

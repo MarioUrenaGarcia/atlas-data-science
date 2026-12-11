@@ -81,7 +81,7 @@ Los controles eligen el estado observado y el tiempo ya transcurrido $s$.
 Experimentos sugeridos:
 
 - En Lluvia, verifica que la duración media observada se acerca a 0.5 días.
-- Sube $s$ hasta 1.5 y observa que el tiempo restante medio sigue cerca de 0.5: la lluvia no está "por terminar".
+- Sube $s$ hasta 1 y observa que el tiempo restante medio sigue cerca de 0.5: la lluvia no está "por terminar".
 - Cambia a Despejado y observa visitas más largas, con media $1/0.6 = 1.67$ días.
 
 ## Ejemplo
@@ -189,6 +189,7 @@ H_i \sim \operatorname{Exp}(q_i), \qquad P(H_i > t) = e^{-q_i t}, \qquad q_i = \
 $$
 
 - $H_i$: duración de una visita al estado $i$.
+- $\operatorname{Exp}(q_i)$: exponencial de tasa $q_i$.
 - $q_i$: tasa total de salida de $i$.
 - $q_{ij}$: tasa de transición de $i$ a $j$.
 - $t$: duración.
@@ -199,7 +200,7 @@ $$
 \mathbb{E}[H_i] = \frac{1}{q_i}, \qquad \operatorname{Var}(H_i) = \frac{1}{q_i^2}
 $$
 
-- $\mathbb{E}[H_i]$: duración media de una visita.
+- $\mathbb{E}[H_i]$: duración media de una visita a $i$.
 - $\operatorname{Var}(H_i)$: varianza de la duración.
 - $q_i$: tasa total de salida.
 :::
@@ -209,6 +210,7 @@ $$
 P(H_i > s + t \mid H_i > s) = e^{-q_i t}
 $$
 
+- $H_i$: duración de la visita.
 - $s$: tiempo que la visita ya lleva.
 - $t$: tiempo adicional.
 - $q_i$: tasa total de salida.
@@ -219,6 +221,7 @@ $$
 H_i = \min_{j \ne i} E_{ij}, \qquad E_{ij} \sim \operatorname{Exp}(q_{ij})
 $$
 
+- $H_i$: duración de la visita a $i$.
 - $E_{ij}$: reloj exponencial hacia el destino $j$.
 - $q_{ij}$: tasa de ese reloj.
 - $\min$: el primer reloj que suena.

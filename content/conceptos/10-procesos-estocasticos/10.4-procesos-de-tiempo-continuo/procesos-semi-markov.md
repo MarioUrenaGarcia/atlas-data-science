@@ -192,6 +192,7 @@ P(Y_{n+1} = j \mid Y_n = i) = P_{ij}, \qquad H_{n+1} \mid Y_n = i \sim F_i
 $$
 
 - $Y_n$: estado tras el salto $n$.
+- $i$, $j$: estados.
 - $P_{ij}$: probabilidad de saltar de $i$ a $j$.
 - $H_{n+1}$: duración de la visita que empieza en el salto $n$.
 - $F_i$: ley de la permanencia en $i$.
@@ -203,7 +204,9 @@ T_n = H_1 + \cdots + H_n, \qquad X(t) = Y_n \ \text{si } T_n \le t < T_{n+1}
 $$
 
 - $T_n$: instante del salto $n$.
+- $H_k$: duración de la visita $k$.
 - $X(t)$: estado en el instante $t$.
+- $Y_n$: estado tras el salto $n$.
 :::
 
 :::formula[Fracción de tiempo]
@@ -212,7 +215,7 @@ p_i = \frac{\nu_i m_i}{\sum_j \nu_j m_j}, \qquad \boldsymbol{\nu}\mathbf{P} = \b
 $$
 
 - $p_i$: fracción de tiempo de largo plazo en $i$.
-- $\nu_i$: fracción de saltos hacia $i$.
+- $\nu_i$, $\boldsymbol{\nu}$: fracción de saltos hacia $i$ y su vector.
 - $m_i$: duración media de una visita a $i$.
 - $\mathbf{P}$: matriz de saltos.
 :::
@@ -222,6 +225,7 @@ $$
 \frac{\text{saltos hasta } t}{t} \to \frac{1}{\sum_j \nu_j m_j}
 $$
 
-- $\sum_j \nu_j m_j$: duración media de una visita cualquiera.
 - $t$: tiempo transcurrido.
+- $\nu_j$: fracción de saltos hacia $j$.
+- $m_j$: duración media de una visita a $j$; $\sum_j \nu_j m_j$: duración media de una visita cualquiera.
 :::

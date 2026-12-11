@@ -147,7 +147,7 @@ $$
 f_L(x) = \frac{x\, f(x)}{\mu}
 $$
 
-- $f_L$: densidad del intervalo que contiene al instante de inspección.
+- $f_L$: densidad de la longitud $L$ del intervalo que contiene al instante de inspección.
 - $f$: densidad de los intervalos.
 - $x$: longitud del intervalo.
 - $\mu$: media de los intervalos.
@@ -158,9 +158,9 @@ $$
 \mathbb{E}[L] = \frac{\mathbb{E}[X^2]}{\mu} = \mu + \frac{\sigma^2}{\mu}
 $$
 
-- $L$: intervalo que contiene la inspección.
-- $\mathbb{E}[X^2]$: segundo momento de los intervalos.
-- $\sigma^2$: varianza de los intervalos.
+- $L$: intervalo que contiene la inspección; $\mathbb{E}[L]$: su media.
+- $X$: un intervalo cualquiera; $\mathbb{E}[X^2]$: su segundo momento.
+- $\mu$, $\sigma^2$: media y varianza de los intervalos.
 :::
 
 :::formula[Espera media]
@@ -169,7 +169,8 @@ $$
 $$
 
 - $W$: tiempo desde la inspección hasta la siguiente renovación.
-- $\mathbb{E}[X^2]$, $\mu$: segundo momento y media de los intervalos.
+- $\mathbb{E}[X^2]$: segundo momento de los intervalos.
+- $\mu$: media de los intervalos.
 :::
 
 :::formula[Vida residual]
@@ -177,7 +178,8 @@ $$
 f_W(w) = \frac{1 - F(w)}{\mu}
 $$
 
-- $f_W$: densidad límite de la espera.
+- $f_W$: densidad límite de la espera $W$.
 - $F$: función de distribución de los intervalos.
 - $w$: tiempo de espera.
+- $\mu$: media de los intervalos.
 :::

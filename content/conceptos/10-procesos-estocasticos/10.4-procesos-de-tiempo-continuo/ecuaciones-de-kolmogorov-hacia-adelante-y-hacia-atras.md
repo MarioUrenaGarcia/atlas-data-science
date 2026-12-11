@@ -172,10 +172,10 @@ p_{ij}'(t) = \sum_k p_{ik}(t)\, q_{kj}, \qquad \mathbf{P}'(t) = \mathbf{P}(t)\ma
 $$
 
 - $p_{ij}(t)$: probabilidad de ir de $i$ a $j$ en un tiempo $t$.
-- $p_{ij}'(t)$: su derivada respecto a $t$.
+- $p_{ij}'(t)$, $\mathbf{P}'(t)$: derivadas respecto a $t$.
 - $k$: estado en el instante anterior al último salto.
 - $q_{kj}$: entrada del generador.
-- $\mathbf{P}(t)$, $\mathbf{Q}$: matriz de transición y generador.
+- $\mathbf{P}(t)$: matriz de transición; $\mathbf{Q}$: generador.
 :::
 
 :::formula[Hacia atrás]
@@ -183,9 +183,11 @@ $$
 p_{ij}'(t) = \sum_k q_{ik}\, p_{kj}(t), \qquad \mathbf{P}'(t) = \mathbf{Q}\mathbf{P}(t)
 $$
 
+- $p_{ij}'(t)$: derivada de la probabilidad de transición.
 - $q_{ik}$: entrada del generador desde el estado inicial $i$.
 - $k$: estado al que se llega tras el primer salto.
 - $p_{kj}(t)$: probabilidad de ir de $k$ a $j$ en un tiempo $t$.
+- $\mathbf{P}(t)$, $\mathbf{Q}$: matriz de transición y generador.
 :::
 
 :::formula[Solución]
@@ -193,6 +195,7 @@ $$
 \mathbf{P}(t) = e^{t\mathbf{Q}} = \sum_{n=0}^{\infty}\frac{t^n\mathbf{Q}^n}{n!}, \qquad \mathbf{P}(0) = \mathbf{I}
 $$
 
+- $\mathbf{P}(t)$: matriz de transición en un tiempo $t$.
 - $e^{t\mathbf{Q}}$: exponencial de matriz.
 - $\mathbf{Q}^n$: potencia $n$ del generador; $n!$: factorial.
 - $\mathbf{I}$: matriz identidad.
@@ -203,9 +206,10 @@ $$
 p_{00}(t) = \frac{\mu}{\lambda + \mu} + \frac{\lambda}{\lambda + \mu}\, e^{-(\lambda + \mu)t}
 $$
 
+- $p_{00}(t)$: probabilidad de estar en 0 en el instante $t$ partiendo de 0.
 - $\lambda$: tasa de 0 a 1.
 - $\mu$: tasa de 1 a 0.
-- $p_{00}(t)$: probabilidad de estar en 0 en $t$ partiendo de 0.
+- $t$: tiempo.
 :::
 
 :::formula[Evolución de la distribución]
@@ -215,4 +219,6 @@ $$
 
 - $\boldsymbol{\alpha}(t)$: vector renglón con la distribución del estado en $t$.
 - $\boldsymbol{\alpha}(0)$: distribución inicial.
+- $\boldsymbol{\alpha}'(t)$: su derivada.
+- $\mathbf{Q}$: generador.
 :::

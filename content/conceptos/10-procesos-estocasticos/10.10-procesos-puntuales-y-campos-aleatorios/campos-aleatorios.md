@@ -70,7 +70,7 @@ $$
 
 ## Cómo usar la visualización
 
-El mapa de colores muestra un campo gaussiano en una rejilla, con un color para los valores bajos y otro para los altos. La animación gira suavemente entre dos campos independientes con la misma ley: la imagen cambia pero sus propiedades estadísticas no. A la derecha, el variograma empírico del campo actual se compara con el teórico; abajo, el perfil del renglón marcado.
+El mapa de colores muestra un campo gaussiano en una rejilla, con un color para los valores bajos y otro para los altos. La animación parte de ruido blanco, celdas independientes, y lo suaviza con una longitud que crece hasta $\ell$: las celdas se funden en manchas cada vez más grandes mientras el ruido de fondo es siempre el mismo. A la derecha, el variograma empírico del campo actual se compara con el teórico; abajo, el perfil del renglón marcado.
 
 Los controles fijan la longitud de correlación y la fracción de ruido independiente.
 
@@ -148,9 +148,9 @@ $$
 C(\mathbf{h}) = \operatorname{Cov}\big(Z(\mathbf{x}), Z(\mathbf{x} + \mathbf{h})\big)
 $$
 
-- $Z(\mathbf{x})$: valor del campo en $\mathbf{x}$.
-- $\mathbf{h}$: desplazamiento.
-- $C(\mathbf{h})$: covarianza a ese desplazamiento.
+- $C(\mathbf{h})$: covarianza al desplazamiento $\mathbf{h}$.
+- $Z(\mathbf{x})$: valor del campo en el lugar $\mathbf{x}$.
+- $\mathbf{h}$: desplazamiento entre los dos lugares.
 :::
 
 :::formula[Variograma]
@@ -159,7 +159,8 @@ $$
 $$
 
 - $\gamma(\mathbf{h})$: semivariograma.
-- $C(\mathbf{0})$: varianza del campo.
+- $Z$: el campo; $\mathbf{x}$: un lugar; $\mathbf{h}$: desplazamiento.
+- $C(\mathbf{0})$: varianza del campo; $C(\mathbf{h})$: covarianza.
 :::
 
 :::formula[Covarianza gaussiana con pepita]
@@ -167,9 +168,10 @@ $$
 C(h) = (1 - \nu)\,e^{-h^2/(2\ell^2)} + \nu\,\mathbf{1}\{h = 0\}
 $$
 
-- $h$: distancia.
+- $C(h)$: covarianza a la distancia $h$.
+- $h = \|\mathbf{h}\|$: distancia.
 - $\ell$: longitud de correlación.
-- $\nu$: fracción de ruido independiente.
+- $\nu$: fracción de la varianza que es ruido independiente (pepita).
 - $\mathbf{1}\{h = 0\}$: indicadora de distancia cero.
 :::
 
@@ -178,7 +180,9 @@ $$
 \hat{\gamma}(h) = \frac{1}{2|N(h)|}\sum_{(i, j) \in N(h)} \big(z_i - z_j\big)^2
 $$
 
+- $\hat{\gamma}(h)$: variograma estimado a la distancia $h$.
 - $N(h)$: pares de lugares a distancia $h$; $|N(h)|$: su número.
+- $(i, j)$: un par de lugares.
 - $z_i$, $z_j$: valores observados en esos lugares.
 :::
 
@@ -188,5 +192,6 @@ h_{0.05} = \ell\sqrt{2\log 20} \approx 2.45\,\ell
 $$
 
 - $h_{0.05}$: distancia a la que la correlación baja a 0.05.
+- $\ell$: longitud de correlación.
 - $\log$: logaritmo natural.
 :::

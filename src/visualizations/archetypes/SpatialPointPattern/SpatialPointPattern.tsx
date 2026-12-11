@@ -28,6 +28,7 @@ export default function SpatialPointPattern({ params, conceptId, title }: Visual
           title={title}
           shape={config.forma ?? 'foco'}
           maxRate={config.puntos ?? 300}
+          cells={config.celdas ?? 0}
           seed={seed}
         />
       );

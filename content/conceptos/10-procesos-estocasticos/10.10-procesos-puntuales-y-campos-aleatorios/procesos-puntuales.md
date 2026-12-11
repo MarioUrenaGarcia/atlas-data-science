@@ -119,7 +119,7 @@ puntos: 300
 ## Errores comunes
 
 - **Atribuir la agregación a interacción.** Un patrón puede verse agregado porque la intensidad varía en el espacio (suelo fértil, zonas más pobladas), sin que los puntos se atraigan; la función $K$ supone estacionariedad.
-- **Ignorar los efectos de borde.** Los puntos cerca del borde tienen menos vecinos observados; sin corrección, $\hat{K}$ subestima.
+- **Ignorar los efectos de borde.** Los puntos cerca del borde tienen menos vecinos observados; sin corrección, $\hat{K}$ subestima. La visualización evita ese sesgo tratando el cuadrado como un toro, en el que cada borde se une con el opuesto.
 - **Comparar con Poisson sin considerar el número de puntos.** La variabilidad de $\hat{L}$ depende de $\lambda$; se necesita una banda de simulación.
 
 :::figura[Error común: agregación por intensidad variable. Puntos de Poisson independientes con intensidad concentrada en un foco central parecen un racimo, aunque no interactúan.]{componente="SpatialPointPattern"}
@@ -142,11 +142,11 @@ $$
 N(B) = \#\{i : \mathbf{x}_i \in B\}, \qquad \Lambda(B) = \mathbb{E}[N(B)] = \lambda|B|
 $$
 
-- $N(B)$: número de puntos en $B$.
+- $N(B)$: número de puntos en la región $B$.
 - $\#$: número de elementos del conjunto.
 - $\mathbf{x}_i$: ubicación del punto $i$.
 - $\Lambda(B)$: número esperado de puntos en $B$.
-- $\lambda$: intensidad; $|B|$: área de $B$.
+- $\lambda$: intensidad de un proceso estacionario; $|B|$: área de $B$.
 :::
 
 :::formula[Función K de Ripley]
@@ -154,9 +154,10 @@ $$
 K(r) = \frac{1}{\lambda}\,\mathbb{E}[\text{otros puntos a distancia} \le r], \qquad K_{\text{Poisson}}(r) = \pi r^2
 $$
 
+- $K(r)$: función $K$ a la distancia $r$.
 - $r$: radio.
 - $\lambda$: intensidad.
-- $\pi r^2$: área del disco de radio $r$.
+- $\pi r^2$: área del disco de radio $r$, el valor de $K$ para un proceso de Poisson.
 :::
 
 :::formula[Función L de Besag]
@@ -164,8 +165,9 @@ $$
 L(r) = \sqrt{\frac{K(r)}{\pi}}, \qquad L(r) - r \begin{cases} > 0 & \text{agregado} \\ = 0 & \text{Poisson} \\ < 0 & \text{regular} \end{cases}
 $$
 
-- $L(r)$: función $L$.
+- $L(r)$: función $L$ a la distancia $r$.
 - $K(r)$: función $K$.
+- $r$: radio.
 :::
 
 :::formula[Estimador de K]
@@ -174,8 +176,9 @@ $$
 $$
 
 - $\hat{K}(r)$: estimación de $K$ sin corrección de borde.
-- $|A|$: área de la región.
+- $|A|$: área de la región de estudio.
 - $n$: número de puntos observados.
+- $i$, $j$: índices de dos puntos distintos.
 - $\mathbf{1}\{\cdot\}$: indicadora.
 - $\|\mathbf{x}_i - \mathbf{x}_j\|$: distancia entre los puntos $i$ y $j$.
 :::

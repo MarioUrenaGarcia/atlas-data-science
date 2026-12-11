@@ -149,9 +149,10 @@ $$
 N_1 + \cdots + N_k \sim \text{PP}(\lambda_1 + \cdots + \lambda_k)
 $$
 
-- $N_i$: procesos de Poisson independientes.
-- $\lambda_i$: sus tasas.
-- $\text{PP}$: proceso de Poisson.
+- $N_i$: procesos de Poisson independientes, $i = 1, \dots, k$.
+- $k$: número de corrientes.
+- $\lambda_i$: tasa de la corriente $i$.
+- $\text{PP}(\lambda)$: proceso de Poisson de tasa $\lambda$.
 :::
 
 :::formula[Origen de una llegada]
@@ -159,7 +160,9 @@ $$
 P(\text{la llegada viene de } N_i) = \frac{\lambda_i}{\lambda_1 + \cdots + \lambda_k}
 $$
 
+- $N_i$: corriente $i$.
 - $\lambda_i$: tasa de la corriente $i$.
+- $\lambda_1 + \cdots + \lambda_k$: tasa total.
 :::
 
 :::formula[Adelgazamiento]
@@ -168,8 +171,9 @@ N_i \sim \text{PP}(\lambda p_i), \qquad N_1, \dots, N_k \text{ independientes}
 $$
 
 - $\lambda$: tasa del proceso original.
-- $p_i$: probabilidad de la clase $i$.
+- $p_i$: probabilidad de que una llegada sea de la clase $i$.
 - $N_i$: proceso de la clase $i$.
+- $k$: número de clases.
 :::
 
 :::formula[Conteos en un intervalo]
@@ -177,6 +181,7 @@ $$
 N_i(t) \sim \text{Poisson}(\lambda p_i t)
 $$
 
-- $t$: longitud del intervalo.
 - $N_i(t)$: llegadas de la clase $i$ en $[0, t]$.
+- $\lambda$: tasa original; $p_i$: probabilidad de la clase $i$.
+- $t$: longitud del intervalo.
 :::

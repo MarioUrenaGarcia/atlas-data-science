@@ -158,8 +158,10 @@ $$
 S(t) = \sum_{i=1}^{N(t)} Y_i
 $$
 
-- $N(t)$: número de saltos hasta $t$.
-- $Y_i$: tamaño del salto $i$.
+- $S(t)$: suma acumulada de los saltos hasta $t$.
+- $N(t)$: número de saltos hasta $t$, un proceso de Poisson.
+- $Y_i$: tamaño del salto $i$, independiente y con la misma ley que $Y$.
+- $i$: índice del salto.
 :::
 
 :::formula[Media]
@@ -167,6 +169,7 @@ $$
 \mathbb{E}[S(t)] = \lambda t\,\mathbb{E}[Y]
 $$
 
+- $\mathbb{E}[S(t)]$: valor esperado de la suma hasta $t$.
 - $\lambda$: tasa de llegadas; $t$: tiempo.
 - $\mathbb{E}[Y]$: media de los saltos.
 :::
@@ -176,8 +179,10 @@ $$
 \operatorname{Var}(S(t)) = \lambda t\,\mathbb{E}[Y^2] = \lambda t\big(\operatorname{Var}(Y) + \mathbb{E}[Y]^2\big)
 $$
 
+- $\operatorname{Var}(S(t))$: varianza de la suma hasta $t$.
+- $\lambda$: tasa; $t$: tiempo.
 - $\mathbb{E}[Y^2]$: segundo momento de los saltos.
-- $\operatorname{Var}(Y)$: varianza de los saltos.
+- $\operatorname{Var}(Y)$: varianza de los saltos; $\mathbb{E}[Y]$: su media.
 :::
 
 :::formula[Generadora de momentos]
@@ -186,5 +191,8 @@ $$
 $$
 
 - $u$: argumento de la generadora.
+- $S(t)$: suma hasta $t$.
+- $\lambda$: tasa; $t$: tiempo.
 - $M_Y(u) = \mathbb{E}[e^{uY}]$: generadora de momentos de los saltos.
+- $\exp$: función exponencial.
 :::

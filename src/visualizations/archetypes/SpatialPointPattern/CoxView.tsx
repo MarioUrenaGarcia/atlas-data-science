@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { poisson } from '../../../lib/distributions/index.ts';
+import { negativeBinomial, poisson } from '../../../lib/distributions/index.ts';
 import { formatNumber } from '../../../lib/format/number.ts';
 import { Random } from '../../../lib/random/index.ts';
 import { mean, variance } from '../../../lib/stats/index.ts';
@@ -116,12 +116,21 @@ export function CoxView({
   const hi = lambda + 4 * Math.sqrt(theoreticalVariance);
   const bins = makeBins(0, hi, { spacing: 1, origin: 0 });
   const law = poisson(lambda);
-  const outline = Array.from({ length: bins.count }, (_, b) => {
-    let mass = 0;
-    const start = Math.ceil(bins.start + b * bins.width);
-    for (let x = start; x < bins.start + (b + 1) * bins.width; x += 1) mass += law.pmf(x);
-    return mass / bins.width;
-  });
+  // With Exp(1) bump heights the integrated intensity is Gamma(k, scale lambda / k),
+  // so the total count is exactly negative binomial with r = k and p = k / (k + lambda).
+  const mixture = negativeBinomial(k, k / (k + lambda));
+  const binMass = (pmf: (x: number) => number) =>
+    Array.from({ length: bins.count }, (_, b) => {
+      let mass = 0;
+      const start = Math.ceil(bins.start + b * bins.width);
+      for (let x = start; x < bins.start + (b + 1) * bins.width; x += 1) mass += pmf(x);
+      return mass / bins.width;
+    });
+  const outline = binMass(law.pmf);
+  const mixtureMass = binMass(mixture.pmf);
+  const mixtureCurve = (x: number) =>
+    mixtureMass[Math.min(bins.count - 1, Math.max(0, Math.floor((x - bins.start) / bins.width)))] ??
+    0;
   const shade = (x: number, y: number) => {
     if (!current) return 0;
     let total = 0;
@@ -158,11 +167,21 @@ export function CoxView({
         },
         { label: 'Varianza teórica λ + λ²/k', value: formatNumber(theoreticalVariance, 1) },
         { label: 'Varianza si fuera Poisson', value: String(lambda) },
+        {
+          label: 'Ley exacta del total',
+          value: `BinNeg(${k}, ${formatNumber(k / (k + lambda), 3)})`,
+          color: DATA_COLORS.tertiary,
+        },
       ]}
       legend={[
         { label: 'Intensidad aleatoria de la realización', color: DATA_COLORS.secondary },
         { label: 'Puntos', color: DATA_COLORS.primary, shape: 'circle' },
         { label: 'Poisson con la misma media', color: DATA_COLORS.primary, shape: 'dashed' },
+        {
+          label: 'Binomial negativa exacta',
+          color: DATA_COLORS.tertiary,
+          shape: 'line',
+        },
       ]}
       description={description}
     >
@@ -182,8 +201,9 @@ export function CoxView({
             width={bins.width}
             densities={binValues(totals, bins)}
             outline={outline}
+            curves={[{ f: mixtureCurve, color: DATA_COLORS.tertiary }]}
             domain={[0, hi]}
-            label="Histograma del total de puntos por realización con la Poisson de la misma media"
+            label="Histograma del total de puntos por realización con la binomial negativa exacta y la Poisson de la misma media"
             axisLabel="puntos por realización"
             aspect={0.8}
           />

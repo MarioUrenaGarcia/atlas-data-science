@@ -122,7 +122,7 @@ corridas: 100
 - **Confundir la tasa con el conteo.** $\lambda$ es un promedio por unidad de tiempo; el conteo de un intervalo es aleatorio y puede ser 0 aunque $\lambda t$ sea grande.
 - **Usarlo cuando la tasa cambia con la hora.** Con tasa variable se necesita el proceso de Poisson no homogéneo.
 
-:::figura[Error común: conteo contra tasa. Con tasa 0.5 durante 10 unidades la media es 5, pero en cerca de 0.7 % de las corridas no llega nadie.]{componente="PointProcessTimeline"}
+:::figura[Error común: conteo contra tasa. Con tasa 0.5 durante 10 unidades la media es 5, pero la probabilidad de que no llegue nadie es e^(-5), cerca de 0.7 %, y entre las 400 corridas aparecen unas cuantas sin llegadas.]{componente="PointProcessTimeline"}
 ```yaml
 modo: poisson
 tasa: 0.5
@@ -142,10 +142,12 @@ $$
 P(N(t) = k) = e^{-\lambda t}\frac{(\lambda t)^k}{k!}
 $$
 
+- $P(\cdot)$: probabilidad.
 - $N(t)$: número de eventos en $[0, t]$.
-- $\lambda$: tasa.
+- $\lambda$: tasa, eventos esperados por unidad de tiempo.
 - $t$: longitud del intervalo.
-- $k$: número de eventos; $k!$ su factorial.
+- $k$: número de eventos, $k = 0, 1, 2, \dots$; $k!$: su factorial.
+- $e$: base del logaritmo natural.
 :::
 
 :::formula[Incrementos]
@@ -153,8 +155,10 @@ $$
 N(t + s) - N(s) \sim \text{Poisson}(\lambda t)
 $$
 
+- $N(t + s) - N(s)$: eventos en el intervalo $(s, s + t]$.
 - $s$: inicio del intervalo; $t$: su longitud.
 - $\lambda$: tasa.
+- $\text{Poisson}(\lambda t)$: distribución de Poisson con media $\lambda t$.
 :::
 
 :::formula[Media y varianza]
@@ -162,8 +166,9 @@ $$
 \mathbb{E}[N(t)] = \operatorname{Var}(N(t)) = \lambda t
 $$
 
-- $\mathbb{E}$, $\operatorname{Var}$: esperanza y varianza.
-- $\lambda t$: número esperado de eventos en $[0, t]$.
+- $\mathbb{E}[N(t)]$: número esperado de eventos en $[0, t]$.
+- $\operatorname{Var}(N(t))$: varianza del conteo.
+- $\lambda$: tasa; $t$: longitud del intervalo.
 :::
 
 :::formula[Intervalos pequeños]
@@ -171,8 +176,10 @@ $$
 P(N(h) = 1) = \lambda h + o(h), \qquad P(N(h) \ge 2) = o(h)
 $$
 
+- $N(h)$: eventos en un intervalo de longitud $h$.
 - $h$: longitud de un intervalo pequeño.
-- $o(h)$: término despreciable frente a $h$.
+- $\lambda$: tasa.
+- $o(h)$: término despreciable frente a $h$ cuando $h \to 0$.
 :::
 
 :::formula[Covarianza]
@@ -180,6 +187,8 @@ $$
 \operatorname{Cov}(N(s), N(t)) = \lambda \min(s, t)
 $$
 
-- $s$, $t$: dos instantes.
-- $\min(s, t)$: el menor de ellos.
+- $\operatorname{Cov}$: covarianza.
+- $N(s)$, $N(t)$: conteos hasta los instantes $s$ y $t$.
+- $\lambda$: tasa.
+- $\min(s, t)$: el menor de los dos instantes.
 :::

@@ -40,7 +40,7 @@ Después de un sismo fuerte vienen réplicas: durante horas la probabilidad de o
 
 Un proceso de Poisson no puede capturar esto, porque sus llegadas no se influyen entre sí. El proceso de Hawkes agrega la autoexcitación: la intensidad tiene un nivel base y, cada vez que ocurre un evento, recibe un salto que se desvanece exponencialmente. Así, los eventos llegan en racimos.
 
-Una forma equivalente de verlo es como un árbol genealógico. Los eventos base llegan como Poisson, son "inmigrantes", y cada evento, base o no, tiene "hijos" en el futuro cercano. Si cada evento tiene en promedio menos de un hijo, las familias se extinguen y el proceso es estable. Si tiene uno o más, las familias crecen sin control y el proceso explota.
+Una forma equivalente de verlo es como un árbol genealógico. Los eventos base llegan como Poisson, son "inmigrantes", y cada evento, base o no, tiene "hijos" en el futuro cercano. Si cada evento tiene en promedio menos de un hijo, las familias se extinguen y el proceso es estable. Si tiene uno o más, el tamaño medio de cada familia es infinito y no hay régimen estacionario: con exactamente uno las familias se extinguen con probabilidad 1 pero pueden ser enormes, y con más de uno pueden crecer sin límite.
 
 ## Definición
 
@@ -92,21 +92,21 @@ En una zona sísmica ocurren sismos de fondo a tasa $\mu = 0.2$ por día. Cada s
 4. Cada racimo tiene en promedio $1/(1 - 0.8) = 5$ sismos.
 5. El efecto de un sismo se reduce a la mitad en $\log 2/\beta = 0.69$ días: justo después de un sismo la intensidad es $0.2 + 0.8 = 1$, cinco veces el fondo, y al cabo de 0.69 días el salto ya es 0.4.
 
-:::figura[El ejemplo sísmico: con n = 0.8 la tasa media teórica es 1 sismo por día, pero los racimos son tan grandes que una sola ventana de 150 días puede alejarse mucho de ella; la gran mayoría de los sismos son réplicas.]{componente="PointProcessTimeline"}
+:::figura[El ejemplo sísmico: con n = 0.8 la tasa observada en 150 días se acerca a 1 sismo por día y cerca de 20 % de los sismos son de fondo; con racimos tan grandes, otras semillas pueden alejarse bastante de esos valores.]{componente="PointProcessTimeline"}
 ```yaml
 modo: hawkes
 base: 0.2
 alfa: 0.8
 beta: 1
 horizonte: 150
-semilla: 2
+semilla: 31
 ```
 :::
 
 ## Propiedades
 
 - **Representación en racimos.** El proceso es la superposición de un Poisson de inmigrantes y de árboles de Galton-Watson con hijos $\text{Poisson}(n)$.
-- **Estabilidad.** Si $n < 1$ hay régimen estacionario; si $n \ge 1$ el número de eventos crece sin límite.
+- **Estabilidad.** Si $n < 1$ hay régimen estacionario; si $n \ge 1$ el tamaño medio de los racimos es infinito y no hay régimen estacionario.
 - **Sobredispersión.** Los conteos en ventanas tienen varianza mayor que la media, a diferencia del Poisson.
 - **Caso sin excitación.** Con $\alpha = 0$ es un proceso de Poisson homogéneo de tasa $\mu$.
 - **Verosimilitud explícita.** $\log L = \sum_i \log\lambda(t_i) - \int_0^T \lambda(s)\,ds$, que permite estimar $\mu$, $\alpha$ y $\beta$ por máxima verosimilitud.
@@ -137,7 +137,7 @@ horizonte: 120
 - **Ignorar la condición $n < 1$.** Con $\alpha \ge \beta$, cada evento provoca en promedio uno o más, y la tasa media $\mu/(1 - n)$ no existe.
 - **Interpretar $\alpha$ como número de hijos.** El número medio de hijos es $\alpha/\beta$, el área bajo el núcleo, no el salto $\alpha$.
 
-:::figura[Error común: ignorar n < 1. Publicaciones en una red social con salto 2.2 y decaimiento 2 (n = 1.1): los racimos no se extinguen y el conteo crece cada vez más rápido.]{componente="PointProcessTimeline"}
+:::figura[Error común: ignorar n < 1. Publicaciones en una red social con salto 2.2 y decaimiento 2 (n = 1.1): los racimos no se extinguen, el conteo crece cada vez más rápido y la simulación se detiene al llegar a su tope de 3000 eventos.]{componente="PointProcessTimeline"}
 ```yaml
 modo: hawkes
 base: 0.2
@@ -158,11 +158,11 @@ $$
 \lambda(t) = \mu + \sum_{t_i < t} \alpha\, e^{-\beta(t - t_i)}
 $$
 
-- $\lambda(t)$: intensidad en el instante $t$.
+- $\lambda(t)$: intensidad en el instante $t$ dada la historia.
 - $\mu$: tasa base.
-- $t_i$: instantes de los eventos anteriores.
-- $\alpha$: salto por evento.
-- $\beta$: tasa de decaimiento.
+- $t_i$: instantes de los eventos anteriores a $t$.
+- $\alpha$: salto de la intensidad por evento.
+- $\beta$: tasa de decaimiento del salto.
 :::
 
 :::formula[Razón de ramificación]
@@ -171,6 +171,7 @@ n = \int_0^\infty \alpha\, e^{-\beta s}\,ds = \frac{\alpha}{\beta}
 $$
 
 - $n$: número medio de eventos provocados directamente por cada evento.
+- $\alpha$: salto; $\beta$: decaimiento.
 - $s$: tiempo transcurrido desde el evento.
 :::
 
@@ -189,8 +190,9 @@ $$
 \log L = \sum_{i=1}^{N(T)} \log \lambda(t_i) - \int_0^T \lambda(s)\,ds
 $$
 
-- $L$: verosimilitud de los eventos observados.
+- $L$: verosimilitud de los eventos observados; $\log$: logaritmo natural.
 - $T$: fin de la ventana de observación.
 - $N(T)$: número de eventos observados.
-- $s$: variable de integración.
+- $t_i$: instante del evento $i$.
+- $\lambda(\cdot)$: intensidad condicional; $s$: variable de integración.
 :::

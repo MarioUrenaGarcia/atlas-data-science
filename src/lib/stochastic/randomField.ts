@@ -121,12 +121,3 @@ export function fieldMoments(field: Float64Array): { mean: number; variance: num
   for (const value of field) squares += (value - mean) ** 2;
   return { mean, variance: squares / n };
 }
-
-/** Combination cos(theta) a + sin(theta) b, which has the same law as a and b when they are independent. */
-export function rotateFields(a: Float64Array, b: Float64Array, theta: number): Float64Array {
-  const c = Math.cos(theta);
-  const s = Math.sin(theta);
-  const out = new Float64Array(a.length);
-  for (let i = 0; i < a.length; i += 1) out[i] = c * (a[i] ?? 0) + s * (b[i] ?? 0);
-  return out;
-}

@@ -30,6 +30,7 @@ visualizacion:
     muertes: [0, 2, 2, 2, 2, 2]
     inicial: 2
     horizonte: 500
+    semilla: 58
 referencias:
   - clave: ross-procesos
   - clave: karlin-taylor
@@ -146,8 +147,9 @@ q_{n,n+1} = \lambda_n, \qquad q_{n,n-1} = \mu_n, \qquad \mu_0 = 0
 $$
 
 - $n$: estado actual.
+- $q_{n,n+1}$, $q_{n,n-1}$: tasas de subir y de bajar desde $n$.
 - $\lambda_n$: tasa de nacimiento en $n$.
-- $\mu_n$: tasa de muerte en $n$.
+- $\mu_n$: tasa de muerte en $n$; $\mu_0 = 0$ porque no se baja de 0.
 :::
 
 :::formula[Balance de cada arista]
@@ -155,7 +157,7 @@ $$
 \pi_n \lambda_n = \pi_{n+1}\mu_{n+1}
 $$
 
-- $\pi_n$: probabilidad estacionaria de $n$.
+- $\pi_n$, $\pi_{n+1}$: probabilidades estacionarias de $n$ y de $n + 1$.
 - $\lambda_n$: tasa de subir de $n$ a $n + 1$.
 - $\mu_{n+1}$: tasa de bajar de $n + 1$ a $n$.
 :::
@@ -165,9 +167,10 @@ $$
 \pi_n = \pi_0 \prod_{k=1}^{n}\frac{\lambda_{k-1}}{\mu_k}, \qquad \pi_0 = \Big(1 + \sum_{n \ge 1}\prod_{k=1}^{n}\frac{\lambda_{k-1}}{\mu_k}\Big)^{-1}
 $$
 
-- $\pi_0$: probabilidad estacionaria del estado 0.
+- $\pi_n$: probabilidad estacionaria de $n$; $\pi_0$: la del estado 0.
 - $k$: índice del producto.
 - $\lambda_{k-1}$, $\mu_k$: tasas de las aristas entre 0 y $n$.
+- $\prod$: producto de los factores indicados.
 :::
 
 :::formula[Tasas constantes]
@@ -175,9 +178,10 @@ $$
 \pi_n = \frac{(1 - \rho)\,\rho^n}{1 - \rho^{N+1}}, \qquad \rho = \frac{\lambda}{\mu} \ne 1
 $$
 
+- $\pi_n$: probabilidad estacionaria de $n$, con $n = 0, \dots, N$.
 - $\rho$: cociente entre la tasa de nacimiento y la de muerte.
 - $N$: estado máximo.
-- $\lambda$, $\mu$: tasas constantes.
+- $\lambda$, $\mu$: tasas constantes de nacimiento y de muerte.
 :::
 
 :::formula[Muertes proporcionales]
@@ -185,7 +189,8 @@ $$
 \lambda_n = \lambda,\ \mu_n = n\mu \ \Longrightarrow\ \pi_n = e^{-\lambda/\mu}\frac{(\lambda/\mu)^n}{n!}
 $$
 
+- $\lambda_n$, $\mu_n$: tasas de nacimiento y de muerte en $n$.
 - $\lambda$: tasa de llegadas.
 - $\mu$: tasa de salida de cada individuo.
-- $n!$: factorial de $n$.
+- $\pi_n$: probabilidad estacionaria de $n$; $n!$: factorial de $n$.
 :::

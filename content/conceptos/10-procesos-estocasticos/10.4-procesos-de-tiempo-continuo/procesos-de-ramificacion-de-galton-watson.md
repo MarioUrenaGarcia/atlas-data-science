@@ -161,6 +161,7 @@ $$
 
 - $Z_n$: tamaño de la generación $n$.
 - $\xi_{n,i}$: hijos del individuo $i$ de la generación $n$.
+- $i$: índice del individuo.
 :::
 
 :::formula[Media y varianza]
@@ -168,6 +169,7 @@ $$
 \mathbb{E}[Z_n] = m^n, \qquad \operatorname{Var}(Z_n) = \sigma^2 m^{n-1}\frac{m^n - 1}{m - 1}\ (m \ne 1)
 $$
 
+- $Z_n$: tamaño de la generación $n$.
 - $m$: media del número de hijos.
 - $\sigma^2$: varianza del número de hijos.
 - $n$: generación.
@@ -178,9 +180,10 @@ $$
 G(s) = \mathbb{E}[s^{\xi}] = \sum_{k \ge 0} p_k s^k, \qquad G_n = G \circ \cdots \circ G
 $$
 
-- $p_k$: probabilidad de tener $k$ hijos.
+- $G$: función generadora de probabilidad del número de hijos $\xi$.
 - $s$: argumento entre 0 y 1.
-- $G_n$: función generadora de $Z_n$, la composición de $G$ consigo misma $n$ veces.
+- $p_k$: probabilidad de tener $k$ hijos.
+- $G_n$: función generadora de $Z_n$, la composición $\circ$ de $G$ consigo misma $n$ veces.
 :::
 
 :::formula[Extinción]
@@ -189,7 +192,9 @@ s_{n+1} = G(s_n),\ s_0 = 0, \qquad q = \lim_{n \to \infty} s_n = \min\{s \in [0,
 $$
 
 - $s_n$: probabilidad de extinción a más tardar en la generación $n$.
+- $G$: función generadora del número de hijos.
 - $q$: probabilidad de extinción final.
+- $s$: punto de $[0, 1]$.
 :::
 
 :::formula[Varios fundadores]
@@ -197,6 +202,7 @@ $$
 P(\text{extinción} \mid Z_0 = k) = q^k
 $$
 
+- $Z_0$: tamaño inicial.
 - $k$: número de individuos iniciales.
 - $q$: probabilidad de extinción de una familia.
 :::

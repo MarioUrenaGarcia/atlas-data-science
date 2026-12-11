@@ -147,8 +147,9 @@ $$
 N(B) \sim \text{Poisson}(\lambda |B|)
 $$
 
-- $N(B)$: puntos en la zona $B$.
-- $\lambda$: intensidad por unidad de área.
+- $N(B)$: número de puntos en la zona $B$.
+- $B$: zona dentro de la región de estudio.
+- $\lambda$: intensidad, puntos esperados por unidad de área.
 - $|B|$: área de $B$.
 :::
 
@@ -157,7 +158,9 @@ $$
 N(B_1), \dots, N(B_k) \ \text{independientes si } B_i \cap B_j = \varnothing
 $$
 
-- $B_1, \dots, B_k$: zonas disjuntas.
+- $B_1, \dots, B_k$: zonas; $k$: su número.
+- $N(B_i)$: puntos en la zona $B_i$.
+- $B_i \cap B_j = \varnothing$: las zonas $i$ y $j$ no se enciman.
 - $\varnothing$: conjunto vacío.
 :::
 
@@ -166,9 +169,11 @@ $$
 P(D \le r) = 1 - e^{-\lambda \pi r^2}, \qquad \mathbb{E}[D] = \frac{1}{2\sqrt{\lambda}}
 $$
 
-- $D$: distancia al vecino más cercano.
+- $D$: distancia de un punto típico a su vecino más cercano.
 - $r$: radio.
 - $\lambda$: intensidad.
+- $\pi r^2$: área del disco de radio $r$.
+- $\mathbb{E}[D]$: distancia media al vecino más cercano.
 :::
 
 :::formula[Razón de dispersión]
@@ -177,5 +182,5 @@ $$
 $$
 
 - $s^2$: varianza muestral de los conteos por celda.
-- $\bar{x}$: media muestral de los conteos.
+- $\bar{x}$: media muestral de los conteos por celda.
 :::

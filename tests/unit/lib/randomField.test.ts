@@ -5,7 +5,6 @@ import {
   fieldMoments,
   gaussianField,
   kernelWeights,
-  rotateFields,
   squaredExponentialCorrelation,
   theoreticalVariogram,
 } from '../../../src/lib/stochastic/randomField.ts';
@@ -42,17 +41,17 @@ describe('Gaussian random fields', () => {
     expect(squaredExponentialCorrelation(length, length)).toBeCloseTo(Math.exp(-0.5), 12);
   });
 
+  it('keeps unit variance as the smoothing length grows over the same noise', () => {
+    for (const scale of [0.3, 2, 5]) {
+      const { variance } = fieldMoments(gaussianField(96, scale, new Random(3)));
+      expect(Math.abs(variance - 1)).toBeLessThan(0.3);
+    }
+  });
+
   it('adds a nugget jump at the origin', () => {
     expect(theoreticalVariogram(0, 3, 1, 0.3)).toBe(0);
     expect(theoreticalVariogram(1e-9, 3, 1, 0.3)).toBeCloseTo(0.3, 6);
     const field = gaussianField(96, 5, new Random(2), 0.3);
     expect(empiricalVariogram(field, 96, 1)[1] ?? 0).toBeGreaterThan(0.25);
-  });
-
-  it('rotations of independent fields keep unit variance', () => {
-    const a = gaussianField(96, 3, new Random(3));
-    const b = gaussianField(96, 3, new Random(4));
-    const { variance } = fieldMoments(rotateFields(a, b, 0.7));
-    expect(Math.abs(variance - 1)).toBeLessThan(0.2);
   });
 });

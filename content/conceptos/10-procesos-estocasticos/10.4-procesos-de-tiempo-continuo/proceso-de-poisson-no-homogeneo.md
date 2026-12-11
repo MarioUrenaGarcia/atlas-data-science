@@ -152,7 +152,9 @@ N(b) - N(a) \sim \text{Poisson}\big(\Lambda(b) - \Lambda(a)\big)
 $$
 
 - $N(b) - N(a)$: eventos en $(a, b]$.
+- $a$, $b$: extremos del intervalo.
 - $\Lambda$: intensidad acumulada.
+- $\text{Poisson}(\cdot)$: distribución de Poisson con la media indicada.
 :::
 
 :::formula[Intensidad acumulada]
@@ -160,7 +162,9 @@ $$
 \Lambda(t) = \int_0^t \lambda(u)\,du
 $$
 
+- $\Lambda(t)$: número esperado de eventos en $[0, t]$.
 - $\lambda(u)$: intensidad en el instante $u$.
+- $u$: variable de integración.
 - $t$: instante final.
 :::
 
@@ -169,8 +173,9 @@ $$
 P(\text{aceptar un candidato en } t) = \frac{\lambda(t)}{\lambda^\ast}
 $$
 
+- $t$: instante del candidato.
 - $\lambda(t)$: intensidad en $t$.
-- $\lambda^\ast$: cota superior de la intensidad.
+- $\lambda^\ast$: cota superior de la intensidad, tasa de los candidatos.
 :::
 
 :::formula[Hueco sin llegadas]
@@ -180,4 +185,5 @@ $$
 
 - $t$: inicio del hueco; $s$: su longitud.
 - $\Lambda$: intensidad acumulada.
+- $e$: base del logaritmo natural.
 :::

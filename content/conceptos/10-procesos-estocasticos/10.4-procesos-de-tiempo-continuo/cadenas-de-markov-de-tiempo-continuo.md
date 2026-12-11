@@ -105,7 +105,7 @@ tasas:
   - [0, 0, 1]
   - [0.5, 0, 0]
 horizonte: 500
-semilla: 3
+semilla: 6
 ```
 :::
 
@@ -160,6 +160,7 @@ $$
 p_{ij}(t) = P(X(t + s) = j \mid X(s) = i)
 $$
 
+- $p_{ij}(t)$: probabilidad de pasar de $i$ a $j$ en un tiempo $t$.
 - $X(t)$: estado en el instante $t$.
 - $s$: instante inicial; $t$: tiempo transcurrido.
 - $i$, $j$: estados.
@@ -170,8 +171,9 @@ $$
 p_{ij}(h) = q_{ij}h + o(h), \quad j \ne i
 $$
 
-- $q_{ij}$: tasa de $i$ a $j$.
-- $h$: intervalo pequeño; $o(h)$: término despreciable.
+- $p_{ij}(h)$: probabilidad de ir de $i$ a $j$ en un tiempo $h$.
+- $q_{ij}$: tasa de transición de $i$ a $j$.
+- $h$: intervalo pequeño; $o(h)$: término despreciable frente a $h$.
 :::
 
 :::formula[Permanencia y salto]
@@ -180,7 +182,9 @@ T_i \sim \operatorname{Exp}(q_i), \qquad P(\text{salto a } j) = \frac{q_{ij}}{q_
 $$
 
 - $T_i$: tiempo de permanencia en $i$.
-- $q_i$: tasa total de salida.
+- $\operatorname{Exp}(q_i)$: exponencial de tasa $q_i$.
+- $q_i$: tasa total de salida de $i$.
+- $q_{ij}$: tasa de $i$ a $j$.
 :::
 
 :::formula[Balance global]
@@ -188,6 +192,8 @@ $$
 \pi_j\, q_j = \sum_{i \ne j} \pi_i\, q_{ij}, \qquad \boldsymbol{\pi}\mathbf{Q} = \mathbf{0}
 $$
 
-- $\pi_j$: fracción de tiempo de largo plazo en $j$.
+- $\pi_j$, $\boldsymbol{\pi}$: fracción de tiempo de largo plazo en $j$ y vector estacionario.
+- $q_j$: tasa total de salida de $j$; $q_{ij}$: tasa de $i$ a $j$.
 - $\mathbf{Q}$: matriz generadora.
+- $\mathbf{0}$: vector de ceros.
 :::

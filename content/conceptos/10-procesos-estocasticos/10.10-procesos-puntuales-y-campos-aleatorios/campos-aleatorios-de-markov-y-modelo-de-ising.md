@@ -89,7 +89,7 @@ Los controles fijan la temperatura, el campo externo y la dinámica.
 Experimentos sugeridos:
 
 - Cerca de la temperatura crítica, observa regiones alineadas de todos los tamaños que aparecen y desaparecen.
-- Baja la temperatura a 1.8 y observa cómo crecen los dominios y la magnetización se aleja de 0.
+- Baja la temperatura a 1.8 y observa cómo crecen los dominios; según la semilla, la magnetización se aleja de 0 o la red se queda en franjas de ambos signos durante muchos barridos.
 - Sube la temperatura a 4 y verifica que el patrón queda granulado con $m$ cercana a 0.
 
 ## Ejemplo
@@ -174,7 +174,7 @@ $$
 
 - $X_i$: variable del nodo $i$.
 - $\mathbf{X}_{-i}$: todas las demás variables.
-- $\mathbf{X}_{\partial i}$: variables de los vecinos de $i$.
+- $\partial i$: vecinos de $i$; $\mathbf{X}_{\partial i}$: sus variables.
 :::
 
 :::formula[Factorización de Hammersley y Clifford]
@@ -182,8 +182,9 @@ $$
 P(\mathbf{x}) = \frac{1}{Z}\prod_c \psi_c(\mathbf{x}_c)
 $$
 
+- $\mathbf{x}$: configuración de todas las variables.
 - $c$: clique del grafo; $\mathbf{x}_c$: valores en ella.
-- $\psi_c$: potencial positivo.
+- $\psi_c$: potencial positivo de la clique.
 - $Z$: constante de normalización.
 :::
 
@@ -193,9 +194,10 @@ P(\boldsymbol{\sigma}) = \frac{1}{Z}\exp\Big(\beta\sum_{\langle i,j\rangle}\sigm
 $$
 
 - $\boldsymbol{\sigma}$: configuración; $\sigma_i \in \{-1, +1\}$: espín del sitio $i$.
-- $\langle i,j\rangle$: pares vecinos.
-- $\beta = 1/T$: inverso de la temperatura.
+- $\langle i,j\rangle$: pares de sitios vecinos.
+- $\beta = 1/T$: inverso de la temperatura $T$.
 - $h$: campo externo.
+- $Z$: constante de normalización.
 :::
 
 :::formula[Ley condicional de un espín]
@@ -203,8 +205,10 @@ $$
 P(\sigma_i = +1 \mid \boldsymbol{\sigma}_{-i}) = \frac{1}{1 + e^{-2\beta(S_i + h)}}, \qquad S_i = \sum_{j \in \partial i}\sigma_j
 $$
 
+- $\sigma_i$: espín del sitio $i$; $\boldsymbol{\sigma}_{-i}$: los demás espines.
 - $S_i$: suma de los espines vecinos.
-- $\partial i$: vecinos de $i$.
+- $\partial i$: vecinos de $i$; $\sigma_j$: espín del vecino $j$.
+- $\beta$: inverso de la temperatura; $h$: campo externo.
 :::
 
 :::formula[Aceptación de Metropolis]
@@ -214,6 +218,8 @@ $$
 
 - $\Delta E$: cambio de energía al voltear el espín $i$.
 - $\sigma_i$: valor actual del espín.
+- $S_i$: suma de los vecinos; $h$: campo externo.
+- $\beta$: inverso de la temperatura.
 :::
 
 :::formula[Temperatura crítica y magnetización de Onsager]
@@ -222,6 +228,7 @@ T_c = \frac{2}{\log(1 + \sqrt{2})} = 2.269, \qquad m(T) = \big(1 - \sinh(2/T)^{-
 $$
 
 - $T_c$: temperatura crítica.
+- $T$: temperatura.
 - $m(T)$: magnetización espontánea por espín.
-- $\sinh$: seno hiperbólico.
+- $\sinh$: seno hiperbólico; $\log$: logaritmo natural.
 :::

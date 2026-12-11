@@ -89,7 +89,7 @@ Las baterías del sensor duran en promedio $\mu = 2$ meses con desviación $\sig
 
 1. Tasa de largo plazo: $1/\mu = 0.5$ reemplazos por mes.
 2. En cinco años ($t = 60$ meses): $m(60) \approx \frac{60}{2} + \frac{1 - 4}{2 \cdot 4} = 30 - 0.375 = 29.6$.
-3. La corrección negativa se debe a que la primera batería es nueva: al principio hay menos reemplazos que en régimen.
+3. La corrección $(\sigma^2 - \mu^2)/(2\mu^2)$ es negativa porque $\sigma < \mu$, es decir, el coeficiente de variación es menor que 1: los tiempos son más regulares que los exponenciales y la primera batería, nueva, retrasa los reemplazos. Con coeficiente de variación mayor que 1 la corrección sería positiva.
 4. Varianza aproximada del conteo: $\operatorname{Var}(N(t)) \approx \sigma^2 t / \mu^3 = 60/8 = 7.5$, con desviación 2.7.
 5. Con 95 % de probabilidad aproximada, en cinco años habrá entre 24 y 35 reemplazos.
 
@@ -110,7 +110,8 @@ semilla: 9
 - **Teorema central del límite.** $N(t)$ es aproximadamente normal con media $t/\mu$ y varianza $\sigma^2 t/\mu^3$.
 - **Recompensa de renovación.** Si cada ciclo da una recompensa $R_i$, la recompensa por unidad de tiempo tiende a $\mathbb{E}[R]/\mu$.
 - **Caso de Poisson.** Con tiempos exponenciales, $\sigma = \mu$ y $m(t) = t/\mu$ exactamente.
-- **Teorema clave de renovación.** Para ley no aritmética, $m(t + h) - m(t) \to h/\mu$ (teorema de Blackwell).
+- **Teorema de Blackwell.** Para ley no aritmética, $m(t + h) - m(t) \to h/\mu$: a largo plazo, una ventana de longitud $h$ contiene en promedio $h/\mu$ renovaciones.
+- **Teorema clave de renovación.** Si $g$ es directamente integrable en el sentido de Riemann, $\int_0^t g(t - x)\,dm(x) \to \frac{1}{\mu}\int_0^\infty g(x)\,dx$; de él salen las leyes límite de la edad y de la vida residual.
 
 :::figura[Propiedad del caso de Poisson: llamadas a una línea de emergencia con tiempos exponenciales de media 1 minuto; el promedio de N(t) sigue la recta t sin corrección.]{componente="PointProcessTimeline"}
 ```yaml
@@ -160,8 +161,9 @@ S_n = X_1 + \cdots + X_n, \qquad N(t) = \max\{n \ge 0 : S_n \le t\}
 $$
 
 - $X_i$: tiempos entre renovaciones, independientes y con la misma ley.
-- $S_n$: instante de la renovación $n$.
-- $N(t)$: número de renovaciones hasta $t$.
+- $S_n$: instante de la renovación $n$, con $S_0 = 0$.
+- $n$: número de renovaciones.
+- $N(t)$: número de renovaciones hasta el instante $t$.
 :::
 
 :::formula[Ley fuerte y teorema elemental]
@@ -169,6 +171,7 @@ $$
 \frac{N(t)}{t} \to \frac{1}{\mu} \ \text{c.s.}, \qquad \frac{m(t)}{t} \to \frac{1}{\mu}
 $$
 
+- $N(t)$: renovaciones hasta $t$.
 - $\mu$: media de los $X_i$.
 - $m(t) = \mathbb{E}[N(t)]$: función de renovación.
 - c.s.: con probabilidad 1.
@@ -179,8 +182,31 @@ $$
 m(t) = \frac{t}{\mu} + \frac{\sigma^2 - \mu^2}{2\mu^2} + o(1)
 $$
 
+- $m(t)$: función de renovación.
+- $t$: tiempo; $\mu$: media de los $X_i$.
 - $\sigma^2$: varianza de los $X_i$.
-- $o(1)$: término que tiende a 0.
+- $o(1)$: término que tiende a 0 cuando $t$ crece.
+:::
+
+:::formula[Teorema de Blackwell]
+$$
+m(t + h) - m(t) \to \frac{h}{\mu}
+$$
+
+- $m$: función de renovación.
+- $h$: longitud de una ventana fija.
+- $\mu$: media de los $X_i$; la ley no debe ser aritmética.
+:::
+
+:::formula[Teorema clave de renovación]
+$$
+\int_0^t g(t - x)\,dm(x) \to \frac{1}{\mu}\int_0^\infty g(x)\,dx
+$$
+
+- $g$: función directamente integrable en el sentido de Riemann.
+- $m$: función de renovación; $dm(x)$: su incremento.
+- $x$: variable de integración; $t$: tiempo que crece.
+- $\mu$: media de los $X_i$.
 :::
 
 :::formula[Ecuación de renovación]
@@ -188,7 +214,8 @@ $$
 m(t) = F(t) + \int_0^t m(t - x)\,dF(x)
 $$
 
-- $F$: función de distribución de los $X_i$.
+- $m(t)$: función de renovación.
+- $F$: función de distribución de los $X_i$; $dF(x)$: su incremento.
 - $x$: duración de la primera renovación.
 :::
 
@@ -197,8 +224,10 @@ $$
 N(t) \approx \mathcal{N}\Big(\frac{t}{\mu},\ \frac{\sigma^2 t}{\mu^3}\Big)
 $$
 
+- $N(t)$: renovaciones hasta $t$.
 - $\mathcal{N}(a, b)$: normal con media $a$ y varianza $b$.
 - $t$: tiempo transcurrido.
+- $\mu$, $\sigma^2$: media y varianza de los $X_i$.
 :::
 
 :::formula[Recompensa de renovación]
@@ -207,5 +236,6 @@ $$
 $$
 
 - $R(t)$: recompensa acumulada hasta $t$.
-- $R_1$: recompensa de un ciclo.
+- $R_1$: recompensa de un ciclo; $\mathbb{E}[R_1]$: su media.
+- $\mu$: duración media de un ciclo.
 :::

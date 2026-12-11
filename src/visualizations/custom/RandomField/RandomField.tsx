@@ -5,7 +5,6 @@ import {
   empiricalVariogram,
   fieldMoments,
   gaussianField,
-  rotateFields,
   theoreticalVariogram,
 } from '../../../lib/stochastic/randomField.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
@@ -22,16 +21,20 @@ import { useReveal } from '../../shared/useReveal.ts';
 import type { RandomFieldConfig } from './schema.ts';
 import styles from './RandomField.module.css';
 
-const FRAMES = 240;
+const FRAMES = 160;
 const FRAMES_PER_SECOND = 20;
+/** Smallest smoothing scale: at this length the field is practically white noise. */
+const START_SCALE = 0.3;
+/** Correlation 0.05 is reached at sqrt(2 log 20) = 2.45 correlation lengths. */
+const PRACTICAL_RANGE = Math.sqrt(2 * Math.log(20));
 
 /**
  * Stationary Gaussian random field on a periodic grid, built by smoothing
  * white noise with a Gaussian kernel so that its correlation decays like
- * exp(-h^2 / (2 l^2)). The animation rotates between two independent fields,
- * cos(theta) A + sin(theta) B, which has the same law at every angle: the
- * picture changes while its statistics do not. The empirical variogram of the
- * current field is compared with the theoretical one.
+ * exp(-h^2 / (2 l^2)). The animation keeps the same white noise and lets the
+ * smoothing length grow from almost zero to the chosen l: independent cells
+ * merge into patches, and the empirical variogram, compared with the
+ * theoretical one at the current length, bends to reach its plateau later.
  */
 export default function RandomField({ params, conceptId, title }: VisualizationProps) {
   const config = params as unknown as RandomFieldConfig;
@@ -67,21 +70,19 @@ export default function RandomField({ params, conceptId, title }: VisualizationP
   const parameters = useParameters(definitions);
   const { escala: lengthScale, pepita: nugget } = parameters.values;
   const seed = useSeed(defaultSeed(conceptId, config.semilla));
-  const pair = useMemo(() => {
-    const random = new Random(seed.seed);
-    return [
-      gaussianField(size, lengthScale, random, nugget),
-      gaussianField(size, lengthScale, random, nugget),
-    ] as const;
-  }, [size, lengthScale, nugget, seed.seed]);
   const { shown, playback } = useReveal(
     FRAMES,
     FRAMES_PER_SECOND,
     `${lengthScale}|${nugget}|${seed.seed}`,
     0,
   );
-  const theta = (Math.PI / 2) * (shown / FRAMES);
-  const field = useMemo(() => rotateFields(pair[0], pair[1], theta), [pair, theta]);
+  const scale = START_SCALE + (lengthScale - START_SCALE) * (shown / FRAMES);
+  // A fresh generator with the same seed reproduces the same white noise at
+  // every frame, so only the smoothing length changes between frames.
+  const field = useMemo(
+    () => gaussianField(size, Math.max(START_SCALE, scale), new Random(seed.seed), nugget),
+    [size, scale, nugget, seed.seed],
+  );
   const maxLag = Math.min(Math.floor(size / 2), Math.max(10, Math.ceil(3 * lengthScale)));
   const variogram = useMemo(() => empiricalVariogram(field, size, maxLag), [field, size, maxLag]);
   const moments = fieldMoments(field);
@@ -92,8 +93,8 @@ export default function RandomField({ params, conceptId, title }: VisualizationP
   }));
 
   const description =
-    `Campo gaussiano de ${size} por ${size} celdas con longitud de correlación ${formatNumber(lengthScale, 1)} y fracción de ruido ${formatNumber(nugget, 2)}. ` +
-    `Media ${formatNumber(moments.mean, 2)} y varianza ${formatNumber(moments.variance, 2)}; el variograma empírico se estabiliza cerca de 1 a partir de unas ${formatNumber(2 * lengthScale, 0)} celdas.`;
+    `Campo gaussiano de ${size} por ${size} celdas: el mismo ruido blanco suavizado con longitud ${formatNumber(scale, 1)} de ${formatNumber(lengthScale, 1)}, con fracción de ruido ${formatNumber(nugget, 2)}. ` +
+    `Media ${formatNumber(moments.mean, 2)} y varianza ${formatNumber(moments.variance, 2)}; el variograma deja de crecer hacia ${formatNumber(PRACTICAL_RANGE * scale, 0)} celdas, unas 2.45 longitudes de correlación.`;
 
   return (
     <VizFrame
@@ -103,6 +104,11 @@ export default function RandomField({ params, conceptId, title }: VisualizationP
       seed={seed}
       parameters={parameters}
       readouts={[
+        {
+          label: 'Longitud de correlación actual y final',
+          value: `${formatNumber(scale, 1)} y ${formatNumber(lengthScale, 1)}`,
+          color: DATA_COLORS.primary,
+        },
         { label: 'Media del campo', value: formatNumber(moments.mean, 3) },
         {
           label: 'Varianza del campo',
@@ -110,12 +116,12 @@ export default function RandomField({ params, conceptId, title }: VisualizationP
           color: DATA_COLORS.secondary,
         },
         {
-          label: 'Correlación a distancia ℓ',
-          value: formatNumber((1 - nugget) * Math.exp(-0.5), 3),
+          label: 'Alcance práctico 2.45ℓ (correlación 0.05)',
+          value: `${formatNumber(PRACTICAL_RANGE * scale, 1)} celdas`,
         },
         {
           label: 'Variograma a distancia 1 (observado y teórico)',
-          value: `${formatNumber(variogram[1] ?? 0, 3)} y ${formatNumber(theoreticalVariogram(1, lengthScale, 1, nugget), 3)}`,
+          value: `${formatNumber(variogram[1] ?? 0, 3)} y ${formatNumber(theoreticalVariogram(1, scale, 1, nugget), 3)}`,
         },
       ]}
       legend={[
@@ -127,7 +133,7 @@ export default function RandomField({ params, conceptId, title }: VisualizationP
       description={description}
     >
       <FormulaLine
-        tex={`\\operatorname{Cov}\\big(Z(\\mathbf{x}), Z(\\mathbf{x} + \\mathbf{h})\\big) = ${formatNumber(1 - nugget, 2)}\\, e^{-\\|\\mathbf{h}\\|^2 / (2 \\cdot ${formatNumber(lengthScale, 1)}^2)}, \\qquad \\gamma(h) = 1 - \\operatorname{Cov}(h)`}
+        tex={`\\operatorname{Cov}\\big(Z(\\mathbf{x}), Z(\\mathbf{x} + \\mathbf{h})\\big) = ${formatNumber(1 - nugget, 2)}\\, e^{-\\|\\mathbf{h}\\|^2 / (2 \\cdot ${formatNumber(scale, 1)}^2)}, \\qquad \\gamma(h) = 1 - \\operatorname{Cov}(h)`}
       />
       <div className={styles.pair}>
         <GridCanvas
@@ -151,7 +157,7 @@ export default function RandomField({ params, conceptId, title }: VisualizationP
               {
                 points: Array.from({ length: 81 }, (_, i) => ({
                   x: (maxLag * i) / 80,
-                  y: theoreticalVariogram((maxLag * i) / 80, lengthScale, 1, nugget),
+                  y: theoreticalVariogram((maxLag * i) / 80, scale, 1, nugget),
                 })),
                 color: DATA_COLORS.text,
                 width: 2,

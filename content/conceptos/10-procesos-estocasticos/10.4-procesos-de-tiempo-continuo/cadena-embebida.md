@@ -164,6 +164,7 @@ P_{ij} = \frac{q_{ij}}{q_i}\ (j \ne i), \qquad P_{ii} = 0, \qquad q_i = \sum_{j 
 $$
 
 - $P_{ij}$: probabilidad de que el siguiente salto vaya de $i$ a $j$.
+- $P_{ii}$: probabilidad de quedarse, nula en la cadena de saltos.
 - $q_{ij}$: tasa de $i$ a $j$.
 - $q_i$: tasa total de salida de $i$.
 :::
@@ -174,7 +175,7 @@ Y_n = X(J_n)
 $$
 
 - $Y_n$: estado tras el salto $n$.
-- $X(t)$: estado en el instante $t$.
+- $X(t)$: estado de la cadena continua en el instante $t$.
 - $J_n$: instante del salto $n$.
 :::
 
@@ -183,8 +184,9 @@ $$
 \boldsymbol{\nu}\mathbf{P} = \boldsymbol{\nu}, \qquad \sum_i \nu_i = 1
 $$
 
-- $\boldsymbol{\nu}$: fracción de largo plazo de los saltos que llegan a cada estado.
+- $\boldsymbol{\nu}$, $\nu_i$: fracción de largo plazo de los saltos que llegan a cada estado.
 - $\mathbf{P}$: matriz de la cadena embebida.
+- $i$: índice de estado.
 :::
 
 :::formula[De saltos a tiempo]
@@ -194,5 +196,6 @@ $$
 
 - $\pi_i$: fracción de largo plazo del tiempo en $i$.
 - $\nu_i$: fracción de saltos hacia $i$.
-- $1/q_i$: duración media de una visita a $i$.
+- $q_i$: tasa total de salida de $i$; $1/q_i$: duración media de una visita.
+- $j$: índice de la suma sobre estados.
 :::

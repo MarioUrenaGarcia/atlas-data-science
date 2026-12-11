@@ -118,7 +118,7 @@ carreras: 2000
 - **Estacionaria.** $\boldsymbol{\pi}$ es estacionaria si y solo si $\boldsymbol{\pi}\mathbf{Q} = \mathbf{0}$.
 - **Estados absorbentes.** Un renglón de ceros corresponde a un estado del que no se sale.
 
-:::figura[Propiedad de la cadena de saltos: en un modelo de tres sucursales, desde Centro las tasas 1, 3 y 1 hacia los destinos se convierten en probabilidades 0.25 y 0.75 tras normalizar.]{componente="ContinuousMarkovViz"}
+:::figura[Propiedad de la cadena de saltos: en un modelo de tres sucursales, desde Centro hay dos destinos, Norte con tasa 1 y Sur con tasa 3 (total 4), que se convierten en probabilidades 0.25 y 0.75 tras normalizar.]{componente="ContinuousMarkovViz"}
 ```yaml
 modo: relojes
 estados:
@@ -168,8 +168,9 @@ q_{ij} = \lim_{h \to 0}\frac{p_{ij}(h)}{h}\ (i \ne j), \qquad q_{ii} = -\sum_{j 
 $$
 
 - $q_{ij}$: tasa de $i$ a $j$.
-- $p_{ij}(h)$: probabilidad de transición en un tiempo $h$.
-- $q_{ii}$: entrada diagonal.
+- $p_{ij}(h)$: probabilidad de transición de $i$ a $j$ en un tiempo $h$.
+- $h$: intervalo de tiempo que tiende a 0.
+- $q_{ii}$: entrada diagonal, menos la tasa total de salida de $i$.
 :::
 
 :::formula[Derivada en cero]
@@ -177,6 +178,7 @@ $$
 \mathbf{Q} = \mathbf{P}'(0)
 $$
 
+- $\mathbf{Q}$: generador.
 - $\mathbf{P}(t)$: matriz de transición en un tiempo $t$.
 - $\mathbf{P}'(0)$: su derivada en $t = 0$.
 :::
@@ -186,8 +188,10 @@ $$
 \min_j E_{ij} \sim \operatorname{Exp}(q_i), \qquad P\big(E_{ij} = \min_k E_{ik}\big) = \frac{q_{ij}}{q_i}
 $$
 
-- $E_{ij}$: reloj exponencial con tasa $q_{ij}$.
-- $q_i$: tasa total de salida.
+- $E_{ij}$: reloj exponencial con tasa $q_{ij}$ hacia el destino $j$.
+- $\min_j E_{ij}$: el primer reloj en sonar, que fija la permanencia.
+- $k$: índice que recorre los destinos.
+- $q_i$: tasa total de salida de $i$.
 :::
 
 :::formula[Exponencial de matriz]
@@ -195,7 +199,8 @@ $$
 \mathbf{P}(t) = e^{t\mathbf{Q}} = \sum_{k=0}^{\infty}\frac{t^k}{k!}\mathbf{Q}^k
 $$
 
+- $\mathbf{P}(t)$: matriz de transición en un tiempo $t$.
 - $t$: tiempo.
-- $\mathbf{Q}^k$: potencia $k$ del generador.
-- $k!$: factorial.
+- $\mathbf{Q}^k$: potencia $k$ del generador, con $\mathbf{Q}^0 = \mathbf{I}$.
+- $k!$: factorial de $k$.
 :::
