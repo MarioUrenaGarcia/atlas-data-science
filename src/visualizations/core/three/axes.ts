@@ -6,6 +6,8 @@ import { axisTicks, tickText, WORLD, type AxisDef, type BoxMaps } from './space.
 const TICK_LENGTH = 0.12;
 const LABEL_GAP = 0.38;
 const NAME_GAP = 0.95;
+/** The x name sits farther out than the y name: seen from above, depth shrinks on screen. */
+const X_NAME_GAP = 1.35;
 const TICK_SIZE = 0.24;
 const NAME_SIZE = 0.3;
 
@@ -16,6 +18,8 @@ export interface AxesSpec {
   maps: BoxMaps;
   /** Floor grid lines at every tick of x and y. */
   grid?: boolean;
+  /** Leaves the zero of the vertical axis unlabeled, where the floor already says it. */
+  hideZeroZ?: boolean;
   /** Category names drawn instead of numbers, for bar charts. */
   xCategories?: readonly string[];
   yCategories?: readonly string[];
@@ -48,7 +52,7 @@ export function buildAxes(spec: AxesSpec, labels: LabelSet, palette: ScenePalett
 
   const xValues = spec.xCategories ? [] : axisTicks(spec.x);
   const yValues = spec.yCategories ? [] : axisTicks(spec.y);
-  const zValues = axisTicks(spec.z);
+  const zValues = axisTicks(spec.z).filter((value) => !(spec.hideZeroZ && value === 0));
 
   if (spec.grid ?? true) {
     const grid: number[] = [];
@@ -101,7 +105,7 @@ export function buildAxes(spec: AxesSpec, labels: LabelSet, palette: ScenePalett
   });
   group.add(lineSegments(ticks, palette.axis));
 
-  labels.add(spec.x.name, [0, -D - NAME_GAP, 0], { size: NAME_SIZE, weight: 600 });
+  labels.add(spec.x.name, [0, -D - X_NAME_GAP, 0], { size: NAME_SIZE, weight: 600 });
   // The y name sits past the far end of its axis so it never collides with the tick numbers.
   labels.add(spec.y.name, [W + LABEL_GAP, D + NAME_GAP * 0.7, 0], {
     size: NAME_SIZE,
@@ -112,9 +116,14 @@ export function buildAxes(spec: AxesSpec, labels: LabelSet, palette: ScenePalett
   return group;
 }
 
-/** Releases the geometries and materials of a group and removes it from its parent. */
+/**
+ * Releases the geometries, materials and instance buffers of a group and
+ * removes it from its parent.
+ */
 export function disposeGroup(group: THREE.Object3D): void {
   group.traverse((object) => {
+    // Instanced meshes own their matrix and color buffers on the GPU besides the geometry.
+    if ((object as THREE.InstancedMesh).isInstancedMesh) (object as THREE.InstancedMesh).dispose();
     const mesh = object as THREE.Mesh;
     mesh.geometry?.dispose();
     const material = mesh.material as THREE.Material | THREE.Material[] | undefined;

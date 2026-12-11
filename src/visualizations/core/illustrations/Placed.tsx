@@ -18,6 +18,8 @@ export interface IllustrationProps {
   opacity?: number;
   /** Rotation in degrees around the anchor point. */
   rotate?: number;
+  /** Wait before an animated change starts, in milliseconds, to stagger several elements. */
+  delay?: number;
 }
 
 interface PlacedProps extends IllustrationProps {
@@ -38,6 +40,7 @@ export function Placed({
   animate = false,
   opacity = 1,
   rotate = 0,
+  delay = 0,
   children,
 }: PlacedProps) {
   const classes = [animate ? styles.moving : '', highlighted ? styles.highlighted : '']
@@ -49,6 +52,7 @@ export function Placed({
       style={{
         transform: `translate(${x}px, ${y}px) rotate(${rotate}deg) scale(${size})`,
         opacity,
+        transitionDelay: animate && delay > 0 ? `${delay}ms` : undefined,
       }}
       role={title ? 'img' : undefined}
       aria-label={title}

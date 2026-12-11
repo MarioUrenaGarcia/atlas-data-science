@@ -92,7 +92,7 @@ donde $\bar y$ es la media de los valores reales y el MAPE requiere $y_i \ne 0$.
 
 ## Cómo usar la visualización
 
-Los puntos son días de operación, con el día anómalo en naranja; la recta es el modelo y los segmentos grises, los residuos. El panel da las cinco métricas y la pendiente estimada, que en el proceso real vale 3. El control de desplazamiento empuja el día anómalo hacia arriba o abajo, el de ruido cambia la dispersión y el selector elige mínimos cuadrados o Huber.
+Los puntos son días de operación, con el día anómalo en naranja; la recta es el modelo y los segmentos grises, los residuos. El panel da las cinco métricas y la pendiente estimada, que en el proceso real vale 3. El control de desplazamiento empuja el día anómalo hacia arriba o abajo, el de ruido cambia la dispersión y el selector elige mínimos cuadrados o Huber. Si el punto atípico está desplazado, el botón de reinicio lo regresa a su lugar y la reproducción lo lleva poco a poco hasta el desplazamiento elegido.
 
 Desplaza el atípico a 30 y compara cuánto suben el MAE y el RMSE. Sube el ruido y observa la R cuadrada. Cambia al ajuste de Huber con el atípico y compara la pendiente.
 

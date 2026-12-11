@@ -274,9 +274,13 @@ export const strings = {
     pause: 'Pausar',
     step: 'Avanzar un paso',
     stepBack: 'Retroceder un paso',
-    stepOf: (index: number, count: number) => `Paso ${index} de ${count}`,
-    stepValue: (index: number, count: number, label?: string) =>
-      label ? `Paso ${index} de ${count}: ${label}` : `Paso ${index} de ${count}`,
+    timeline: 'Línea de pasos',
+    stepOf: (index: number, count: number) =>
+      index === 0 ? 'Estado inicial' : `Paso ${index} de ${count}`,
+    stepValue: (index: number, count: number, label?: string) => {
+      const position = index === 0 ? 'Estado inicial' : `Paso ${index} de ${count}`;
+      return label ? `${position}: ${label}` : position;
+    },
     stepList: 'Pasos del proceso',
     skipToEnd: 'Saltar al final',
     restart: 'Reiniciar',
@@ -306,12 +310,17 @@ export const strings = {
     finished: 'Simulación terminada',
   },
 
+  catalog: {
+    engineTitle: 'Motor visual',
+    engineIntro: 'Componentes 3D y elementos ilustrados del núcleo.',
+  },
+
   viz3d: {
     loading: 'Preparando la vista 3D',
     unsupported:
-      'Este navegador no puede dibujar gráficos 3D (WebGL no está disponible). Se muestra una vista plana equivalente; los valores y la tabla de datos siguen disponibles.',
+      'Este navegador no puede dibujar gráficos 3D (WebGL 2 no está disponible). Debajo se muestran los mismos datos en una vista plana.',
     failed:
-      'No se pudo iniciar la vista 3D. Se muestra una vista plana equivalente; los valores y la tabla de datos siguen disponibles.',
+      'No se pudo iniciar la vista 3D. Debajo se muestran los mismos datos en una vista plana.',
     camera: 'Cámara de la vista 3D',
     rotateLeft: 'Girar a la izquierda',
     rotateRight: 'Girar a la derecha',

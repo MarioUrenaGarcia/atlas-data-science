@@ -8,6 +8,7 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './ChartGallery.module.css';
+import { CHAR_WIDTH } from './labels.ts';
 
 const GAP = 4;
 const STAGES_PER_SECOND = 0.8;
@@ -83,13 +84,17 @@ export function MosaicView({ title, rows, columns, counts }: MosaicViewProps) {
         aspect={0.6}
         minHeight={260}
         maxHeight={420}
-        margins={{ top: 10, right: 10, bottom: 34, left: 10 }}
+        margins={{ top: 10, right: 10, bottom: 48, left: 10 }}
       >
         {(box) => {
           const usable = box.inner.width - GAP * (rows.categorias.length - 1);
           const usableH = box.inner.height - GAP * (columns.categorias.length - 1);
           const overall = summary.columnTotals.map((c) => c / n);
           let left = box.inner.left;
+          // When a name is wider than its column, alternate names drop one row.
+          const staggerNames = rows.categorias.some(
+            (cat, i) => cat.length * CHAR_WIDTH > (usable * (summary.rowTotals[i] ?? 0)) / n - 4,
+          );
           return (
             <g>
               {rows.categorias.map((cat, i) => {
@@ -101,7 +106,12 @@ export function MosaicView({ title, rows, columns, counts }: MosaicViewProps) {
                   <g key={cat}>
                     <text
                       x={x0 + width / 2}
-                      y={box.inner.top + box.inner.height + 18}
+                      y={
+                        box.inner.top +
+                        box.inner.height +
+                        18 +
+                        (staggerNames && i % 2 === 1 ? 14 : 0)
+                      }
                       textAnchor="middle"
                       className={styles.chartLabel}
                     >

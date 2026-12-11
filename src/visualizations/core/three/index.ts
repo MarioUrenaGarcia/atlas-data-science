@@ -10,6 +10,22 @@ export type {
   Tone,
 } from './builders/story.ts';
 export type { SurfaceSlice, SurfaceSpec } from './builders/surface.ts';
+export type {
+  LinearArrow,
+  LinearCurve,
+  LinearPlane,
+  LinearPoint,
+  LinearSpaceSpec,
+  LinearTone,
+} from './builders/linear.ts';
+export { LinearSpace3D, type LinearSpace3DProps } from './LinearSpace3D.tsx';
+export {
+  applyMatrix3,
+  determinant3,
+  imageSemiAxes,
+  interpolateMatrix,
+  type Matrix3,
+} from './linearMath.ts';
 export { PointCloud3D, type PointCloud3DProps } from './PointCloud3D.tsx';
 export type { CameraView, SceneBuilder, SceneContent, StageContext } from './runtime.ts';
 export { WORLD, type AxisDef, type Vec3 } from './space.ts';

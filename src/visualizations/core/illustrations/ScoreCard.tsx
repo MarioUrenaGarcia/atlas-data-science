@@ -1,5 +1,6 @@
 import { Placed, type IllustrationProps } from './Placed.tsx';
 import styles from './illustrations.module.css';
+import { sceneFont } from './sceneText.ts';
 import { INK, PAPER, toneColor } from './tones.ts';
 
 interface ScoreCardProps extends IllustrationProps {
@@ -21,7 +22,7 @@ export function ScoreCard({ score, tone = 0, ...rest }: ScoreCardProps) {
         stroke={toneColor(tone)}
         strokeWidth={3}
       />
-      <text className={styles.label} y={-35} style={{ fontSize: 13 }}>
+      <text className={styles.label} y={-35} style={{ fontSize: sceneFont(13) }}>
         {score}
       </text>
     </Placed>

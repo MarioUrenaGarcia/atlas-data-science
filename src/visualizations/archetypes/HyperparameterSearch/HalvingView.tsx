@@ -18,6 +18,8 @@ import type { HyperparameterConfig } from './schema.ts';
 const ROUNDS_PER_SECOND = 0.7;
 /** Points per drawn loss curve. */
 const CURVE_SAMPLES = 24;
+/** Length, in log budget units, of the stub drawn before budget 1. */
+const STUB = 0.2;
 /** Upper end of the loss axis: floor at most 0.5 plus scale at most 1 at budget 1. */
 const Y_MAX = 1.55;
 const f3 = (x: number) => formatNumber(x, 3);
@@ -116,7 +118,7 @@ export function HalvingView({ config, conceptId, title }: HalvingViewProps) {
         tex={`n_r = \\Big\\lfloor \\frac{${configs}}{${eta}^{r}} \\Big\\rfloor,\\quad b_r = ${eta}^{r},\\quad \\text{ronda } ${visible - 1}: ${current?.survivors.length ?? 0} \\text{ configuraciones con presupuesto } ${current?.budget ?? 0}`}
       />
       <FunctionPlot
-        xDomain={[0, Math.log(maxBudget) / Math.log(eta) + 0.05]}
+        xDomain={[-STUB - 0.1, Math.log(maxBudget) / Math.log(eta) + 0.1]}
         yDomain={[0, Y_MAX]}
         xLabel={`log en base ${eta} del presupuesto`}
         label={description}
@@ -129,12 +131,16 @@ export function HalvingView({ config, conceptId, title }: HalvingViewProps) {
               if (last === undefined) return null;
               const alive = (rounds[visible - 1]?.survivors ?? []).includes(c);
               // The loss curve is drawn continuously from budget 1 to the last budget the configuration
-              // received, so configurations cut in the first round still show as a short stroke.
+              // received. A short level stub before budget 1 marks the first evaluation, so a
+              // configuration cut in the first round is still a visible stroke and not a lone dot.
               const span = Math.log(last) / Math.log(eta);
-              const points = Array.from({ length: CURVE_SAMPLES + 1 }, (_, k) => {
-                const position = (span * k) / CURVE_SAMPLES;
-                return `${x(position)},${y(loss(curve, eta ** position))}`;
-              });
+              const points = [
+                `${x(-STUB)},${y(loss(curve, 1))}`,
+                ...Array.from({ length: CURVE_SAMPLES + 1 }, (_, k) => {
+                  const position = (span * k) / CURVE_SAMPLES;
+                  return `${x(position)},${y(loss(curve, eta ** position))}`;
+                }),
+              ];
               const color = c === trueBest ? DATA_COLORS.tertiary : alive ? DATA_COLORS.secondary : DATA_COLORS.muted;
               return (
                 <g key={c}>

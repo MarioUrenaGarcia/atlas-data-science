@@ -8,6 +8,11 @@ import type { Vec3 } from './space.ts';
 export interface CameraView {
   position: Vec3;
   target: Vec3;
+  /**
+   * Width in world units that must stay in view; on narrow canvases the
+   * camera zooms out until it fits, so nothing at the sides is cut off.
+   */
+  fitWidth?: number;
 }
 
 /** What a scene shows under the pointer: text lines and an optional value for clicks. */
@@ -55,8 +60,8 @@ export interface StageHandle<P> {
 
 /** A narrow field of view keeps perspective mild, so heights at the back still compare with the front. */
 const FIELD_OF_VIEW = 26;
-/** Width over height below which the camera zooms out to keep the whole box in view. */
-const NARROW_ASPECT = 1.6;
+/** World width kept in view when a camera view does not say otherwise: the chart box and its labels. */
+const DEFAULT_FIT_WIDTH = 12.5;
 const MAX_PIXEL_RATIO = 2;
 const MAX_FRAME_SECONDS = 0.1;
 const VIEW_TRANSITION_SECONDS = 0.6;
@@ -64,6 +69,15 @@ const MIN_DISTANCE_FACTOR = 0.35;
 const MAX_DISTANCE_FACTOR = 2.4;
 /** Keeps the camera above the floor so the chart is never seen from below. */
 const MAX_POLAR_ANGLE = Math.PI * 0.49;
+
+/** Soft white light from above and a gray bounce from the floor keep data colors faithful. */
+const SKY = 0xffffff;
+const GROUND = 0x7d8580;
+const LIGHT_INTENSITY = 1.6;
+/** Sun at the front right and high, so bar and surface faces toward the camera are lit. */
+const SUN_POSITION: Vec3 = [4, -6, 9];
+/** Distance in world units within which the pointer counts as touching a line. */
+const LINE_PICK_THRESHOLD = 0.06;
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
@@ -76,7 +90,13 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 export function createStage<P>(
   canvas: HTMLCanvasElement,
   builder: SceneBuilder<P>,
-  options: { view: CameraView; reducedMotion: boolean; palette: ScenePalette },
+  options: {
+    view: CameraView;
+    reducedMotion: boolean;
+    palette: ScenePalette;
+    /** Called when the browser takes the WebGL context away and the scene cannot be drawn. */
+    onContextLost?: () => void;
+  },
 ): StageHandle<P> {
   // preserveDrawingBuffer keeps the last frame readable, so the PNG download
   // of the frame captures exactly what is on screen.
@@ -88,6 +108,8 @@ export function createStage<P>(
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  // Planes in the linear-algebra space are clipped to the visible cube by their materials.
+  renderer.localClippingEnabled = true;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FIELD_OF_VIEW, 1, 0.1, 200);
@@ -115,12 +137,11 @@ export function createStage<P>(
   const onWheel = (event: WheelEvent) => {
     if (!event.ctrlKey && !event.metaKey) event.stopPropagation();
   };
-  host.addEventListener('wheel', onWheel, { capture: true });
 
-  const hemisphere = new THREE.HemisphereLight(0xffffff, 0x7d8580, 1.6);
+  const hemisphere = new THREE.HemisphereLight(SKY, GROUND, LIGHT_INTENSITY);
   hemisphere.position.set(0, 0, 1);
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-  sun.position.set(4, -6, 9);
+  const sun = new THREE.DirectionalLight(SKY, LIGHT_INTENSITY);
+  sun.position.set(...SUN_POSITION);
   scene.add(hemisphere, sun);
 
   let palette = options.palette;
@@ -130,11 +151,12 @@ export function createStage<P>(
   scene.add(root, labels.group);
 
   let active = true;
+  let canvasHeight = 0;
   let frameId = 0;
   let last: number | null = null;
   let transition: { from: CameraView3; to: CameraView3; t: number } | null = null;
   const raycaster = new THREE.Raycaster();
-  raycaster.params.Line = { threshold: 0.06 };
+  raycaster.params.Line = { threshold: LINE_PICK_THRESHOLD };
 
   const requestRender = () => {
     if (frameId !== 0 || !active) return;
@@ -150,6 +172,22 @@ export function createStage<P>(
     requestRender,
   };
   const content = builder(context);
+  // Listeners go on only after the content exists, so a builder that throws leaves nothing behind.
+  host.addEventListener('wheel', onWheel, { capture: true });
+  const onLost = (event: Event) => {
+    event.preventDefault();
+    options.onContextLost?.();
+  };
+  const onRestored = () => requestRender();
+  canvas.addEventListener('webglcontextlost', onLost);
+  canvas.addEventListener('webglcontextrestored', onRestored);
+  let disposed = false;
+  // Labels are painted before the web fonts may have loaded; repaint once they are ready.
+  void document.fonts?.ready.then(() => {
+    if (disposed) return;
+    labels.repaint(palette);
+    requestRender();
+  });
 
   function applyBackground() {
     renderer.setClearColor(palette.surface, 1);
@@ -170,6 +208,7 @@ export function createStage<P>(
     }
     if (controls.update(seconds)) moving = true;
     if (content.frame?.(seconds)) moving = true;
+    labels.fitToScreen(camera, canvasHeight);
     renderer.render(scene, camera);
     if (moving) requestRender();
     else last = null;
@@ -221,8 +260,11 @@ export function createStage<P>(
       if (width <= 0 || height <= 0) return;
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
-      // Narrow screens see the whole box by stepping back instead of cropping it.
-      camera.zoom = Math.min(1, camera.aspect / NARROW_ASPECT);
+      // Narrow screens see the whole scene by zooming out instead of cropping it.
+      const visibleWidth =
+        2 * homeDistance * Math.tan((FIELD_OF_VIEW * Math.PI) / 360) * camera.aspect;
+      camera.zoom = Math.min(1, visibleWidth / (options.view.fitWidth ?? DEFAULT_FIT_WIDTH));
+      canvasHeight = height;
       camera.updateProjectionMatrix();
       requestRender();
     },
@@ -262,11 +304,16 @@ export function createStage<P>(
       if (frameId !== 0) cancelAnimationFrame(frameId);
       document.removeEventListener('visibilitychange', onVisibility);
       host.removeEventListener('wheel', onWheel, { capture: true });
+      canvas.removeEventListener('webglcontextlost', onLost);
+      canvas.removeEventListener('webglcontextrestored', onRestored);
+      disposed = true;
       content.dispose?.();
       labels.clear();
       disposeGroup(root);
       controls.dispose();
       renderer.dispose();
+      // Browsers cap live WebGL contexts; releasing it keeps navigation between 3D concepts safe.
+      renderer.forceContextLoss();
     },
   };
 }

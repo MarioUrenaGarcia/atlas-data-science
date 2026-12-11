@@ -1,5 +1,6 @@
 import { Placed, type IllustrationProps } from './Placed.tsx';
 import styles from './illustrations.module.css';
+import { sceneFont } from './sceneText.ts';
 import { PAPER, toneColor } from './tones.ts';
 
 interface WeighScaleProps extends IllustrationProps {
@@ -11,10 +12,10 @@ interface WeighScaleProps extends IllustrationProps {
 export function WeighScale({ reading, tone = 'neutral', ...rest }: WeighScaleProps) {
   return (
     <Placed {...rest}>
-      <rect x={-22} y={-9} width={44} height={9} rx={3} fill={toneColor(tone)} />
-      <rect x={-11} y={-7.5} width={22} height={6} rx={1.5} fill={PAPER} />
+      <rect x={-26} y={-11} width={52} height={11} rx={3} fill={toneColor(tone)} />
+      <rect x={-17} y={-9.5} width={34} height={8} rx={1.5} fill={PAPER} />
       {reading && (
-        <text className={styles.value} y={-4.5} style={{ fontSize: 5.5 }}>
+        <text className={styles.value} y={-5.5} style={{ fontSize: sceneFont(7.5) }}>
           {reading}
         </text>
       )}

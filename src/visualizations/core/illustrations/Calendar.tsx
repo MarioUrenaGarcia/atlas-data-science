@@ -1,5 +1,6 @@
 import { Placed, type IllustrationProps } from './Placed.tsx';
 import styles from './illustrations.module.css';
+import { sceneFont } from './sceneText.ts';
 import { LINE, PAPER, toneColor } from './tones.ts';
 
 interface CalendarProps extends IllustrationProps {
@@ -30,12 +31,12 @@ export function Calendar({ day, header, tone = 1, ...rest }: CalendarProps) {
         <text
           className={styles.value}
           y={-34.5}
-          style={{ fontSize: 7, fill: 'var(--color-surface)' }}
+          style={{ fontSize: sceneFont(7), fill: 'var(--color-surface)' }}
         >
           {header}
         </text>
       )}
-      <text className={styles.label} y={-14} style={{ fontSize: 15 }}>
+      <text className={styles.label} y={-14} style={{ fontSize: sceneFont(15) }}>
         {day}
       </text>
     </Placed>

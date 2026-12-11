@@ -175,6 +175,7 @@ metricas:
 ```yaml
 modo: metricas
 usuariosPorVariante: 5000
+semilla: 1
 metricas:
   - nombre: Compra
     tipo: principal

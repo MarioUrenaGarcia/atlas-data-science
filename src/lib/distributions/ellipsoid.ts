@@ -22,6 +22,9 @@ export function normalEllipsoid(
   covariance: Matrix,
   probability: number,
 ): Ellipsoid {
+  if (!(probability > 0 && probability < 1)) {
+    throw new RangeError('La probabilidad del elipsoide debe estar entre 0 y 1, sin incluirlos.');
+  }
   const c = chiSquare(3).quantile(probability);
   const { values, vectors } = eigenSymmetric(covariance);
   const column = (k: number): Triple => [
