@@ -10,6 +10,7 @@ import { SAMPLING_EXAMPLES } from './examples/sampling.ts';
 import { EXPERIMENT_EXAMPLES } from './examples/experiments.ts';
 import { INFERENCE_EXAMPLES } from './examples/inference.ts';
 import { ML_EXAMPLES } from './examples/ml.ts';
+import { REGRESSION_EXAMPLES } from './examples/regression.ts';
 
 /** Sample configurations shown in the development catalog, one or more per visualization. */
 export interface CatalogExample {
@@ -1350,4 +1351,5 @@ export const CATALOG_EXAMPLES: CatalogExample[] = [
   ...EXPERIMENT_EXAMPLES,
   ...INFERENCE_EXAMPLES,
   ...ML_EXAMPLES,
+  ...REGRESSION_EXAMPLES,
 ];
