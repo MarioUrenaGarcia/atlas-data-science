@@ -15,6 +15,8 @@ prerrequisitos:
   - teorema-central-del-limite
   - normal-estandar-y-puntuacion-z
 relaciones:
+  - tipo: relacionado
+    id: error-estandar
   - tipo: contrasta
     id: sesgo-de-seleccion
 etiquetas:

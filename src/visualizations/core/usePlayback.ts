@@ -25,6 +25,20 @@ interface PlaybackOptions {
   autoplay?: boolean;
 }
 
+/**
+ * Present when the state of the animation is a function of the step index, so
+ * any step can be reached directly: backwards, to the start or to the end.
+ */
+export interface PlaybackTimeline {
+  index: number;
+  /** Index of the final state. */
+  count: number;
+  /** Name of each state, when the animation declares them. */
+  labels?: readonly string[];
+  goTo: (index: number) => void;
+  stepBack: () => void;
+}
+
 export interface Playback {
   playing: boolean;
   speed: Speed;
@@ -41,6 +55,7 @@ export interface Playback {
   setSpeed: (speed: Speed) => void;
   /** Called by the frame loop with the simulated seconds since the last frame. */
   advance: (seconds: number) => void;
+  timeline?: PlaybackTimeline;
 }
 
 /**
