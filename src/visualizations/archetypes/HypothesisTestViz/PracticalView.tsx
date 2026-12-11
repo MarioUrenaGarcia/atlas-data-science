@@ -1,7 +1,7 @@
 import { scaleLinear, scaleLog } from 'd3-scale';
 import { useMemo, useState } from 'react';
 import { normal } from '../../../lib/distributions/index.ts';
-import { formatNumber } from '../../../lib/format/number.ts';
+import { formatNumber, texExponents } from '../../../lib/format/number.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { FormulaLine } from '../../core/FormulaLine.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
@@ -21,6 +21,26 @@ const ALPHA = 0.05;
 const P_FLOOR = 1e-12;
 
 const standard = normal(0, 1);
+
+const SUPERSCRIPTS: Record<string, string> = {
+  '-': '\u207b',
+  '0': '\u2070',
+  '1': '\u00b9',
+  '2': '\u00b2',
+  '3': '\u00b3',
+  '4': '\u2074',
+  '5': '\u2075',
+  '6': '\u2076',
+  '7': '\u2077',
+  '8': '\u2078',
+  '9': '\u2079',
+};
+
+/** Tick label for a power of ten written as 10 with a superscript exponent, which is short enough for narrow screens. */
+function powerOfTen(value: number): string {
+  const exponent = String(Math.round(Math.log10(value)));
+  return `10${[...exponent].map((c) => SUPERSCRIPTS[c] ?? c).join('')}`;
+}
 
 interface Study {
   n: number;
@@ -167,7 +187,7 @@ export function PracticalView({ title, d: d0, relevant: r0, seed }: PracticalVie
       ]}
       description={description}
     >
-      <FormulaLine tex={header} />
+      <FormulaLine tex={texExponents(header)} />
       <div className={styles.pair}>
         <ChartSvg
           label="Valor p frente al tamaño de muestra."
@@ -192,7 +212,7 @@ export function PracticalView({ title, d: d0, relevant: r0, seed }: PracticalVie
                   position={box.inner.left}
                   gridLength={box.inner.width}
                   tickValues={[1e-12, 1e-8, 1e-4, 0.05, 1]}
-                  format={(v) => (v === 0.05 ? '0.05' : formatNumber(v, 0))}
+                  format={(v) => (v === 0.05 ? '0.05' : v === 1 ? '1' : powerOfTen(v))}
                   label="Valor p"
                 />
                 <Axis

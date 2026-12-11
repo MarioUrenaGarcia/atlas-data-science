@@ -138,7 +138,7 @@ $$
 \hat{\theta} \pm \frac{z_{1-\alpha/2}}{\sqrt{J(\hat{\theta})}}
 $$
 
-- $J$: información observada; $z$: cuantil normal.
+- $\hat{\theta}$: estimador de máxima verosimilitud; $J(\hat{\theta})$: información observada en él; $z_{1-\alpha/2}$: cuantil normal; $1 - \alpha$: nivel de confianza.
 :::
 
 :::formula[Score]
@@ -146,7 +146,7 @@ $$
 \Big\{\theta : \frac{U(\theta)^2}{n\,I(\theta)} \le \chi^2_{1,\,1-\alpha}\Big\}
 $$
 
-- $U$: score; $I$: información de Fisher por observación; $n$: tamaño.
+- $\theta$: valor evaluado; $U(\theta)$: score en $\theta$; $I(\theta)$: información de Fisher por observación; $n$: tamaño; $\chi^2_{1,\,1-\alpha}$: cuantil de la ji cuadrada.
 :::
 
 :::formula[Cero éxitos en n ensayos]
@@ -154,5 +154,5 @@ $$
 \Big(0,\ 1 - e^{-\chi^2_{1,\,1-\alpha}/(2n)}\Big)
 $$
 
-- Intervalo de razón de verosimilitudes cuando no se observa ningún éxito.
+- $n$: ensayos; $\chi^2_{1,\,1-\alpha}$: cuantil de la ji cuadrada; $e$: base del logaritmo natural; es el intervalo de razón de verosimilitudes cuando no se observa ningún éxito.
 :::

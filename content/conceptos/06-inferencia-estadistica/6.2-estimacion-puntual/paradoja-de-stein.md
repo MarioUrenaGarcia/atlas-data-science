@@ -60,7 +60,7 @@ El riesgo de James-Stein es $R = p - (p - 2)^2\,\mathbb{E}\big[1/\|\mathbf{X}\|^
 
 ## Cómo usar la visualización
 
-El eje horizontal es la distancia $\|\boldsymbol{\theta}\|$ de las medias verdaderas al origen, hacia donde se contrae. La recta horizontal es el riesgo de $\mathbf{X}$, igual a $p$. Las curvas son el riesgo simulado de James-Stein y de su versión de parte positiva, que se van dibujando de izquierda a derecha.
+El eje horizontal es la distancia $\|\boldsymbol{\theta}\|$ de las medias verdaderas al origen, hacia donde se contrae. La recta horizontal es el riesgo de $\mathbf{X}$, igual a $p$. Las curvas son el riesgo exacto de James-Stein, calculado con su fórmula, y el riesgo simulado de su versión de parte positiva, que se van dibujando de izquierda a derecha.
 
 Experimentos sugeridos:
 
@@ -135,7 +135,23 @@ $$
 R\big(\boldsymbol{\theta}, \hat{\boldsymbol{\theta}}^{\text{JS}}\big) = p - (p - 2)^2\,\mathbb{E}\Big[\frac{1}{\|\mathbf{X}\|^2}\Big]
 $$
 
-- $\|\mathbf{X}\|^2$: suma de cuadrados de las observaciones; menor que $p$ para todo $\boldsymbol{\theta}$ cuando $p \ge 3$.
+- $\hat{\boldsymbol{\theta}}^{\text{JS}}$: estimador de James-Stein; $\boldsymbol{\theta}$: vector de medias verdaderas; $\mathbf{X}$: observaciones; $\|\mathbf{X}\|^2$: suma de sus cuadrados; $p$: número de medias. El riesgo es menor que $p$ para todo $\boldsymbol{\theta}$ cuando $p \ge 3$.
+:::
+
+:::formula[Estimador de James-Stein]
+$$
+\hat{\boldsymbol{\theta}}^{\text{JS}} = \Big(1 - \frac{p - 2}{\|\mathbf{X}\|^2}\Big)\mathbf{X}
+$$
+
+- $\mathbf{X}$: vector de observaciones, cada una con varianza 1; $p$: número de medias; $\|\mathbf{X}\|^2$: suma de cuadrados de las observaciones.
+:::
+
+:::formula[Factor bayesiano]
+$$
+\mathbb{E}\Big[1 - \frac{p - 2}{\|\mathbf{X}\|^2}\Big] = \frac{\tau^2}{\tau^2 + \sigma^2}
+$$
+
+- Válido cuando cada $\theta_i \sim \mathcal{N}(0, \tau^2)$ y cada $X_i \mid \theta_i \sim \mathcal{N}(\theta_i, \sigma^2)$ con $\sigma^2 = 1$; $\tau^2$: varianza de las medias verdaderas; $\sigma^2$: varianza del ruido; $p$: número de medias; $\mathbf{X}$: observaciones.
 :::
 
 :::formula[Riesgo en el origen]
@@ -143,5 +159,5 @@ $$
 R\big(\mathbf{0}, \hat{\boldsymbol{\theta}}^{\text{JS}}\big) = 2
 $$
 
-- $\chi^2_p$: ji cuadrada con $p$ grados de libertad, la distribución de $\|\mathbf{X}\|^2$ cuando $\boldsymbol{\theta} = \mathbf{0}$; su inverso tiene media $1/(p - 2)$.
+- $\mathbf{0}$: vector de medias nulas; $\chi^2_p$: ji cuadrada con $p$ grados de libertad, la distribución de $\|\mathbf{X}\|^2$ cuando $\boldsymbol{\theta} = \mathbf{0}$; su inverso tiene media $1/(p - 2)$.
 :::

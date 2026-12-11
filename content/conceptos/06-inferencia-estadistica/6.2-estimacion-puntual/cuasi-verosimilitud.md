@@ -21,7 +21,7 @@ etiquetas:
 resumen: >
   Estima parámetros especificando solo la media y la relación entre varianza y media, sin una distribución
   completa. Con conteos sobredispersos conserva la estimación de Poisson y corrige sus errores estándar.
-formula: 'U(\beta) = \sum_{i=1}^{n}\frac{\partial\mu_i}{\partial\beta}\,\frac{y_i - \mu_i}{\phi\,V(\mu_i)} = 0'
+formula: 'U(\boldsymbol{\beta}) = \sum_{i=1}^{n}\frac{\partial\mu_i}{\partial\boldsymbol{\beta}}\,\frac{y_i - \mu_i}{\phi\,V(\mu_i)} = 0'
 visualizacion:
   componente: LikelihoodLab
   parametros:
@@ -135,7 +135,7 @@ $$
 \sum_{i=1}^{n}\frac{\partial\mu_i}{\partial\boldsymbol{\beta}}\,\frac{y_i - \mu_i}{\phi\,V(\mu_i)} = 0
 $$
 
-- $\mu_i$: media; $V$: función de varianza; $\phi$: dispersión; $\boldsymbol{\beta}$: parámetros.
+- $y_i$: respuesta $i$; $n$: número de observaciones; $\mu_i$: su media, que depende de $\boldsymbol{\beta}$; $V$: función de varianza, con $\operatorname{Var}(y_i) = \phi\,V(\mu_i)$; $\phi$: dispersión; $\boldsymbol{\beta}$: parámetros.
 :::
 
 :::formula[Dispersión de Pearson]
@@ -143,7 +143,7 @@ $$
 \hat{\phi} = \frac{1}{n - q}\sum_{i=1}^{n}\frac{(y_i - \hat{\mu}_i)^2}{V(\hat{\mu}_i)}
 $$
 
-- $q$: número de parámetros de la media; $\hat{\mu}_i$: medias ajustadas.
+- $y_i$: respuestas; $n$: número de observaciones; $q$: número de parámetros de la media; $\hat{\mu}_i$: medias ajustadas; $V$: función de varianza.
 :::
 
 :::formula[Cuasi-Poisson con media común]
@@ -151,7 +151,7 @@ $$
 \hat{\lambda} = \bar{y},\qquad \operatorname{ee}(\hat{\lambda}) = \sqrt{\frac{\hat{\phi}\,\bar{y}}{n}}
 $$
 
-- $\bar{y}$: media de los conteos; $\operatorname{ee}$: error estándar.
+- $\bar{y}$: media de los conteos; $n$: número de conteos; $\hat{\phi}$: dispersión estimada; $\operatorname{ee}$: error estándar.
 :::
 
 :::formula[Cobertura del intervalo de Poisson con sobredispersión]

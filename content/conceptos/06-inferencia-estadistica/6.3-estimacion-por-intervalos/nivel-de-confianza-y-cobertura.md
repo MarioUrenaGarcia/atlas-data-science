@@ -135,7 +135,7 @@ $$
 C(\theta) = P_\theta\big(L(\mathbf{X}) \le \theta \le U(\mathbf{X})\big)
 $$
 
-- $\theta$: parámetro; $L$, $U$: extremos del intervalo.
+- $C(\theta)$: probabilidad de cobertura; $\theta$: parámetro; $P_\theta$: probabilidad cuando el parámetro vale $\theta$; $\mathbf{X}$: muestra aleatoria; $L$, $U$: extremos del intervalo.
 :::
 
 :::formula[Nivel de confianza]
@@ -143,7 +143,7 @@ $$
 \inf_\theta C(\theta)
 $$
 
-- Mínimo de la cobertura sobre todos los valores posibles del parámetro.
+- $C(\theta)$: cobertura; $\theta$: parámetro; el ínfimo es el mínimo de la cobertura sobre todos los valores posibles del parámetro.
 :::
 
 :::formula[Cobertura exacta de un intervalo binomial]
@@ -151,5 +151,5 @@ $$
 C(p) = \sum_{x=0}^{n}\mathbf{1}\{L(x) \le p \le U(x)\}\binom{n}{x}p^x(1 - p)^{n - x}
 $$
 
-- $x$: número de éxitos; $n$: ensayos; $\mathbf{1}\{\cdot\}$: indicadora.
+- $C(p)$: cobertura en $p$; $p$: probabilidad de éxito verdadera; $x$: número de éxitos; $n$: ensayos; $L(x)$, $U(x)$: extremos del intervalo cuando se observan $x$ éxitos; $\mathbf{1}\{\cdot\}$: indicadora.
 :::

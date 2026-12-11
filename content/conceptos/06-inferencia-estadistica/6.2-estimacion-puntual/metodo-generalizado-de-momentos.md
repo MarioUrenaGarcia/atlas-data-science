@@ -21,7 +21,7 @@ etiquetas:
 resumen: >
   Generaliza el método de momentos cuando hay más condiciones de momentos que parámetros: minimiza una forma
   cuadrática ponderada de los momentos muestrales y permite probar si las condiciones son compatibles.
-formula: '\hat{\theta} = \arg\min_\theta\ \bar{\mathbf{g}}(\theta)^\top\,\mathbf{W}\,\bar{\mathbf{g}}(\theta),\qquad \bar{\mathbf{g}}(\theta) = \frac{1}{n}\sum_{i=1}^{n}\mathbf{g}(x_i,\, \theta)'
+formula: '\hat{\boldsymbol{\theta}} = \arg\min_{\boldsymbol{\theta}}\ \bar{\mathbf{g}}(\boldsymbol{\theta})^\top\,\mathbf{W}\,\bar{\mathbf{g}}(\boldsymbol{\theta}),\qquad \bar{\mathbf{g}}(\boldsymbol{\theta}) = \frac{1}{n}\sum_{i=1}^{n}\mathbf{g}(x_i,\, \boldsymbol{\theta})'
 visualizacion:
   componente: EstimatingEquationsLab
   parametros:
@@ -129,7 +129,15 @@ $$
 Q(\boldsymbol{\theta}) = \bar{\mathbf{g}}(\boldsymbol{\theta})^\top\,\mathbf{W}\,\bar{\mathbf{g}}(\boldsymbol{\theta})
 $$
 
-- $\boldsymbol{\theta}$: vector de parámetros; $\bar{\mathbf{g}}$: promedio de las condiciones de momentos; $\mathbf{W}$: ponderación.
+- $\boldsymbol{\theta}$: vector de parámetros; $\bar{\mathbf{g}}(\boldsymbol{\theta}) = \frac{1}{n}\sum_i \mathbf{g}(x_i, \boldsymbol{\theta})$: promedio de las condiciones de momentos; $\mathbf{g}$: vector de $m$ condiciones; $x_i$: datos; $\mathbf{W}$: matriz de ponderación $m \times m$ definida positiva.
+:::
+
+:::formula[Estimador GMM]
+$$
+\hat{\boldsymbol{\theta}} = \arg\min_{\boldsymbol{\theta}} Q(\boldsymbol{\theta})
+$$
+
+- $\hat{\boldsymbol{\theta}}$: estimador; $Q$: criterio GMM; $\boldsymbol{\theta}$: parámetros.
 :::
 
 :::formula[Ponderación óptima]
@@ -137,7 +145,7 @@ $$
 \mathbf{W} = \mathbf{S}^{-1},\qquad \mathbf{S} = \operatorname{Var}\big(\mathbf{g}(X, \boldsymbol{\theta}_0)\big)
 $$
 
-- $\mathbf{S}$: covarianza de las condiciones en el valor verdadero $\boldsymbol{\theta}_0$.
+- $\mathbf{W}$: ponderación; $\mathbf{S}$: covarianza de las condiciones en el valor verdadero $\boldsymbol{\theta}_0$; $\mathbf{g}$: condiciones de momentos; $X$: observación aleatoria.
 :::
 
 :::formula[Estadístico J]
@@ -145,7 +153,7 @@ $$
 J = n\,Q(\hat{\boldsymbol{\theta}}) \approx \chi^2_{m - q}
 $$
 
-- $n$: tamaño; $m$: número de condiciones; $q$: número de parámetros.
+- $n$: tamaño; $Q$: criterio GMM; $\hat{\boldsymbol{\theta}}$: estimador con ponderación óptima; $\chi^2_{m-q}$: ji cuadrada con $m - q$ grados de libertad; $m$: número de condiciones; $q$: número de parámetros.
 :::
 
 :::formula[Condiciones de Poisson]

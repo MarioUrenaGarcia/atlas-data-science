@@ -62,7 +62,7 @@ La **versión de parte positiva** reemplaza el factor por $\max(0, \cdot)$, para
 
 ## Cómo usar la visualización
 
-Diez medias verdaderas (círculos vacíos) con dispersión 1 alrededor de 0. En cada repetición se genera una observación ruidosa por media (gris) y su estimación de James-Stein (color), unidas por un segmento que muestra la contracción hacia la línea del objetivo. Las lecturas acumulan el error cuadrático total medio de ambas.
+Diez medias verdaderas (círculos vacíos) con dispersión 1 alrededor de 0. En cada repetición se genera una observación ruidosa por media (gris) y su estimación de James-Stein de parte positiva (color), unidas por un segmento que muestra la contracción hacia la línea del objetivo. Las lecturas acumulan el error cuadrático total medio de ambas.
 
 Experimentos sugeridos:
 
@@ -156,7 +156,7 @@ $$
 \hat{\theta}_i^{\text{JS+}} = m + \max\Big(0,\ 1 - \frac{(p - 2)\,\sigma^2}{\sum_j (X_j - m)^2}\Big)(X_i - m)
 $$
 
-- $\max(0, \cdot)$: impide que el factor sea negativo.
+- $X_i$, $X_j$: observaciones; $m$: punto fijo; $p$: número de medias; $\sigma^2$: varianza de cada observación; el máximo con 0 impide que el factor sea negativo.
 :::
 
 :::formula[Factor bayesiano]
@@ -164,5 +164,5 @@ $$
 \mathbb{E}[\theta_i \mid X_i] = m + \frac{\tau^2}{\tau^2 + \sigma^2}(X_i - m)
 $$
 
-- $\tau^2$: varianza de las medias verdaderas alrededor de $m$.
+- $\theta_i$: media verdadera; $X_i$: su observación; $m$: centro común; $\tau^2$: varianza de las medias verdaderas alrededor de $m$; $\sigma^2$: varianza de cada observación.
 :::
