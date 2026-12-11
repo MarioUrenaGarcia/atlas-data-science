@@ -29,6 +29,8 @@ const preset = z
     region: z.enum(REGIONS).optional(),
     desde: z.number().optional(),
     hasta: z.number().optional(),
+    /** Name of the horizontal axis with the unit of this story, such as "tiempo de espera (min)". */
+    eje: z.string().min(1).max(60).optional(),
   })
   .strict();
 
@@ -79,10 +81,14 @@ export const parametersSchema = z
         region: z.enum(REGIONS),
         desde: z.number(),
         hasta: z.number().optional(),
+        /** Name of the horizontal axis with the unit of this story, such as "tiempo de espera (min)". */
+        eje: z.string().min(1).max(60).optional(),
       })
       .strict()
       .optional(),
     semilla: z.number().int().nonnegative().optional(),
+    /** Default name of the horizontal axis with the unit of this story, used until a case or the example brings its own, such as "tiempo de espera (min)". */
+    eje: z.string().min(1).max(60).optional(),
   })
   .strict();
 

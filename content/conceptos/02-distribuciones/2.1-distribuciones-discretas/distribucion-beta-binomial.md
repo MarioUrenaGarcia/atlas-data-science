@@ -38,16 +38,20 @@ visualizacion:
         beta: 2
       casos:
         - nombre: 'Germinación por lote'
+          eje: 'semillas germinadas, de 10'
           descripcion: 'n = 10, α = 8 y β = 2: media 8 pero varianza 2.9, mucho mayor que la binomial, porque los lotes difieren.'
           valores: {n: 10, alpha: 8, beta: 2}
         - nombre: 'Sin información'
+          eje: 'éxitos en 10 ensayos'
           descripcion: 'α = β = 1: todos los conteos de 0 a 10 son igual de probables.'
           valores: {n: 10, alpha: 1, beta: 1}
         - nombre: 'Opiniones polarizadas'
+          eje: 'integrantes a favor, de 10'
           descripcion: 'α = β = 0.5: forma de U; casi todos los grupos están en un extremo.'
           valores: {n: 10, alpha: 0.5, beta: 0.5}
       ejemplo:
         titulo: 'Charola pobre'
+        eje: 'semillas germinadas, de 10'
         contexto: 'Una charola de 10 semillas viene de un lote cuya germinación sigue una Beta(8, 2).'
         pregunta: '¿Qué probabilidad hay de que germinen 6 o menos semillas?'
         valores: {n: 10, alpha: 8, beta: 2}
@@ -154,6 +158,7 @@ valores:
   beta: 2
 ejemplo:
   titulo: 'Charola pobre'
+  eje: 'semillas germinadas, de 10'
   contexto: 'Una charola de 10 semillas viene de un lote cuya germinación sigue una Beta(8, 2).'
   pregunta: '¿Qué probabilidad hay de que germinen 6 o menos semillas?'
   valores: {n: 10, alpha: 8, beta: 2}
@@ -188,12 +193,15 @@ valores:
   beta: 2
 casos:
   - nombre: 'Germinación por lote'
+    eje: 'semillas germinadas, de 10'
     descripcion: 'n = 10, α = 8 y β = 2: media 8 pero varianza 2.9, mucho mayor que la binomial, porque los lotes difieren.'
     valores: {n: 10, alpha: 8, beta: 2}
   - nombre: 'Sin información'
+    eje: 'éxitos en 10 ensayos'
     descripcion: 'α = β = 1: todos los conteos de 0 a 10 son igual de probables.'
     valores: {n: 10, alpha: 1, beta: 1}
   - nombre: 'Opiniones polarizadas'
+    eje: 'integrantes a favor, de 10'
     descripcion: 'α = β = 0.5: forma de U; casi todos los grupos están en un extremo.'
     valores: {n: 10, alpha: 0.5, beta: 0.5}
 referencia:

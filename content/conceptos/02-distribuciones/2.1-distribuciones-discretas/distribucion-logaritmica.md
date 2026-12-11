@@ -36,16 +36,20 @@ visualizacion:
         p: 0.9
       casos:
         - nombre: 'Abundancia baja'
+          eje: 'individuos por especie'
           descripcion: 'p = 0.3: casi todas las especies tienen uno o dos individuos.'
           valores: {p: 0.3}
         - nombre: 'Muestra de insectos'
+          eje: 'individuos por especie'
           descripcion: 'p = 0.9: el 39 % de las especies tiene un solo individuo, pero la media es 3.9.'
           valores: {p: 0.9}
         - nombre: 'Cola muy larga'
+          eje: 'individuos por especie'
           descripcion: 'p = 0.98: la moda sigue en 1 y la media sube a 12.5.'
           valores: {p: 0.98}
       ejemplo:
         titulo: 'Especies abundantes'
+        eje: 'individuos por especie'
         contexto: 'El número de individuos por especie en una muestra de insectos sigue una distribución logarítmica con p = 0.9.'
         pregunta: '¿Qué proporción de las especies tiene 4 o más individuos?'
         valores: {p: 0.9}
@@ -129,6 +133,7 @@ valores:
   p: 0.9
 ejemplo:
   titulo: 'Especies abundantes'
+  eje: 'individuos por especie'
   contexto: 'El número de individuos por especie en una muestra de insectos sigue una distribución logarítmica con p = 0.9.'
   pregunta: '¿Qué proporción de las especies tiene 4 o más individuos?'
   valores: {p: 0.9}
@@ -171,12 +176,15 @@ valores:
   p: 0.9
 casos:
   - nombre: 'Abundancia baja'
+    eje: 'individuos por especie'
     descripcion: 'p = 0.3: casi todas las especies tienen uno o dos individuos.'
     valores: {p: 0.3}
   - nombre: 'Muestra de insectos'
+    eje: 'individuos por especie'
     descripcion: 'p = 0.9: el 39 % de las especies tiene un solo individuo, pero la media es 3.9.'
     valores: {p: 0.9}
   - nombre: 'Cola muy larga'
+    eje: 'individuos por especie'
     descripcion: 'p = 0.98: la moda sigue en 1 y la media sube a 12.5.'
     valores: {p: 0.98}
 referencia:

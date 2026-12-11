@@ -34,16 +34,20 @@ visualizacion:
         s: 1
       casos:
         - nombre: 'Palabras de un texto'
+          eje: 'rango de la palabra (1 = la más frecuente)'
           descripcion: 'N = 50 y s = 1: la primera palabra se lleva casi un cuarto y la segunda la mitad de eso.'
           valores: {N: 50, s: 1}
         - nombre: 'Popularidad pareja'
+          eje: 'rango'
           descripcion: 's = 0: todos los rangos tienen la misma probabilidad; desaparece la ley de potencia.'
           valores: {N: 50, s: 0}
         - nombre: 'Mercado concentrado'
+          eje: 'rango de la empresa por ventas'
           descripcion: 's = 2: el primer rango se lleva 0.62 y los cinco primeros el 90 %.'
           valores: {N: 50, s: 2}
       ejemplo:
         titulo: 'Tráfico de un sitio'
+        eje: 'rango de la página (1 = la más visitada)'
         contexto: 'Las visitas a un sitio de 50 páginas siguen una ley de Zipf con exponente 1.'
         pregunta: '¿Qué fracción del tráfico reciben las cinco páginas más visitadas?'
         valores: {N: 50, s: 1}
@@ -125,6 +129,7 @@ valores:
   s: 1
 ejemplo:
   titulo: 'Tráfico de un sitio'
+  eje: 'rango de la página (1 = la más visitada)'
   contexto: 'Las visitas a un sitio de 50 páginas siguen una ley de Zipf con exponente 1.'
   pregunta: '¿Qué fracción del tráfico reciben las cinco páginas más visitadas?'
   valores: {N: 50, s: 1}
@@ -163,12 +168,15 @@ valores:
   s: 1
 casos:
   - nombre: 'Palabras de un texto'
+    eje: 'rango de la palabra (1 = la más frecuente)'
     descripcion: 'N = 50 y s = 1: la primera palabra se lleva casi un cuarto y la segunda la mitad de eso.'
     valores: {N: 50, s: 1}
   - nombre: 'Popularidad pareja'
+    eje: 'rango'
     descripcion: 's = 0: todos los rangos tienen la misma probabilidad; desaparece la ley de potencia.'
     valores: {N: 50, s: 0}
   - nombre: 'Mercado concentrado'
+    eje: 'rango de la empresa por ventas'
     descripcion: 's = 2: el primer rango se lleva 0.62 y los cinco primeros el 90 %.'
     valores: {N: 50, s: 2}
 ```

@@ -18,6 +18,7 @@ import { plotWindow } from '../../shared/plotWindow.ts';
 import type { VisualizationProps } from '../../types.ts';
 import { Button } from '../../../components/ui/Button.tsx';
 import { DistributionChart, type ChartView } from './DistributionChart.tsx';
+import styles from './DistributionExplorer.module.css';
 import { fitStep } from './fitStep.ts';
 import { linkedValues } from './linkedValues.ts';
 import { PresetPanel } from './PresetPanel.tsx';
@@ -332,6 +333,27 @@ export default function DistributionExplorer({ params, conceptId, title }: Visua
   const exampleAnswer =
     active === 'ejemplo' ? `${regionText} = ${formatProbability(intervalProbability)}` : null;
   const hasPresets = (config.casos?.length ?? 0) > 0 || config.ejemplo !== undefined;
+  // A figure whose initial values are those of its example already shows that story.
+  const opensOnExample =
+    config.ejemplo !== undefined &&
+    Object.entries(config.ejemplo.valores).every(
+      ([key, value]) => (config.valores?.[key] ?? initial[key]) === value,
+    );
+  // The loaded case or example sets the story, and with it the unit of the horizontal axis.
+  const axisName =
+    (active === 'ejemplo'
+      ? config.ejemplo?.eje
+      : active !== null
+        ? config.casos?.[active]?.eje
+        : undefined) ??
+    config.eje ??
+    (opensOnExample ? config.ejemplo?.eje : undefined);
+  const axisNote =
+    view === 'acumulada'
+      ? 'Eje vertical: probabilidad acumulada P(X ≤ x), que sube de 0 a 1.'
+      : spec.discrete
+        ? 'Eje vertical: probabilidad de cada valor; las alturas de todas las barras suman 1.'
+        : 'Eje vertical: densidad, probabilidad por unidad del eje horizontal; el área bajo la curva vale 1.';
 
   return (
     <VizFrame
@@ -392,12 +414,14 @@ export default function DistributionExplorer({ params, conceptId, title }: Visua
         samples={currentSamples}
         showSamples={showSamples}
         regionAnnotation={`${regionText} = ${formatProbability(intervalProbability)}`}
+        xTitle={axisName}
         label={description}
         onIntervalChange={(nextFrom, nextTo) => {
           parameters.set('desde', nextFrom);
           if (usesSecondBound(region)) parameters.set('hasta', nextTo);
         }}
       />
+      <p className={styles.axisNote}>{axisNote}</p>
     </VizFrame>
   );
 }
