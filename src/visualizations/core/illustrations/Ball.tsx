@@ -2,6 +2,9 @@ import { Placed, type IllustrationProps } from './Placed.tsx';
 import styles from './illustrations.module.css';
 import { PAPER, toneColor } from './tones.ts';
 
+/** Text height relative to the radius; three characters such as 0.7 still fit inside. */
+const MARK_SCALE = 0.62;
+
 interface BallProps extends IllustrationProps {
   /** Number or letter painted on the ball, as in a lottery draw. */
   mark?: string;
@@ -21,7 +24,7 @@ export function Ball({ mark, radius = 8, tone = 0, ...rest }: BallProps) {
         opacity={0.45}
       />
       {mark && (
-        <text className={styles.value} y={-radius} style={{ fontSize: radius * 1.05 }}>
+        <text className={styles.value} y={-radius} style={{ fontSize: radius * MARK_SCALE }}>
           {mark}
         </text>
       )}
