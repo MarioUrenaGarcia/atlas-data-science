@@ -5,6 +5,7 @@ import { DirichletView } from './DirichletView.tsx';
 import { EllipseView } from './EllipseView.tsx';
 import { LkjView } from './LkjView.tsx';
 import { MahalanobisView } from './MahalanobisView.tsx';
+import { SurfaceView } from './SurfaceView.tsx';
 import type { MultivariateConfig } from './schema.ts';
 import { WishartView } from './WishartView.tsx';
 
@@ -27,6 +28,8 @@ export default function MultivariateExplorer({ params, conceptId, title }: Visua
       return <DirichletView config={config} conceptId={conceptId} title={title} />;
     case 'wishart':
       return <WishartView config={config} conceptId={conceptId} title={title} />;
+    case 'superficie':
+      return <SurfaceView config={config} title={title} />;
     case 'lkj':
       return <LkjView config={config} conceptId={conceptId} title={title} />;
     default:

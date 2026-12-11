@@ -5,10 +5,12 @@ import { ClassicView } from './ClassicView.tsx';
 import { ConvolutionView } from './ConvolutionView.tsx';
 import { FailureView } from './FailureView.tsx';
 import { MultivariateView } from './MultivariateView.tsx';
+import { SampleSceneView } from './SampleSceneView.tsx';
 import type { CentralLimitConfig } from './schema.ts';
 import { TriangularView } from './TriangularView.tsx';
 
 const DEFAULT_N = 10;
+const DEFAULT_SCENE_N = 5;
 const DEFAULT_N_MAX = 40;
 const DEFAULT_EPSILON = 0.2;
 const DEFAULT_TRIANGULAR_N = 30;
@@ -25,6 +27,16 @@ export default function CentralLimit({ params, conceptId, title }: Visualization
           populations={config.poblaciones ?? [config.poblacion]}
           n={config.n ?? DEFAULT_N}
           exact={config.exacta ?? true}
+          seed={defaultSeed(conceptId, config.semilla)}
+        />
+      );
+    case 'escena':
+      return (
+        <SampleSceneView
+          title={title}
+          population={config.poblacion}
+          populations={config.poblaciones ?? [config.poblacion]}
+          n={config.n ?? DEFAULT_SCENE_N}
           seed={defaultSeed(conceptId, config.semilla)}
         />
       );

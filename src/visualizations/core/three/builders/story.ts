@@ -49,6 +49,10 @@ const WALK_RATE = 4.5;
 const SETTLED = 0.004;
 const BOB_HEIGHT = 0.05;
 const BOB_FREQUENCY = 11;
+/** Text sizes and lift of the labels, in world units. */
+const PROP_LABEL_SIZE = 0.26;
+const PROP_LABEL_LIFT = 0.55;
+const ACTOR_LABEL_SIZE = 0.24;
 const LABEL_HEIGHT: Record<ActorKind, number> = {
   person: 1.85,
   box: 0.95,
@@ -219,6 +223,7 @@ function propMesh(prop: StoryProp, palette: ScenePalette): THREE.Object3D {
  */
 export const storyBuilder: SceneBuilder<StorySpec> = ({ root, labels, reducedMotion }) => {
   const actors = new Map<string, ActorState>();
+  const carried = new Map<string, THREE.Vector3>();
   let set: THREE.Group | null = null;
   let palette: ScenePalette | null = null;
   let sceneryRef: readonly StoryProp[] | undefined;
@@ -243,8 +248,8 @@ export const storyBuilder: SceneBuilder<StorySpec> = ({ root, labels, reducedMot
       next.add(propMesh(prop, colors));
       if (prop.label) {
         const h = prop.size?.[2] ?? 1;
-        labels.add(prop.label, [prop.at[0], prop.at[1], prop.at[2] + h + 0.55], {
-          size: 0.26,
+        labels.add(prop.label, [prop.at[0], prop.at[1], prop.at[2] + h + PROP_LABEL_LIFT], {
+          size: PROP_LABEL_SIZE,
           weight: 600,
           plate: true,
           color: (p) => p.muted,
@@ -271,8 +276,12 @@ export const storyBuilder: SceneBuilder<StorySpec> = ({ root, labels, reducedMot
       const themeChanged = colors !== palette;
       if (themeChanged || spec.scenery !== sceneryRef || spec.floor !== floorRef) {
         if (themeChanged) {
-          // Labels are recreated below with the new colors, so the whole set restarts.
-          for (const state of actors.values()) removeActor(state);
+          // Meshes are rebuilt with the new colors where the actors stand now, so a
+          // theme change never restarts a walk.
+          for (const [id, state] of actors) {
+            carried.set(id, state.group.position.clone());
+            removeActor(state);
+          }
           actors.clear();
         }
         labels.clear();
@@ -293,7 +302,10 @@ export const storyBuilder: SceneBuilder<StorySpec> = ({ root, labels, reducedMot
             state.spec.scale !== actor.scale);
         if (!state || changedLook) {
           const start =
-            state?.group.position.clone() ?? new THREE.Vector3(...(actor.from ?? actor.at));
+            state?.group.position.clone() ??
+            carried.get(actor.id) ??
+            new THREE.Vector3(...(actor.from ?? actor.at));
+          carried.delete(actor.id);
           if (state) removeActor(state);
           const group = actorMesh(actor.kind, toneColor(colors, actor.tone), colors);
           group.scale.setScalar(actor.scale ?? 1);
@@ -315,7 +327,7 @@ export const storyBuilder: SceneBuilder<StorySpec> = ({ root, labels, reducedMot
         if (actor.label) {
           if (!state.label) {
             state.label = labels.add(actor.label, [0, 0, 0], {
-              size: 0.24,
+              size: ACTOR_LABEL_SIZE,
               weight: 600,
               plate: true,
             });

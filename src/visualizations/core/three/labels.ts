@@ -21,6 +21,13 @@ const TEXTURE_FONT_PX = 64;
 const PADDING_PX = 14;
 const FONT_FAMILY = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif";
 const DEFAULT_SIZE = 0.28;
+/**
+ * Smallest font size on screen, in CSS pixels, however far the camera goes.
+ * Digits are about 0.7 of the font size, so 15 px keeps them near 11 px tall.
+ */
+const MIN_SCREEN_PX = 15;
+/** Keeps labels sharp when the camera looks at them at a grazing angle. */
+const TEXTURE_ANISOTROPY = 4;
 
 export interface Label {
   readonly sprite: THREE.Sprite;
@@ -34,6 +41,8 @@ interface Entry {
   text: string;
   options: Required<Omit<LabelOptions, 'color'>> & { color: PaletteColor };
   texture: THREE.CanvasTexture | null;
+  /** Sprite scale at the nominal text size, before any enlargement for legibility. */
+  base: { x: number; y: number };
 }
 
 /**
@@ -61,6 +70,7 @@ export class LabelSet {
       sprite,
       text,
       texture: null,
+      base: { x: 1, y: 1 },
       options: {
         color: options.color ?? ((palette) => palette.text),
         size: options.size ?? DEFAULT_SIZE,
@@ -107,6 +117,24 @@ export class LabelSet {
     for (const entry of this.entries) this.paint(entry);
   }
 
+  /**
+   * Enlarges labels that would be drawn smaller than MIN_SCREEN_PX, so tick
+   * numbers stay readable on phones and when the camera moves away. Labels
+   * never shrink below their nominal size.
+   */
+  fitToScreen(camera: THREE.PerspectiveCamera, viewportHeight: number): void {
+    if (viewportHeight <= 0) return;
+    const halfTan = Math.tan((camera.fov * Math.PI) / 360);
+    const position = new THREE.Vector3();
+    for (const entry of this.entries) {
+      entry.sprite.getWorldPosition(position);
+      const distance = Math.max(0.01, position.distanceTo(camera.position));
+      const pixelsPerUnit = (viewportHeight * camera.zoom) / (2 * distance * halfTan);
+      const factor = Math.max(1, MIN_SCREEN_PX / (entry.options.size * pixelsPerUnit));
+      entry.sprite.scale.set(entry.base.x * factor, entry.base.y * factor, 1);
+    }
+  }
+
   private release(entry: Entry): void {
     this.group.remove(entry.sprite);
     entry.texture?.dispose();
@@ -138,11 +166,12 @@ export class LabelSet {
     entry.texture?.dispose();
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 4;
+    texture.anisotropy = TEXTURE_ANISOTROPY;
     entry.texture = texture;
     entry.sprite.material.map = texture;
     entry.sprite.material.needsUpdate = true;
     const worldHeight = entry.options.size * (height / TEXTURE_FONT_PX);
-    entry.sprite.scale.set((worldHeight * canvas.width) / canvas.height, worldHeight, 1);
+    entry.base = { x: (worldHeight * canvas.width) / canvas.height, y: worldHeight };
+    entry.sprite.scale.set(entry.base.x, entry.base.y, 1);
   }
 }

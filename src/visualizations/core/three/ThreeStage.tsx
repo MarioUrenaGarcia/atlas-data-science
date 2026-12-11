@@ -27,8 +27,8 @@ export interface ThreeStageProps<P> {
   view: CameraView;
   /** Short description of the scene for assistive technology. */
   label: string;
-  /** Flat equivalent shown when WebGL is missing or the scene fails to start. */
-  fallback?: ReactNode;
+  /** Flat view of the same data, shown when WebGL is missing or the scene fails to start. */
+  fallback: ReactNode;
   /** Height divided by width. */
   aspect?: number;
   minHeight?: number;
@@ -50,6 +50,10 @@ const ROTATE_STEP = Math.PI / 8;
 const ZOOM_STEP = 0.8;
 /** Pointer travel below which a press counts as a click instead of a drag. */
 const CLICK_TOLERANCE_PX = 5;
+/** Tooltip placement: right of and above the pointer, kept inside the stage. */
+const TOOLTIP_OFFSET = { x: 14, y: 12 } as const;
+/** Matches the max-width of the tooltip in three.module.css plus its padding. */
+const TOOLTIP_WIDTH = 190;
 
 const loadRuntime = () => import('./runtime.ts');
 
@@ -109,6 +113,7 @@ export function ThreeStage<P>({
           view: latest.current.view,
           reducedMotion,
           palette,
+          onContextLost: () => setStatus('failed'),
         });
         stageRef.current = stage;
         stage.update(latest.current.props, palette);
@@ -215,17 +220,17 @@ export function ThreeStage<P>({
           <div
             className={styles.tooltip}
             style={{
-              left: Math.min(tooltip.x + 14, Math.max(0, width - 190)),
-              top: Math.max(0, tooltip.y - 12),
+              left: Math.min(tooltip.x + TOOLTIP_OFFSET.x, Math.max(0, width - TOOLTIP_WIDTH)),
+              top: Math.max(0, tooltip.y - TOOLTIP_OFFSET.y),
             }}
             aria-hidden="true"
           >
-            {tooltip.lines.map((line) => (
-              <span key={line}>{line}</span>
+            {tooltip.lines.map((line, index) => (
+              <span key={index}>{line}</span>
             ))}
           </div>
         )}
-        <div className={styles.tools} role="toolbar" aria-label={strings.viz3d.camera}>
+        <div className={styles.tools} role="group" aria-label={strings.viz3d.camera}>
           <Button
             size="small"
             variant="ghost"

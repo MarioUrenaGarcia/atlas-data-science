@@ -10,6 +10,7 @@ export const MODES = [
   'dirichlet',
   'wishart',
   'lkj',
+  'superficie',
 ] as const;
 export type Mode = (typeof MODES)[number];
 
@@ -40,6 +41,8 @@ export const parametersSchema = z
     puntos: z.array(point).min(1).max(2).optional(),
     /** In the Wishart mode, samples the inverse Wishart instead. */
     inversa: z.boolean().optional(),
+    /** Names of X1 and X2 in the story, used on the axes of the surface mode. */
+    variables: z.tuple([z.string().min(1).max(32), z.string().min(1).max(32)]).optional(),
     casos: z.array(preset).max(6).optional(),
     semilla: z.number().int().nonnegative().optional(),
   })

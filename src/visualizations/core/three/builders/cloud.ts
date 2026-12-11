@@ -5,6 +5,7 @@ import { buildAxes, disposeGroup } from '../axes.ts';
 import { paletteSeries, type ScenePalette } from '../palette.ts';
 import type { HoverInfo, SceneBuilder } from '../runtime.ts';
 import { boxMaps, type AxisDef, type BoxMaps } from '../space.ts';
+import { ellipsoidWorldMatrix } from './ellipsoidMatrix.ts';
 import { formatAxisValue } from './format.ts';
 
 export interface CloudPoint {
@@ -38,6 +39,8 @@ const SHADOW_RADIUS = 0.045;
 const LIFT = 0.01;
 const SURFACE_CELLS = 28;
 const RING_SEGMENTS = 96;
+/** Size of the highlighted point relative to the others. */
+const HIGHLIGHT_SCALE = 1.9;
 
 /**
  * Point cloud in a numbered box, colored by group, with optional floor
@@ -89,7 +92,7 @@ export const cloudBuilder: SceneBuilder<CloudSpec> = ({ root, labels }) => {
     const tint = new THREE.Color();
     spec.points.forEach((point, index) => {
       const big = index === spec.highlight;
-      const s = big ? 1.9 : 1;
+      const s = big ? HIGHLIGHT_SCALE : 1;
       matrix.makeScale(s, s, s).setPosition(m.x(point.x), m.y(point.y), m.z(point.z));
       mesh?.setMatrixAt(index, matrix);
       tint.set(big ? palette.highlight : paletteSeries(palette, point.group ?? 0));
@@ -112,23 +115,7 @@ export const cloudBuilder: SceneBuilder<CloudSpec> = ({ root, labels }) => {
         spec.ellipsoid.covariance,
         spec.ellipsoid.probability,
       );
-      // World = scale(data) + offset, and the ellipsoid in data units is center + R D u.
-      const slope = new THREE.Matrix4().makeScale(
-        m.x(1) - m.x(0),
-        m.y(1) - m.y(0),
-        m.z(1) - m.z(0),
-      );
-      const rotation = new THREE.Matrix4().makeBasis(
-        new THREE.Vector3(...e.axes[0]),
-        new THREE.Vector3(...e.axes[1]),
-        new THREE.Vector3(...e.axes[2]),
-      );
-      const radii = new THREE.Matrix4().makeScale(...e.radii);
-      const transform = new THREE.Matrix4()
-        .makeTranslation(m.x(e.center[0]), m.y(e.center[1]), m.z(e.center[2]))
-        .multiply(slope)
-        .multiply(rotation)
-        .multiply(radii);
+      const transform = ellipsoidWorldMatrix(e, m);
       const geometry = new THREE.SphereGeometry(1, 40, 24);
       const shell = new THREE.Mesh(
         geometry,
@@ -154,8 +141,10 @@ export const cloudBuilder: SceneBuilder<CloudSpec> = ({ root, labels }) => {
         ringGeometry,
         new THREE.LineBasicMaterial({ color: palette.highlight }),
       );
-      shell.applyMatrix4(transform);
-      wire.applyMatrix4(transform);
+      // The data-to-world scale differs per axis, so the transform has shear: it must go
+      // into the vertices, since an object's position, rotation and scale cannot hold it.
+      geometry.applyMatrix4(transform);
+      ringGeometry.applyMatrix4(transform);
       next.add(shell, wire);
     }
 

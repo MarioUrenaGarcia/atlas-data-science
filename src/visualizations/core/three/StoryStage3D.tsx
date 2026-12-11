@@ -2,7 +2,12 @@ import { useMemo, type ReactNode } from 'react';
 import type { StorySpec } from './builders/story.ts';
 import type { CameraView } from './runtime.ts';
 import { ThreeStage } from './ThreeStage.tsx';
+import styles from './three.module.css';
 import { STORY_VIEW } from './views.ts';
+
+/** A stage is a wide strip: half as tall as it is wide, never shorter than a phone can read. */
+const STORY_ASPECT = 0.5;
+const STORY_MIN_HEIGHT = 240;
 
 const loadStory = () => import('./builders/story.ts').then((module) => module.storyBuilder);
 
@@ -27,7 +32,7 @@ export interface StoryStage3DProps extends StorySpec {
 export function StoryStage3D({
   label,
   view = STORY_VIEW,
-  aspect = 0.5,
+  aspect = STORY_ASPECT,
   onSelect,
   overlay,
   note = null,
@@ -44,11 +49,19 @@ export function StoryStage3D({
       view={view}
       label={label}
       aspect={aspect}
-      minHeight={240}
+      minHeight={STORY_MIN_HEIGHT}
       overlay={overlay}
       note={note}
       onSelect={onSelect ? (value) => onSelect(String(value)) : undefined}
-      fallback={fallback}
+      fallback={
+        fallback ?? (
+          <ul className={styles.fallbackList} aria-label={label}>
+            {actors.map((actor) => (
+              <li key={actor.id}>{actor.description ?? actor.label ?? actor.id}</li>
+            ))}
+          </ul>
+        )
+      }
     />
   );
 }

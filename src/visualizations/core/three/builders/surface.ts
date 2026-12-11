@@ -40,6 +40,9 @@ const LIFT = 0.012;
 const SLICE_SAMPLES = 160;
 const TUBE_RADIUS = 0.035;
 const POINT_RADIUS = 0.09;
+/** Finer grid for the highlighted level, which is drawn alone and must look smooth. */
+const HIGHLIGHT_GRID = 90;
+const POINT_LABEL_SIZE = 0.26;
 
 const color = (value: string) => new THREE.Color(value);
 
@@ -207,7 +210,13 @@ export const surfaceBuilder: SceneBuilder<SurfaceSpec> = ({ root, labels }) => {
       const level = spec.highlightLevel;
       const z = m.z(Math.min(spec.z.max, level)) + LIFT * 3;
       const points: number[] = [];
-      for (const segment of contourSegments(spec.f, domain, level, 90, 90)) {
+      for (const segment of contourSegments(
+        spec.f,
+        domain,
+        level,
+        HIGHLIGHT_GRID,
+        HIGHLIGHT_GRID,
+      )) {
         points.push(m.x(segment.a[0]), m.y(segment.a[1]), z);
         points.push(m.x(segment.b[0]), m.y(segment.b[1]), z);
       }
@@ -316,7 +325,7 @@ export const surfaceBuilder: SceneBuilder<SurfaceSpec> = ({ root, labels }) => {
           pointLabel = labels.add(spec.point.label, at, {
             plate: true,
             weight: 600,
-            size: 0.26,
+            size: POINT_LABEL_SIZE,
             color: (p) => p.text,
           });
         } else {
