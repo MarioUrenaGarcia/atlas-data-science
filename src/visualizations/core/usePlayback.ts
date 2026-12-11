@@ -164,10 +164,20 @@ export function usePlayback({
     run(target);
   }, [replayToken, run]);
 
-  const count = Math.min(MAX_REPLAY_STEPS, endAt ?? furthest);
+  // Until the end has been reached once its step is unknown, so the bar keeps
+  // one extra position past the furthest step: moving there runs to the end.
+  const unknownEnd = finite && endAt === null;
+  const count = Math.min(MAX_REPLAY_STEPS, endAt ?? (unknownEnd ? furthest + 1 : furthest));
   const index = Math.min(shown, count);
   const goTo = (target: number) => {
     const clamped = Math.min(Math.max(0, Math.round(target)), count);
+    if (unknownEnd && clamped > furthest) {
+      if (!done) {
+        setSkipping(true);
+        setPlaying(true);
+      }
+      return;
+    }
     carry.current = 0;
     setSkipping(false);
     setPlaying(false);
