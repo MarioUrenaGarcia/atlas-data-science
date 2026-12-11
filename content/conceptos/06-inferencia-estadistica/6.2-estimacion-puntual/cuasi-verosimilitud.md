@@ -70,7 +70,7 @@ Se simulan muestras de 40 conteos con media 4 y varianza 3 veces la media. Para 
 
 Experimentos sugeridos:
 
-1. Reproducir: la cobertura de Poisson ronda el 74 % teórico (71.5 % con la semilla inicial), lejos del 95 %; la de cuasi-verosimilitud se acerca al 95 %.
+1. Reproducir: la cobertura de Poisson ronda el 74 % teórico (74.3 % con la semilla inicial), lejos del 95 %; la de cuasi-verosimilitud se acerca al 95 %.
 2. Bajar la razón varianza entre media a 1: no hay sobredispersión y ambos intervalos cubren cerca del 95 %.
 3. Bajar $n$ a 10 con razón 5: la dispersión estimada es muy variable y la cobertura cuasi también queda algo por debajo del nominal.
 

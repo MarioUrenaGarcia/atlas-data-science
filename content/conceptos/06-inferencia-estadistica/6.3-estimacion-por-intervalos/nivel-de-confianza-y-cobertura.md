@@ -97,7 +97,7 @@ p: 0.1
 - **Compromiso con el ancho:** más cobertura exige intervalos más anchos.
 - **Discreción:** con datos discretos, garantizar cobertura mínima obliga a ser conservador en muchos valores.
 
-:::figura[Intervalo t con datos normales y solo 5 observaciones: la cobertura es exactamente 95 % aun con muestras tan pequeñas (96.2 % en estas 500 muestras simuladas).]{componente="IntervalCoverage"}
+:::figura[Intervalo t con datos normales y solo 5 observaciones: la cobertura es exactamente 95 % aun con muestras tan pequeñas (95.4 % en estas 500 muestras simuladas).]{componente="IntervalCoverage"}
 ```yaml
 modo: media
 metodo: t
