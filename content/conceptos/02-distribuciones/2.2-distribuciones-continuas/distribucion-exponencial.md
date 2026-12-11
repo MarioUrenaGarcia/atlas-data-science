@@ -26,44 +26,23 @@ resumen: >
   de Poisson. Su densidad decrece exponencialmente y su media es 1/λ.
 formula: 'f(x) = \lambda e^{-\lambda x}, \quad x \ge 0'
 visualizacion:
-  componente: DistributionStudio
+  componente: ArrivalStory
   parametros:
-    explorador:
-      distribucion: exponencial
-      valores:
-        lambda: 0.5
-      casos:
-        - nombre: 'Llamadas a soporte'
-          descripcion: 'Una llamada cada 2 minutos en promedio: la densidad es máxima en cero y la mitad de las esperas dura menos de 1.4 minutos.'
-          valores: {lambda: 0.5}
-        - nombre: 'Falla de un circuito'
-          descripcion: 'Una falla cada 5 mil horas en promedio: la curva es baja y la cola, muy larga.'
-          valores: {lambda: 0.2}
-        - nombre: 'Terremotos raros'
-          descripcion: 'λ = 0.5 (escala 2): caída lenta, como el tiempo entre terremotos fuertes medido en décadas.'
-          valores: {lambda: 0.5}
-        - nombre: 'Caída estándar'
-          descripcion: 'λ = 1 (escala 1): la exponencial estándar; la espera media es una unidad.'
-          valores: {lambda: 1}
-        - nombre: 'Foco barato'
-          descripcion: 'λ = 2 (escala 0.5): caída rápida, como el tiempo hasta que se funde un foco de mala calidad.'
-          valores: {lambda: 2}
-      ejemplo:
-        titulo: 'Vida de un circuito'
-        contexto: 'La vida de un circuito es exponencial con media de 2 mil horas, es decir, tasa 0.5 por mil horas.'
-        pregunta: '¿Qué probabilidad hay de que dure más de 3 mil horas?'
-        valores: {lambda: 0.5}
-        region: derecha
-        desde: 3
-    genesis:
-      componente: ContinuousGenesis
-      parametros:
-        proceso: llegadas
-        valores:
-          lambda: 0.5
-          k: 1
-        fijos: [k]
-        unidad: llamadas a un centro de soporte, 0.5 por minuto
+    modo: espera
+    tasa: 0.5
+    unidad: min
+    lugar: 'Caja 1'
+    sujeto: 'Cliente'
+    casos:
+      - nombre: 'Tarde tranquila'
+        descripcion: 'Un cliente cada 5 minutos en promedio: las esperas largas son comunes y la curva es baja.'
+        tasa: 0.2
+      - nombre: 'Hora normal'
+        descripcion: 'Un cliente cada 2 minutos en promedio: la mitad de las esperas dura menos de 1.4 minutos.'
+        tasa: 0.5
+      - nombre: 'Hora pico'
+        descripcion: 'Dos clientes por minuto: las esperas promedian medio minuto y casi todas son cortas.'
+        tasa: 2
 referencias:
   - clave: blitzstein-hwang
     capitulo: '5'
@@ -111,9 +90,9 @@ $X$ = el tiempo de espera hasta el siguiente evento de un proceso de Poisson: el
 
 ## Cómo usar la visualización
 
-La pestaña Distribución muestra la densidad $\lambda e^{-\lambda x}$, la región elegida y su probabilidad; los casos cargan tasas de situaciones reales y el ejemplo de la ficha se carga con su botón. La pestaña Ver cómo surge muestra la espera hasta la siguiente llamada en una línea de tiempo, y cada espera cae en un histograma.
+La escena muestra la calle frente a una tienda: cada cliente aparece en la esquina, camina y entra; el reloj marca el tiempo y el letrero cuenta las llegadas $N(t)$. Debajo, la línea de tiempo pone una marca por llegada y un corchete con la espera $T_k$ desde la anterior, y el histograma acumula esas esperas en escala de densidad bajo la curva $\lambda e^{-\lambda t}$. El control fija la tasa $\lambda$ en clientes por minuto; los casos cargan situaciones reales y la semilla repite exactamente la misma tarde.
 
-Con $\lambda = 0.5$ la media es 2, pero la mediana es solo 1.39: unas pocas esperas largas elevan la media. En la caja rápida todo se comprime contra el cero. Al pulsar la simulación de 1000 muestras, la varianza simulada se acerca a $1/\lambda^{2}$, el cuadrado de la media.
+Con $\lambda = 0.5$ llega en promedio un cliente cada 2 minutos, pero las esperas cortas son las más frecuentes: la barra más alta del histograma está junto al cero. Al dejar correr la simulación, el promedio de las esperas se acerca a $1/\lambda = 2$ y cerca del 37 % de ellas supera la media, como predice $e^{-1}$. Al subir $\lambda$ a 2 todo se comprime y las esperas promedian medio minuto.
 
 ## Ejemplo
 

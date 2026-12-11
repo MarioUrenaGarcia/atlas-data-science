@@ -11,10 +11,11 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './ChartGallery.module.css';
+import { axisMagnitude, labelStride, powerTick } from './labels.ts';
+import { defaultTickFormat } from '../../core/svg/tickFormat.ts';
 
 const PERIODS_PER_SECOND = 6;
 const DOT = 3.5;
-const MAX_LABELS = 12;
 
 interface LinesViewProps {
   title: string;
@@ -150,7 +151,8 @@ export function LinesView({
               : scaleLinear()
                   .domain([Math.min(0, lo), hi * 1.08])
                   .range([box.inner.top + box.inner.height, box.inner.top]);
-          const every = Math.ceil(periods.length / MAX_LABELS);
+          const every = labelStride(periods, box.inner.width);
+          const magnitude = axisMagnitude(hi);
           return (
             <g>
               <Axis
@@ -159,8 +161,10 @@ export function LinesView({
                 position={box.inner.left}
                 gridLength={box.inner.width}
                 ticks={5}
-                {...(scale === 'logaritmica' ? { tickValues: logTicks(lo * 0.8, hi * 1.25) } : {})}
-                label={variable}
+                {...(scale === 'logaritmica'
+                  ? { tickValues: logTicks(lo * 0.8, hi * 1.25), format: powerTick }
+                  : { format: (v: number) => defaultTickFormat(v / magnitude.divisor) })}
+                label={scale === 'logaritmica' ? variable : `${variable}${magnitude.suffix}`}
               />
               <line
                 x1={box.inner.left}

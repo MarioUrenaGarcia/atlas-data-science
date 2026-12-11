@@ -81,6 +81,8 @@ export const parametersSchema = z.discriminatedUnion('modo', [
       funcion: fn,
       desde: z.number(),
       hasta: z.number(),
+      // Lower limit of the integral when it is not the left end of the window, as erf from 0.
+      origen: z.number().optional(),
       escala: z.number().positive().optional(),
       nombre: z.string().min(1).optional(),
     })

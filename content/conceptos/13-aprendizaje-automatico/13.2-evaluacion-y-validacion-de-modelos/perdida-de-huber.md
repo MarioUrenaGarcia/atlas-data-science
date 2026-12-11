@@ -91,7 +91,7 @@ Los coeficientes se eligen minimizando $\sum_i L_\delta(y_i - \hat y_i)$. Un mé
 
 ## Cómo usar la visualización
 
-Los puntos son lecturas del sensor, con la corrupta en naranja, y la recta es el ajuste elegido; los segmentos grises son los residuos. El selector cambia entre mínimos cuadrados y Huber, el control $\delta$ fija el umbral y el desplazamiento mueve la lectura corrupta. El panel da la pendiente estimada, que en el proceso real vale 3, y las métricas de error.
+Los puntos son lecturas del sensor, con la corrupta en naranja, y la recta es el ajuste elegido; los segmentos grises son los residuos. El selector cambia entre mínimos cuadrados y Huber, el control $\delta$ fija el umbral y el desplazamiento mueve la lectura corrupta. El panel da la pendiente estimada, que en el proceso real vale 3, y las métricas de error. El botón de reinicio regresa el punto atípico a su lugar y la reproducción lo lleva poco a poco hasta el desplazamiento elegido.
 
 Alterna entre los dos ajustes con la lectura corrupta y compara la pendiente. Aumenta el desplazamiento y observa que la recta de Huber apenas reacciona. Sube $\delta$ a 10 y observa que la pendiente casi no cambia: Huber solo coincide con mínimos cuadrados cuando $\delta$ supera el residuo del atípico.
 

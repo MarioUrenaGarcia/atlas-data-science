@@ -32,9 +32,12 @@ visualizacion:
       tipo: lineal
       n: 24
       ruido: 0.5
+      rango:
+        x: { min: 18, max: 36, decimales: 1 }
+        y: { min: 60, max: 180, decimales: 0 }
     nombres:
-      x: Temperatura máxima
-      y: Botellas de agua vendidas
+      x: Temperatura máxima (°C)
+      y: Botellas de agua vendidas en el día
     recta: true
 referencias:
   - clave: degroot
@@ -69,8 +72,11 @@ lecturas: [pearson]
 generador:
   tipo: independiente
   n: 30
+  rango:
+    x: { min: 150, max: 190, decimales: 0 }
+    y: { min: -0.49, max: 9.49, decimales: 0 }
 nombres:
-  x: Estatura (escala 0 a 10)
+  x: Estatura (cm)
   y: Último dígito del teléfono
 ```
 :::
@@ -86,7 +92,7 @@ nombres:
 
 ## Cómo usar la visualización
 
-Los puntos relacionan la temperatura máxima de 24 días con las botellas de agua vendidas, en escalas de 0 a 10. La reproducción dibuja los rectángulos de productos uno por uno; al final, el encabezado divide la covarianza entre el producto de las desviaciones estándar. La recta es la de mínimos cuadrados.
+Los puntos relacionan la temperatura máxima de 24 días con las botellas de agua vendidas ese día en una tienda: entre 18 y 36 °C y entre unas 60 y 180 botellas. La reproducción dibuja los rectángulos de productos uno por uno; al final, el encabezado divide la covarianza entre el producto de las desviaciones estándar. La recta es la de mínimos cuadrados.
 
 Al arrastrar varios puntos hacia la recta, $r$ se acerca a 1; al dispersarlos, baja. Con un solo punto llevado a la esquina inferior derecha, $r$ cae de forma notable: el coeficiente es sensible a valores aislados. Con otra semilla cambian los datos, pero $r$ se mantiene en un rango parecido.
 
@@ -131,9 +137,12 @@ generador:
   tipo: lineal
   n: 12
   ruido: 0
+  rango:
+    x: { min: 0, max: 20, decimales: 2 }
+    y: { min: 45, max: 245, decimales: 2 }
 nombres:
-  x: Kilómetros recorridos
-  y: Costo del taxi
+  x: Kilómetros recorridos (km)
+  y: Costo del taxi (pesos)
 recta: true
 ```
 :::

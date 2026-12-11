@@ -187,6 +187,7 @@ $$
 \operatorname{Var}(\bar{y}_{B} - \bar{y}_{A}) = \frac{2\sigma^2}{r}
 $$
 
+- $\bar{y}_{A}$, $\bar{y}_{B}$: medias de los tratamientos $A$ y $B$.
 - $\sigma^2$: varianza entre unidades que reciben el mismo tratamiento.
 - $r$: réplicas por tratamiento.
 :::
@@ -196,8 +197,9 @@ $$
 s^2 = \frac{1}{t(r-1)}\sum_{j=1}^{t}\sum_{k=1}^{r}\left(y_{jk} - \bar{y}_j\right)^2
 $$
 
-- $t$: número de tratamientos; $y_{jk}$: respuesta de la réplica $k$ del tratamiento $j$.
-- $\bar{y}_j$: media del tratamiento $j$.
+- $s^2$: estimación de $\sigma^2$; $t$: número de tratamientos; $r$: réplicas.
+- $y_{jk}$: respuesta de la réplica $k$ del tratamiento $j$; $\bar{y}_j$: media del tratamiento $j$.
+- $t(r-1)$: grados de libertad del error.
 :::
 
 :::formula[Réplicas para un error estándar deseado]
@@ -205,5 +207,6 @@ $$
 r = 2\left(\frac{\sigma}{\operatorname{EE}}\right)^2
 $$
 
-- $\operatorname{EE}$: error estándar deseado para la diferencia.
+- $r$: réplicas por tratamiento, redondeadas hacia arriba.
+- $\sigma$: desviación estándar entre unidades; $\operatorname{EE}$: error estándar deseado para la diferencia.
 :::

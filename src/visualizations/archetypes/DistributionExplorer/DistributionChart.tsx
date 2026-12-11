@@ -2,13 +2,14 @@ import { scaleLinear } from 'd3-scale';
 import { useMemo } from 'react';
 import type { Distribution } from '../../../lib/distributions/index.ts';
 import { density } from '../../../lib/distributions/index.ts';
+import { formatNumber } from '../../../lib/format/number.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { Axis } from '../../core/svg/Axis.tsx';
 import { Bars, type Bar } from '../../core/svg/Bars.tsx';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 import { CurvePath, type XY } from '../../core/svg/CurvePath.tsx';
 import { DraggablePoint } from '../../core/svg/DraggablePoint.tsx';
-import styles from '../../core/svg/svg.module.css';
+import local from './DistributionChart.module.css';
 import { inRegion, usesSecondBound } from './regions.ts';
 import type { Region } from './schema.ts';
 
@@ -26,6 +27,8 @@ interface DistributionChartProps {
   probability: number;
   samples: readonly number[];
   showSamples: boolean;
+  /** Region probability written on the chart, such as "P(X ≥ 2) = 0.0916". */
+  regionAnnotation: string;
   label: string;
   onIntervalChange: (from: number, to: number) => void;
 }
@@ -36,6 +39,21 @@ const REFERENCE_MARKER = 3.5;
 const HISTOGRAM_BINS = 40;
 /** Densities that diverge (beta with a < 1) are clipped so the rest stays readable. */
 const MAX_DENSITY = 4;
+/** Room for the axis titles below and to the left of the tick labels. */
+const CHART_MARGINS = { top: 24, bottom: 50, left: 60 };
+/** Bars are labelled with their probability only while the labels fit side by side. */
+const MAX_LABELLED_BARS = 16;
+/** Smallest bar height, in pixels, that gets a value label. */
+const MIN_LABELLED_HEIGHT = 2;
+/** Narrowest space per bar, in pixels, where a three-decimal value fits without touching its neighbors. */
+const MIN_LABEL_SLOT = 30;
+/** Half the width and the height of a bar value label, in pixels. */
+const VALUE_HALF_WIDTH = 15;
+const VALUE_HEIGHT = 11;
+/** Width of the strip, left of the quantile line, taken by its vertical label. */
+const QUANTILE_STRIP = 16;
+/** Approximate advance of an 11 px annotation character. */
+const CHAR_WIDTH = 6.2;
 
 export function DistributionChart({
   distribution,
@@ -48,6 +66,7 @@ export function DistributionChart({
   probability,
   samples,
   showSamples,
+  regionAnnotation,
   label,
   onIntervalChange,
 }: DistributionChartProps) {
@@ -139,9 +158,32 @@ export function DistributionChart({
   }, [view, discrete, integers, distribution, curve, referenceCurve, histogram]);
 
   const quantile = distribution.quantile(probability);
+  const yTitle =
+    view === 'acumulada'
+      ? discrete
+        ? 'F(k) = P(X ≤ k)'
+        : 'F(x) = P(X ≤ x)'
+      : discrete
+        ? 'P(X = k)'
+        : 'Densidad f(x)';
+  const regionLo = Math.min(from, to);
+  const regionHi = Math.max(from, to);
+  const regionCenter =
+    region === 'izquierda'
+      ? (lo + from) / 2
+      : region === 'derecha'
+        ? (from + hi) / 2
+        : region === 'intervalo'
+          ? (regionLo + regionHi) / 2
+          : (lo + hi) / 2;
+  // Values go on the shaded bars only, and not while a reference distribution
+  // draws its own markers over the same tops.
+  const labelBars =
+    discrete && view === 'densidad' && reference === null && integers.length <= MAX_LABELLED_BARS;
+  const quantileText = `cuantil ${formatNumber(probability, 2)}: ${formatNumber(quantile, 2)}`;
 
   return (
-    <ChartSvg label={label} aspect={0.55} interactive={view === 'densidad'}>
+    <ChartSvg label={label} aspect={0.55} margins={CHART_MARGINS} interactive={view === 'densidad'}>
       {(box) => {
         const x = scaleLinear()
           .domain([lo, hi])
@@ -162,6 +204,7 @@ export function DistributionChart({
           if (!run || gap) shadedRuns.push([point]);
           else run.push(point);
         }
+        const slot = box.inner.width / Math.max(1, integers.length);
         const stemWidth = Math.max(
           2,
           Math.min(18, (box.inner.width / Math.max(1, integers.length)) * 0.5),
@@ -174,8 +217,15 @@ export function DistributionChart({
               position={box.inner.left}
               gridLength={box.inner.width}
               ticks={5}
+              label={yTitle}
             />
-            <Axis scale={x} orientation="bottom" position={baseline} ticks={8} />
+            <Axis
+              scale={x}
+              orientation="bottom"
+              position={baseline}
+              ticks={8}
+              label={discrete ? 'Valor k de X' : 'Valor x de X'}
+            />
 
             {histogram.length > 0 && (
               <Bars
@@ -204,6 +254,38 @@ export function DistributionChart({
                     />
                   );
                 })}
+                {labelBars &&
+                  integers.map((k) => {
+                    const mass = density(distribution, k);
+                    const top = y(mass);
+                    // The bar under the quantile line keeps the line's own label instead.
+                    // The vertical quantile label occupies a strip just left of its line,
+                    // from the top of the plot down; a value inside that strip would cross it.
+                    const dx = x(k) - x(quantile);
+                    const underQuantile =
+                      Number.isFinite(quantile) &&
+                      dx > -VALUE_HALF_WIDTH - QUANTILE_STRIP &&
+                      dx < VALUE_HALF_WIDTH &&
+                      top - 5 - VALUE_HEIGHT < box.inner.top + quantileText.length * CHAR_WIDTH;
+                    if (
+                      slot < MIN_LABEL_SLOT ||
+                      !inRegion(region, from, to, k) ||
+                      underQuantile ||
+                      baseline - top < MIN_LABELLED_HEIGHT
+                    )
+                      return null;
+                    return (
+                      <text
+                        key={`v${k}`}
+                        x={x(k)}
+                        y={top - 5}
+                        textAnchor="middle"
+                        className={local.barValue}
+                      >
+                        {formatNumber(mass, mass < 0.01 ? 4 : 3)}
+                      </text>
+                    );
+                  })}
               </g>
             )}
 
@@ -302,8 +384,13 @@ export function DistributionChart({
                   stroke={DATA_COLORS.secondary}
                   strokeDasharray="5 4"
                 />
-                <text x={x(quantile) + 4} y={box.inner.top + 12} className={styles.labelMuted}>
-                  xₚ
+                {/* Vertical along its own line, so it never competes with bar values for width. */}
+                <text
+                  transform={`translate(${x(quantile) - 4},${box.inner.top + 2}) rotate(-90)`}
+                  textAnchor="end"
+                  className={local.annotation}
+                >
+                  {quantileText}
                 </text>
               </g>
             )}
@@ -311,12 +398,38 @@ export function DistributionChart({
             {Number.isFinite(distribution.mean) &&
               distribution.mean >= lo &&
               distribution.mean <= hi && (
-                <path
-                  d={`M${x(distribution.mean)},${baseline - 1} l-6,10 h12 z`}
-                  fill={DATA_COLORS.text}
-                  aria-hidden="true"
-                />
+                <g aria-hidden="true">
+                  <path
+                    d={`M${x(distribution.mean)},${baseline - 1} l-6,10 h12 z`}
+                    fill={DATA_COLORS.text}
+                  />
+                  <text
+                    x={x(distribution.mean)}
+                    y={baseline - 8}
+                    textAnchor="middle"
+                    className={local.annotation}
+                  >
+                    {`media ${formatNumber(distribution.mean, 2)}`}
+                  </text>
+                </g>
               )}
+
+            {view === 'densidad' && (
+              <text
+                x={clamp(
+                  x(regionCenter),
+                  box.inner.left + 90,
+                  box.inner.left + box.inner.width - 90,
+                )}
+                y={box.inner.top - 8}
+                textAnchor="middle"
+                className={local.regionLabel}
+                fill={DATA_COLORS.secondary}
+                aria-hidden="true"
+              >
+                {regionAnnotation}
+              </text>
+            )}
 
             {view === 'densidad' && (
               <>
@@ -352,4 +465,8 @@ export function DistributionChart({
       }}
     </ChartSvg>
   );
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return min > max ? (min + max) / 2 : Math.min(max, Math.max(min, value));
 }

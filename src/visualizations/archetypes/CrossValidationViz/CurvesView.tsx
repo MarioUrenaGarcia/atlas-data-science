@@ -150,7 +150,7 @@ export function CurvesView({ config, conceptId, title, kind }: CurvesViewProps) 
       <FunctionPlot
         xDomain={[curves.xs[0] ?? 0, lastX]}
         yDomain={[0, yMax]}
-        xLabel={learning ? 'número de ejemplos de entrenamiento' : 'número de vecinos k (menos flexible hacia la derecha)'}
+        xLabel={learning ? 'número de ejemplos de entrenamiento' : 'vecinos k (más simple a la derecha)'}
         label={description}
         curves={[
           { f: () => sigma * sigma, color: DATA_COLORS.muted, dashed: true, width: 1.2 },

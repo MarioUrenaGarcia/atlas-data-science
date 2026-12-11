@@ -10,6 +10,12 @@
   font-weight: 600;
 }
 
+.chartLabel {
+  fill: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .pointLabel {
   fill: var(--color-text-muted);
   font-size: 11px;

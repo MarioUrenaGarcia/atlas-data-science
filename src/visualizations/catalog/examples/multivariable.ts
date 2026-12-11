@@ -45,7 +45,11 @@ export const MULTIVARIABLE_EXAMPLES: CatalogExample[] = [
   {
     component: 'SurfaceViz',
     title: 'Regla de la cadena',
-    params: { modo: 'trayectoria', campos: ['dos-colinas', 'paraboloide'], curvas: ['espiral', 'circulo', 'recta'] },
+    params: {
+      modo: 'trayectoria',
+      campos: ['dos-colinas', 'paraboloide'],
+      curvas: ['espiral', 'circulo', 'recta'],
+    },
   },
   {
     component: 'SurfaceViz',
@@ -91,5 +95,9 @@ export const MULTIVARIABLE_EXAMPLES: CatalogExample[] = [
     title: 'Lagrange',
     params: { modo: 'lagrange', casos: ['suma-circulo', 'paraboloide-recta', 'producto-elipse'] },
   },
-  { component: 'SurfaceViz', title: 'KKT', params: { modo: 'kkt', casos: ['triangulo', 'semiplano'] } },
+  {
+    component: 'SurfaceViz',
+    title: 'KKT',
+    params: { modo: 'kkt', casos: ['triangulo', 'semiplano'] },
+  },
 ];

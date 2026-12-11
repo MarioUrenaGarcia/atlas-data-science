@@ -16,6 +16,7 @@ import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './SamplingProcess.module.css';
 import type { SurvivalConfig } from './schema.ts';
+import { axisTicks } from '../../shared/axisTicks.ts';
 
 const PERIODS_PER_SECOND = 1.2;
 
@@ -133,7 +134,7 @@ export function SurvivalView({
         aspect={0.55}
         minHeight={260}
         maxHeight={420}
-        margins={{ left: 48, bottom: 44, top: 12, right: 16 }}
+        margins={{ left: 58, bottom: 44, top: 12, right: 16 }}
       >
         {(box) => {
           const finite = panel.values.flat().filter((v) => Number.isFinite(v));
@@ -158,7 +159,7 @@ export function SurvivalView({
                 scale={x}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
-                ticks={Math.min(10, config.periodos)}
+                ticks={axisTicks(box.inner.width, Math.min(10, config.periodos))}
                 label={config.nombrePeriodo}
               />
               <line

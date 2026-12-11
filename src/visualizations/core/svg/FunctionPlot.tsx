@@ -27,6 +27,8 @@ interface FunctionPlotProps {
   background?: (scales: PlotScales) => ReactNode;
   /** Drawn over the curves, for points, tangents and handles. */
   children?: (scales: PlotScales) => ReactNode;
+  /** Drawn last and without clipping, for axis titles and markers on the edge of the plotting area. */
+  overlay?: (scales: PlotScales) => ReactNode;
 }
 
 /**
@@ -46,6 +48,7 @@ export function FunctionPlot({
   xLabel = 'x',
   background,
   children,
+  overlay,
 }: FunctionPlotProps) {
   const clipId = `plot-clip-${useId().replace(/:/g, '')}`;
   const [y0, y1] = yDomain ?? autoYDomain(curves, xDomain);
@@ -134,6 +137,7 @@ export function FunctionPlot({
               </g>
               {children?.(scales)}
             </g>
+            {overlay?.(scales)}
           </>
         );
       }}

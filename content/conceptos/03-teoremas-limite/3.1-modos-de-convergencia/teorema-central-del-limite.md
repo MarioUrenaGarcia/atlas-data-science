@@ -32,7 +32,7 @@ formula: '\frac{\sqrt{n}\,(\bar{X}_n - \mu)}{\sigma} = \frac{S_n - n\mu}{\sigma\
 visualizacion:
   componente: CentralLimit
   parametros:
-    modo: clasico
+    modo: escena
     poblacion: exponencial
     poblaciones:
       - exponencial
@@ -43,7 +43,7 @@ visualizacion:
       - arcoseno
       - lognormal
       - asimetrica-discreta
-    n: 10
+    n: 5
 referencias:
   - clave: ross-probabilidad
   - clave: blitzstein-hwang
@@ -81,9 +81,9 @@ En la práctica se lee como una aproximación: para $n$ grande, $S_n \approx \ma
 
 ## Cómo usar la visualización
 
-El panel de arriba muestra la población y, con marcas, los valores de la última muestra. Cada muestra de tamaño $n$ produce un valor de $Z_n$ que cae en el histograma de abajo; la curva es la normal estándar y el escalón, la distribución exacta de $Z_n$ calculada por convolución. El panel de valores reporta la distancia máxima entre la distribución exacta y la normal.
+La escena cuenta el teorema como una extracción: de la urna de la población salen $n$ bolas con sus valores, se promedian y el promedio $\bar{x}$ viaja al histograma. La lista de pasos marca en qué momento va cada muestra; avanzar un paso, reproducir o sumar 100 muestras rápidas recorre el proceso, y la barra de reproducción lo detiene en cualquier paso. El panel de la población marca los valores de la muestra actual, y el histograma de los promedios, en escala de densidad, se compara con la normal $\mathcal{N}(\mu, \sigma^2/n)$.
 
-Con la exponencial y $n = 1$ el histograma reproduce la asimetría de la población; con $n = 10$ ya es casi simétrico. La distancia a la normal baja de 0.13 con $n = 1$ a 0.04 con $n = 10$ y a 0.02 con $n = 40$. La mezcla con dos modas pierde sus jorobas desde $n = 4$. La población discreta con un valor raro y grande necesita un $n$ mucho mayor: la asimetría de $Z_n$ disminuye como $1/\sqrt{n}$.
+Con la población exponencial y $n = 1$ los promedios repiten la asimetría de la población. Con $n = 10$ el histograma ya es casi simétrico y su desviación se acerca a $\sigma/\sqrt{10} = 0.316$. Con el dado, los promedios de $n = 2$ forman un triángulo y desde $n = 5$ parecen normales. La población discreta con un valor raro y grande sigue sesgada aun con $n = 12$.
 
 ## Ejemplo
 

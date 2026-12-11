@@ -33,6 +33,41 @@ import {
   useSamples,
 } from './shared.ts';
 
+/** Distance in pixels from the tip of a principal axis to its label, along and across the axis. */
+const AXIS_TAG_ALONG = 10;
+const AXIS_TAG_ACROSS = 13;
+/** Room taken by tick labels on their side of a coordinate axis. */
+const TICK_LABEL_SIDE = 24;
+
+/**
+ * Screen position of a principal axis label near the tip at (tipX, tipY).
+ * Tick labels hug the coordinate axes through (originX, originY), so among
+ * a few spots around the tip the one farthest from both coordinate axes wins.
+ */
+function axisTagPosition(
+  vector: Vector,
+  tipX: number,
+  tipY: number,
+  originX: number,
+  originY: number,
+): { x: number; y: number } {
+  const ax = vector[0] ?? 0;
+  const ay = -(vector[1] ?? 0);
+  const candidates = [
+    [AXIS_TAG_ALONG * ax, AXIS_TAG_ALONG * ay],
+    [AXIS_TAG_ALONG * ax + AXIS_TAG_ACROSS * ay, AXIS_TAG_ALONG * ay - AXIS_TAG_ACROSS * ax],
+    [AXIS_TAG_ALONG * ax - AXIS_TAG_ACROSS * ay, AXIS_TAG_ALONG * ay + AXIS_TAG_ACROSS * ax],
+  ].map(([dx = 0, dy = 0]) => ({ x: tipX + dx, y: tipY + dy }));
+  // Tick labels sit left of the vertical axis and below the horizontal one,
+  // so those sides count as closer by the width of a tick label.
+  const clearance = (point: { x: number; y: number }) =>
+    Math.min(
+      point.x >= originX ? point.x - originX : originX - point.x - TICK_LABEL_SIDE,
+      point.y <= originY ? originY - point.y : point.y - originY - TICK_LABEL_SIDE,
+    );
+  return candidates.reduce((best, point) => (clearance(point) > clearance(best) ? point : best));
+}
+
 const MAX_SAMPLES = 3000;
 const SAMPLES_PER_SECOND = 40;
 const QUICK_SAMPLES = 500;
@@ -303,6 +338,13 @@ export function EllipseView({ config, conceptId, title }: EllipseViewProps) {
                     (mu[0] ?? 0) + length * (vector[0] ?? 0),
                     (mu[1] ?? 0) + length * (vector[1] ?? 0),
                   ];
+                  const tag = axisTagPosition(
+                    vector,
+                    plane.x(end[0] ?? 0),
+                    plane.y(end[1] ?? 0),
+                    plane.x(0),
+                    plane.y(0),
+                  );
                   return (
                     <g key={index}>
                       <line
@@ -313,11 +355,7 @@ export function EllipseView({ config, conceptId, title }: EllipseViewProps) {
                         stroke={DATA_COLORS.secondary}
                         strokeWidth={2.5}
                       />
-                      <text
-                        x={plane.x(end[0] ?? 0) + 6}
-                        y={plane.y(end[1] ?? 0) - 6}
-                        className={styles.label}
-                      >
+                      <text x={tag.x} y={tag.y + 4} textAnchor="middle" className={styles.axisTag}>
                         {index === 0 ? 'λ₁' : 'λ₂'}
                       </text>
                     </g>

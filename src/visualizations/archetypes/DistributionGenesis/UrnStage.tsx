@@ -1,7 +1,14 @@
 import { DATA_COLORS } from '../../core/colors.ts';
 import styles from './DistributionGenesis.module.css';
 import { urnSizes } from './processes.ts';
-import { experimentNumber, isDone, revealed, stageTitle, type StageProps } from './stage.ts';
+import {
+  experimentNumber,
+  isDone,
+  revealed,
+  stageTitle,
+  statusPlacement,
+  type StageProps,
+} from './stage.ts';
 
 const URN_SHARE = 0.58;
 const MAX_BALL = 10;
@@ -17,8 +24,9 @@ export function UrnStage({ box, settings, experiment, shown, completed, animate 
   const drawn = events.flatMap((event) => (event.kind === 'draw' ? [event] : []));
   const number = experimentNumber(experiment, shown, completed);
   const done = isDone(experiment, shown);
-  const top = box.y + 30;
-  const height = box.height - 40;
+  const placement = statusPlacement(box, box.y + 18);
+  const top = box.y + 30 + placement.offset;
+  const height = box.height - 40 - placement.offset;
 
   const urnWidth = box.width * URN_SHARE - 20;
   const columns = Math.ceil(Math.sqrt((population * urnWidth) / Math.max(1, height)));
@@ -47,7 +55,11 @@ export function UrnStage({ box, settings, experiment, shown, completed, animate 
       <text x={box.x + 8} y={box.y + 18} className={styles.strong}>
         {stageTitle('Muestra', 'Listo para la primera muestra', experiment, shown, completed)}
       </text>
-      <text x={trayLeft} y={box.y + 18} className={styles.caption}>
+      <text
+        x={placement.offset > 0 ? placement.x : trayLeft}
+        y={placement.y}
+        className={styles.caption}
+      >
         {`${settings.replacement ? 'con' : 'sin'} reemplazo: ${hits} marcadas de ${drawn.length}`}
       </text>
       <rect

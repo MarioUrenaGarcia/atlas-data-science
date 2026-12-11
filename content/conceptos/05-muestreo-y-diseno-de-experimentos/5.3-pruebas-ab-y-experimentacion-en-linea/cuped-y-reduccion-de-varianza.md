@@ -133,6 +133,20 @@ repeticiones: 400
 - **Estimar $\theta$ por separado en cada grupo** con muestras pequeñas: se introduce variación adicional; conviene usar todos los datos juntos.
 - **Esperar ganancias con métricas sin historia**, como la conversión de usuarios nuevos.
 
+:::figura[Error de esperar ganancias sin historia útil: si la métrica previa no se relaciona con la del experimento (correlación 0), la pendiente estimada es casi cero, CUPED no cambia nada y la reducción de varianza observada ronda 0 %.]{componente="ABTestSimulator"}
+```yaml
+modo: cuped
+usuariosPorVariante: 500
+efecto: 2
+correlacion: 0
+media: 50
+desviacion: 15
+metrica: Minutos de uso semanal
+unidad: min
+repeticiones: 400
+```
+:::
+
 ## Conexiones
 
 CUPED usa la [[covarianza-muestral]] entre el periodo previo y el experimento, y su ganancia es el cuadrado del [[coeficiente-de-correlacion-de-pearson]]. Reduce el [[efecto-minimo-detectable]] de una [[prueba-a-b]] sin agregar usuarios, y es la versión para experimentos en línea del análisis de covarianza y de las variables de control usadas en simulación Monte Carlo.
@@ -144,7 +158,8 @@ $$
 Y^{\text{cv}} = Y - \theta\,(X - \bar{X})
 $$
 
-- $Y$: métrica en el experimento; $X$: covariable previa; $\bar{X}$: su media.
+- $Y^{\text{cv}}$: métrica ajustada; $Y$: métrica en el experimento.
+- $\theta$: coeficiente de ajuste; $X$: covariable previa; $\bar{X}$: su media en todos los usuarios.
 :::
 
 :::formula[Coeficiente óptimo]
@@ -152,7 +167,9 @@ $$
 \theta = \frac{\operatorname{Cov}(X, Y)}{\operatorname{Var}(X)}
 $$
 
-- Pendiente de la regresión lineal de $Y$ sobre $X$.
+- $\theta$: coeficiente que minimiza la varianza de la métrica ajustada.
+- $\operatorname{Cov}(X, Y)$: covarianza entre la covariable y la métrica; $\operatorname{Var}(X)$: varianza de la covariable.
+- Es la pendiente de la regresión lineal de $Y$ sobre $X$.
 :::
 
 :::formula[Reducción de varianza]
@@ -160,6 +177,7 @@ $$
 \operatorname{Var}(\bar{Y}^{\text{cv}}) = (1 - \rho^2)\operatorname{Var}(\bar{Y})
 $$
 
+- $\bar{Y}^{\text{cv}}$, $\bar{Y}$: medias de la métrica ajustada y de la original.
 - $\rho$: correlación entre la covariable y la métrica.
 :::
 
@@ -168,5 +186,6 @@ $$
 n_{\text{equivalente}} = \frac{n}{1 - \rho^2}
 $$
 
-- $n$: usuarios por variante con CUPED.
+- $n_{\text{equivalente}}$: usuarios por variante que harían falta sin ajuste para la misma precisión.
+- $n$: usuarios por variante con CUPED; $\rho$: correlación entre la covariable y la métrica.
 :::
