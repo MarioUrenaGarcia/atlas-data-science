@@ -1,11 +1,7 @@
+import { fittedTicks, LABEL_FONT, TICK_FONT, type Scale } from './axisTicks.ts';
+import { textWidth, wrapText } from './measureText.ts';
 import styles from './svg.module.css';
 import { defaultTickFormat } from './tickFormat.ts';
-
-interface Scale {
-  (value: number): number;
-  ticks?: (count?: number) => number[];
-  domain: () => number[];
-}
 
 interface AxisProps {
   scale: Scale;
@@ -21,6 +17,13 @@ interface AxisProps {
 }
 
 const TICK_SIZE = 5;
+const LABEL_WEIGHT = 550;
+const LEFT_TITLE_GAP = 6;
+/** Left edge of the chart, which a rotated left title may touch but not cross. */
+const EDGE = 0;
+const BOTTOM_TITLE_Y = 34;
+const WRAPPED_TITLE_Y = 29;
+const WRAPPED_LINE_HEIGHT = 12;
 
 export function Axis({
   scale,
@@ -32,11 +35,14 @@ export function Axis({
   format = defaultTickFormat,
   label,
 }: AxisProps) {
-  const values = tickValues ?? scale.ticks?.(ticks) ?? scale.domain();
+  const values = fittedTicks(scale, orientation, format, ticks, tickValues);
   const [d0 = 0, d1 = 1] = scale.domain();
   const r0 = scale(d0);
   const r1 = scale(d1);
   if (orientation === 'bottom') {
+    const length = Math.abs(r1 - r0);
+    const title = label ? wrapText(label, length, LABEL_FONT, LABEL_WEIGHT) : null;
+    const wrapped = (title?.lines.length ?? 0) > 1;
     return (
       <g className={styles.axis} aria-hidden="true">
         {gridLength > 0 &&
@@ -59,19 +65,32 @@ export function Axis({
             </text>
           </g>
         ))}
-        {label && (
+        {title && (
           <text
             x={(r0 + r1) / 2}
-            y={position + 34}
+            y={position + (wrapped ? WRAPPED_TITLE_Y : BOTTOM_TITLE_Y)}
             textAnchor="middle"
             className={styles.axisLabel}
+            style={wrapped ? { fontSize: TICK_FONT } : undefined}
           >
-            {label}
+            {title.truncated && <title>{label}</title>}
+            {title.lines.map((line, index) => (
+              <tspan key={line} x={(r0 + r1) / 2} dy={index === 0 ? 0 : WRAPPED_LINE_HEIGHT}>
+                {line}
+              </tspan>
+            ))}
           </text>
         )}
       </g>
     );
   }
+  const widest = Math.max(0, ...values.map((value) => textWidth(format(value), TICK_FONT)));
+  // The rotated title sits just left of the widest tick label; when that would
+  // leave the chart, it goes horizontally above the axis instead.
+  const titleX = position - TICK_SIZE - 4 - widest - LEFT_TITLE_GAP - LABEL_FONT / 2;
+  const titleLeftEdge = titleX - LABEL_FONT / 2;
+  const top = Math.min(r0, r1);
+  const above = titleLeftEdge < EDGE;
   return (
     <g className={styles.axis} aria-hidden="true">
       {gridLength > 0 &&
@@ -94,15 +113,20 @@ export function Axis({
           </text>
         </g>
       ))}
-      {label && (
-        <text
-          transform={`translate(${position - 40},${(r0 + r1) / 2}) rotate(-90)`}
-          textAnchor="middle"
-          className={styles.axisLabel}
-        >
-          {label}
-        </text>
-      )}
+      {label &&
+        (above ? (
+          <text x={2} y={Math.max(LABEL_FONT, top - 6)} className={styles.axisLabel}>
+            {label}
+          </text>
+        ) : (
+          <text
+            transform={`translate(${titleX},${(r0 + r1) / 2}) rotate(-90)`}
+            textAnchor="middle"
+            className={styles.axisLabel}
+          >
+            {label}
+          </text>
+        ))}
     </g>
   );
 }
