@@ -16,6 +16,8 @@ prerrequisitos:
   - normal-estandar-y-puntuacion-z
 relaciones:
   - tipo: relacionado
+    id: error-estandar
+  - tipo: relacionado
     id: error-muestral-y-margen-de-error
   - tipo: relacionado
     id: efecto-de-diseno

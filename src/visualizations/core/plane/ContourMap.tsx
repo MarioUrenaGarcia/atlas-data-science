@@ -12,6 +12,8 @@ interface ContourMapProps {
   f: (x: number, y: number) => number;
   domain: [Point2, Point2];
   label: string;
+  xLabel?: string;
+  yLabel?: string;
   range?: FieldRange;
   /** Extra level drawn thicker, such as the level of the current point. */
   highlight?: number | null;
@@ -29,6 +31,8 @@ export function ContourMap({
   highlight = null,
   heat = true,
   interactive = false,
+  xLabel,
+  yLabel,
   children,
 }: ContourMapProps) {
   const levelsRange = useMemo(() => range ?? fieldRange(f, domain), [range, f, domain]);
@@ -49,6 +53,8 @@ export function ContourMap({
     <EqualPlane
       domain={domain}
       label={label}
+      {...(xLabel ? { xLabel } : {})}
+      {...(yLabel ? { yLabel } : {})}
       interactive={interactive}
       background={({ x, y, left, top, width, height }) => {
         const cw = width / HEAT_CELLS;
