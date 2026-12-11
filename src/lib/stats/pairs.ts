@@ -9,6 +9,20 @@ export interface PairSpec {
   /** Noise as a fraction of the spread of the noiseless curve. */
   noise?: number;
   slope?: number;
+  /** Real-world range of each axis; the nominal 0 to 10 scale is mapped linearly onto it. */
+  range?: { x: AxisRange; y: AxisRange };
+}
+
+export interface AxisRange {
+  min: number;
+  max: number;
+  decimals: number;
+}
+
+function toRange(value: number, axis: AxisRange): number {
+  const factor = 10 ** axis.decimals;
+  const scaled = axis.min + ((axis.max - axis.min) * value) / X_RANGE;
+  return Math.round(scaled * factor) / factor;
 }
 
 const X_RANGE = 10;
@@ -59,7 +73,10 @@ export function generatePairs(spec: PairSpec, random: Random): [number, number][
     const spread = spec.shape === 'independiente' ? 0 : noise * 2.5;
     result.push([round(x), round(y + random.normal(0, spread))]);
   }
-  return result;
+  const range = spec.range;
+  // A linear change of units keeps every correlation measure intact, so the
+  // story can use believable quantities without changing the shape.
+  return range ? result.map(([px, py]) => [toRange(px, range.x), toRange(py, range.y)]) : result;
 }
 
 /** Two independent random walks, the classic source of spurious correlation. */

@@ -12,10 +12,13 @@ import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import type { Column } from './columns.ts';
 import styles from './DataQualityTable.module.css';
+import { CHAR_WIDTH, wrapLabel } from '../ChartGallery/labels.ts';
 
 const BATCHES = 20;
 const BATCHES_PER_SECOND = 6;
-const HEADER = 34;
+const HEADER = 46;
+/** Lift of every other column name when the names are staggered on two rows. */
+const HEADER_STAGGER = 14;
 const PRESENT_OPACITY = 0.35;
 
 export type Order = 'original' | 'patron' | 'primera';
@@ -123,17 +126,41 @@ export function MissingMatrixView({ title, columns, order: order0 }: MissingMatr
         {(box) => {
           const cw = box.inner.width / columns.length;
           const rh = box.inner.height / Math.max(1, n);
+          // Names that do not fit their column go on two staggered rows, which doubles
+          // their room; only if that is not enough are they split into lines.
+          const widest = Math.max(...columns.map((c) => c.nombre.length)) * CHAR_WIDTH;
+          const headerStagger = widest > cw - 4;
+          const headerWidth = headerStagger ? 2 * cw - 8 : cw - 4;
+          // A wide name in the first or last column grows inwards instead of past the edge.
+          const last = columns.length - 1;
+          const outer = (j: number) =>
+            headerStagger && (j === 0 || j === last) && columns.length > 1;
+          const headerAnchor = (j: number) => (!outer(j) ? 'middle' : j === 0 ? 'start' : 'end');
+          const headerX = (j: number) =>
+            !outer(j)
+              ? box.inner.left + cw * (j + 0.5)
+              : j === 0
+                ? box.inner.left
+                : box.inner.left + box.inner.width;
           return (
             <g>
               {columns.map((c, j) => (
                 <text
                   key={c.nombre}
-                  x={box.inner.left + cw * (j + 0.5)}
-                  y={box.inner.top - 10}
-                  textAnchor="middle"
+                  x={headerX(j)}
+                  y={box.inner.top - 10 - (headerStagger && j % 2 === 0 ? HEADER_STAGGER : 0)}
+                  textAnchor={headerAnchor(j)}
                   className={styles.chartLabel}
                 >
-                  {c.nombre}
+                  {wrapLabel(c.nombre, headerWidth).map((line, k, lines) => (
+                    <tspan
+                      key={k}
+                      x={headerX(j)}
+                      dy={k === 0 ? `${-(lines.length - 1) * 1.15}em` : '1.15em'}
+                    >
+                      {line}
+                    </tspan>
+                  ))}
                 </text>
               ))}
               <g aria-hidden="true">
