@@ -122,7 +122,7 @@ $$
 z = \frac{\hat{d}}{\sqrt{2/n}}
 $$
 
-- $\hat{d}$: diferencia estandarizada; $n$: tamaño por grupo.
+- $z$: estadístico; $\hat{d}$: diferencia estandarizada estimada; $n$: tamaño por grupo.
 :::
 
 :::formula[Intervalo para el efecto]
@@ -130,5 +130,5 @@ $$
 \hat{d} \pm z_{1-\alpha/2}\sqrt{\frac{2}{n}}
 $$
 
-- Se compara con el umbral de relevancia $d_0$.
+- $\hat{d}$: diferencia estandarizada estimada; $z_{1-\alpha/2}$: cuantil normal que deja $\alpha/2$ en la cola derecha; $n$: tamaño por grupo. Se compara con el umbral de relevancia $d_0$.
 :::

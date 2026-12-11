@@ -108,7 +108,7 @@ efecto: 0
 - **Incluir los concordantes en el cálculo.** No aportan información sobre la diferencia.
 - **Usar la aproximación con pocos discordantes.** Con $b + c$ pequeño conviene la versión exacta.
 
-:::figura[Los mismos tamaños analizados como dos grupos independientes: la prueba de proporciones ignora el emparejamiento.]{componente="HypothesisTestViz"}
+:::figura[Un diseño sin emparejamiento: dos grupos independientes de 100 con proporciones 0.3 y 0.4, la misma diferencia de 10 puntos; la prueba de proporciones rechaza en cerca del 30 % de los estudios, frente a 46 % de McNemar con 100 pares.]{componente="HypothesisTestViz"}
 ```yaml
 modo: conteos
 prueba: proporciones
@@ -128,7 +128,7 @@ $$
 \chi^2 = \frac{(b - c)^2}{b + c}
 $$
 
-- $b$, $c$: pares discordantes en cada dirección.
+- $\chi^2$: estadístico, comparado con $\chi^2_1$; $b$, $c$: pares discordantes en cada dirección.
 :::
 
 :::formula[Con corrección de continuidad]
@@ -136,7 +136,7 @@ $$
 \chi^2_{c} = \frac{(|b - c| - 1)^2}{b + c}
 $$
 
-- Versión más conservadora para conteos pequeños.
+- $\chi^2_c$: estadístico corregido, más conservador con conteos pequeños; $b$, $c$: pares discordantes.
 :::
 
 :::formula[Versión exacta]
@@ -144,5 +144,5 @@ $$
 b \mid (b + c) \sim \text{Binomial}(b + c,\ 0.5)\ \text{bajo}\ H_0
 $$
 
-- El valor p se calcula con esta binomial.
+- $b$, $c$: pares discordantes; $\text{Binomial}(b + c,\ 0.5)$: distribución de $b$ dado el total de discordantes cuando $H_0$ es cierta. El valor p se calcula con esta binomial.
 :::

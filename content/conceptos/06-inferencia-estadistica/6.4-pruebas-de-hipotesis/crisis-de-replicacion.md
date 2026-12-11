@@ -131,7 +131,7 @@ $$
 \text{VPP} = \frac{\pi(1 - \beta)}{\pi(1 - \beta) + (1 - \pi)\alpha}
 $$
 
-- $\pi$: proporción de hipótesis verdaderas; $1 - \beta$: potencia; $\alpha$: nivel.
+- $\text{VPP}$: proporción de resultados significativos que corresponden a efectos reales; $\pi$: proporción de hipótesis verdaderas; $1 - \beta$: potencia; $\alpha$: nivel.
 :::
 
 :::formula[Probabilidad aproximada de replicar]
@@ -139,5 +139,5 @@ $$
 P(\text{réplica significativa}) \approx \text{VPP}\,(1 - \beta) + (1 - \text{VPP})\,\frac{\alpha}{2}
 $$
 
-- Con el mismo diseño y exigiendo la misma dirección.
+- $\text{VPP}$: valor predictivo positivo; $1 - \beta$: potencia de la réplica, con el mismo diseño; $\alpha/2$: probabilidad de que un efecto nulo salga significativo en la misma dirección.
 :::

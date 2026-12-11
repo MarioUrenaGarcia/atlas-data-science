@@ -138,7 +138,7 @@ $$
 T = \frac{\bar{X}_1 - \bar{X}_2}{\sqrt{S_1^2/n_1 + S_2^2/n_2}}
 $$
 
-- $S_i^2$: varianzas de cada grupo; $n_i$: tamaños.
+- $T$: estadístico; $\bar{X}_1$, $\bar{X}_2$: medias; $S_1^2$, $S_2^2$: varianzas de cada grupo; $n_1$, $n_2$: tamaños.
 :::
 
 :::formula[Grados de libertad]
@@ -146,5 +146,5 @@ $$
 \nu = \frac{(S_1^2/n_1 + S_2^2/n_2)^2}{\frac{(S_1^2/n_1)^2}{n_1 - 1} + \frac{(S_2^2/n_2)^2}{n_2 - 1}}
 $$
 
-- Aproximación de Welch-Satterthwaite.
+- $\nu$: grados de libertad de Welch-Satterthwaite, que no tienen que ser enteros; $S_1^2$, $S_2^2$: varianzas; $n_1$, $n_2$: tamaños.
 :::

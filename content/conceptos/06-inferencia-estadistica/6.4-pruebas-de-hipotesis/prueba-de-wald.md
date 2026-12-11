@@ -128,7 +128,7 @@ $$
 W = (\hat{\theta} - \theta_0)^2\,J(\hat{\theta})
 $$
 
-- $J$: información observada en el estimador.
+- $W$: estadístico, comparado con $\chi^2_1$; $\hat{\theta}$: estimador de máxima verosimilitud; $\theta_0$: valor bajo $H_0$; $J(\hat{\theta})$: información observada en el estimador.
 :::
 
 :::formula[Versión z]
@@ -136,7 +136,7 @@ $$
 Z_W = \frac{\hat{\theta} - \theta_0}{\operatorname{ee}(\hat{\theta})}
 $$
 
-- $\operatorname{ee}$: error estándar estimado.
+- $Z_W$: estadístico; $\hat{\theta}$: estimador; $\theta_0$: valor nulo; $\operatorname{ee}(\hat{\theta})$: error estándar estimado.
 :::
 
 :::formula[Proporción]
@@ -144,5 +144,5 @@ $$
 W = \frac{(\hat{p} - p_0)^2}{\hat{p}(1 - \hat{p})/n}
 $$
 
-- $\hat{p}$: proporción muestral; $p_0$: valor nulo; $n$: ensayos.
+- $W$: estadístico; $\hat{p}$: proporción muestral; $p_0$: valor nulo; $n$: ensayos.
 :::

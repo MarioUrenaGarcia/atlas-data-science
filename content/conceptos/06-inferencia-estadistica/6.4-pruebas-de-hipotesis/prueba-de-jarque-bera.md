@@ -66,11 +66,11 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Los 12 tiempos de espera.
+Los 12 tiempos de espera de la prueba de Shapiro-Wilk: 2.1, 3.4, 1.2, 2.8, 0.5, 2.2, 2.9, 5.8, 1.9, 2.4, 3.1 y 7.2 minutos.
 
-1. Asimetría muestral alta por los dos valores grandes; exceso de curtosis también positivo.
-2. $JB = 4.76$.
-3. $p = P(\chi^2_2 > 4.76) = 0.093$.
+1. Con los momentos centrales de divisor $n$: asimetría $S = 1.125$, alta por los dos valores grandes, y exceso de curtosis $K = 0.598$.
+2. $JB = \tfrac{12}{6}\big(1.125^2 + 0.598^2/4\big) = 2.71$.
+3. $p = P(\chi^2_2 > 2.71) = 0.26$.
 4. Con 12 datos la aproximación ji cuadrada es dudosa; aquí coincide en no rechazar con Shapiro-Wilk.
 
 :::figura[Quince datos con colas pesadas: todas las pruebas tienen poca potencia; Jarque-Bera rechaza en alrededor de un tercio de las muestras.]{componente="HypothesisTestViz"}
@@ -104,7 +104,7 @@ resaltar: jarque-bera
 - **Confiar en ella sola.** Puede no detectar distribuciones no normales con momentos parecidos a la normal.
 - **Interpretar un rechazo como colas pesadas sin mirar el signo de la curtosis.**
 
-:::figura[Uniforme con 70 datos: asimetría nula y curtosis apenas negativa, así que Jarque-Bera casi nunca la detecta, mientras Shapiro-Wilk sí.]{componente="HypothesisTestViz"}
+:::figura[Uniforme con 70 datos: asimetría nula y exceso de curtosis de -1.2, pero con 70 datos Jarque-Bera tiene poca potencia frente a colas ligeras y casi nunca rechaza, mientras Shapiro-Wilk sí.]{componente="HypothesisTestViz"}
 ```yaml
 modo: normalidad
 poblacion: uniforme
@@ -124,7 +124,7 @@ $$
 JB = \frac{n}{6}\Big(S^2 + \frac{K^2}{4}\Big)
 $$
 
-- $S$: asimetría; $K$: exceso de curtosis; $n$: tamaño.
+- $JB$: estadístico; $n$: tamaño; $S = m_3/m_2^{3/2}$: asimetría muestral; $K = m_4/m_2^2 - 3$: exceso de curtosis; $m_r$: momento central muestral de orden $r$ con divisor $n$.
 :::
 
 :::formula[Varianzas asintóticas]
@@ -132,5 +132,5 @@ $$
 \operatorname{Var}(S) \approx \frac{6}{n},\qquad \operatorname{Var}(K) \approx \frac{24}{n}
 $$
 
-- Bajo normalidad, para $n$ grande.
+- $S$: asimetría; $K$: exceso de curtosis; $n$: tamaño. Valen bajo normalidad, para $n$ grande.
 :::

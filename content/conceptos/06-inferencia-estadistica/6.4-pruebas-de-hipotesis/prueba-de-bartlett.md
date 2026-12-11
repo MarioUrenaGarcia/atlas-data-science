@@ -133,7 +133,7 @@ $$
 B = \frac{(N - k)\log S_p^2 - \sum_i (n_i - 1)\log S_i^2}{1 + \frac{1}{3(k - 1)}\big(\sum_i \frac{1}{n_i - 1} - \frac{1}{N - k}\big)}
 $$
 
-- $S_p^2$: varianza combinada; $S_i^2$: varianzas de los grupos.
+- $B$: estadístico, aproximadamente $\chi^2_{k-1}$ bajo $H_0$; $N$: total de datos; $k$: grupos; $n_i$: tamaño del grupo $i$; $S_i^2$: su varianza muestral; $S_p^2$: varianza combinada; $\log$: logaritmo natural.
 :::
 
 :::formula[Varianza combinada]
@@ -141,5 +141,5 @@ $$
 S_p^2 = \frac{\sum_i (n_i - 1)S_i^2}{N - k}
 $$
 
-- $N$: total de datos; $k$: grupos.
+- $S_p^2$: varianza combinada; $n_i$, $S_i^2$: tamaño y varianza del grupo $i$; $N$: total de datos; $k$: grupos.
 :::

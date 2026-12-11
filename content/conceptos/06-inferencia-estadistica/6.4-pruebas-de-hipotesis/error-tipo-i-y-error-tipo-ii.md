@@ -76,7 +76,7 @@ Experimentos sugeridos:
 Bolsas con $\sigma = 6$ g, $n = 25$, prueba bilateral al 5 % de $H_0: \mu = 500$. Supongamos que en realidad $\mu = 497$.
 
 1. Efecto estandarizado: $\delta = -3/6 = -0.5$, de modo que $\delta\sqrt{n} = -2.5$.
-2. Error tipo II: $\beta = \Phi(1.96 - 2.5) - \Phi(-1.96 - 2.5) = \Phi(-0.54) - \Phi(-4.46) = 0.295$.
+2. Error tipo II: con $\delta\sqrt{n} = -2.5$, $\beta = \Phi(1.96 + 2.5) - \Phi(-1.96 + 2.5) = \Phi(4.46) - \Phi(0.54) = 0.295$.
 3. Potencia: $1 - \beta = 0.705$.
 4. Si $\mu$ fuera realmente 500, el error tipo I sería $\alpha = 0.05$.
 
@@ -132,7 +132,7 @@ $$
 \alpha = P_{H_0}(\text{rechazar}),\qquad \beta = P_{H_1}(\text{no rechazar})
 $$
 
-- $H_0$, $H_1$: hipótesis; $\alpha$: error tipo I; $\beta$: error tipo II.
+- $H_0$, $H_1$: hipótesis nula y alternativa; $P_{H_0}$, $P_{H_1}$: probabilidades cuando cada una es cierta; $\alpha$: error tipo I; $\beta$: error tipo II.
 :::
 
 :::formula[β de la prueba z bilateral]
@@ -140,5 +140,5 @@ $$
 \beta = \Phi\big(z_{1-\alpha/2} - \delta\sqrt{n}\big) - \Phi\big(-z_{1-\alpha/2} - \delta\sqrt{n}\big)
 $$
 
-- $\delta$: efecto estandarizado; $n$: tamaño; $\Phi$: normal estándar.
+- $\beta$: probabilidad de no rechazar cuando el efecto es $\delta$; $\delta$: efecto estandarizado; $n$: tamaño; $\Phi$: normal estándar; $z_{1-\alpha/2}$: cuantil normal que deja $\alpha/2$ en la cola derecha.
 :::

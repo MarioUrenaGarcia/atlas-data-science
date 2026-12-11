@@ -191,7 +191,7 @@ export function PowerView({
       ]}
       legend={[
         { label: 'Distribución bajo H₀', color: DATA_COLORS.primary, shape: 'line' },
-        { label: 'Distribución bajo H₁', color: DATA_COLORS.secondary, shape: 'line' },
+        { label: 'Distribución bajo H₁', color: DATA_COLORS.highlight, shape: 'line' },
         { label: 'α: rechazo bajo H₀', color: DATA_COLORS.negative },
         { label: 'Potencia: rechazo bajo H₁', color: DATA_COLORS.tertiary },
         { label: 'β: no rechazo bajo H₁', color: DATA_COLORS.neutral },
@@ -269,7 +269,7 @@ export function PowerView({
                 <polyline
                   points={curve(shift)}
                   fill="none"
-                  stroke={DATA_COLORS.secondary}
+                  stroke={DATA_COLORS.highlight}
                   strokeWidth={2.5}
                 />
                 {[crit.lower, crit.upper]

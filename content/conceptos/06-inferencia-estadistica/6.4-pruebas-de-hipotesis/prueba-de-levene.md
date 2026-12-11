@@ -64,7 +64,7 @@ Experimentos sugeridos:
 
 1. Levene se mantiene cerca del 5 %, mientras F y Bartlett lo superan con creces.
 2. Subir la razón de desviaciones a 2: Levene detecta la diferencia con frecuencia.
-3. Cambiar a población normal: las tres pruebas tienen nivel correcto y Bartlett es la más potente.
+3. Cambiar a población normal: las tres pruebas rechazan cerca del 5 %; si además se sube la razón, Bartlett y F resultan más potentes que Levene.
 
 ## Ejemplo
 
@@ -93,7 +93,7 @@ resaltar: levene
 - **Menos potente** que Bartlett cuando los datos sí son normales.
 - **Es un ANOVA:** hereda su interpretación y sus grados de libertad.
 
-:::figura[Cuatro grupos asimétricos con razón 2 en el último: Levene detecta la diferencia sin inflar los falsos positivos.]{componente="HypothesisTestViz"}
+:::figura[Cuatro grupos asimétricos con razón 2 en el último: Levene detecta la diferencia en más de la mitad de los estudios; con razón 1 y la misma población, su tasa de rechazo se queda cerca del 5 %.]{componente="HypothesisTestViz"}
 ```yaml
 modo: varianzas
 grupos: 4
@@ -132,7 +132,7 @@ $$
 Z_{ij} = |X_{ij} - \tilde{X}_i|
 $$
 
-- $\tilde{X}_i$: mediana del grupo $i$.
+- $Z_{ij}$: desviación absoluta del dato $j$ del grupo $i$; $X_{ij}$: el dato; $\tilde{X}_i$: mediana del grupo $i$.
 :::
 
 :::formula[Estadístico de Levene]
@@ -140,5 +140,5 @@ $$
 W = \frac{(N - k)\sum_i n_i(\bar{Z}_i - \bar{Z})^2}{(k - 1)\sum_i\sum_j(Z_{ij} - \bar{Z}_i)^2}
 $$
 
-- $N$: total; $k$: grupos; $n_i$: tamaños.
+- $W$: estadístico, comparado con $F_{k-1,\,N-k}$; $N$: total; $k$: grupos; $n_i$: tamaño del grupo $i$; $Z_{ij}$: desviaciones absolutas; $\bar{Z}_i$: su media en el grupo $i$; $\bar{Z}$: su media global.
 :::

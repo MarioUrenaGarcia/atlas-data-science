@@ -124,7 +124,7 @@ $$
 Z = \frac{\bar{X} - \mu_0}{\sigma/\sqrt{n}}
 $$
 
-- $\bar{X}$: media muestral; $\mu_0$: media bajo $H_0$; $\sigma$: desviación conocida; $n$: tamaño.
+- $Z$: estadístico; $\bar{X}$: media muestral; $\mu_0$: media bajo $H_0$; $\sigma$: desviación conocida; $n$: tamaño.
 :::
 
 :::formula[Estadístico t]
@@ -132,5 +132,5 @@ $$
 T = \frac{\bar{X} - \mu_0}{S/\sqrt{n}} \sim t_{n-1}\ \text{bajo}\ H_0
 $$
 
-- $S$: desviación muestral; $t_{n-1}$: Student con $n - 1$ grados de libertad.
+- $T$: estadístico; $\bar{X}$: media muestral; $\mu_0$: media bajo $H_0$; $S$: desviación muestral; $n$: tamaño; $t_{n-1}$: Student con $n - 1$ grados de libertad.
 :::

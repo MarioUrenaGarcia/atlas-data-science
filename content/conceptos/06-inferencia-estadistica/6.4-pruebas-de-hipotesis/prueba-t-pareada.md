@@ -66,7 +66,7 @@ Experimentos sugeridos:
 
 1. Con correlación 0.8 la potencia es alta pese a solo 10 pares.
 2. Bajar la correlación a 0: la potencia cae, porque ya no se elimina la variación entre sujetos.
-3. Cambiar a la prueba de dos muestras con los mismos parámetros: ignora el emparejamiento y pierde potencia.
+3. Cambiar a la prueba de dos muestras con los mismos tamaños y efecto: la vista simula dos grupos independientes, sin la correlación de los pares, y la potencia cae mucho.
 
 ## Ejemplo
 
@@ -111,7 +111,7 @@ correlacion: 0
 - **Emparejar datos que no lo son.** Ordenar dos grupos y restarlos no crea pares.
 - **Olvidar efectos de orden o de aprendizaje** en diseños antes-después sin grupo control.
 
-:::figura[Los mismos datos pareados analizados con la prueba de dos muestras independientes: menos rechazos.]{componente="HypothesisTestViz"}
+:::figura[Dos grupos independientes de 10 con el mismo efecto, sin la correlación que da el emparejamiento: la prueba de dos muestras rechaza en 18 % de los estudios, frente a 57 % de la prueba pareada con correlación 0.8.]{componente="HypothesisTestViz"}
 ```yaml
 modo: t
 prueba: dos-muestras
@@ -132,7 +132,7 @@ $$
 T = \frac{\bar{D}}{S_D/\sqrt{n}}
 $$
 
-- $\bar{D}$, $S_D$: media y desviación de las diferencias; $n$: pares.
+- $T$: estadístico, $t$ con $n - 1$ grados de libertad bajo $H_0$; $\bar{D}$, $S_D$: media y desviación de las diferencias dentro de cada par; $n$: número de pares.
 :::
 
 :::formula[Varianza de la diferencia]
@@ -140,5 +140,5 @@ $$
 \operatorname{Var}(X - Y) = \sigma_X^2 + \sigma_Y^2 - 2\rho\,\sigma_X\sigma_Y
 $$
 
-- $\rho$: correlación dentro del par.
+- $X$, $Y$: las dos mediciones de un par; $\sigma_X^2$, $\sigma_Y^2$: sus varianzas; $\rho$: correlación dentro del par.
 :::

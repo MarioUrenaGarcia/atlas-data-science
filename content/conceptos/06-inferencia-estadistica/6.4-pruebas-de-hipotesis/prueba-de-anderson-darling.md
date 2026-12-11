@@ -70,7 +70,7 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Los 12 tiempos de espera, probando normalidad con media y desviación estimadas.
+Los 12 tiempos de espera (2.1, 3.4, 1.2, 2.8, 0.5, 2.2, 2.9, 5.8, 1.9, 2.4, 3.1 y 7.2 minutos), probando normalidad con media y desviación estimadas.
 
 1. Se estandarizan los datos con $\bar{x} = 2.96$ y $s = 1.86$ y se evalúa $\Phi$ en cada uno.
 2. $A^2$ corregido: $A^{*2} = 0.75$.
@@ -128,7 +128,7 @@ $$
 A^2 = -n - \frac{1}{n}\sum_{i=1}^{n}(2i - 1)\Big[\log F_0(x_{(i)}) + \log\big(1 - F_0(x_{(n+1-i)})\big)\Big]
 $$
 
-- $F_0$: distribución propuesta; $x_{(i)}$: datos ordenados.
+- $A^2$: estadístico; $n$: tamaño; $x_{(i)}$: dato ordenado $i$; $F_0$: distribución propuesta; $\log$: logaritmo natural.
 :::
 
 :::formula[Corrección para normalidad con parámetros estimados]
@@ -136,5 +136,5 @@ $$
 A^{*2} = A^2\Big(1 + \frac{0.75}{n} + \frac{2.25}{n^2}\Big)
 $$
 
-- $n$: tamaño de muestra.
+- $A^{*2}$: estadístico corregido; $A^2$: estadístico calculado con la media y la desviación estimadas; $n$: tamaño.
 :::

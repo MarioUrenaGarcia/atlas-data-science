@@ -135,7 +135,7 @@ $$
 F = \frac{S_1^2}{S_2^2}
 $$
 
-- $S_i^2$: varianzas muestrales.
+- $F$: estadístico; $S_1^2$, $S_2^2$: varianzas muestrales de cada grupo.
 :::
 
 :::formula[Valor p bilateral]
@@ -143,5 +143,5 @@ $$
 p = 2\min\big\{P(F_{n_1-1,n_2-1} \le f),\ P(F_{n_1-1,n_2-1} \ge f)\big\}
 $$
 
-- $f$: cociente observado.
+- $p$: valor p; $f$: cociente observado; $F_{n_1-1,n_2-1}$: distribución $F$ con $n_1 - 1$ y $n_2 - 1$ grados de libertad; $n_1$, $n_2$: tamaños.
 :::

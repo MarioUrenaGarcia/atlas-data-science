@@ -130,7 +130,7 @@ $$
 p = P_{H_0}(T \text{ al menos tan extremo como } t_{\text{obs}})
 $$
 
-- Probabilidad bajo la nula; no es $P(H_0 \mid \text{datos})$.
+- $p$: valor p; $P_{H_0}$: probabilidad bajo la nula; $T$: estadístico; $t_{\text{obs}}$: su valor observado. No es $P(H_0 \mid \text{datos})$.
 :::
 
 :::formula[Valor predictivo positivo]
@@ -138,5 +138,5 @@ $$
 \text{VPP} = \frac{\pi(1 - \beta)}{\pi(1 - \beta) + (1 - \pi)\alpha}
 $$
 
-- $\pi$: proporción previa de efectos reales; $1 - \beta$: potencia; $\alpha$: nivel.
+- $\text{VPP}$: proporción de hallazgos significativos que son reales; $\pi$: proporción previa de efectos reales; $1 - \beta$: potencia; $\alpha$: nivel.
 :::

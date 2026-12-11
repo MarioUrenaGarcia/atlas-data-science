@@ -55,7 +55,7 @@ Si $H_0$ es simple y $T$ es continuo, el valor p tiene distribución **uniforme*
 
 :::nota[Qué significa cada símbolo]
 - $p$: valor p; $T$: estadístico de prueba; $t_{\text{obs}}$: su valor con los datos.
-- $H_0$: hipótesis nula; $\Theta_0$: sus valores del parámetro; $\sup$: máximo.
+- $H_0$: hipótesis nula; $\Theta_0$: sus valores del parámetro; $\sup$: supremo.
 :::
 
 ## Cómo usar la visualización
@@ -126,7 +126,7 @@ $$
 p = P_{H_0}(T \ge t_{\text{obs}})
 $$
 
-- $T$: estadístico; $t_{\text{obs}}$: valor observado.
+- $p$: valor p; $P_{H_0}$: probabilidad bajo la nula; $T$: estadístico; $t_{\text{obs}}$: valor observado.
 :::
 
 :::formula[Valor p bilateral de la prueba z]
@@ -134,7 +134,7 @@ $$
 p = 2\big(1 - \Phi(|z_{\text{obs}}|)\big)
 $$
 
-- $\Phi$: normal estándar; $z_{\text{obs}}$: estadístico observado.
+- $p$: valor p; $\Phi$: normal estándar; $z_{\text{obs}}$: estadístico observado.
 :::
 
 :::formula[Uniformidad bajo la nula]
@@ -142,5 +142,5 @@ $$
 P_{H_0}(p \le u) = u,\quad 0 \le u \le 1
 $$
 
-- Válida para estadísticos continuos con nula simple.
+- $p$: valor p visto como variable aleatoria; $u$: cualquier número entre 0 y 1; $P_{H_0}$: probabilidad bajo la nula. Vale para estadísticos continuos con nula simple.
 :::

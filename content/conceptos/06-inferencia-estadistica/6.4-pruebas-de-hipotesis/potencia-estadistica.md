@@ -127,7 +127,7 @@ $$
 \pi(\theta) = P_\theta(\mathbf{X} \in R)
 $$
 
-- $R$: región de rechazo; $\theta$: valor del parámetro.
+- $\pi(\theta)$: potencia; $\theta$: valor del parámetro; $P_\theta$: probabilidad cuando el parámetro vale $\theta$; $\mathbf{X}$: datos; $R$: región de rechazo.
 :::
 
 :::formula[Potencia de la prueba z bilateral]
@@ -135,7 +135,7 @@ $$
 1 - \beta = 1 - \Phi\big(z_{1-\alpha/2} - \delta\sqrt{n}\big) + \Phi\big(-z_{1-\alpha/2} - \delta\sqrt{n}\big)
 $$
 
-- $\delta$: efecto estandarizado; $n$: tamaño; $\Phi$: normal estándar.
+- $1 - \beta$: potencia; $\delta$: efecto estandarizado; $n$: tamaño; $\Phi$: normal estándar; $z_{1-\alpha/2}$: cuantil normal que deja $\alpha/2$ en la cola derecha.
 :::
 
 :::formula[Tamaño de muestra aproximado]
@@ -143,5 +143,5 @@ $$
 n = \Big(\frac{z_{1-\alpha/2} + z_{1-\beta}}{\delta}\Big)^2
 $$
 
-- $z_{1-\beta}$: cuantil normal de la potencia deseada (0.842 para 80 %).
+- $n$: tamaño; $\delta$: efecto estandarizado; $z_{1-\alpha/2}$: cuantil normal que deja $\alpha/2$ en la cola derecha; $z_{1-\beta}$: cuantil normal de la potencia deseada (0.842 para 80 %).
 :::

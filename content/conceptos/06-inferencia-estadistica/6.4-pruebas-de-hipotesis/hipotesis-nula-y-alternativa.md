@@ -132,7 +132,7 @@ $$
 H_0: \theta \in \Theta_0\qquad \text{frente a}\qquad H_1: \theta \in \Theta_1
 $$
 
-- $\theta$: parámetro; $\Theta_0$, $\Theta_1$: conjuntos disjuntos de valores.
+- $H_0$, $H_1$: hipótesis nula y alternativa; $\theta$: parámetro; $\Theta_0$, $\Theta_1$: conjuntos disjuntos de valores del parámetro.
 :::
 
 :::formula[Ejemplo bilateral para una media]

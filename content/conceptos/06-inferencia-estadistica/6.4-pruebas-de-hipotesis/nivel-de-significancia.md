@@ -51,7 +51,7 @@ Con datos discretos no siempre se puede lograr un tamaño exactamente igual a $\
 
 :::nota[Qué significa cada símbolo]
 - $\alpha$: nivel de significancia; $R$: región de rechazo; $\mathbf{X}$: muestra.
-- $\theta$: parámetro; $\Theta_0$: valores bajo $H_0$; $\sup$: máximo.
+- $\theta$: parámetro; $\Theta_0$: valores bajo $H_0$; $\sup$: supremo.
 :::
 
 ## Cómo usar la visualización
@@ -106,7 +106,7 @@ verdad: alternativa
 - **Ajustar α después de ver el resultado.** Pasar de 0.05 a 0.10 para obtener significancia invalida la prueba.
 - **Confundir α con el valor p.** α es un umbral elegido; el valor p se calcula con los datos.
 
-:::figura[Nivel 0.2 con datos bajo la nula: la tasa de falsas alarmas sube a una de cada cinco.]{componente="HypothesisTestViz"}
+:::figura[Nivel 0.2 con datos bajo la nula: la tasa de falsas alarmas sube a una de cada cinco en promedio (16 % en estos 400 estudios).]{componente="HypothesisTestViz"}
 ```yaml
 modo: potencia
 efecto: 0.3
@@ -127,7 +127,7 @@ $$
 \alpha = \sup_{\theta \in \Theta_0} P_\theta(\mathbf{X} \in R)
 $$
 
-- $R$: región de rechazo; $\Theta_0$: valores del parámetro bajo $H_0$.
+- $\alpha$: tamaño; $\sup$: supremo; $\theta$: parámetro; $\Theta_0$: valores del parámetro bajo $H_0$; $P_\theta$: probabilidad cuando el parámetro vale $\theta$; $\mathbf{X}$: datos; $R$: región de rechazo.
 :::
 
 :::formula[Valores críticos bilaterales]
@@ -135,5 +135,5 @@ $$
 z_{0.95} = 1.645\ (\alpha = 0.10),\quad z_{0.975} = 1.960\ (\alpha = 0.05),\quad z_{0.995} = 2.576\ (\alpha = 0.01)
 $$
 
-- Cuantiles de la normal estándar usados en pruebas $z$ de dos colas.
+- $z_q$: cuantil $q$ de la normal estándar; $\alpha$: nivel de la prueba $z$ de dos colas que usa cada uno.
 :::

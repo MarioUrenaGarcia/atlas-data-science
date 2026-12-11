@@ -54,7 +54,7 @@ La versión de dos muestras compara dos distribuciones empíricas con el mismo t
 
 :::nota[Qué significa cada símbolo]
 - $\hat{F}_n$: distribución empírica de $n$ datos; $F_0$: distribución propuesta.
-- $D_n$: máxima distancia vertical; $\sup_x$: máximo sobre todos los $x$.
+- $D_n$: máxima distancia vertical; $\sup_x$: supremo sobre todos los $x$.
 - $\lambda$: umbral; $j$: índice de la serie de Kolmogorov.
 :::
 
@@ -70,12 +70,12 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Los 12 tiempos de espera (media 2.96) se prueban contra una normal con media 2.5 y desviación 1, fijadas de antemano.
+Los 12 tiempos de espera (2.1, 3.4, 1.2, 2.8, 0.5, 2.2, 2.9, 5.8, 1.9, 2.4, 3.1 y 7.2 minutos) (media 2.96) se prueban contra una normal con media 2.5 y desviación 1, fijadas de antemano.
 
 1. Se ordenan los datos y en cada uno se compara $F_0(x_{(i)})$ con $i/12$ y con $(i - 1)/12$.
 2. La mayor diferencia es $D_{12} = 0.166$.
 3. Valor crítico al 5 %: aproximadamente $1.358/\sqrt{12} = 0.39$ (con corrección para $n$ pequeño, algo menos).
-4. $p = 0.86$: no se rechaza esa normal específica.
+4. $p = 0.86$ con la distribución asintótica (0.84 con la exacta para 12 datos): no se rechaza esa normal específica.
 
 :::figura[Doce datos asimétricos: Kolmogorov-Smirnov rechaza en apenas 16 % de las muestras, frente a 54 % de Shapiro-Wilk.]{componente="HypothesisTestViz"}
 ```yaml
@@ -128,7 +128,7 @@ $$
 D_n = \sup_x \big|\hat{F}_n(x) - F_0(x)\big|
 $$
 
-- $\hat{F}_n$: empírica; $F_0$: distribución propuesta.
+- $D_n$: estadístico con $n$ datos; $\sup_x$: supremo sobre todos los $x$; $\hat{F}_n$: distribución empírica; $F_0$: distribución propuesta.
 :::
 
 :::formula[Cálculo con datos ordenados]
@@ -136,7 +136,7 @@ $$
 D_n = \max_i \max\Big\{\frac{i}{n} - F_0(x_{(i)}),\ F_0(x_{(i)}) - \frac{i - 1}{n}\Big\}
 $$
 
-- $x_{(i)}$: dato ordenado $i$.
+- $D_n$: estadístico; $n$: tamaño; $i$: posición; $x_{(i)}$: dato ordenado $i$; $F_0$: distribución propuesta.
 :::
 
 :::formula[Distribución límite de Kolmogorov]
@@ -144,5 +144,5 @@ $$
 P\big(\sqrt{n}D_n > \lambda\big) \to 2\sum_{j=1}^{\infty}(-1)^{j-1}e^{-2j^2\lambda^2}
 $$
 
-- $\lambda = 1.358$ corresponde al 5 %.
+- $D_n$: estadístico; $n$: tamaño; $\lambda$: umbral, con $\lambda = 1.358$ para el 5 %; $j$: índice de la suma; $e$: base del logaritmo natural.
 :::
