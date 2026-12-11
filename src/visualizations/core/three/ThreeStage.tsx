@@ -163,7 +163,9 @@ export function ThreeStage<P>({
     return (
       <div className={styles.fallback}>
         <p className={styles.fallbackNote} role="note">
-          {status === 'unsupported' ? strings.viz3d.unsupported : strings.viz3d.failed}
+          {status === 'unsupported'
+            ? strings.viz3d.unsupported(Boolean(fallback))
+            : strings.viz3d.failed(Boolean(fallback))}
         </p>
         {fallback}
       </div>

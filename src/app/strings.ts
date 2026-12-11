@@ -301,10 +301,10 @@ export const strings = {
 
   viz3d: {
     loading: 'Preparando la vista 3D',
-    unsupported:
-      'Este navegador no puede dibujar gráficos 3D (WebGL no está disponible). Se muestra una vista plana equivalente; los valores y la tabla de datos siguen disponibles.',
-    failed:
-      'No se pudo iniciar la vista 3D. Se muestra una vista plana equivalente; los valores y la tabla de datos siguen disponibles.',
+    unsupported: (flat: boolean) =>
+      `Este navegador no puede dibujar gráficos 3D (WebGL 2 no está disponible). ${flat ? 'Debajo se muestra una vista plana equivalente; ' : ''}los valores y la tabla de datos del panel siguen disponibles.`,
+    failed: (flat: boolean) =>
+      `No se pudo iniciar la vista 3D. ${flat ? 'Debajo se muestra una vista plana equivalente; ' : ''}los valores y la tabla de datos del panel siguen disponibles.`,
     camera: 'Cámara de la vista 3D',
     rotateLeft: 'Girar a la izquierda',
     rotateRight: 'Girar a la derecha',

@@ -14,10 +14,10 @@ export function Sensor({ reading, active = false, tone = 0, ...rest }: SensorPro
   return (
     <Placed {...rest}>
       <rect x={-1.5} y={-24} width={3} height={24} fill={LINE} />
-      <rect x={-17} y={-48} width={34} height={24} rx={4} fill={toneColor(tone)} />
-      <rect x={-13} y={-44} width={26} height={12} rx={2} fill={PAPER} />
+      <rect x={-21} y={-48} width={42} height={24} rx={4} fill={toneColor(tone)} />
+      <rect x={-18} y={-45} width={36} height={14} rx={2} fill={PAPER} />
       {reading && (
-        <text className={styles.value} y={-38} style={{ fontSize: 8 }}>
+        <text className={styles.value} y={-38} style={{ fontSize: 9 }}>
           {reading}
         </text>
       )}

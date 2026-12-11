@@ -101,6 +101,7 @@ export const barsBuilder: SceneBuilder<BarsSpec> = ({ root, labels, reducedMotio
           },
           xCategories: spec.columns,
           yCategories: rows > 1 ? spec.rows : [],
+          hideZeroZ: true,
         },
         labels,
         palette,

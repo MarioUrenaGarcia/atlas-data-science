@@ -8,6 +8,11 @@ import type { Vec3 } from './space.ts';
 export interface CameraView {
   position: Vec3;
   target: Vec3;
+  /**
+   * Width in world units that must stay in view; on narrow canvases the
+   * camera zooms out until it fits, so nothing at the sides is cut off.
+   */
+  fitWidth?: number;
 }
 
 /** What a scene shows under the pointer: text lines and an optional value for clicks. */
@@ -55,8 +60,8 @@ export interface StageHandle<P> {
 
 /** A narrow field of view keeps perspective mild, so heights at the back still compare with the front. */
 const FIELD_OF_VIEW = 26;
-/** Width over height below which the camera zooms out to keep the whole box in view. */
-const NARROW_ASPECT = 1.6;
+/** World width kept in view when a camera view does not say otherwise: the chart box and its labels. */
+const DEFAULT_FIT_WIDTH = 10.5;
 const MAX_PIXEL_RATIO = 2;
 const MAX_FRAME_SECONDS = 0.1;
 const VIEW_TRANSITION_SECONDS = 0.6;
@@ -130,6 +135,7 @@ export function createStage<P>(
   scene.add(root, labels.group);
 
   let active = true;
+  let canvasHeight = 0;
   let frameId = 0;
   let last: number | null = null;
   let transition: { from: CameraView3; to: CameraView3; t: number } | null = null;
@@ -170,6 +176,7 @@ export function createStage<P>(
     }
     if (controls.update(seconds)) moving = true;
     if (content.frame?.(seconds)) moving = true;
+    labels.fitToScreen(camera, canvasHeight);
     renderer.render(scene, camera);
     if (moving) requestRender();
     else last = null;
@@ -221,8 +228,11 @@ export function createStage<P>(
       if (width <= 0 || height <= 0) return;
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
-      // Narrow screens see the whole box by stepping back instead of cropping it.
-      camera.zoom = Math.min(1, camera.aspect / NARROW_ASPECT);
+      // Narrow screens see the whole scene by zooming out instead of cropping it.
+      const visibleWidth =
+        2 * homeDistance * Math.tan((FIELD_OF_VIEW * Math.PI) / 360) * camera.aspect;
+      camera.zoom = Math.min(1, visibleWidth / (options.view.fitWidth ?? DEFAULT_FIT_WIDTH));
+      canvasHeight = height;
       camera.updateProjectionMatrix();
       requestRender();
     },

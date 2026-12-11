@@ -21,6 +21,8 @@ const LABEL_WEIGHT = 550;
 const LEFT_TITLE_GAP = 6;
 /** Left edge of the chart, which a rotated left title may touch but not cross. */
 const EDGE = 0;
+/** Half the height a rotated title occupies across the axis, with ascenders and descenders. */
+const HALF_LINE = 0.66;
 const BOTTOM_TITLE_Y = 34;
 const WRAPPED_TITLE_Y = 29;
 const WRAPPED_LINE_HEIGHT = 12;
@@ -87,8 +89,8 @@ export function Axis({
   const widest = Math.max(0, ...values.map((value) => textWidth(format(value), TICK_FONT)));
   // The rotated title sits just left of the widest tick label; when that would
   // leave the chart, it goes horizontally above the axis instead.
-  const titleX = position - TICK_SIZE - 4 - widest - LEFT_TITLE_GAP - LABEL_FONT / 2;
-  const titleLeftEdge = titleX - LABEL_FONT / 2;
+  const titleX = position - TICK_SIZE - 4 - widest - LEFT_TITLE_GAP - LABEL_FONT * HALF_LINE;
+  const titleLeftEdge = titleX - LABEL_FONT * HALF_LINE;
   const top = Math.min(r0, r1);
   const above = titleLeftEdge < EDGE;
   return (

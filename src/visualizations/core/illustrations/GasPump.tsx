@@ -11,9 +11,9 @@ export function GasPump({ reading, tone = 2, ...rest }: GasPumpProps) {
   return (
     <Placed {...rest}>
       <rect x={-15} y={-52} width={26} height={52} rx={4} fill={toneColor(tone)} />
-      <rect x={-11} y={-47} width={18} height={12} rx={2} fill={PAPER} />
+      <rect x={-13} y={-47} width={22} height={12} rx={2} fill={PAPER} />
       {reading && (
-        <text className={styles.value} x={-2} y={-41} style={{ fontSize: 6.5 }}>
+        <text className={styles.value} x={-2} y={-41} style={{ fontSize: 7.5 }}>
           {reading}
         </text>
       )}
