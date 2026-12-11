@@ -24,11 +24,11 @@ export interface DesignOptions {
   allocation?: Allocation;
   /** Units drawn inside each selected cluster in two-stage sampling. */
   perCluster?: number;
-  /** Strength of the selection bias: weights grow as exp(bias · z) with the standardized value z. */
+  /** Strength of the selection bias: weights grow as exp(bias * z) with the standardized value z. */
   bias?: number;
   /** Share of each stratum covered by the sampling frame. */
   coverage?: readonly number[];
-  /** Logistic response model: P(respond) = 1 / (1 + exp(-(base + slope · z))). */
+  /** Logistic response model: P(respond) = 1 / (1 + exp(-(base + slope * z))). */
   response?: { base: number; slope: number };
 }
 

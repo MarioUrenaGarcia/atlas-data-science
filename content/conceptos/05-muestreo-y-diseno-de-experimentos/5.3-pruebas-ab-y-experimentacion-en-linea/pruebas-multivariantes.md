@@ -88,7 +88,7 @@ La cuadrícula muestra las cuatro combinaciones de título y botón; cada celda 
 
 Experimentos sugeridos:
 
-- Observa que con los primeros lotes los márgenes superan un punto porcentual y la interacción puede salir incluso negativa; con todo el tráfico el margen baja a cerca de 0.3 puntos.
+- Observa que con los primeros lotes los márgenes superan un punto porcentual, más del doble de la interacción real de 0.45 puntos; con todo el tráfico el margen baja a cerca de 0.3 puntos.
 - Compara el efecto del título, cercano a un punto porcentual, con su margen: queda claramente separado de cero.
 - Reinicia con otra semilla: las tasas cambian un poco, los efectos principales siguen claramente positivos y la interacción, más pequeña, varía más en relación con su tamaño.
 
@@ -174,6 +174,7 @@ $$
 \hat{A} = \tfrac{1}{2}\big[(p_{21} + p_{22}) - (p_{11} + p_{12})\big]
 $$
 
+- $\hat{A}$: efecto principal estimado del factor $A$.
 - $p_{ij}$: tasa observada con el nivel $i$ de $A$ y el nivel $j$ de $B$.
 :::
 
@@ -182,7 +183,8 @@ $$
 \hat{B} = \tfrac{1}{2}\big[(p_{12} + p_{22}) - (p_{11} + p_{21})\big]
 $$
 
-- Mismas tasas, agrupadas según el nivel de $B$.
+- $\hat{B}$: efecto principal estimado del factor $B$.
+- $p_{ij}$: las mismas tasas, agrupadas según el nivel $j$ de $B$.
 :::
 
 :::formula[Interacción]
@@ -190,7 +192,8 @@ $$
 \widehat{AB} = \tfrac{1}{2}\big[(p_{22} - p_{21}) - (p_{12} - p_{11})\big]
 $$
 
-- Mitad de la diferencia entre el efecto de $B$ con $A$ en nivel 2 y con $A$ en nivel 1.
+- $\widehat{AB}$: interacción estimada; $p_{ij}$: tasa de la combinación $(i, j)$.
+- Es la mitad de la diferencia entre el efecto de $B$ con $A$ en nivel 2 y con $A$ en nivel 1.
 :::
 
 :::formula[Error estándar de cada efecto]
@@ -198,7 +201,9 @@ $$
 \operatorname{EE} = \frac{1}{2}\sqrt{\sum_{i,j} \frac{p_{ij}(1 - p_{ij})}{n}}
 $$
 
-- $n$: unidades por combinación; la suma recorre las cuatro combinaciones.
+- $\operatorname{EE}$: error estándar, el mismo para $\hat{A}$, $\hat{B}$ y $\widehat{AB}$.
+- $p_{ij}$: tasa de la combinación $(i, j)$; $n$: unidades por combinación.
+- La suma recorre las cuatro combinaciones, con $i, j \in \{1, 2\}$.
 :::
 
 :::formula[Número de combinaciones]

@@ -113,6 +113,15 @@ tasa: 0.3
 - **Juzgar la plataforma con una sola prueba A/A.** Un resultado significativo aislado no indica nada; hace falta la distribución de muchos.
 - **Analizar por una unidad distinta de la que se aleatoriza**, como visitas o páginas vistas cuando se asignan usuarios.
 
+:::figura[Error de juzgar con pocas pruebas: con solo 20 pruebas A/A el histograma de valores p es irregular aunque la plataforma funcione bien; la forma uniforme solo aparece con cientos de pruebas.]{componente="ABTestSimulator"}
+```yaml
+modo: aa
+experimentos: 20
+usuariosPorVariante: 2000
+tasa: 0.1
+```
+:::
+
 ## Conexiones
 
 La prueba A/A es una [[prueba-a-b]] sin tratamiento, usada como control de calidad. El error más común que revela es tratar como independientes observaciones de la misma unidad, la confusión entre [[unidades-experimentales-y-unidades-de-observacion]]. La uniformidad del valor p bajo la hipótesis nula se relaciona con la [[transformada-integral-de-probabilidad]], y el conteo de falsos positivos sigue una [[distribucion-binomial]].
@@ -124,7 +133,8 @@ $$
 P(p \le u) = u, \qquad 0 \le u \le 1
 $$
 
-- $p$: valor p; vale cuando el procedimiento es correcto y no hay efecto real.
+- $P(\cdot)$: probabilidad; $p$: valor p de una prueba A/A.
+- $u$: cualquier número entre 0 y 1; vale cuando el procedimiento es correcto y no hay efecto real.
 :::
 
 :::formula[Falsos positivos esperados]
@@ -132,6 +142,7 @@ $$
 \mathbb{E}[\#\{p < \alpha\}] = m\,\alpha
 $$
 
+- $\mathbb{E}[\cdot]$: esperanza; $\#\{p < \alpha\}$: número de pruebas con valor p menor que $\alpha$.
 - $m$: número de pruebas A/A; $\alpha$: nivel de significancia.
 :::
 
@@ -140,5 +151,6 @@ $$
 \alpha \pm 2\sqrt{\frac{\alpha(1-\alpha)}{m}}
 $$
 
-- Aproximación normal a la distribución binomial del conteo.
+- $\alpha$: nivel de significancia, la proporción esperada de falsos positivos.
+- $m$: número de pruebas A/A; el $\pm 2$ error estándar viene de la aproximación normal a la distribución binomial del conteo.
 :::

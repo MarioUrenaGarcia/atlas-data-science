@@ -16,6 +16,7 @@ import { EstimateHistogram } from '../../shared/EstimateHistogram.tsx';
 import type { ObservationalConfig } from './schema.ts';
 import styles from './TrialSimulator.module.css';
 import { averageOf, pilotDomain, sdOf, useRepeatedTrials } from './useRepeatedTrials.ts';
+import { axisTicks } from '../../shared/axisTicks.ts';
 
 const DEFAULT_REPETITIONS = 300;
 const MAX_DOTS = 400;
@@ -194,7 +195,7 @@ export function ObservationalView({
                 scale={x}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
-                ticks={6}
+                ticks={axisTicks(box.inner.width, 6)}
                 label={`${config.confusor.nombre} (estandarizada)`}
               />
               <g aria-hidden="true">

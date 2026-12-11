@@ -128,6 +128,16 @@ variable: Conversión a compra
 - **Alargarlo indefinidamente esperando significancia**: con suficiente tiempo cualquier diferencia diminuta se vuelve significativa, y la prueba pierde su propósito.
 - **Ignorar la novedad:** en la primera semana los usuarios pueden reaccionar al cambio por curiosidad; una duración corta mide ese efecto pasajero.
 
+:::figura[Error de detener en cuanto se ve significancia: en 400 pruebas A/A revisadas cada día durante 20 días, muchas más que el 5 % cruzan alguna vez el umbral de 0.05.]{componente="ABTestSimulator"}
+```yaml
+modo: espiar
+experimentos: 400
+revisiones: 20
+usuariosPorRevision: 1000
+tasa: 0.05
+```
+:::
+
 ## Conexiones
 
 La duración traduce el [[efecto-minimo-detectable]] en tiempo, usando el tráfico disponible. Los ciclos semanales son un caso de estructura temporal como la de los [[datos-transversales-longitudinales-y-de-panel|datos longitudinales]]. Detener antes de tiempo es el problema de espiar resultados, que las pruebas secuenciales resuelven con fronteras de detención diseñadas para mirar los datos varias veces.
@@ -139,7 +149,8 @@ $$
 \text{días} = \left\lceil \frac{k\,n}{T \cdot f} \right\rceil
 $$
 
-- $k$: variantes; $n$: unidades por variante; $T$: tráfico diario; $f$: fracción en el experimento.
+- $\lceil \cdot \rceil$: redondeo hacia arriba.
+- $k$: variantes; $n$: unidades por variante; $T$: tráfico diario; $f$: fracción del tráfico en el experimento.
 :::
 
 :::formula[Unidades por variante]
@@ -147,7 +158,9 @@ $$
 n = \frac{2\,(z_{1-\alpha/2} + z_{1-\beta})^2\sigma^2}{\delta^2}
 $$
 
-- $\delta$: efecto mínimo; $\sigma$: desviación estándar de la métrica.
+- $n$: unidades por variante.
+- $z_{1-\alpha/2}$, $z_{1-\beta}$: cuantiles de la normal estándar para el nivel de significancia $\alpha$ y el poder $1 - \beta$.
+- $\sigma$: desviación estándar de la métrica; $\delta$: efecto mínimo que se quiere detectar.
 :::
 
 :::formula[Redondeo a semanas]
@@ -155,5 +168,5 @@ $$
 \text{semanas} = \left\lceil \frac{\text{días}}{7} \right\rceil
 $$
 
-- Cada día de la semana queda representado el mismo número de veces.
+- $\lceil \cdot \rceil$: redondeo hacia arriba; así cada día de la semana queda representado el mismo número de veces.
 :::
