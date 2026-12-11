@@ -122,7 +122,7 @@ categorias:
 - **Caso $n = 1$:** el vector de conteos es la codificación one-hot de una categórica.
 - **Suma de categóricas:** $\mathbf{X}$ es la suma de $n$ vectores one-hot independientes, de donde salen su media $n\mathbf{p}$ y su matriz de covarianza $n(\operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top)$.
 
-:::figura[Rejilla de pares (victorias, empates) en 10 partidos. Los círculos teóricos forman una nube que baja hacia la derecha: la covarianza es -10 · 0.5 · 0.25 = -1.25.]{componente="DistributionGenesis"}
+:::figura[Rejilla de pares (victorias, empates) en 10 partidos. Los círculos teóricos forman una nube que baja hacia la derecha: la covarianza es -10 × 0.5 × 0.25 = -1.25.]{componente="DistributionGenesis"}
 ```yaml
 proceso: bolas-en-cajas
 valores:

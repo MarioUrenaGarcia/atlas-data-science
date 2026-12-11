@@ -5,6 +5,8 @@ import { categoryProbabilities } from './processes.ts';
 import { experimentNumber, revealed, stageTitle, type StageProps } from './stage.ts';
 
 const LABEL_OFFSET = 16;
+/** Band at the top reserved for the stage title, so the upper sector label never reaches it. */
+const TITLE_BAND = 24;
 /** Fraction of a sector where the needle can stop, keeping it away from the borders. */
 const SECTOR_MARGIN = 0.15;
 const FULL_TURNS = 2;
@@ -19,9 +21,10 @@ export function SpinnerStage({ box, settings, experiment, shown, completed, anim
   const probabilities = categoryProbabilities(settings);
   const spin = revealed(experiment, shown).find((event) => event.kind === 'spin');
   const number = experimentNumber(experiment, shown, completed);
-  const radius = Math.max(30, Math.min(box.height / 2 - 26, box.width / 2 - 90));
+  const wheelHeight = box.height - TITLE_BAND;
+  const radius = Math.max(30, Math.min(wheelHeight / 2 - 26, box.width / 2 - 90));
   const cx = box.x + box.width / 2;
-  const cy = box.y + box.height / 2 + 8;
+  const cy = box.y + TITLE_BAND + wheelHeight / 2 + 8;
   const starts: number[] = [];
   probabilities.reduce((sum, p, index) => {
     starts[index] = sum;

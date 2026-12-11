@@ -9,7 +9,8 @@ import { FormulaLine } from '../../core/FormulaLine.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
 import { FunctionPlot } from '../../core/svg/FunctionPlot.tsx';
 import { useParameters } from '../../core/useParameters.ts';
-import { useSeed } from '../../core/useSeededRandom.ts';
+import { usePlayback } from '../../core/usePlayback.ts';
+import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { CasePanel } from '../MultivariateExplorer/CasePanel.tsx';
 import { loadPreset, num } from '../MultivariateExplorer/shared.ts';
@@ -17,6 +18,9 @@ import type { MetricThresholdConfig } from './schema.ts';
 
 const N = 30;
 const X_DOMAIN: [number, number] = [0, 10];
+/** Fraction of the displacement added per playback step, and steps per second. */
+const SWEEP_STEP = 0.05;
+const SWEEP_STEPS_PER_SECOND = 6;
 /** Huge delta turns the Huber fit into ordinary least squares. */
 const LEAST_SQUARES_DELTA = 1e9;
 const f3 = (x: number) => formatNumber(x, 3);
@@ -57,10 +61,21 @@ export function RegressionMetricsView({ config, conceptId, title }: RegressionMe
   const parameters = useParameters(definitions);
   const v = parameters.values as Record<string, number | string>;
   const fitKind = v.ajuste as 'minimos-cuadrados' | 'huber';
-  const shift = Number(v.atipico);
+  const targetShift = Number(v.atipico);
   const sigma = Number(v.ruido);
   const delta = Number(v.delta);
   const seed = useSeed(defaultSeed(conceptId, config.semilla));
+  // The view opens with the outlier at its chosen displacement; a restart moves it there
+  // gradually from 0, so the metrics and the fitted line can be watched reacting.
+  const [progress, setProgress] = useResettableState(`${targetShift}|${seed.seed}|${sigma}`, () => 1);
+  const shift = Math.round(targetShift * progress);
+  const playback = usePlayback({
+    step: () => setProgress((p) => Math.min(1, p + SWEEP_STEP)),
+    reset: () => setProgress(() => 0),
+    rate: SWEEP_STEPS_PER_SECOND,
+    done: progress >= 1 || targetShift === 0,
+    autoplay: false,
+  });
   const base = useMemo(() => {
     const random = new Random(seed.seed);
     const x = Array.from({ length: N }, (_, i) => X_DOMAIN[0] + ((X_DOMAIN[1] - X_DOMAIN[0]) * (i + 0.5)) / N);
@@ -80,6 +95,7 @@ export function RegressionMetricsView({ config, conceptId, title }: RegressionMe
   return (
     <VizFrame
       title={title}
+      playback={playback}
       seed={seed}
       parameters={{ ...parameters, values: v, disabled: fitKind === 'huber' ? [] : ['delta'] }}
       readouts={[

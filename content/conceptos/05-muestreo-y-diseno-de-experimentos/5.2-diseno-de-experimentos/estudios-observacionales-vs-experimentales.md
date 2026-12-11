@@ -26,7 +26,7 @@ etiquetas:
 resumen: >
   En un experimento el investigador decide quién recibe el tratamiento; en un estudio observacional solo
   registra lo que cada quien eligió. Solo la asignación controlada separa el efecto de las diferencias previas.
-formula: '\bar{y}_{T} - \bar{y}_{C} = \tau + \underbrace{\delta\,(\bar{z}_{T} - \bar{z}_{C})}_{\text{confusión}}'
+formula: '\bar{y}_{T} - \bar{y}_{C} = \tau + \underbrace{\delta\,(\bar{z}_{T} - \bar{z}_{C})}_{\text{confusión}} + (\bar{\varepsilon}_{T} - \bar{\varepsilon}_{C})'
 visualizacion:
   componente: TrialSimulator
   parametros:
@@ -178,6 +178,7 @@ $$
 \bar{y}_{T} - \bar{y}_{C} = \tau + \delta\,(\bar{z}_{T} - \bar{z}_{C}) + (\bar{\varepsilon}_{T} - \bar{\varepsilon}_{C})
 $$
 
+- $\bar{y}_{T}$, $\bar{y}_{C}$: respuesta media de tratados y no tratados.
 - $\tau$: efecto del tratamiento.
 - $\delta$: efecto del confusor $Z$; $\bar{z}_{T}$, $\bar{z}_{C}$: su media por grupo.
 - $\bar{\varepsilon}_{T}$, $\bar{\varepsilon}_{C}$: medias de la variación individual.
@@ -188,7 +189,9 @@ $$
 y = \beta_0 + \tau\,T + \delta\,Z + \varepsilon
 $$
 
-- $T$: indicadora de tratamiento; $\beta_0$: nivel base.
+- $y$: respuesta; $\beta_0$: nivel base.
+- $T$: indicadora de tratamiento; $\tau$: efecto del tratamiento.
+- $Z$: confusor; $\delta$: su efecto en la respuesta.
 - $\varepsilon$: variación no explicada.
 :::
 
@@ -197,5 +200,7 @@ $$
 \mathbb{E}[\bar{z}_{T} - \bar{z}_{C}] = 0
 $$
 
+- $\mathbb{E}[\cdot]$: esperanza sobre los sorteos posibles.
+- $\bar{z}_{T}$, $\bar{z}_{C}$: media de una variable $Z$ en el grupo tratado ($T$) y en el control ($C$).
 - Se cumple para cualquier variable $Z$, medida o no, cuando la asignación es por sorteo.
 :::

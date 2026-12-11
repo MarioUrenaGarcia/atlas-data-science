@@ -16,8 +16,14 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import { LABEL_HALO } from '../../shared/labelHalo.ts';
+import { estimateWidth, stackLabels } from '../../shared/textFit.ts';
 import type { PostStratConfig } from './schema.ts';
 import styles from './SamplingWeights.module.css';
+import { axisTicks } from '../../shared/axisTicks.ts';
+
+const NAME_FONT = 11;
+const NAME_LINE = 13;
 
 const STAGES = 4;
 const STAGES_PER_SECOND = 0.5;
@@ -211,13 +217,27 @@ export function PostStratView({ config, title }: { config: PostStratConfig; titl
               .domain([lo - pad, hi + pad])
               .range([box.inner.left, box.inner.left + box.inner.width]);
             const mid = box.inner.top + box.inner.height / 2;
+            // Group names stack in rows when their means are close, instead of overlapping.
+            const nameRows = stackLabels(
+              means.map((m) => x(m)),
+              means.map((_, h) => estimateWidth(groups[h]?.nombre ?? '', NAME_FONT)),
+            );
+            const nameBase = mid - 8 - 10 * Math.sqrt(Math.max(...W));
+            // The two estimate labels share the bottom of the chart and stack when they are close.
+            const estimateRows = stackLabels(
+              [x(naive), x(post)],
+              [
+                estimateWidth('sin ponderar', NAME_FONT + 1),
+                estimateWidth('ponderada', NAME_FONT + 1),
+              ],
+            );
             return (
               <g>
                 <Axis
                   scale={x}
                   orientation="bottom"
                   position={box.inner.top + box.inner.height}
-                  ticks={6}
+                  ticks={axisTicks(box.inner.width, 6)}
                   label={`${config.variable}${unit ? ` (${config.unidad})` : ''}`}
                 />
                 {means.map((m, h) => (
@@ -232,7 +252,7 @@ export function PostStratView({ config, title }: { config: PostStratConfig; titl
                     />
                     <text
                       x={x(m)}
-                      y={mid - 8 - 10 * Math.sqrt(W[h] ?? 0)}
+                      y={nameBase - NAME_LINE * (nameRows[h] ?? 0)}
                       textAnchor="middle"
                       className={styles.labelMuted}
                     >
@@ -251,9 +271,10 @@ export function PostStratView({ config, title }: { config: PostStratConfig; titl
                 />
                 <text
                   x={x(naive)}
-                  y={box.inner.top - 10}
+                  y={box.inner.top + box.inner.height - 4 - NAME_LINE * (estimateRows[0] ?? 0)}
                   textAnchor="middle"
                   className={styles.label}
+                  style={LABEL_HALO}
                 >
                   sin ponderar
                 </text>
@@ -267,9 +288,10 @@ export function PostStratView({ config, title }: { config: PostStratConfig; titl
                 />
                 <text
                   x={x(post)}
-                  y={box.inner.top + box.inner.height - 4}
+                  y={box.inner.top + box.inner.height - 4 - NAME_LINE * (estimateRows[1] ?? 0)}
                   textAnchor="middle"
                   className={styles.label}
+                  style={LABEL_HALO}
                 >
                   ponderada
                 </text>

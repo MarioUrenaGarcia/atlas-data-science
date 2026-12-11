@@ -250,7 +250,10 @@ export function ShatterView({ config, title }: ShatterViewProps) {
                 fontSize={13}
                 fill="var(--color-danger)"
               >
-                Ninguna hipótesis de la clase produce este etiquetado
+                <tspan x={scales.box.inner.left + scales.box.inner.width / 2}>Ninguna hipótesis de la clase</tspan>
+                <tspan x={scales.box.inner.left + scales.box.inner.width / 2} dy={16}>
+                  produce este etiquetado
+                </tspan>
               </text>
             )}
             {points.map(([px, py], i) => (

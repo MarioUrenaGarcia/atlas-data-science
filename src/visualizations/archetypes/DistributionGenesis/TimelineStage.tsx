@@ -1,7 +1,14 @@
 import { DATA_COLORS } from '../../core/colors.ts';
 import styles from './DistributionGenesis.module.css';
 import { slotCount } from './processes.ts';
-import { experimentNumber, isDone, revealed, stageTitle, type StageProps } from './stage.ts';
+import {
+  experimentNumber,
+  isDone,
+  revealed,
+  stageTitle,
+  statusPlacement,
+  type StageProps,
+} from './stage.ts';
 
 const LANE_HEIGHT = 34;
 const GATE_WIDTH = 120;
@@ -32,6 +39,7 @@ export function TimelineStage({
       : undefined;
   const structural = gate?.kind === 'gate' && gate.structural;
 
+  const unitPlacement = statusPlacement(box, box.y + 18);
   const left = box.x + (settings.process === 'ceros-inflados' ? GATE_WIDTH + 24 : 70);
   const width = box.x + box.width - 24 - left;
   const lanes = twoStreams ? 2 : 1;
@@ -59,7 +67,12 @@ export function TimelineStage({
       <text x={box.x + 8} y={box.y + 18} className={styles.strong}>
         {stageTitle('Intervalo', 'Listo para el primer intervalo', experiment, shown, completed)}
       </text>
-      <text x={box.x + box.width - 8} y={box.y + 18} textAnchor="end" className={styles.caption}>
+      <text
+        x={unitPlacement.x}
+        y={unitPlacement.y}
+        textAnchor={unitPlacement.anchor}
+        className={styles.caption}
+      >
         {settings.unit}
       </text>
 
