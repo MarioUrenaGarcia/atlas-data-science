@@ -274,9 +274,13 @@ export const strings = {
     pause: 'Pausar',
     step: 'Avanzar un paso',
     stepBack: 'Retroceder un paso',
-    stepOf: (index: number, count: number) => `Paso ${index} de ${count}`,
-    stepValue: (index: number, count: number, label?: string) =>
-      label ? `Paso ${index} de ${count}: ${label}` : `Paso ${index} de ${count}`,
+    timeline: 'Línea de pasos',
+    stepOf: (index: number, count: number) =>
+      index === 0 ? 'Estado inicial' : `Paso ${index} de ${count}`,
+    stepValue: (index: number, count: number, label?: string) => {
+      const position = index === 0 ? 'Estado inicial' : `Paso ${index} de ${count}`;
+      return label ? `${position}: ${label}` : position;
+    },
     stepList: 'Pasos del proceso',
     skipToEnd: 'Saltar al final',
     restart: 'Reiniciar',
