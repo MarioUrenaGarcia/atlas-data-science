@@ -1,9 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Latex } from '../../core/Latex.tsx';
 import { MatrixDisplay } from '../../core/MatrixDisplay.tsx';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import type { VisualizationProps } from '../../types.ts';
 import { choleskyFrames, gaussFrames, luFrames, qrFrames, type FrameSet } from './frames.ts';
@@ -58,14 +57,14 @@ export default function MatrixSteps({ params, title }: VisualizationProps) {
     config.matrices[0];
   const matrix = useMemo(() => chosen?.matriz.map((row) => [...row]) ?? [[0]], [chosen]);
   const { frames, summary } = useMemo(() => buildFrames(config, matrix), [config, matrix]);
-  const [run, setRun] = useState(0);
-  const [index, setIndex] = useResettableState(`${JSON.stringify(matrix)}|${run}`, () => 0);
   const lastIndex = frames.length - 1;
-  const playback = usePlayback({
-    step: () => setIndex((value) => Math.min(lastIndex, value + 1)),
-    reset: () => setRun((value) => value + 1),
+  // Every frame is precomputed, so the step index is the whole state.
+  const labels = useMemo(() => frames.map((frame) => frame.text), [frames]);
+  const { index, playback } = useStepTimeline({
+    count: lastIndex,
+    labels,
     rate: STEPS_PER_SECOND,
-    done: index >= lastIndex,
+    resetKey: JSON.stringify(matrix),
   });
   const frame = frames[Math.min(index, lastIndex)];
   if (!frame) return null;
