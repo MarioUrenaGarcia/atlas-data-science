@@ -127,7 +127,7 @@ m: 0
 
 ## Conexiones
 
-El valor codificado es una [[media-ponderada]] entre la media de la categoría y la [[media-aritmetica]] global, la misma idea de contracción que aparece en la estadística bayesiana. Es una alternativa compacta a la [[codificacion-one-hot]] y comparte con la [[codificacion-por-frecuencia]] la ventaja de usar una sola columna. Calcularla con los datos de prueba es una forma de fuga de información que se estudia en el submódulo de problemas del conjunto de datos.
+El valor codificado es una [[media-ponderada]] entre la media de la categoría y la [[media-aritmetica]] global, la misma idea de contracción que aparece en la estadística bayesiana. Es una alternativa compacta a la [[codificacion-one-hot]] y comparte con la [[codificacion-por-frecuencia]] la ventaja de usar una sola columna. Calcularla con los datos de prueba es una forma de [[fuga-de-datos]].
 
 ## Formulario
 
