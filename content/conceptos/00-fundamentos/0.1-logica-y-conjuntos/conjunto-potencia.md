@@ -127,6 +127,8 @@ elementos: [a]
 ```yaml
 modo: crecimiento
 nMax: 20
+enfoque: subconjuntos
+marcado: 20
 ```
 :::
 
