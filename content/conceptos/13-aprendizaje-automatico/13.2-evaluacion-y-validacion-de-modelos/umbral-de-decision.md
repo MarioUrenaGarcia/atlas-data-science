@@ -122,7 +122,7 @@ valores:
 - **Requiere calibración:** si las probabilidades no están calibradas, el umbral óptimo teórico no coincide con el empírico y conviene elegirlo con datos de validación.
 - **Recorre la curva ROC:** cada umbral es un punto de la curva ROC y de la curva precisión-recall.
 
-:::figura[Mejor modelo, mismo umbral: con separación 3.5 el costo mínimo baja, de 0.125 a cerca de 0.04, y el óptimo teórico sigue en 0.5 porque los costos son iguales.]{componente="MetricThreshold"}
+:::figura[Mejor modelo, mismo umbral: con separación 3.5 el costo mínimo baja a cerca de 0.04, unas tres veces menos que con la separación de la visualización principal, y el óptimo teórico sigue en 0.5 porque los costos son iguales.]{componente="MetricThreshold"}
 ```yaml
 modo: costos
 valores:

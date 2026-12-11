@@ -128,7 +128,7 @@ export function BayesOptView({ config, title }: BayesOptViewProps) {
         onLoad={(preset) => loadPreset(preset, definitions, parameters.set)}
       />
       <FormulaLine
-        tex={`\\text{EI}(x) = (y^{*} - \\mu(x))\\,\\Phi(z) + \\sigma(x)\\,\\varphi(z),\\quad z = \\frac{y^{*} - \\mu(x)}{\\sigma(x)},\\quad y^{*} = ${f3(best)},\\quad x_{\\text{sig}} = ${formatNumber(model.next, 3)}`}
+        tex={`\\text{EI}(x) = (y^{*} - \\mu)\\,\\Phi(z) + \\sigma\\,\\varphi(z),\\quad y^{*} = ${f3(best)},\\quad x_{\\text{sig}} = ${formatNumber(model.next, 3)}`}
       />
       <FunctionPlot
         xDomain={[0, 1]}

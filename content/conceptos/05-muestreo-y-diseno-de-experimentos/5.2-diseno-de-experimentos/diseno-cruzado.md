@@ -179,7 +179,8 @@ $$
 \hat{\tau} = \frac{\bar{d}_{AB} - \bar{d}_{BA}}{2}
 $$
 
-- $\bar{d}_{AB}$, $\bar{d}_{BA}$: medias de las diferencias entre periodos en cada secuencia.
+- $\hat{\tau}$: efecto estimado de $A$ frente a $B$.
+- $\bar{d}_{AB}$, $\bar{d}_{BA}$: medias, en cada secuencia, de la diferencia entre la respuesta del primer periodo y la del segundo.
 :::
 
 :::formula[Estimador del efecto del periodo]
@@ -187,7 +188,8 @@ $$
 \hat{\pi} = \frac{\bar{d}_{AB} + \bar{d}_{BA}}{2}
 $$
 
-- $\pi$: cambio de la respuesta en el segundo periodo, común a ambas secuencias.
+- $\hat{\pi}$: estimación de $\pi$, el cambio de la respuesta en el segundo periodo común a ambas secuencias.
+- $\bar{d}_{AB}$, $\bar{d}_{BA}$: medias de las diferencias entre periodos en cada secuencia.
 :::
 
 :::formula[Sesgo por arrastre]
@@ -195,5 +197,6 @@ $$
 \mathbb{E}[\hat{\tau}] = \tau - \frac{\lambda}{2}
 $$
 
+- $\mathbb{E}[\hat{\tau}]$: valor esperado del estimador; $\tau$: efecto real del tratamiento.
 - $\lambda$: arrastre del tratamiento $B$ al segundo periodo de la secuencia $BA$.
 :::

@@ -13,6 +13,7 @@ import {
   standardDeviation,
 } from '../../../lib/stats/index.ts';
 import { generatePairs } from '../../../lib/stats/pairs.ts';
+import { pairSpec } from './pairSpec.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { Latex } from '../../core/Latex.tsx';
 import { DraggablePoint } from '../../core/svg/DraggablePoint.tsx';
@@ -82,17 +83,7 @@ export function CorrelationView(props: CorrelationViewProps) {
     props.points
       ? props.points.map(([px, py]) => [px, py] as [number, number])
       : props.generator
-        ? generatePairs(
-            {
-              shape: props.generator.tipo,
-              n: props.generator.n,
-              ...(props.generator.ruido === undefined ? {} : { noise: props.generator.ruido }),
-              ...(props.generator.pendiente === undefined
-                ? {}
-                : { slope: props.generator.pendiente }),
-            },
-            new Random(seed.seed),
-          )
+        ? generatePairs(pairSpec(props.generator), new Random(seed.seed))
         : [];
   const n0 = props.points?.length ?? props.generator?.n ?? 0;
   const totalSteps =

@@ -49,6 +49,15 @@ export const parametersSchema = z.discriminatedUnion('modo', [
       nMaximo: z.number().int().min(10).max(60).optional(),
     })
     .strict(),
+  z
+    .object({
+      modo: z.literal('escena'),
+      poblacion: population,
+      poblaciones: populations.optional(),
+      n: z.number().int().min(1).max(12).optional(),
+      semilla: seed,
+    })
+    .strict(),
   scenarioMode('lyapunov'),
   scenarioMode('lindeberg'),
   z

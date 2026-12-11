@@ -108,9 +108,9 @@ export function ScalesView({ title, variable }: { title: string; variable: Scale
       <ChartSvg
         label={description}
         aspect={0.34}
-        minHeight={210}
+        minHeight={224}
         maxHeight={260}
-        margins={{ top: 30, right: 36, bottom: 30, left: 36 }}
+        margins={{ top: 44, right: 36, bottom: 30, left: 36 }}
       >
         {(box) => {
           const top = box.inner.top + 10;
@@ -141,7 +141,7 @@ export function ScalesView({ title, variable }: { title: string; variable: Scale
           };
           return (
             <g>
-              <text x={box.inner.left} y={top - 20} className={styles.chartLabel}>
+              <text x={box.inner.left} y={top - 34} className={styles.chartLabel}>
                 {item.unit ? `${item.variable} en ${item.unit}` : item.variable}
               </text>
               <line

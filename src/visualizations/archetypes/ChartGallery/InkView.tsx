@@ -14,6 +14,7 @@ import { FormulaLine } from '../../core/FormulaLine.tsx';
 const W = 600;
 const H = 360;
 const PLOT = { left: 64, right: 580, top: 24, bottom: 316 };
+const LEGEND_W = 120;
 const DEPTH = 12;
 const GRID_LINES = 10;
 const STEPS_PER_SECOND = 0.8;
@@ -73,6 +74,24 @@ export function InkView({ title, categories, values, variable }: InkViewProps) {
   const plotW = PLOT.right - PLOT.left;
   const plotH = PLOT.bottom - PLOT.top;
   const legendH = categories.length * 18 + 12;
+  // The legend sits over the stretch of bars whose tops (and value labels) are lowest,
+  // so it never covers a number; moving it changes no ink.
+  const legendLeft = (() => {
+    let best = PLOT.right - LEGEND_W - 10;
+    let bestTop = -Infinity;
+    for (let left = PLOT.left + 4; left <= PLOT.right - LEGEND_W - 4; left += 4) {
+      const covered = values.filter((_, i) => {
+        const bx = x(i) ?? 0;
+        return bx < left + LEGEND_W && bx + bw > left;
+      });
+      const top = covered.length ? y(Math.max(...covered)) - DEPTH - 22 : PLOT.bottom;
+      if (top > bestTop + 0.5) {
+        bestTop = top;
+        best = left;
+      }
+    }
+    return best;
+  })();
 
   // Ink of each element: filled area times opacity, or stroke length times width.
   const ink: Record<ElementKey | 'datos' | 'ejes', number> = {
@@ -228,9 +247,9 @@ export function InkView({ title, categories, values, variable }: InkViewProps) {
                 </text>
               ))}
               {on('leyenda') && (
-                <g transform={`translate(${PLOT.right - 130},${PLOT.top + 8})`}>
+                <g transform={`translate(${legendLeft},${PLOT.top + 8})`}>
                   <rect
-                    width={120}
+                    width={LEGEND_W}
                     height={legendH}
                     fill={DATA_COLORS.text}
                     fillOpacity={0.15}

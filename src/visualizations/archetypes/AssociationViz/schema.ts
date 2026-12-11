@@ -14,6 +14,15 @@ export const GENERATORS = [
 const label = z.string().min(1);
 const names = z.object({ x: label, y: label }).strict();
 
+const axisRange = z
+  .object({
+    min: z.number(),
+    max: z.number(),
+    decimales: z.number().int().min(0).max(3),
+  })
+  .strict()
+  .refine((axis) => axis.max > axis.min, { message: 'max debe ser mayor que min' });
+
 const generator = z
   .object({
     tipo: z.enum(GENERATORS),
@@ -22,6 +31,8 @@ const generator = z
     ruido: z.number().min(0).max(3).optional(),
     /** Sign or strength of the trend for linear and exponential shapes. */
     pendiente: z.number().optional(),
+    /** Real units for each axis: the nominal 0 to 10 scale is mapped linearly onto them. */
+    rango: z.object({ x: axisRange, y: axisRange }).strict().optional(),
   })
   .strict();
 

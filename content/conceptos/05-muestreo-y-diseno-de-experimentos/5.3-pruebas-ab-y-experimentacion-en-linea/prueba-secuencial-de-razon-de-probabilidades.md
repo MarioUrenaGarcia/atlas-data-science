@@ -61,7 +61,7 @@ A = \log\frac{1-\beta}{\alpha}, \qquad B = \log\frac{\beta}{1-\alpha}.
 $$
 :::
 
-Para observaciones de Bernoulli con tasas $p_0$ y $p_1$, cada éxito suma $\log(p_1/p_0)$ y cada fracaso suma $\log\big((1-p_1)/(1-p_0)\big)$. Las aproximaciones de los umbrales garantizan errores de tipo I y II a lo sumo cercanos a $\alpha$ y $\beta$. El número esperado de observaciones bajo $H_1$ es aproximadamente
+Para observaciones de Bernoulli con tasas $p_0$ y $p_1$, cada éxito suma $\log(p_1/p_0)$ y cada fracaso suma $\log\big((1-p_1)/(1-p_0)\big)$. Con estos umbrales, los errores reales $\alpha'$ y $\beta'$ cumplen $\alpha' \le \alpha/(1-\beta)$, $\beta' \le \beta/(1-\alpha)$ y $\alpha' + \beta' \le \alpha + \beta$: la suma no supera la nominal, aunque uno de los dos puede quedar algo por encima de su valor. El número esperado de observaciones bajo $H_1$ es aproximadamente
 $$
 \mathbb{E}_1[N] \approx \frac{(1-\beta)A + \beta B}{\mathbb{E}_1\big[\log\frac{f_1(X)}{f_0(X)}\big]},
 $$
@@ -73,6 +73,7 @@ y el teorema de Wald y Wolfowitz establece que ninguna prueba con los mismos err
 - $\Lambda_n$: logaritmo de la razón de verosimilitudes tras $n$ observaciones.
 - $A$, $B$: umbrales superior e inferior.
 - $\alpha$, $\beta$: probabilidades toleradas de error tipo I y tipo II.
+- $\alpha'$, $\beta'$: probabilidades reales de error tipo I y tipo II de la prueba con los umbrales de Wald.
 - $N$: número de observaciones hasta decidir; $\mathbb{E}_1$: esperanza bajo $H_1$.
 :::
 
@@ -132,8 +133,21 @@ maximo: 20000
 ## Errores comunes
 
 - **Usar la SPRT con hipótesis mal elegidas:** si $p_1$ es demasiado optimista, la prueba favorece $H_0$ cuando el efecto real es menor pero importante.
-- **Olvidar que los umbrales de Wald son aproximados:** los errores reales son un poco menores que los nominales.
+- **Creer que los umbrales de Wald garantizan cada error por separado.** Lo que garantizan es $\alpha' + \beta' \le \alpha + \beta$, donde $\alpha'$ y $\beta'$ son los errores reales; uno de los dos puede superar un poco su valor nominal mientras el otro queda por debajo.
 - **Interpretar la cuenta acumulada como un valor p:** es una razón de verosimilitudes, no una probabilidad de la hipótesis.
+
+:::figura[Error de elegir una alternativa demasiado optimista: la prueba contrasta 10 % contra 15 %, pero la tasa real es 12 %, una mejora importante. Muchos caminos terminan en el umbral de la hipótesis nula y la mejora se descarta.]{componente="ABTestSimulator"}
+```yaml
+modo: sprt
+tasaNula: 0.1
+tasaAlternativa: 0.15
+tasaReal: 0.12
+alfa: 0.05
+beta: 0.2
+experimentos: 40
+maximo: 20000
+```
+:::
 
 ## Conexiones
 
@@ -146,6 +160,7 @@ $$
 \Lambda_n = \sum_{i=1}^{n} \log\frac{f_{\theta_1}(x_i)}{f_{\theta_0}(x_i)}
 $$
 
+- $\Lambda_n$: cuenta acumulada tras $n$ observaciones; $\log$: logaritmo natural.
 - $f_{\theta_0}$, $f_{\theta_1}$: distribuciones bajo cada hipótesis; $x_i$: observación $i$.
 :::
 
@@ -154,7 +169,17 @@ $$
 A = \log\frac{1-\beta}{\alpha}, \qquad B = \log\frac{\beta}{1-\alpha}
 $$
 
+- $A$: umbral superior, que lleva a aceptar $H_1$; $B$: umbral inferior, que lleva a aceptar $H_0$.
 - $\alpha$, $\beta$: errores tipo I y tipo II tolerados.
+:::
+
+:::formula[Cotas de los errores reales]
+$$
+\alpha' \le \frac{\alpha}{1-\beta}, \qquad \beta' \le \frac{\beta}{1-\alpha}, \qquad \alpha' + \beta' \le \alpha + \beta
+$$
+
+- $\alpha'$, $\beta'$: errores reales tipo I y tipo II.
+- $\alpha$, $\beta$: errores nominales usados para fijar los umbrales.
 :::
 
 :::formula[Incrementos con datos de Bernoulli]
@@ -162,7 +187,8 @@ $$
 \log\frac{p_1}{p_0} \ \text{por éxito}, \qquad \log\frac{1-p_1}{1-p_0} \ \text{por fracaso}
 $$
 
-- $p_0$, $p_1$: tasas bajo $H_0$ y $H_1$.
+- $p_0$, $p_1$: tasas bajo $H_0$ y $H_1$; $\log$: logaritmo natural.
+- El primero se suma con cada éxito y el segundo con cada fracaso.
 :::
 
 :::formula[Tamaño esperado bajo la alternativa]
@@ -170,5 +196,8 @@ $$
 \mathbb{E}_1[N] \approx \frac{(1-\beta)A + \beta B}{\mathbb{E}_1\big[\log\frac{f_1(X)}{f_0(X)}\big]}
 $$
 
+- $\mathbb{E}_1[N]$: número esperado de observaciones hasta decidir cuando $H_1$ es cierta; $N$: ese número.
+- $A$, $B$: umbrales; $\beta$: error tipo II.
+- $f_0$, $f_1$: distribuciones bajo $H_0$ y $H_1$; $X$: una observación.
 - El denominador es la deriva media de la cuenta por observación bajo $H_1$.
 :::
