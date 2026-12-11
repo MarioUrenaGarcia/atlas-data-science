@@ -134,6 +134,7 @@ valores: [28, 24, 12, 9, 7, 6, 6, 4, 4]
 variable: Porcentaje del gasto
 vista: ambas
 ordenar: true
+horizontal: true
 ```
 :::
 

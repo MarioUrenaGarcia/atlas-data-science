@@ -11,6 +11,7 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './ChartGallery.module.css';
+import { wrapLabel } from './labels.ts';
 
 const ROWS_PER_SECOND = 8;
 const DIM_OPACITY = 0.08;
@@ -95,7 +96,7 @@ export function ParallelView({ title, variables, rows }: ParallelViewProps) {
         aspect={0.5}
         minHeight={260}
         maxHeight={420}
-        margins={{ top: 28, right: 30, bottom: 30, left: 30 }}
+        margins={{ top: 42, right: 30, bottom: 30, left: 30 }}
       >
         {(box) => {
           const xs = variables.map(
@@ -106,6 +107,11 @@ export function ParallelView({ title, variables, rows }: ParallelViewProps) {
               .domain([lo, hi])
               .range([box.inner.top + box.inner.height, box.inner.top]),
           );
+          const spacing = box.inner.width / Math.max(1, variables.length - 1);
+          const last = variables.length - 1;
+          // The outer axes sit on the edge of the plot, so their names grow inwards.
+          const anchor = (j: number) => (j === 0 ? 'start' : j === last ? 'end' : 'middle');
+          const nameX = (j: number) => (xs[j] ?? 0) + (j === 0 ? -8 : j === last ? 8 : 0);
           return (
             <g>
               {variables.map((v, j) => (
@@ -119,12 +125,22 @@ export function ParallelView({ title, variables, rows }: ParallelViewProps) {
                     strokeWidth={1.5}
                   />
                   <text
-                    x={xs[j]}
+                    x={nameX(j)}
                     y={box.inner.top - 10}
-                    textAnchor="middle"
+                    textAnchor={anchor(j)}
                     className={styles.chartLabel}
                   >
-                    {v}
+                    {wrapLabel(v, j === 0 || j === last ? spacing / 2 : spacing - 8).map(
+                      (line, k, lines) => (
+                        <tspan
+                          key={k}
+                          x={nameX(j)}
+                          dy={k === 0 ? `${-(lines.length - 1) * 1.15}em` : '1.15em'}
+                        >
+                          {line}
+                        </tspan>
+                      ),
+                    )}
                   </text>
                   <text
                     x={xs[j]}
