@@ -89,6 +89,17 @@ export function VizFrame({
     target: rootRef,
   });
 
+  // A new seed or parameter restarts most simulations through their reset
+  // keys, so the step counter of the generic step bar starts over as well.
+  const restartKey = JSON.stringify([seed?.seed, parameters?.values]);
+  const resetTimeline = playback?.resetTimeline;
+  const lastRestartKey = useRef(restartKey);
+  useEffect(() => {
+    if (lastRestartKey.current === restartKey) return;
+    lastRestartKey.current = restartKey;
+    resetTimeline?.();
+  }, [restartKey, resetTimeline]);
+
   useEffect(() => {
     const onChange = () => setFullscreen(document.fullscreenElement === rootRef.current);
     document.addEventListener('fullscreenchange', onChange);
@@ -114,6 +125,12 @@ export function VizFrame({
     } else if (event.key === 'ArrowRight') {
       event.preventDefault();
       playback.stepOnce();
+    } else if (event.key === 'ArrowLeft' && playback.timeline) {
+      event.preventDefault();
+      playback.timeline.stepBack();
+    } else if (event.key === 'Home' && playback.timeline) {
+      event.preventDefault();
+      playback.timeline.goTo(0);
     } else if (event.key === 'End' && playback.skipToEnd) {
       event.preventDefault();
       playback.skipToEnd();
@@ -231,7 +248,7 @@ export function VizFrame({
       </p>
       {playback && (
         <p id={`${fileName}-atajos`} className="visually-hidden">
-          {strings.viz.keyboardHint}
+          {playback?.timeline ? strings.viz.keyboardHintSteps : strings.viz.keyboardHint}
         </p>
       )}
       {dataTable && <DataTable data={dataTable} />}
