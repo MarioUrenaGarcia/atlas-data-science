@@ -1,12 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { initialValues } from '../../core/parameters.ts';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import type { VisualizationProps } from '../../types.ts';
 import { ALGORITHMS } from './algorithms/index.ts';
 import { PseudocodePanel } from './PseudocodePanel.tsx';
+import { traceStates } from './traceStates.ts';
 import type { AlgorithmStepperConfig } from './schema.ts';
 
 const DEFAULT_RATE = 1.5;
@@ -24,19 +24,20 @@ export default function AlgorithmStepper({ params, title }: VisualizationProps) 
   }, [algorithm, config.valores]);
   const parameters = useParameters(definitions);
   const values = parameters.values as Record<string, unknown>;
-  const [run, setRun] = useState(0);
-  const [state, update] = useResettableState<never>(`${JSON.stringify(values)}|${run}`, () =>
-    algorithm.init(values),
+  // The algorithms are pure state machines, so every state is computed up
+  // front and the step index alone selects what is shown.
+  const states = useMemo(() => traceStates(algorithm, values), [algorithm, values]);
+  const labels = useMemo(
+    () => states.map((state) => algorithm.describe(state as never)),
+    [algorithm, states],
   );
-
-  const done = algorithm.done(state);
-  const playback = usePlayback({
-    step: () => update((previous) => algorithm.step(previous)),
-    reset: () => setRun((value) => value + 1),
+  const { index, playback } = useStepTimeline({
+    count: states.length - 1,
+    labels,
     rate: config.ritmo ?? DEFAULT_RATE,
-    done,
-    autoplay: true,
+    resetKey: JSON.stringify(values),
   });
+  const state = states[index] as never;
 
   const description = algorithm.describe(state);
   const variables = algorithm.variables(state);
