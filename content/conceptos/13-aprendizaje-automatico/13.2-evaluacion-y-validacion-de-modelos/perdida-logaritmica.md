@@ -90,7 +90,7 @@ Con $K$ clases y probabilidades $\hat p_{ic}$, se generaliza a $-\frac{1}{n}\sum
 
 ## Cómo usar la visualización
 
-El diagrama de confiabilidad agrupa los casos por la probabilidad predicha y grafica, para cada grupo, la frecuencia observada de la clase positiva; la diagonal es la calibración perfecta. El panel da la pérdida logarítmica, la puntuación de Brier y el error de calibración, calculados con la mitad de los datos que no se usa para recalibrar. Los selectores eligen el modelo de partida y la recalibración.
+El diagrama de confiabilidad agrupa los casos por la probabilidad predicha y grafica, para cada grupo, la frecuencia observada de la clase positiva; la diagonal es la calibración perfecta. El panel da la pérdida logarítmica, la puntuación de Brier y el error de calibración, calculados con la mitad de los datos que no se usa para recalibrar. Los selectores eligen el modelo de partida y la recalibración. La vista abre con todos los casos de evaluación; con el botón de reinicio, la reproducción los agrega por lotes y la pérdida se estabiliza.
 
 Con el modelo sobreconfiado, observa que los puntos se alejan de la diagonal en los extremos y anota la pérdida. Aplica la regresión isotónica y observa cuánto baja. Cambia al modelo bien calibrado y compara.
 

@@ -225,7 +225,7 @@ export function ThresholdView({ config, conceptId, title }: ThresholdViewProps) 
                 textAnchor={x(threshold) > box.inner.left + box.inner.width - THRESHOLD_LABEL_ROOM ? 'end' : 'start'}
                 fill="var(--color-text-muted)"
               >
-                se predice positivo
+                {x(threshold) > box.inner.left + box.inner.width - THRESHOLD_LABEL_ROOM ? 'positivo a la derecha' : 'se predice positivo'}
               </text>
             </g>
           )}
