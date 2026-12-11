@@ -10,7 +10,7 @@ import { Axis } from '../../core/svg/Axis.tsx';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 import { useParameters } from '../../core/useParameters.ts';
 import { usePlayback } from '../../core/usePlayback.ts';
-import { useRandomSource, useResettableState, type SeedState } from '../../core/useSeededRandom.ts';
+import { useRandomState, type SeedState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 
 const MAX_REPLICATES = 400;
@@ -95,16 +95,14 @@ export function BandView({ title, n: n0, level: l0, seed }: BandViewProps) {
   const dkwBounds: Bounds = (f) => [f - eps, f + eps];
   const [run, setRun] = useState(0);
   const runKey = `${n}|${level}|${run}`;
-  const random = useRandomSource(seed.seed, runKey);
-  const [sim, update] = useResettableState<Sim>(`${runKey}|${seed.seed}`, () => ({
+  const [sim, update] = useRandomState<Sim>(runKey, seed.seed, () => ({
     sample: [],
     replicates: 0,
     pointwise: 0,
     simultaneous: 0,
   }));
   const draw = (count: number) => {
-    const g = random();
-    update((prev) => {
+    update((prev, g) => {
       let next = prev;
       for (let k = 0; k < count && next.replicates < MAX_REPLICATES; k += 1) {
         const sample = Array.from({ length: n }, () => g.normal(0, 1)).sort((a, b) => a - b);

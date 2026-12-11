@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { Random, randomSeed } from '../../lib/random/index.ts';
+import { Random, randomSeed, type RandomSnapshot } from '../../lib/random/index.ts';
 
 export interface SeedState {
   seed: number;
@@ -60,6 +60,68 @@ export function useResettableState<T>(
       );
     },
     [key],
+  );
+  return [current.value, update];
+}
+
+/** Simulation state together with the generator that produces its next draws. */
+export interface RandomEntry<T> {
+  key: string;
+  value: T;
+  random: RandomSnapshot;
+}
+
+export function createRandomEntry<T>(
+  key: string,
+  seed: number,
+  create: (random: Random) => T,
+): RandomEntry<T> {
+  const random = new Random(seed);
+  const value = create(random);
+  return { key, value, random: random.snapshot() };
+}
+
+/**
+ * Applies an update that draws random numbers. The generator is rebuilt from
+ * the snapshot stored with the previous state and its new snapshot is stored
+ * with the result, so the update is a pure function of the previous entry:
+ * running it twice, as React does in development, gives the same result, and
+ * updates queued in the same frame continue the sequence one after another.
+ */
+export function applyRandomUpdate<T>(
+  previous: RandomEntry<T>,
+  key: string,
+  updater: (previous: T, random: Random) => T,
+): RandomEntry<T> {
+  if (previous.key !== key) return previous;
+  const random = Random.fromSnapshot(previous.random);
+  const value = updater(previous.value, random);
+  return { key, value, random: random.snapshot() };
+}
+
+/**
+ * Resettable simulation state whose random draws come from a generator kept
+ * inside the state. Use it instead of drawing from useRandomSource inside a
+ * state updater: updaters must be pure, and a shared generator advanced
+ * inside one gives different numbers when React runs it twice.
+ */
+export function useRandomState<T>(
+  key: string,
+  seed: number,
+  create: (random: Random) => T,
+): [T, (updater: (previous: T, random: Random) => T) => void] {
+  const fullKey = `${key}|${seed}`;
+  const [state, setState] = useState(() => createRandomEntry(fullKey, seed, create));
+  let current = state;
+  if (state.key !== fullKey) {
+    current = createRandomEntry(fullKey, seed, create);
+    setState(current);
+  }
+  const update = useCallback(
+    (updater: (previous: T, random: Random) => T) => {
+      setState((previous) => applyRandomUpdate(previous, fullKey, updater));
+    },
+    [fullKey],
   );
   return [current.value, update];
 }

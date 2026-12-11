@@ -10,7 +10,7 @@ import { Axis } from '../../core/svg/Axis.tsx';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 import { useParameters } from '../../core/useParameters.ts';
 import { usePlayback } from '../../core/usePlayback.ts';
-import { useRandomSource, useResettableState, type SeedState } from '../../core/useSeededRandom.ts';
+import { useRandomState, type SeedState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 
 const MAX_REPLICATIONS = 300;
@@ -99,7 +99,6 @@ export function JamesSteinView({
   }, [seed.seed, p, spread, center]);
   const [run, setRun] = useState(0);
   const runKey = `${p}|${spread}|${target}|${run}`;
-  const random = useRandomSource(seed.seed, runKey);
   const empty: Sim = {
     replications: 0,
     x: [],
@@ -109,10 +108,9 @@ export function JamesSteinView({
     totalJs: 0,
     wins: 0,
   };
-  const [sim, update] = useResettableState<Sim>(`${runKey}|${seed.seed}`, () => empty);
+  const [sim, update] = useRandomState<Sim>(runKey, seed.seed, () => empty);
   const draw = (count: number) => {
-    const g = random();
-    update((prev) => {
+    update((prev, g) => {
       let next = prev;
       for (let k = 0; k < count && next.replications < MAX_REPLICATIONS; k += 1) {
         const x = truth.map((t) => t + g.normal(0, SIGMA));
