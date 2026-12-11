@@ -310,6 +310,23 @@ export const strings = {
     finished: 'Simulación terminada',
   },
 
+  viz3d: {
+    loading: 'Preparando la vista 3D',
+    unsupported:
+      'Este navegador no puede dibujar gráficos 3D (WebGL no está disponible). Se muestra una vista plana equivalente; los valores y la tabla de datos siguen disponibles.',
+    failed:
+      'No se pudo iniciar la vista 3D. Se muestra una vista plana equivalente; los valores y la tabla de datos siguen disponibles.',
+    camera: 'Cámara de la vista 3D',
+    rotateLeft: 'Girar a la izquierda',
+    rotateRight: 'Girar a la derecha',
+    zoomIn: 'Acercar',
+    zoomOut: 'Alejar',
+    resetView: 'Volver a la vista inicial',
+    hint: 'Arrastrar para girar; Ctrl con la rueda, o pellizcar, para acercar. Los botones de la esquina hacen lo mismo con teclado.',
+    sceneLabel: (title: string) => `Escena 3D: ${title}`,
+    clippedPeaks: 'Picos recortados a la altura del eje',
+  },
+
   notFound: {
     title: 'Página no encontrada',
     body: 'La dirección no corresponde a ninguna página del Atlas. La búsqueda puede ayudar a encontrar el concepto.',

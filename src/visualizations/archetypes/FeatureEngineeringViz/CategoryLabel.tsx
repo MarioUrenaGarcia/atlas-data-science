@@ -1,8 +1,6 @@
+import { TILT_DEGREES } from './categoryLayout.ts';
 import styles from './FeatureEngineeringViz.module.css';
 
-/** Above this many categories the bar labels no longer fit side by side and are drawn at an angle. */
-export const TILT_ABOVE = 8;
-const TILT_DEGREES = -40;
 const LINE_HEIGHT = 14;
 
 /**
@@ -17,20 +15,23 @@ export function CategoryLabel({
   tilt,
   text,
   detail,
+  angle = TILT_DEGREES,
 }: {
   x: number;
   y: number;
   tilt: boolean;
   text: string;
   detail?: string;
+  angle?: number;
 }) {
   if (tilt) {
     return (
       <text
         x={x}
         y={y}
+        dy="0.35em"
         textAnchor="end"
-        transform={`rotate(${TILT_DEGREES} ${x} ${y})`}
+        transform={`rotate(${-angle} ${x} ${y})`}
         className={styles.chartLabel}
       >
         {detail ? `${text} (${detail})` : text}

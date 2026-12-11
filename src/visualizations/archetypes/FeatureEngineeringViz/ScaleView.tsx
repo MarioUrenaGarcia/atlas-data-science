@@ -11,6 +11,8 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import { placeLabels } from '../../shared/labelPlacement.ts';
+import { PointLabel } from '../../shared/PointLabel.tsx';
 import styles from './FeatureEngineeringViz.module.css';
 import { SCALE_CASES } from './scaleCases.ts';
 import type { ScaleCaseId, ScaleMethod } from './schema.ts';
@@ -209,6 +211,12 @@ export function ScaleView({
               number,
             ];
           });
+          const placedLabels = placeLabels(pos, labels, {
+            left: offset + 22,
+            right: offset + size - 4,
+            top: 4,
+            bottom: size - 18,
+          });
           const qp = pos[QUERY] ?? [0, 0];
           const np = pos[currentNN] ?? [0, 0];
           return (
@@ -255,9 +263,7 @@ export function ScaleView({
                     fill={i === QUERY ? DATA_COLORS.negative : DATA_COLORS.primary}
                     fillOpacity={0.85}
                   />
-                  <text x={p[0] + 8} y={p[1] - 6} className={styles.chartLabel}>
-                    {labels[i]}
-                  </text>
+                  <PointLabel point={p} label={placedLabels[i]} text={labels[i] ?? ''} />
                 </g>
               ))}
             </g>

@@ -141,8 +141,18 @@ export function GridRandomView({ config, conceptId, title, initialMethod }: Grid
           return <g aria-hidden="true">{cells}</g>;
         }}
       >
-        {({ x, y }) => (
+        {({ x, y, box }) => (
           <g aria-hidden="true">
+            <text
+              x={box.inner.left - 34}
+              y={box.inner.top + box.inner.height / 2}
+              fontSize={12}
+              textAnchor="middle"
+              transform={`rotate(-90 ${box.inner.left - 34} ${box.inner.top + box.inner.height / 2})`}
+              fill="var(--color-text-muted)"
+            >
+              hiperparámetro b
+            </text>
             {tried.map((p, i) => (
               <g key={i}>
                 <circle cx={x(p.a)} cy={y(p.b)} r={i === bestIndex ? 7 : 4.5} fill={i === bestIndex ? DATA_COLORS.secondary : DATA_COLORS.text} stroke="var(--color-surface)" strokeWidth={1.5} />

@@ -4,6 +4,11 @@ import { tex } from './headers.ts';
 import { value } from './processes.ts';
 import { continuousTitle, revealedEvents, type ContinuousStageProps } from './stage.ts';
 
+/** Position of the mean label along its ray, as a share of the radius. */
+const MEAN_LABEL_SHARE = 0.6;
+/** Band at the top reserved for the stage title. */
+const TITLE_BAND = 24;
+
 const COMPASS = [
   { angle: 0, label: '0' },
   { angle: Math.PI / 2, label: 'π/2' },
@@ -22,14 +27,18 @@ export function CircleStage({
 }: ContinuousStageProps) {
   const mu = value(settings, 'mu', 0);
   const angle = revealedEvents(experiment, shown).find((event) => event.kind === 'angle');
-  const radius = Math.max(30, Math.min(box.height / 2 - 30, box.width / 2 - 60));
+  // The top compass label must stay below the stage title.
+  const circleHeight = box.height - TITLE_BAND;
+  const radius = Math.max(30, Math.min(circleHeight / 2 - 30, box.width / 2 - 60));
   const cx = box.x + box.width / 2;
-  const cy = box.y + box.height / 2 + 10;
+  const cy = box.y + TITLE_BAND + circleHeight / 2 + 10;
   const point = (theta: number, r = radius) => ({
     x: cx + r * Math.cos(theta),
     y: cy - r * Math.sin(theta),
   });
   const meanTip = point(mu, radius + 12);
+  // Inside the circle, so it never lands on the compass label of the same direction.
+  const meanLabel = point(mu, radius * MEAN_LABEL_SHARE);
 
   return (
     <g aria-hidden="true">
@@ -59,7 +68,7 @@ export function CircleStage({
         stroke={DATA_COLORS.primary}
         strokeDasharray="5 4"
       />
-      <text x={meanTip.x} y={meanTip.y - 6} textAnchor="middle" className={styles.caption}>
+      <text x={meanLabel.x} y={meanLabel.y - 8} textAnchor="middle" className={styles.caption}>
         {`μ = ${tex(mu, 2)}`}
       </text>
       {angle?.kind === 'angle' && (

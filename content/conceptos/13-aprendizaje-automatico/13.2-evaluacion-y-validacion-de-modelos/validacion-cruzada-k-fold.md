@@ -56,7 +56,7 @@ Un agrónomo tiene datos de 40 parcelas y quiere estimar qué tan bien predice s
 
 La validación cruzada k-fold resuelve ambos problemas rotando. Se dividen las 40 parcelas en 5 grupos de 8, llamados pliegues. Se entrena con 4 pliegues y se valida con el quinto; luego se cambia el pliegue de validación, y así cinco veces. Al final, cada parcela se usó exactamente una vez para validar y cuatro veces para entrenar, y el promedio de los cinco errores es la estimación.
 
-El número de pliegues es un compromiso. Con más pliegues cada modelo se entrena con casi todos los datos, así que la estimación se acerca al error del modelo final, pero hay que entrenar más veces y las estimaciones de cada pliegue se parecen más entre sí, lo que no reduce la varianza tanto como uno esperaría. En la práctica se usan 5 o 10.
+El número de pliegues es un compromiso. Con más pliegues cada modelo se entrena con casi todos los datos, así que la estimación se acerca al error del modelo final, pero hay que entrenar más veces; además, los modelos de cada pliegue se parecen más entre sí, porque comparten casi todo el entrenamiento, y sus errores quedan correlacionados, lo que no reduce la varianza tanto como uno esperaría. En la práctica se usan 5 o 10.
 
 ## Definición
 

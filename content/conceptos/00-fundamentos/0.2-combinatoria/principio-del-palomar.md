@@ -82,11 +82,12 @@ estrategia: repartir
 ```
 :::
 
-:::figura[Con un reparto al azar las repeticiones llegan mucho antes de lo que el principio garantiza: con solo 6 objetos y 10 cajas, lo más común es que dos compartan caja.]{componente="PigeonholeViz"}
+:::figura[Con un reparto al azar las repeticiones llegan mucho antes de lo que el principio garantiza: con solo 6 objetos y 10 cajas, lo más común es que dos compartan caja; con la semilla 4, la caja 10 recibe dos objetos.]{componente="PigeonholeViz"}
 ```yaml
 objetos: 6
 cajas: 10
 estrategia: azar
+semilla: 4
 ```
 :::
 

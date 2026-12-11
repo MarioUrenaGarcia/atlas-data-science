@@ -48,6 +48,39 @@ export function twoProportionTest(
   };
 }
 
+export interface RelativeLift {
+  /** Estimated relative change pB / pA - 1. */
+  value: number;
+  /** Delta-method standard error of the relative change. */
+  se: number;
+  lower: number;
+  upper: number;
+}
+
+/**
+ * Relative change of B over A with a delta-method interval. Dividing the
+ * difference interval by the observed pA would treat pA as known and make the
+ * interval too narrow; the delta method adds the variability of the divisor:
+ * Var(r) = Var(pB) / pA^2 + pB^2 Var(pA) / pA^4.
+ */
+export function relativeLift(
+  successesA: number,
+  nA: number,
+  successesB: number,
+  nB: number,
+  confidence = 0.95,
+): RelativeLift {
+  const pA = nA > 0 ? successesA / nA : 0;
+  const pB = nB > 0 ? successesB / nB : 0;
+  if (pA <= 0) return { value: 0, se: Infinity, lower: -Infinity, upper: Infinity };
+  const varA = (pA * (1 - pA)) / Math.max(1, nA);
+  const varB = (pB * (1 - pB)) / Math.max(1, nB);
+  const se = Math.sqrt(varB / pA ** 2 + (pB ** 2 * varA) / pA ** 4);
+  const value = pB / pA - 1;
+  const q = standardNormalQuantile(1 - (1 - confidence) / 2);
+  return { value, se, lower: value - q * se, upper: value + q * se };
+}
+
 /** Two-sided p-value of a z statistic. */
 export function zPValue(z: number): number {
   return 2 * (1 - standardNormalCdf(Math.abs(z)));

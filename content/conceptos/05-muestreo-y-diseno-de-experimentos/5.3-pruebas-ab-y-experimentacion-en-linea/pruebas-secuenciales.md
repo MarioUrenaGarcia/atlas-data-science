@@ -122,7 +122,19 @@ efectoRelativo: 0.1
 
 - **Agregar revisiones no planeadas** sin una función de gasto de $\alpha$: el control del error se pierde.
 - **Reportar la estimación del efecto de un experimento detenido temprano sin corregir:** tiende a exagerar el efecto.
-- **Usar la frontera final de O'Brien-Fleming como si fuera 1.96** en un análisis de tamaño fijo posterior.
+- **Comparar el estadístico de la última revisión con 1.96 en lugar de con la frontera de O'Brien-Fleming.** Con 5 revisiones, la frontera final es 2.04: un estadístico de 2.0 parece significativo contra 1.96, pero el diseño secuencial ya gastó parte de $\alpha$ en las revisiones intermedias y no lo declara significativo.
+
+:::figura[Error de revisar sin frontera: con 10 revisiones comparadas siempre contra 1.96, la proporción de falsos positivos en experimentos sin efecto sube muy por encima de 5 %.]{componente="ABTestSimulator"}
+```yaml
+modo: secuencial
+frontera: ninguna
+revisiones: 10
+experimentos: 400
+usuariosPorRevision: 4000
+tasa: 0.1
+efectoRelativo: 0
+```
+:::
 
 ## Conexiones
 
@@ -143,7 +155,9 @@ $$
 P\Big(\bigcup_{k=1}^{K} \{|Z_k| \ge c_k\} \;\Big|\; H_0\Big) = \alpha
 $$
 
-- $K$: revisiones planeadas.
+- $P(\cdot \mid H_0)$: probabilidad cuando no hay efecto; $\bigcup$: que ocurra en alguna revisión.
+- $Z_k$: estadístico acumulado; $c_k$: frontera en la revisión $k$; $K$: revisiones planeadas.
+- $\alpha$: nivel de significancia total del procedimiento.
 :::
 
 :::formula[Fronteras clásicas]
@@ -151,6 +165,8 @@ $$
 c_k^{\text{Pocock}} = c_P, \qquad c_k^{\text{OF}} = c_{OF}\sqrt{\frac{K}{k}}
 $$
 
+- $c_k^{\text{Pocock}}$, $c_k^{\text{OF}}$: fronteras de Pocock y de O'Brien-Fleming en la revisión $k$.
+- $c_P$, $c_{OF}$: constantes que dependen de $K$ y $\alpha$; $K$: revisiones planeadas.
 - Para $K = 5$ y $\alpha = 0.05$: $c_P = 2.413$, $c_{OF} = 2.040$.
 :::
 
@@ -159,5 +175,7 @@ $$
 \operatorname{Cov}(Z_j, Z_k) = \sqrt{\frac{j}{k}}, \qquad j \le k
 $$
 
+- $Z_j$, $Z_k$: estadísticos acumulados en las revisiones $j$ y $k$, con $j \le k$.
+- $\operatorname{Cov}$: covarianza, igual a la correlación porque ambos tienen varianza 1.
 - Válido bajo la hipótesis nula con revisiones igualmente espaciadas.
 :::

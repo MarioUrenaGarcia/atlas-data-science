@@ -69,7 +69,7 @@ para algún $\xi$ en el intervalo que contiene a $x$ y a los nodos.
 
 ## Cómo usar la visualización
 
-La curva azul es la función y la naranja el polinomio que pasa por los nodos marcados con círculos. La reproducción agrega un nodo por cuadro, hasta 20, y el encabezado escribe el grado del polinomio y el error máximo en todo el intervalo. El control elige nodos igualmente espaciados o de Chebyshev.
+La curva azul es la función y la naranja el polinomio que pasa por los nodos marcados con círculos. La reproducción agrega un nodo por cuadro, desde 2 hasta 20, y al terminar vuelve al número de nodos del control; el encabezado escribe el grado del polinomio y el error máximo en todo el intervalo. Los controles eligen nodos igualmente espaciados o de Chebyshev, y cuántos nodos usar.
 
 Con $\operatorname{sen} x$ en $[0, \pi]$ el error baja rápido: 0.056 con 3 nodos, $1.8 \times 10^{-3}$ con 5 y $2.6 \times 10^{-9}$ con 12. Con funciones menos suaves, como $|x|$ o la de Runge, el error deja de bajar o crece.
 

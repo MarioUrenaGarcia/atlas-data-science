@@ -83,7 +83,7 @@ Cada franja de color es un proveedor; dentro de ella, cada grupo de puntos es un
 
 Experimentos sugeridos:
 
-- Lleva la variación entre proveedores a 0: las franjas se alinean y casi toda la variación viene de los lotes.
+- Lleva la variación entre proveedores a 0: las franjas se alinean y la mayor parte de la variación viene de los lotes; en el modelo, $1/(1 + 0.25) = 80$ %, y la estimación de una sola simulación se aparta de esa cifra por el ruido.
 - Observa que la estimación de la varianza entre proveedores es muy dispersa: con solo 4 proveedores hay poca información sobre ella.
 - Sube la variación entre lotes y observa cómo los lotes de un mismo proveedor se separan entre sí.
 
@@ -144,6 +144,23 @@ repeticiones: 300
 - **Usar el error de medición para probar diferencias entre proveedores.** Las diferencias entre proveedores se comparan contra la variación entre lotes, que es la capa inmediata inferior.
 - **Aumentar las mediciones por lote para estimar mejor la variación entre proveedores**, cuando lo que falta son más proveedores.
 
+:::figura[Error de aumentar las mediciones por lote: con 8 mediciones por lote en lugar de 4, el histograma de la varianza entre proveedores casi no se angosta, porque sigue habiendo solo 4 proveedores.]{componente="TrialSimulator"}
+```yaml
+modo: anidado
+grupos: 4
+subgrupos: 3
+replicas: 8
+sdGrupo: 1.5
+sdSubgrupo: 1
+sdError: 0.5
+base: 30
+nombres: [Proveedor, Lote, Medición]
+variable: Pureza del reactivo
+unidad: '%'
+repeticiones: 300
+```
+:::
+
 ## Conexiones
 
 Los diseños anidados formalizan la distinción entre [[unidades-experimentales-y-unidades-de-observacion]] en varias capas y extienden el análisis del [[diseno-completamente-aleatorizado]]. Su estructura es la misma que la del [[muestreo-multietapa]], donde las unidades primarias contienen a las secundarias, y se contrastan con los [[disenos-factoriales]], en los que los factores se cruzan. En regresión se generalizan como modelos mixtos o jerárquicos.
@@ -155,7 +172,8 @@ $$
 y_{ijk} = \mu + \alpha_i + \beta_{j(i)} + \varepsilon_{k(ij)}
 $$
 
-- $\alpha_i$: efecto del nivel $i$ de $A$; $\beta_{j(i)}$: efecto del nivel $j$ de $B$ dentro de $i$; $\varepsilon_{k(ij)}$: error.
+- $y_{ijk}$: medición $k$ del nivel $j$ de $B$ dentro del nivel $i$ de $A$.
+- $\mu$: media general; $\alpha_i$: efecto del nivel $i$ de $A$; $\beta_{j(i)}$: efecto del nivel $j$ de $B$ dentro de $i$; $\varepsilon_{k(ij)}$: error.
 :::
 
 :::formula[Descomposición de la varianza]
@@ -163,6 +181,7 @@ $$
 \operatorname{Var}(y_{ijk}) = \sigma_A^2 + \sigma_B^2 + \sigma^2
 $$
 
+- $\operatorname{Var}(y_{ijk})$: varianza de una medición.
 - $\sigma_A^2$, $\sigma_B^2$, $\sigma^2$: componentes de varianza de cada capa.
 :::
 
@@ -171,6 +190,7 @@ $$
 \hat{\sigma}^2 = \mathrm{CM}_E, \qquad \hat{\sigma}_B^2 = \frac{\mathrm{CM}_{B(A)} - \mathrm{CM}_E}{n}, \qquad \hat{\sigma}_A^2 = \frac{\mathrm{CM}_A - \mathrm{CM}_{B(A)}}{bn}
 $$
 
+- $\hat{\sigma}^2$, $\hat{\sigma}_B^2$, $\hat{\sigma}_A^2$: estimaciones de las componentes de varianza del error, de $B$ y de $A$.
 - $\mathrm{CM}_A$, $\mathrm{CM}_{B(A)}$, $\mathrm{CM}_E$: cuadrados medios de cada capa.
 - $b$: niveles de $B$ por nivel de $A$; $n$: réplicas por combinación.
 :::
