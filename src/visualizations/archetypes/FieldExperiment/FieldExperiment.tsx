@@ -20,10 +20,13 @@ import { useParameters } from '../../core/useParameters.ts';
 import { usePlayback } from '../../core/usePlayback.ts';
 import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import { FitText } from '../../shared/FitText.tsx';
 import { EstimateHistogram } from '../../shared/EstimateHistogram.tsx';
 import type { VisualizationProps } from '../../types.ts';
 import styles from './FieldExperiment.module.css';
 import type { FieldExperimentConfig } from './schema.ts';
+
+const ROW_LABEL_WIDTH = 64;
 
 type Design = FieldExperimentConfig['diseno'];
 
@@ -501,7 +504,7 @@ export default function FieldExperiment({ params, conceptId, title }: Visualizat
         aspect={rows / columns}
         minHeight={180}
         maxHeight={380}
-        margins={{ top: 18, right: 8, bottom: 8, left: 64 }}
+        margins={{ top: 18, right: 8, bottom: 8, left: ROW_LABEL_WIDTH }}
       >
         {(box) => {
           const cell = Math.min(box.inner.width / columns, box.inner.height / rows);
@@ -510,16 +513,17 @@ export default function FieldExperiment({ params, conceptId, title }: Visualizat
           return (
             <g>
               {Array.from({ length: rows }, (_, row) => (
-                <text
+                <FitText
                   key={row}
                   x={left - 8}
                   y={top + (row + 0.5) * cell}
+                  text={`${config.nombreBloque ?? 'Fila'} ${row + 1}`}
+                  maxWidth={left - 10}
+                  fontSize={11}
+                  minFontSize={8}
                   textAnchor="end"
-                  dominantBaseline="middle"
                   className={styles.labelMuted}
-                >
-                  {`${config.nombreBloque ?? 'Fila'} ${row + 1}`}
-                </text>
+                />
               ))}
               {fertility.map((f, i) => {
                 const row = Math.floor(i / columns);
