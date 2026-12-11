@@ -90,7 +90,7 @@ semilla: 7
 - **Los tamaños de los conjuntos varían** si los grupos tienen tamaños distintos; se busca equilibrar el número de filas, no solo el de grupos.
 - **Reduce el tamaño efectivo de la muestra.** Lo que cuenta es el número de grupos: 15 pacientes con 4 consultas dan menos información que 60 pacientes con una.
 
-:::figura[Con solo 4 pacientes de prueba, la exactitud por pacientes depende mucho de cuáles tocaron: con esta semilla es 0.750, contra 0.313 en la visualización principal. Lo que cuenta es el número de pacientes, no el de consultas.]{componente="DatasetProblemsViz"}
+:::figura[Con solo 4 pacientes de prueba, la exactitud por pacientes depende mucho de cuáles tocaron: con esta semilla es 0.750, contra 0.313 en la visualización principal, y hasta supera a la del reparto al azar (0.625). No contradice la idea: con tan pocos pacientes de prueba cada estimación es muy variable, y en promedio sobre 400 semillas el reparto al azar da 0.77 y el de pacientes 0.49. Lo que cuenta es el número de pacientes, no el de consultas.]{componente="DatasetProblemsViz"}
 ```yaml
 modo: particion
 tipo: grupos

@@ -120,7 +120,7 @@ export function ResampleView(props: ResampleViewProps) {
   const reducedMotion = useReducedMotion();
   const [run, setRun] = useState(0);
   const [step, update] = useResettableState<number>(
-    `${seed.seed}|${p}|${method}|${w}|${run}`,
+    `${seed.seed}|${p}|${method}|${w}|${k}|${run}`,
     () => (reducedMotion ? STEPS : 0),
   );
   const playback = usePlayback({

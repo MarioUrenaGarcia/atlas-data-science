@@ -82,11 +82,11 @@ Con 60 pacientes, 6 enfermos y pliegues de $m = 12$:
 3. Por inclusión y exclusión, la probabilidad de que al menos un pliegue quede vacío es 0.86. Casi siempre ocurre.
 4. Con estratificación: $\lfloor 6/5 \rfloor = 1$ y $\lceil 6/5 \rceil = 2$; cuatro pliegues reciben un enfermo y uno recibe dos. Ninguno queda vacío.
 
-:::figura[Con esta semilla, el reparto al azar deja dos pliegues sin enfermos y otro con tres; el estratificado da 1, 1, 1, 1 y 2.]{componente="DatasetProblemsViz"}
+:::figura[Con esta semilla, el reparto al azar deja dos pliegues sin enfermos y los otros tres con dos cada uno; el estratificado da 1, 1, 1, 1 y 2.]{componente="DatasetProblemsViz"}
 ```yaml
 modo: particion
 tipo: estratificada
-semilla: 361955
+semilla: 20
 ```
 :::
 

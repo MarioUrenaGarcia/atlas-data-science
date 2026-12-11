@@ -110,7 +110,7 @@ proporcion: 0.2
 - **Usarlo con variables categóricas codificadas como números.** Un punto entre "ciudad 1" y "ciudad 3" no es "ciudad 2"; hay variantes para categóricas.
 - **Esperar que mejore cualquier modelo.** Con clases muy traslapadas, los sintéticos caen en zonas de la mayoritaria y aumentan las falsas alarmas.
 
-:::figura[Error de esperar que siempre mejore: con 10 vecinos, los segmentos cruzan toda la nube de positivos y algunos sintéticos caen junto a los negativos. La sensibilidad sube de 0.84 a 0.91, pero la precisión baja de 0.82 a 0.60; si las falsas alarmas cuestan, el modelo empeora.]{componente="DatasetProblemsViz"}
+:::figura[Error de esperar que siempre mejore: con este traslape entre clases, parte de los sintéticos cae en la orilla de la nube de positivos que toca a los negativos y la frontera se corre hacia estos. La sensibilidad sube de 0.84 a 0.91, pero la precisión baja de 0.82 a 0.60; si las falsas alarmas cuestan, el modelo empeora. La caída no depende de usar 10 vecinos: con 5 o con 1 la precisión baja de forma parecida.]{componente="DatasetProblemsViz"}
 ```yaml
 modo: remuestreo
 metodo: smote
