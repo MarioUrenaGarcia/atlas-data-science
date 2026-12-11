@@ -77,7 +77,7 @@ Bolsas: $z = -1.83$ con $n = 25$.
 3. Al nivel 0.05: no se rechaza con la bilateral; se rechaza con la de cola izquierda, si esa alternativa se fijó de antemano.
 4. Lectura: si el promedio real fuera 500 g, una media tan alejada aparecería en el 6.7 % de las muestras de 25 bolsas.
 
-:::figura[Valores p con efecto real de 0.35 y n = 25, como podría ocurrir con las bolsas: la mayoría se concentra bajo 0.1.]{componente="HypothesisTestViz"}
+:::figura[Valores p con efecto real de 0.35 y n = 25, como podría ocurrir con las bolsas: alrededor del 42 % queda bajo 0.05 y el resto se reparte hasta 1.]{componente="HypothesisTestViz"}
 ```yaml
 modo: valor-p
 efecto: 0.35

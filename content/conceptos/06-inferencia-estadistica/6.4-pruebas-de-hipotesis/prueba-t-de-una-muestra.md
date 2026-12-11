@@ -78,7 +78,7 @@ Tiempos de entrega (minutos): 32, 28, 35, 30, 41, 27, 33, 38, 29 y 37; la empres
 3. Grados de libertad: 9; $t_{9,\,0.975} = 2.262$.
 4. $p = 0.073$: al 5 % no se rechaza que el promedio sea 30, aunque los datos apuntan a algo más.
 
-:::figura[Diez entregas con una diferencia real de 0.6 desviaciones, parecida a la del ejemplo: la prueba detecta el efecto en poco más de un tercio de los estudios.]{componente="HypothesisTestViz"}
+:::figura[Diez entregas con una diferencia real de 0.6 desviaciones, parecida a la del ejemplo: la prueba detecta el efecto en cerca de cuatro de cada diez estudios.]{componente="HypothesisTestViz"}
 ```yaml
 modo: t
 prueba: una-muestra

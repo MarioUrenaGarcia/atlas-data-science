@@ -65,7 +65,7 @@ Estudios sin ningún efecto real, con 3 variables de resultado y datos agregados
 
 Experimentos sugeridos:
 
-1. La tasa de falsos positivos ronda 50 %, diez veces el nominal.
+1. La tasa de falsos positivos ronda el 55 %, más de diez veces el nominal.
 2. Desactivar la parada opcional: con 3 variables y $n$ fijo, baja a cerca de 14 %.
 3. Una sola variable sin parada opcional: vuelve al 5 %.
 

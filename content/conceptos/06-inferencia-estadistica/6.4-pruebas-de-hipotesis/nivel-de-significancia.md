@@ -73,7 +73,7 @@ Bolsas con $z = -1.83$, prueba bilateral.
 3. Con $\alpha = 0.01$: valor crítico 2.576; no se rechaza.
 4. La misma evidencia lleva a decisiones distintas según el nivel: por eso el nivel se fija antes de ver los datos y conviene reportar el valor p, 0.067.
 
-:::figura[El caso de las bolsas al nivel 0.10, con datos generados bajo la nula: una de cada diez muestras rechaza.]{componente="HypothesisTestViz"}
+:::figura[El caso de las bolsas al nivel 0.10, con datos generados bajo la nula: cerca de una de cada diez muestras rechaza (8.5 % en estas 400).]{componente="HypothesisTestViz"}
 ```yaml
 modo: potencia
 efecto: -0.35

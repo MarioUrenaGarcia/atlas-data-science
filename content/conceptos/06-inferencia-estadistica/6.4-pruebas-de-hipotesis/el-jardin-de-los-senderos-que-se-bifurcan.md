@@ -105,7 +105,7 @@ nMaximo: 30
 - **Creer que un análisis "obvio" no tuvo alternativas.** Casi siempre hubo decisiones.
 - **Confundir exploración con confirmación.** Explorar es legítimo si los hallazgos se confirman con datos nuevos.
 
-:::figura[Con solo 10 observaciones por estudio, las decisiones de exclusión pesan aún más.]{componente="HypothesisTestViz"}
+:::figura[Con solo 10 observaciones por estudio la inflación sigue presente: cerca del 15 % de falsos hallazgos, tres veces el nominal.]{componente="HypothesisTestViz"}
 ```yaml
 modo: replicacion
 escenario: senderos
