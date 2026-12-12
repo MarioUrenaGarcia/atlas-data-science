@@ -126,6 +126,19 @@ export function GridRandomView({ config, conceptId, title, initialMethod }: Grid
         xLabel="hiperparámetro importante a"
         label={description}
         curves={[]}
+        overlay={({ box }) => (
+          <text
+            aria-hidden="true"
+            x={box.inner.left - 34}
+            y={box.inner.top + box.inner.height / 2}
+            fontSize={12}
+            textAnchor="middle"
+            transform={`rotate(-90 ${box.inner.left - 34} ${box.inner.top + box.inner.height / 2})`}
+            fill="var(--color-text-muted)"
+          >
+            hiperparámetro b
+          </text>
+        )}
         background={({ x, y }) => {
           const cells = [];
           for (let i = 0; i < CELLS; i += 1) {

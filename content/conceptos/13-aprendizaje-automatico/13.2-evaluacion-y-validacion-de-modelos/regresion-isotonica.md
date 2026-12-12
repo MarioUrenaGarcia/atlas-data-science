@@ -91,7 +91,7 @@ Se ordenan los casos por $s_i$ y se forma un bloque por caso. Mientras exista un
 
 ## Cómo usar la visualización
 
-El diagrama de confiabilidad muestra el resultado de aplicar la corrección, ajustada con una mitad de los datos, a la otra mitad. La curva azul es la escalera isotónica: transforma la probabilidad original del eje horizontal en la calibrada. La fórmula indica cuántos escalones tiene. El panel compara el error de calibración con el modelo sin corregir.
+El diagrama de confiabilidad muestra el resultado de aplicar la corrección, ajustada con una mitad de los datos, a la otra mitad. La curva azul es la escalera isotónica: transforma la probabilidad original del eje horizontal en la calibrada. La fórmula indica cuántos escalones tiene. El panel compara el error de calibración con el modelo sin corregir. La vista abre con todos los casos de evaluación; con el botón de reinicio, la reproducción los agrega por lotes.
 
 Observa la forma escalonada de la corrección. Reduce los casos a 200 y observa que la escalera se vuelve tosca. Compara con el escalamiento de Platt sobre el mismo modelo.
 

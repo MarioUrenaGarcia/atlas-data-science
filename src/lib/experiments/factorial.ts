@@ -14,7 +14,7 @@ export function fullFactorial(k: number): number[][] {
   return rows;
 }
 
-/** Normalizes an effect word: sorted letters, without repetitions (A·A = I). */
+/** Normalizes an effect word: sorted letters, without repetitions (A * A = I). */
 export function multiplyWords(a: string, b: string): string {
   const counts = new Map<string, number>();
   for (const letter of a + b) counts.set(letter, (counts.get(letter) ?? 0) + 1);

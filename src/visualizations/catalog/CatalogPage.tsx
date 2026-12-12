@@ -1,8 +1,10 @@
 import { useSearchParams } from 'react-router-dom';
+import { strings } from '../../app/strings.ts';
 import { VisualizationSlot } from '../../components/concept/VisualizationSlot.tsx';
 import { PageHeader } from '../../components/ui/PageHeader.tsx';
 import { visualizationNames } from '../registry.ts';
 import styles from './CatalogPage.module.css';
+import { EngineGallery } from './EngineGallery.tsx';
 import { CATALOG_EXAMPLES } from './examples.ts';
 
 /** Development-only page to review each visualization in isolation. */
@@ -11,6 +13,14 @@ export default function CatalogPage() {
   const index = Math.min(CATALOG_EXAMPLES.length - 1, Math.max(0, Number(params.get('i') ?? 0)));
   const example = CATALOG_EXAMPLES[index];
   const registered = new Set(visualizationNames());
+  if (params.get('vista') === 'motor') {
+    return (
+      <>
+        <PageHeader title={strings.catalog.engineTitle} intro={strings.catalog.engineIntro} />
+        <EngineGallery />
+      </>
+    );
+  }
   return (
     <>
       <PageHeader

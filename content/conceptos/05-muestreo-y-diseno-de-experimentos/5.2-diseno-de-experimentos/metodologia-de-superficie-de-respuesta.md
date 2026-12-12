@@ -42,7 +42,7 @@ visualizacion:
         unidad: min
     optimo: [172, 48]
     maximo: 88
-    curvatura: 6
+    curvatura: 2.5
     escala: [18, 12]
     inicio: [115, 20]
     paso: [5, 3]
@@ -92,21 +92,21 @@ El mapa muestra la temperatura (horizontal) y el tiempo (vertical); el sombreado
 
 Experimentos sugeridos:
 
-- Observa que la trayectoria es perpendicular a las curvas de nivel del lugar donde empieza.
+- Observa la dirección de la trayectoria: es la de mayor pendiente en unidades codificadas, donde una unidad vale 5 °C en temperatura y 3 min en tiempo. Como el mapa usa unidades naturales, la trayectoria no se ve perpendicular a las curvas de nivel.
 - Apaga la superficie real para ver el problema como lo ve el experimentador: solo los puntos medidos.
-- Cambia la semilla: el ruido cambia los planos ajustados, pero el óptimo estimado queda cerca del real.
+- Cambia la semilla: el ruido cambia los planos y el camino. Casi siempre el óptimo estimado queda cerca del real, pero a veces el modelo cuadrático sale casi plano en una dirección y su punto estacionario se aleja del diseño: entonces hacen falta más corridas.
 
 ## Ejemplo
 
-En el primer diseño, con temperatura $115 \pm 5$ °C y tiempo $20 \pm 3$ min, las respuestas en las esquinas y el centro dan el plano $\hat{y} = 41.2 + 1.8\,x_1 + 1.1\,x_2$ en unidades codificadas.
+En el primer diseño de la visualización, con temperatura $115 \pm 5$ °C y tiempo $20 \pm 3$ min, las cuatro esquinas y el centro dan rendimientos de 28.4, 39.6, 36.1, 47.0 y 38.1 % y el plano $\hat{y} = 37.84 + 5.50\,x_1 + 3.78\,x_2$ en unidades codificadas.
 
-1. Dirección de ascenso: $(1.8, 1.1)$ en unidades codificadas.
-2. Un paso de una unidad codificada en $x_1$ corresponde a 5 °C; en esa dirección, $x_2$ avanza $1.1/1.8 = 0.61$ unidades, es decir $0.61 \cdot 3 = 1.8$ min.
-3. Los puntos de la trayectoria son $(120, 21.8)$, $(125, 23.7)$, $(130, 25.5)$, ..., y se sigue mientras el rendimiento suba.
-4. Cuando el rendimiento baja, se coloca un nuevo diseño en el mejor punto y se repite.
-5. Cerca del óptimo, un modelo como $\hat{y} = 87.6 + 0.4x_1 + 0.2x_2 - 2.1x_1^2 - 1.8x_2^2 - 0.5x_1x_2$ tiene su punto estacionario muy cerca del centro: se ha llegado a la región del máximo.
+1. Pendientes: $b_1 = (39.6 + 47.0 - 28.4 - 36.1)/4 \approx 5.5$ y $b_2 = (36.1 + 47.0 - 28.4 - 39.6)/4 \approx 3.78$ (las lecturas sin redondear dan 5.50 y 3.78); la ordenada es el promedio de las cinco corridas, $b_0 = 189.2/5 = 37.84$.
+2. Dirección de ascenso: $\mathbf{b}/\lVert\mathbf{b}\rVert = (5.50, 3.78)/6.67 = (0.82, 0.57)$ en unidades codificadas, es decir $0.82 \cdot 5 = 4.1$ °C y $0.57 \cdot 3 = 1.7$ min por paso.
+3. Los puntos de la trayectoria son $(119.1, 21.7)$, $(123.2, 23.4)$, $(127.4, 25.1)$, ..., y el rendimiento sube de 44 % a 88 % a lo largo de 14 pasos, hasta $(172.7, 43.8)$.
+4. Ahí un nuevo diseño da pendientes pequeñas, $(0.13, 0.83)$; el primer paso apenas mejora y el segundo baja. En el tercer diseño la pendiente ya es menor que la diferencia entre el centro y las esquinas: la curvatura domina.
+5. Con los puntos axiales y centrales, el modelo cuadrático es $\hat{y} = 88.15 - 0.16x_1 + 0.23x_2 - 0.28x_1^2 - 0.24x_2^2 - 0.01x_1x_2$, con punto estacionario en $(172.1, 48.2)$, junto al óptimo real en $(172, 48)$.
 
-:::figura[La misma estrategia en otro proceso: la concentración de un reactivo y el pH de la solución. El punto de partida está lejos del óptimo y la búsqueda necesita varios ciclos.]{componente="ResponseSurface"}
+:::figura[La misma estrategia en otro proceso: la concentración de un reactivo y el pH de la solución. El punto de partida, con 52 % de conversión, está lejos del óptimo; tras varios ciclos el óptimo estimado queda en (6.6, 7.2), junto al real en (6.5, 7.2).]{componente="ResponseSurface"}
 ```yaml
 modo: ascenso
 factores:
@@ -119,12 +119,13 @@ factores:
     max: 9
 optimo: [6.5, 7.2]
 maximo: 95
-curvatura: 8
+curvatura: 2.5
 escala: [2, 1.2]
 inicio: [1.5, 4]
 paso: [0.5, 0.3]
 ruido: 0.5
 ciclos: 4
+semilla: 14
 variable: Conversión
 unidad: '%'
 ```
@@ -137,12 +138,61 @@ unidad: '%'
 - **La dirección de ascenso depende de la escala de los factores codificados**: elegir los pasos de cada factor equivale a elegir cómo se comparan sus unidades.
 - **El modelo cuadrático distingue máximos, mínimos y puntos silla** según los signos de los valores propios de $\mathbf{B}$.
 
+:::figura[Propiedad de la escala: el mismo proceso, pero con pasos de 8 min en lugar de 3 para el tiempo. La dirección de ascenso cambia: el camino sube casi solo en tiempo, se pasa del óptimo y la búsqueda zigzaguea entre ciclos.]{componente="ResponseSurface"}
+```yaml
+modo: ascenso
+factores:
+  - nombre: Temperatura
+    min: 100
+    max: 200
+    unidad: °C
+  - nombre: Tiempo
+    min: 10
+    max: 70
+    unidad: min
+optimo: [172, 48]
+maximo: 88
+curvatura: 2.5
+escala: [18, 12]
+inicio: [115, 20]
+paso: [5, 8]
+ruido: 0.4
+variable: Rendimiento
+unidad: '%'
+```
+:::
+
 ## Errores comunes
 
 - **Buscar el óptimo con un solo diseño grande** que cubra toda la región: gasta corridas en zonas sin interés y el modelo cuadrático puede no describir toda la región.
 - **Seguir la trayectoria después de que la respuesta empezó a bajar**, gastando corridas cuesta abajo.
 - **Extrapolar el modelo cuadrático** lejos de los puntos del diseño, donde puede predecir un óptimo que no existe.
 - **Usar pasos que el proceso no admite**, como temperaturas fuera del rango seguro del equipo.
+
+:::figura[Error de extrapolar el modelo cuadrático: con esta semilla, el modelo final sale casi plano en el tiempo y su punto estacionario cae en 37.9 min, más de cuatro unidades codificadas por debajo del centro del último diseño, donde no hay datos. El óptimo real está en 48 min.]{componente="ResponseSurface"}
+```yaml
+modo: ascenso
+factores:
+  - nombre: Temperatura
+    min: 100
+    max: 200
+    unidad: °C
+  - nombre: Tiempo
+    min: 10
+    max: 70
+    unidad: min
+optimo: [172, 48]
+maximo: 88
+curvatura: 2.5
+escala: [18, 12]
+inicio: [115, 20]
+paso: [5, 3]
+ruido: 0.4
+semilla: 5
+variable: Rendimiento
+unidad: '%'
+```
+:::
 
 ## Conexiones
 
@@ -155,7 +205,8 @@ $$
 \hat{y} = b_0 + \sum_{i=1}^{k} b_i x_i
 $$
 
-- $x_i$: factor codificado; $b_i$: pendiente estimada; $k$: número de factores.
+- $\hat{y}$: respuesta predicha; $b_0$: ordenada en el centro del diseño.
+- $x_i$: factor $i$ codificado; $b_i$: pendiente estimada; $k$: número de factores.
 :::
 
 :::formula[Trayectoria de ascenso más pronunciado]
@@ -163,7 +214,8 @@ $$
 \mathbf{x}(s) = s\,\frac{\mathbf{b}}{\lVert \mathbf{b} \rVert}, \qquad s = 1, 2, \dots
 $$
 
-- $\mathbf{b} = (b_1, \dots, b_k)$: pendientes del plano; $s$: número de pasos.
+- $\mathbf{x}(s)$: punto de la trayectoria tras $s$ pasos, en unidades codificadas.
+- $\mathbf{b} = (b_1, \dots, b_k)$: pendientes del plano; $\lVert \mathbf{b} \rVert$: su longitud; $s$: número de pasos.
 :::
 
 :::formula[Modelo de segundo orden y punto estacionario]
@@ -171,8 +223,9 @@ $$
 \hat{y} = b_0 + \mathbf{x}^\top \mathbf{b} + \mathbf{x}^\top \mathbf{B}\mathbf{x}, \qquad \mathbf{x}_s = -\tfrac{1}{2}\mathbf{B}^{-1}\mathbf{b}
 $$
 
-- $\mathbf{B}$: matriz con $b_{ii}$ en la diagonal y $b_{ij}/2$ fuera de ella.
-- $\mathbf{x}_s$: punto donde el gradiente del modelo es cero.
+- $\hat{y}$: respuesta predicha; $b_0$: ordenada; $\mathbf{x}$: vector de factores codificados.
+- $\mathbf{b}$: vector de pendientes; $\mathbf{B}$: matriz con $b_{ii}$ en la diagonal y $b_{ij}/2$ fuera de ella.
+- $\mathbf{x}_s$: punto donde el gradiente del modelo es cero; $^{-1}$: inversa.
 :::
 
 :::formula[Conversión de unidades codificadas]

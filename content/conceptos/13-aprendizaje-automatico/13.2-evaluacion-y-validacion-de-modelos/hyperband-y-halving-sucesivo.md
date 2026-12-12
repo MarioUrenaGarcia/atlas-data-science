@@ -90,7 +90,7 @@ y se elige la mejor configuración de todos los corchetes.
 
 ## Cómo usar la visualización
 
-Cada línea es la pérdida de validación de una configuración contra el logaritmo del presupuesto: baja al entrenar más, hacia un piso propio de cada configuración. Las naranjas siguen en carrera, las grises fueron eliminadas y la punteada es la de menor piso, la mejor real. Cada paso de la reproducción hace una ronda. El panel da el presupuesto usado frente al de entrenar todas al máximo, y compara la ganadora con la mejor real.
+Cada línea es la pérdida de validación de una configuración contra el logaritmo del presupuesto: baja al entrenar más, hacia un piso propio de cada configuración. Las naranjas siguen en carrera, las grises fueron eliminadas y la punteada es la de menor piso, la mejor real. La vista abre en la última ronda; el botón de reinicio vuelve a la primera y cada paso de la reproducción hace una ronda. El panel da el presupuesto usado frente al de entrenar todas al máximo, y compara la ganadora con la mejor real.
 
 Reproduce con 27 configuraciones y lee el presupuesto usado. Carga el caso de 81 configuraciones y sigue la línea punteada hasta su eliminación. Cambia la semilla varias veces y cuenta cuántas veces gana la mejor real.
 

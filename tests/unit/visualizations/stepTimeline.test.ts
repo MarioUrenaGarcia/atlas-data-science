@@ -5,7 +5,7 @@ import {
   traceStates,
 } from '../../../src/visualizations/archetypes/AlgorithmStepper/traceStates.ts';
 import { initialValues } from '../../../src/visualizations/core/parameters.ts';
-import { clampStep } from '../../../src/visualizations/core/useStepTimeline.ts';
+import { clampStep, stepAction } from '../../../src/visualizations/core/useStepTimeline.ts';
 
 describe('clampStep', () => {
   it('keeps the index between the first and the final state', () => {
@@ -42,5 +42,21 @@ describe('traceStates', () => {
     );
     expect(states).toHaveLength(21);
     expect(MAX_TRACE_STEPS).toBeGreaterThan(20);
+  });
+});
+
+describe('stepAction', () => {
+  it('moves one step and stays within the states', () => {
+    expect(stepAction(3, { type: 'next' }, 5)).toBe(4);
+    expect(stepAction(5, { type: 'next' }, 5)).toBe(5);
+    expect(stepAction(3, { type: 'back' }, 5)).toBe(2);
+    expect(stepAction(0, { type: 'back' }, 5)).toBe(0);
+  });
+
+  it('jumps to the ends and to any step', () => {
+    expect(stepAction(3, { type: 'first' }, 5)).toBe(0);
+    expect(stepAction(1, { type: 'last' }, 5)).toBe(5);
+    expect(stepAction(1, { type: 'goTo', index: 4 }, 5)).toBe(4);
+    expect(stepAction(1, { type: 'goTo', index: 9 }, 5)).toBe(5);
   });
 });

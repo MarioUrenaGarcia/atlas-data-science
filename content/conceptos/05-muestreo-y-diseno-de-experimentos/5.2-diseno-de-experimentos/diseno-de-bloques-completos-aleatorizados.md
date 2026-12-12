@@ -14,7 +14,7 @@ prerrequisitos:
   - bloqueo
   - diseno-completamente-aleatorizado
 relaciones:
-  - tipo: generaliza
+  - tipo: contrasta
     id: diseno-completamente-aleatorizado
 etiquetas:
   - bloques
@@ -149,7 +149,7 @@ repeticiones: 1
 - **Supone que no hay interacción entre bloque y tratamiento:** cada catalizador debe ganar o perder lo mismo al cambiar de lote. Si no es así, la interacción queda dentro del error.
 - **Con una unidad por bloque y tratamiento, no se puede estimar esa interacción** por separado.
 
-:::figura[Propiedad del costo en grados de libertad: si los lotes fueran todos iguales, el diseño en bloques no ganaría precisión, y la distribución de las estimaciones sería prácticamente la misma que sin bloques.]{componente="FieldExperiment"}
+:::figura[Propiedad de los bloques iguales: si los lotes fueran todos iguales, el bloqueo no reduce la dispersión de las estimaciones, que es prácticamente la misma que sin bloques. Su costo no se ve en el histograma: son los b - 1 grados de libertad que pierde la estimación del error, lo que hace un poco más ancho el intervalo de confianza.]{componente="FieldExperiment"}
 ```yaml
 diseno: bloques
 comparar: dca
@@ -183,9 +183,37 @@ repeticiones: 300
 - **Usar bloques incompletos sin el análisis adecuado.** Si un lote no alcanza para los cuatro catalizadores, el bloque ya no es completo y las comparaciones requieren otro análisis.
 - **Sortear una sola vez el orden y repetirlo en todos los bloques.** Cada bloque necesita su propio sorteo.
 
+:::figura[Error de repetir un solo sorteo en todos los bloques: cada lote corre los catalizadores en el mismo orden y el reactor se calienta a lo largo del día, de modo que la última corrida rinde 1.5 % más que la primera. El orden se confunde con el catalizador y la estimación fija queda por encima del efecto real de 1.5 %.]{componente="FieldExperiment"}
+```yaml
+diseno: sistematico
+comparar: bloques
+filas: 5
+columnas: 4
+tratamientos:
+  - nombre: Catalizador 1
+    efecto: 0
+  - nombre: Catalizador 2
+    efecto: 0.6
+  - nombre: Catalizador 3
+    efecto: 1.1
+  - nombre: Catalizador 4
+    efecto: 1.5
+gradiente:
+  filas: 6
+  columnas: 1.5
+ruido: 0.5
+base: 80
+variable: Rendimiento de la reacción
+unidad: '%'
+nombreUnidad: Corrida
+nombreBloque: Lote
+repeticiones: 300
+```
+:::
+
 ## Conexiones
 
-El diseño de bloques completos aleatorizados es la aplicación directa del [[bloqueo]] y generaliza al [[diseno-completamente-aleatorizado]], que es el caso con un solo bloque. Cuando hay dos fuentes de variación que bloquear se usa el cuadrado latino. Su análisis de varianza es el modelo aditivo de dos factores sin interacción, y la prueba usa la [[distribucion-f-de-snedecor]].
+El diseño de bloques completos aleatorizados es la aplicación directa del [[bloqueo]] y contrasta con el [[diseno-completamente-aleatorizado]]: con las mismas unidades, el sorteo se hace dentro de cada bloque en lugar de sobre todas las unidades a la vez. Un solo bloque no es un caso particular útil, porque con una unidad por tratamiento no quedarían grados de libertad para el error. Cuando hay dos fuentes de variación que bloquear se usa el cuadrado latino. Su análisis de varianza es el modelo aditivo de dos factores sin interacción, y la prueba usa la [[distribucion-f-de-snedecor]].
 
 ## Formulario
 
@@ -194,7 +222,8 @@ $$
 y_{ij} = \mu + \tau_j + \beta_i + \varepsilon_{ij}
 $$
 
-- $\tau_j$: efecto del tratamiento $j$; $\beta_i$: efecto del bloque $i$; $\varepsilon_{ij}$: error.
+- $y_{ij}$: respuesta del bloque $i$ con el tratamiento $j$.
+- $\mu$: media general; $\tau_j$: efecto del tratamiento $j$; $\beta_i$: efecto del bloque $i$; $\varepsilon_{ij}$: error.
 :::
 
 :::formula[Sumas de cuadrados]
@@ -202,7 +231,8 @@ $$
 \mathrm{SC}_{\text{trat}} = b\sum_j(\bar{y}_{\cdot j} - \bar{y}_{\cdot\cdot})^2, \qquad \mathrm{SC}_{\text{bloq}} = t\sum_i(\bar{y}_{i\cdot} - \bar{y}_{\cdot\cdot})^2
 $$
 
-- $b$: bloques; $t$: tratamientos.
+- $b$: bloques; $t$: tratamientos; $i$: índice del bloque; $j$: índice del tratamiento.
+- $\bar{y}_{\cdot j}$: media del tratamiento $j$; $\bar{y}_{i\cdot}$: media del bloque $i$; $\bar{y}_{\cdot\cdot}$: media general.
 - $\mathrm{SC}_{\text{error}} = \mathrm{SC}_{\text{total}} - \mathrm{SC}_{\text{trat}} - \mathrm{SC}_{\text{bloq}}$, con $(t-1)(b-1)$ grados de libertad.
 :::
 
@@ -211,5 +241,7 @@ $$
 F = \frac{\mathrm{SC}_{\text{trat}}/(t-1)}{\mathrm{SC}_{\text{error}}/((t-1)(b-1))}
 $$
 
+- $F$: estadístico de la prueba; $\mathrm{SC}_{\text{trat}}$, $\mathrm{SC}_{\text{error}}$: sumas de cuadrados de tratamientos y del error.
+- $t$: tratamientos; $b$: bloques.
 - Se compara con la distribución $F$ con $t - 1$ y $(t-1)(b-1)$ grados de libertad.
 :::

@@ -34,7 +34,7 @@ visualizacion:
     atipico:
       indice: 4
       hasta: 9.5
-    variable: Precio de venta de casas en una colonia
+    variable: Precio de venta por casa
     unidad: millones de pesos
     decimales: 1
 referencias:

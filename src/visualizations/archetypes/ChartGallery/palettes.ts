@@ -3,8 +3,8 @@ import { interpolateRgb } from 'd3-interpolate';
 export type PaletteId = 'secuencial' | 'divergente' | 'categorica' | 'arcoiris';
 
 const SEQUENTIAL = interpolateRgb('#eef4fb', '#0b3d75');
-const DIVERGING_LOW = interpolateRgb('#b2182b', '#f4f4f4');
-const DIVERGING_HIGH = interpolateRgb('#f4f4f4', '#2166ac');
+const DIVERGING_LOW = interpolateRgb('#2166ac', '#f4f4f4');
+const DIVERGING_HIGH = interpolateRgb('#f4f4f4', '#b2182b');
 const CATEGORICAL = [
   'rgb(27, 158, 119)',
   'rgb(217, 95, 2)',

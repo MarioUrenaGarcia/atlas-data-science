@@ -11,6 +11,7 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './ChartGallery.module.css';
+import { CHAR_WIDTH, wrapLabel } from './labels.ts';
 
 const CATEGORIES_PER_SECOND = 2;
 const LABEL_WIDTH = 120;
@@ -127,6 +128,10 @@ export function BarsPieView({
               ? [box.inner.left, box.inner.left + box.inner.width]
               : [box.inner.top + box.inner.height, box.inner.top],
           );
+        // Words wider than a bar cannot be split; alternate labels then drop one level.
+        const lines = ordered.map((it) => wrapLabel(it.name, band.step() - 4));
+        const tooWide = lines.some((ls) => ls.some((l) => l.length * CHAR_WIDTH > band.step() - 2));
+        const levelLines = Math.max(...lines.map((ls) => ls.length));
         return (
           <g>
             {horizontal ? (
@@ -148,7 +153,7 @@ export function BarsPieView({
                 label={variable}
               />
             )}
-            {ordered.map((it) => {
+            {ordered.map((it, index) => {
               const pos = band(it.name) ?? 0;
               const on = visible.includes(it);
               return (
@@ -157,19 +162,36 @@ export function BarsPieView({
                     <text
                       x={box.inner.left - 8}
                       y={pos + band.bandwidth() / 2}
-                      dy="0.32em"
                       textAnchor="end"
                       className={styles.chartLabel}
                     >
-                      {it.name}
+                      {wrapLabel(it.name, LABEL_WIDTH - 12).map((line, k, lines) => (
+                        <tspan
+                          key={k}
+                          x={box.inner.left - 8}
+                          dy={k === 0 ? `${0.32 - ((lines.length - 1) * 1.15) / 2}em` : '1.15em'}
+                        >
+                          {line}
+                        </tspan>
+                      ))}
                     </text>
                   ) : (
                     <text
-                      transform={`translate(${pos + band.bandwidth() / 2},${box.inner.top + box.inner.height + 12}) rotate(-30)`}
-                      textAnchor="end"
+                      x={pos + band.bandwidth() / 2}
+                      y={
+                        box.inner.top +
+                        box.inner.height +
+                        16 +
+                        (tooWide && index % 2 === 1 ? levelLines * 14 + 2 : 0)
+                      }
+                      textAnchor="middle"
                       className={styles.chartLabel}
                     >
-                      {it.name}
+                      {(lines[index] ?? []).map((line, k) => (
+                        <tspan key={k} x={pos + band.bandwidth() / 2} dy={k === 0 ? 0 : '1.15em'}>
+                          {line}
+                        </tspan>
+                      ))}
                     </text>
                   )}
                   {on &&

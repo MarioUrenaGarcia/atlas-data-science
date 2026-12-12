@@ -113,7 +113,7 @@ semilla: 12
 
 ## Conexiones
 
-El cambio de tabla responde a la pregunta de cuál es la [[unidad-de-observacion-y-datos-ordenados|unidad de observación]] fijada en el [[planteamiento-del-problema]]. Los estadísticos son la [[media-aritmetica]], el [[rango]] y sus extremos, y el conteo. Agregar por una categoría con la media de la variable respuesta es la [[codificacion-por-objetivo]]; agregar por características de calendario usa las [[caracteristicas-de-fecha-y-hora]].
+El cambio de tabla responde a la pregunta de cuál es la [[unidad-de-observacion-y-datos-ordenados|unidad de observación]] fijada en el [[planteamiento-del-problema]]. Los estadísticos son la [[media-aritmetica]], el [[rango]] y sus extremos, y el conteo. Agregar por una categoría con la media de la variable respuesta es la [[codificacion-por-objetivo]]; agregar por características de calendario usa las [[caracteristicas-de-fecha-y-hora]]. Agregar con registros posteriores al momento de la predicción produce [[fuga-de-datos]].
 
 ## Formulario
 

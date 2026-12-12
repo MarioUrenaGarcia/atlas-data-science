@@ -80,6 +80,7 @@ Una ronda de negociación reúne a 7 representantes de países distintos en una 
 ```yaml
 modo: circular
 personas: [Arg, Bra, Chi, Mex, Per, Uru]
+n: 6
 ```
 :::
 

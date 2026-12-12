@@ -59,13 +59,19 @@ function powerOfTen(log10: number): string {
 interface GrowthViewProps {
   title: string;
   nMax: number;
+  /** factorial: n! against Stirling; subconjuntos: the 2^n subsets against n! and n^n. */
+  focus: 'factorial' | 'subconjuntos';
+  marked?: number | undefined;
 }
 
 /**
  * Growth of n! on a logarithmic scale against 2^n and n^n, with Stirling's
  * approximation, whose relative error shrinks like 1 / (12 n).
  */
-export function GrowthView({ title, nMax }: GrowthViewProps) {
+export function GrowthView({ title, nMax, focus, marked }: GrowthViewProps) {
+  const subsets = focus === 'subconjuntos';
+  const curves = subsets ? CURVES.filter((curve) => curve.key !== 'stirling') : CURVES;
+  const followed = subsets ? 'exponencial' : 'factorial';
   const definitions = useMemo(
     () => [
       {
@@ -76,10 +82,10 @@ export function GrowthView({ title, nMax }: GrowthViewProps) {
         min: 1,
         max: nMax,
         step: 1,
-        default: 10,
+        default: Math.min(nMax, marked ?? 10),
       },
     ],
-    [nMax],
+    [nMax, marked],
   );
   const parameters = useParameters(definitions);
   const n = Number((parameters.values as Record<string, number>).n);
@@ -95,22 +101,39 @@ export function GrowthView({ title, nMax }: GrowthViewProps) {
   const exactLog = logFactorial(n) / Math.LN10;
   const stirlingLog = logStirling(n);
   const relativeError = 1 - 10 ** (stirlingLog - exactLog);
-  const description =
-    `En escala logarítmica, n! crece más rápido que 2 a la n y más lento que n a la n. ` +
-    `Para n = ${n}, n! vale ${powerOfTen(exactLog)} y la aproximación de Stirling se queda corta en ${formatNumber(relativeError * 100, 3)} %.`;
+  const subsetsLog = n * Math.log10(2);
+  const powerLog = n * Math.log10(n);
+  const markedLog = subsets ? subsetsLog : exactLog;
+  const description = subsets
+    ? `En escala logarítmica, 2 a la n es una recta: cada elemento nuevo duplica los subconjuntos. ` +
+      `Para n = ${n} hay ${powerOfTen(subsetsLog)} subconjuntos, contra ${powerOfTen(exactLog)} órdenes (n!) y ${powerOfTen(powerLog)} funciones (n a la n).`
+    : `En escala logarítmica, n! crece más rápido que 2 a la n y más lento que n a la n. ` +
+      `Para n = ${n}, n! vale ${powerOfTen(exactLog)} y la aproximación de Stirling se queda corta en ${formatNumber(relativeError * 100, 3)} %.`;
+  const readouts = subsets
+    ? [
+        {
+          label: `Subconjuntos, 2^${n}`,
+          value: powerOfTen(subsetsLog),
+          color: DATA_COLORS.tertiary,
+        },
+        { label: `${n}!`, value: powerOfTen(exactLog), color: DATA_COLORS.primary },
+        { label: `${n}^${n}`, value: powerOfTen(powerLog), color: DATA_COLORS.quaternary },
+        { label: 'Cifras de 2ⁿ', value: String(Math.floor(subsetsLog) + 1) },
+      ]
+    : [
+        { label: `${n}!`, value: powerOfTen(exactLog), color: DATA_COLORS.primary },
+        { label: 'Stirling', value: powerOfTen(stirlingLog), color: DATA_COLORS.secondary },
+        { label: 'Error relativo', value: `${formatNumber(relativeError * 100, 3)} %` },
+        { label: 'Cifras de n!', value: String(Math.floor(exactLog) + 1) },
+      ];
 
   return (
     <VizFrame
       title={title}
       playback={playback}
       parameters={{ ...parameters, values: parameters.values as Record<string, unknown> }}
-      readouts={[
-        { label: `${n}!`, value: powerOfTen(exactLog), color: DATA_COLORS.primary },
-        { label: 'Stirling', value: powerOfTen(stirlingLog), color: DATA_COLORS.secondary },
-        { label: 'Error relativo', value: `${formatNumber(relativeError * 100, 3)} %` },
-        { label: 'Cifras de n!', value: String(Math.floor(exactLog) + 1) },
-      ]}
-      legend={CURVES.map((curve) => ({
+      readouts={readouts}
+      legend={curves.map((curve) => ({
         label: curve.label,
         color: curve.color,
         shape: 'line' as const,
@@ -118,15 +141,21 @@ export function GrowthView({ title, nMax }: GrowthViewProps) {
       description={description}
       dataTable={{
         caption: 'Valores en escala logarítmica (log base 10)',
-        columns: ['n', 'log n!', 'log Stirling', 'log 2ⁿ', 'log nⁿ'],
+        columns: ['n', ...curves.map((curve) => `log ${curve.label}`)],
         rows: Array.from({ length: nMax }, (_, index) => {
           const value = index + 1;
-          return [value, ...CURVES.map((curve) => formatNumber(curve.log10(value), 3))];
+          return [value, ...curves.map((curve) => formatNumber(curve.log10(value), 3))];
         }),
       }}
     >
       <p className={styles.formula}>
-        <Latex tex="n! = n(n-1)\cdots 2 \cdot 1 \approx \sqrt{2\pi n}\left(\frac{n}{e}\right)^{n}" />
+        <Latex
+          tex={
+            subsets
+              ? '|\\mathcal{P}(S)| = 2^{n} \\quad \\text{frente a} \\quad n! \\ \\text{y} \\ n^{n}'
+              : 'n! = n(n-1)\\cdots 2 \\cdot 1 \\approx \\sqrt{2\\pi n}\\left(\\frac{n}{e}\\right)^{n}'
+          }
+        />
       </p>
       <ChartSvg label={description} aspect={0.55} minHeight={260} maxHeight={440}>
         {(box) => {
@@ -148,7 +177,7 @@ export function GrowthView({ title, nMax }: GrowthViewProps) {
                 position={box.inner.left}
                 gridLength={box.inner.width}
                 ticks={5}
-                label="cifras (log₁₀)"
+                label="log₁₀ del valor"
               />
               <Axis
                 scale={x}
@@ -157,18 +186,33 @@ export function GrowthView({ title, nMax }: GrowthViewProps) {
                 ticks={8}
                 label="n"
               />
-              {CURVES.map((curve) => (
+              {curves.map((curve) => (
                 <CurvePath
                   key={curve.key}
                   points={points(curve.log10)}
                   xScale={x}
                   yScale={y}
                   color={curve.color}
-                  width={curve.key === 'factorial' ? 3 : 2}
+                  width={curve.key === followed ? 3 : 2}
                   dashed={curve.key === 'stirling'}
                   animate={false}
                 />
               ))}
+              {curves
+                .filter((curve) => curve.key !== 'stirling')
+                .map((curve) => (
+                  <text
+                    key={`${curve.key}-label`}
+                    x={x(shown) - 4}
+                    y={y(curve.log10(shown)) - 6}
+                    textAnchor="end"
+                    fill={curve.color}
+                    style={{ fontSize: 12, fontWeight: 700 }}
+                    aria-hidden="true"
+                  >
+                    {curve.label}
+                  </text>
+                ))}
               <line
                 x1={x(n)}
                 x2={x(n)}
@@ -180,9 +224,9 @@ export function GrowthView({ title, nMax }: GrowthViewProps) {
               />
               <circle
                 cx={x(n)}
-                cy={y(exactLog)}
+                cy={y(markedLog)}
                 r={5}
-                fill={DATA_COLORS.primary}
+                fill={subsets ? DATA_COLORS.tertiary : DATA_COLORS.primary}
                 aria-hidden="true"
               />
             </>
