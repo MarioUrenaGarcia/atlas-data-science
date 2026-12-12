@@ -5,6 +5,9 @@ import {
   IDENTITY3,
   imageSemiAxes,
   interpolateMatrix,
+  isPlanar,
+  toMatrix3,
+  type Matrix2,
   type Matrix3,
 } from '../linearMath.ts';
 import { paletteSeries, type ScenePalette } from '../palette.ts';
@@ -49,7 +52,8 @@ export interface LinearSpaceSpec {
   /** The axes run from -extent to extent in every direction, with the same scale. */
   extent: number;
   /** Linear map shown with weight t: each point x goes to ((1 - t) I + t A) x. */
-  matrix?: Matrix3;
+  /** 3x3, or 2x2 for a map of the plane: then the grid, square and circle live in z = 0. */
+  matrix?: Matrix3 | Matrix2;
   t?: number;
   /** Integer lattice lines in the three coordinate planes, moved by the matrix. */
   grid?: boolean;
@@ -71,6 +75,9 @@ const LABEL_OFFSET = 0.3;
 const POINT_RADIUS = 0.07;
 const GRID_OPACITY = 0.35;
 const CUBE_OPACITY = 0.8;
+/** Semi-axes with a z component below this lie in the plane of a 2x2 map. */
+const PLANAR_EPSILON = 1e-9;
+const SUBSCRIPTS = ['₁', '₂', '₃'];
 const FILL_OPACITY = 0.18;
 const PLANE_OPACITY = 0.2;
 const TICK_SIZE = 0.2;
@@ -98,7 +105,8 @@ export const linearBuilder: SceneBuilder<LinearSpaceSpec> = ({ root, labels }) =
     // Equal scale on every axis keeps angles and lengths true; the cube sits on the box height.
     const scale = WORLD.halfWidth / spec.extent;
     next.position.z = WORLD.height / 2;
-    const m = spec.matrix ? interpolateMatrix(spec.matrix, spec.t ?? 1) : IDENTITY3;
+    const planar = isPlanar(spec.matrix);
+    const m = spec.matrix ? interpolateMatrix(toMatrix3(spec.matrix), spec.t ?? 1) : IDENTITY3;
     const move = (v: Vec3, transformed = true) => (transformed ? applyMatrix3(m, v) : v);
     const world = (v: Vec3) => new THREE.Vector3(v[0] * scale, v[1] * scale, v[2] * scale);
     const matrix4 = new THREE.Matrix4().set(
@@ -157,10 +165,15 @@ export const linearBuilder: SceneBuilder<LinearSpaceSpec> = ({ root, labels }) =
       }
     });
     next.add(segments(axes, palette.axis), segments(ticks, palette.axis));
-    // Faint outline of the visible cube, which is also where planes are clipped.
+    // Faint outline of the visible region, which is also where planes are clipped:
+    // the square of z = 0 for a map of the plane, the cube otherwise.
     next.add(
       new THREE.LineSegments(
-        new THREE.EdgesGeometry(new THREE.BoxGeometry(2 * half, 2 * half, 2 * half)),
+        new THREE.EdgesGeometry(
+          planar
+            ? new THREE.PlaneGeometry(2 * half, 2 * half)
+            : new THREE.BoxGeometry(2 * half, 2 * half, 2 * half),
+        ),
         new THREE.LineBasicMaterial({
           color: palette.grid,
           transparent: true,
@@ -171,11 +184,15 @@ export const linearBuilder: SceneBuilder<LinearSpaceSpec> = ({ root, labels }) =
 
     if (spec.grid) {
       const lines: number[] = [];
-      for (const [a, b] of [
-        [0, 1],
-        [0, 2],
-        [1, 2],
-      ] as const) {
+      // A map of the plane only has the lattice of z = 0; a map of space has all three planes.
+      const planes: readonly (readonly [0 | 1 | 2, 0 | 1 | 2])[] = planar
+        ? [[0, 1]]
+        : [
+            [0, 1],
+            [0, 2],
+            [1, 2],
+          ];
+      for (const [a, b] of planes) {
         for (let k = -n; k <= n; k += 1) {
           for (const along of [a, b]) {
             const across = along === a ? b : a;
@@ -193,7 +210,12 @@ export const linearBuilder: SceneBuilder<LinearSpaceSpec> = ({ root, labels }) =
     }
 
     if (spec.unitCube) {
-      const box = new THREE.BoxGeometry(1, 1, 1).translate(0.5, 0.5, 0.5).applyMatrix4(toWorld);
+      // In the plane the unit cube becomes the unit square, whose area turns into |det A|.
+      const box = (
+        planar
+          ? new THREE.PlaneGeometry(1, 1).translate(0.5, 0.5, 0)
+          : new THREE.BoxGeometry(1, 1, 1).translate(0.5, 0.5, 0.5)
+      ).applyMatrix4(toWorld);
       next.add(
         new THREE.Mesh(
           box,
@@ -213,7 +235,9 @@ export const linearBuilder: SceneBuilder<LinearSpaceSpec> = ({ root, labels }) =
     }
 
     if (spec.unitSphere) {
-      const sphere = new THREE.SphereGeometry(1, 40, 24).applyMatrix4(toWorld);
+      const sphere = (
+        planar ? new THREE.CircleGeometry(1, 96) : new THREE.SphereGeometry(1, 40, 24)
+      ).applyMatrix4(toWorld);
       next.add(
         new THREE.Mesh(
           sphere,
@@ -227,12 +251,25 @@ export const linearBuilder: SceneBuilder<LinearSpaceSpec> = ({ root, labels }) =
         ),
       );
       const axesLines: number[] = [];
-      for (const axis of imageSemiAxes(m)) {
+      // In the plane the z direction keeps length 1 and is not part of the ellipse.
+      const semiAxes = imageSemiAxes(m).filter(
+        (axis) => !planar || Math.abs(axis[2]) < PLANAR_EPSILON,
+      );
+      semiAxes.forEach((axis, index) => {
         axesLines.push(
           ...world([-axis[0], -axis[1], -axis[2]]).toArray(),
           ...world(axis).toArray(),
         );
-      }
+        const length = Math.hypot(...axis);
+        const tip = world(axis).multiplyScalar(
+          1 + LABEL_OFFSET / Math.max(LABEL_OFFSET, length * scale),
+        );
+        labels.add(
+          `σ${SUBSCRIPTS[index] ?? index + 1} = ${formatAxisValue(length)}`,
+          [tip.x, tip.y, tip.z + WORLD.height / 2],
+          { size: LABEL_SIZE, weight: 600, plate: true, color: (p) => p.text },
+        );
+      });
       next.add(segments(axesLines, palette.highlight));
     }
 

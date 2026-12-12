@@ -93,9 +93,9 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Se comparan dos variedades en 4 franjas, una parcela de cada variedad por franja.
+Se comparan dos variedades en 4 franjas, una parcela de cada variedad por franja; los rendimientos están en toneladas por hectárea.
 
-| Franja | Variedad local | Variedad mejorada | Diferencia |
+| Franja | Local | Mejorada | Diferencia |
 | --- | --- | --- | --- |
 | 1 (seca) | 1.9 | 2.2 | 0.3 |
 | 2 | 2.5 | 2.9 | 0.4 |
