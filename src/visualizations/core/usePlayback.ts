@@ -308,6 +308,9 @@ export function usePlayback({
   const count = Math.min(MAX_REPLAY_STEPS, knownEnd ?? (unknownEnd ? furthest + 1 : furthest));
   const index = Math.min(shown, count);
   const goTo = (target: number) => {
+    // While the final step is searched the simulation is reset and replayed;
+    // a jump requested meanwhile would be lost, so the controls wait for it.
+    if (preparing) return;
     const clamped = Math.min(Math.max(0, Math.round(target)), count);
     if (unknownEnd && clamped > furthest) {
       if (!done) {
@@ -349,6 +352,7 @@ export function usePlayback({
       setPlaying((value) => !value);
     },
     stepOnce: () => {
+      if (preparing) return;
       setSkipping(false);
       setPlaying(false);
       if (!done) {
@@ -365,7 +369,7 @@ export function usePlayback({
     },
     skipToEnd: finite
       ? () => {
-          if (done) return;
+          if (done || preparing) return;
           setSkipping(true);
           setPlaying(true);
         }

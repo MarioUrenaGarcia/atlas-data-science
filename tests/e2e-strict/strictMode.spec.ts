@@ -15,7 +15,7 @@ const VIEWS = [
   'cuasi-verosimilitud',
   'estimador-de-james-stein',
   'malinterpretaciones-del-valor-p',
-  'analisis-de-potencia-y-tamano-de-muestra',
+  'error-tipo-i-y-error-tipo-ii',
   'teorema-de-de-finetti',
   'matrices-estocasticas',
 ];
@@ -27,6 +27,8 @@ async function readoutsAfterSteps(page: Page, url: string): Promise<string> {
   await page.goto(url);
   const frame = page.locator('[aria-label^="Visualización interactiva"]').first();
   const step = frame.getByRole('button', { name: 'Avanzar un paso' });
+  // The frame is busy while it finds the final step of the animation.
+  await expect(frame).not.toHaveAttribute('aria-busy', 'true');
   await expect(step).toBeEnabled();
   for (let index = 0; index < STEPS; index += 1) await step.click();
   const readouts = frame.getByRole('region', { name: 'Valores' });
