@@ -69,3 +69,24 @@ test('el algoritmo paso a paso vuelve a cualquier iteración con el mismo estado
   // Coming back to the same step shows exactly the same values.
   await expect.poll(() => readouts.innerText()).toBe(atThree);
 });
+
+// An animation that does not declare its length still shows its whole range
+// from the first paint: the final step is found before the drawing appears.
+test('la línea de pasos va del inicio al paso final real desde que carga', async ({ page }) => {
+  const id = 'nivel-de-confianza-y-cobertura';
+  test.skip(
+    !generatedConcepts().some((node) => node.id === id),
+    'La ficha de nivel de confianza no está publicada.',
+  );
+  await page.goto(`/concepto/${id}`);
+  const frame = page.locator('[aria-label^="Visualización interactiva"]').first();
+  const slider = frame.getByRole('slider', { name: 'Línea de pasos' });
+  await expect(frame).not.toHaveAttribute('aria-busy', 'true');
+  await frame.getByRole('button', { name: 'Pausar' }).click();
+  const atLoad = Number(await slider.getAttribute('max'));
+  expect(atLoad).toBeGreaterThan(100);
+  await frame.getByRole('button', { name: 'Saltar al final' }).click();
+  await expect(frame.getByText('Simulación terminada')).toBeVisible({ timeout: 30_000 });
+  await expect(slider).toHaveValue(String(atLoad));
+  await expect(slider).toHaveAttribute('max', String(atLoad));
+});
