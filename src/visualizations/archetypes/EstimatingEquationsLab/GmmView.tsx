@@ -1,6 +1,7 @@
 import { scaleLinear, scaleLog } from 'd3-scale';
 import { useMemo, useState } from 'react';
 import { formatNumber } from '../../../lib/format/number.ts';
+import { logTicks } from '../../../lib/format/ticks.ts';
 import { gmmObjective, minimize1d, optimalWeight } from '../../../lib/inference/robust.ts';
 import { Random } from '../../../lib/random/index.ts';
 import { mean } from '../../../lib/stats/index.ts';
@@ -206,7 +207,7 @@ export function GmmView({ title, lambda: l0, nMax, dispersion: d0, seed }: GmmVi
                   scale={x}
                   orientation="bottom"
                   position={box.inner.top + box.inner.height}
-                  ticks={5}
+                  tickValues={logTicks(sizes[0] ?? MIN_SIZE, nMax)}
                   format={(v) => formatNumber(v, 0)}
                   label="n (escala log)"
                 />

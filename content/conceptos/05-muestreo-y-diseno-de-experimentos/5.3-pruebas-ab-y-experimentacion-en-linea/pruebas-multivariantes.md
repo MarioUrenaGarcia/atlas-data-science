@@ -99,7 +99,7 @@ Con 20000 usuarios por combinación, las conversiones son: título actual y bot�
 1. Efecto del título: $\tfrac{1}{2}[(5.6 + 7.0) - (5.0 + 5.5)] = 1.05$ puntos porcentuales.
 2. Efecto del botón: $\tfrac{1}{2}[(5.5 + 7.0) - (5.0 + 5.6)] = 0.95$ puntos.
 3. Interacción: $\tfrac{1}{2}[(7.0 - 5.6) - (5.5 - 5.0)] = \tfrac{1}{2}(1.4 - 0.5) = 0.45$ puntos: el botón verde ayuda más con el título nuevo.
-4. Error estándar: $\tfrac{1}{2}\sqrt{(0.0475 + 0.0520 + 0.0529 + 0.0651)/20000} = 0.00165$, margen de $1.96 \cdot 0.165 = 0.32$ puntos. Los tres efectos son significativos.
+4. Error estándar: la suma de $p_{ij}(1 - p_{ij})$ es $0.0475 + 0.0520 + 0.0529 + 0.0651 = 0.2175$, y $\tfrac{1}{2}\sqrt{0.2175/20000} = 0.00165$, margen de $1.96 \cdot 0.165 = 0.32$ puntos. Los tres efectos son significativos.
 5. Dos pruebas A/B separadas, cada una con 40000 usuarios por variante, darían la misma precisión para cada efecto principal, pero usarían el doble de tráfico total (160000 contra 80000) y no medirían la interacción.
 
 :::figura[Una combinación aditiva: en una tienda en línea, el texto del envío y la foto del producto mejoran la compra cada uno por su lado, sin interacción.]{componente="ABTestSimulator"}

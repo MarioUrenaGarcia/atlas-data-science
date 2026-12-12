@@ -91,7 +91,7 @@ k: 5
 
 ## Cómo usar la visualización
 
-Cada paso simula una muestra de 5 uniformes entre 0 y 1. La tira de arriba las muestra ordenadas, numeradas por su rango, y resalta la segunda menor; su valor se agrega al histograma de abajo, que se acerca a la densidad exacta $20\,u(1 - u)^3$. La línea punteada es la densidad plana de cada observación.
+Cada paso simula una muestra de 5 uniformes entre 0 y 1. La tira de arriba las muestra ordenadas y numeradas por su rango (si dos puntos casi coinciden, solo uno lleva su número), y resalta la segunda menor; su valor se agrega al histograma de abajo, que se acerca a la densidad exacta $20\,u(1 - u)^3$. La línea punteada es la densidad plana de cada observación.
 
 Las deslizaderas cambian $n$ y $k$. Con $k = 1$ el histograma se carga hacia 0 (el mínimo), con $k = n$ hacia 1 (el máximo), y con $k$ al centro y $n$ grande se vuelve una campana angosta alrededor de la mediana. Si $k$ se pone por encima de $n$, se usa $k = n$.
 

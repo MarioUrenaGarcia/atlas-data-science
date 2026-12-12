@@ -102,7 +102,7 @@ sigma: 5
 - **Dualidad con las pruebas:** $\theta_0$ está en el intervalo al nivel $1 - \alpha$ si y solo si la prueba de $H_0: \theta = \theta_0$ no se rechaza al nivel $\alpha$.
 - **Cobertura exacta o aproximada:** con un pivote exacto la cobertura es exacta; con aproximaciones normales, solo aproximada.
 
-:::figura[Muestras de 40 entregas: los intervalos miden poco menos de la mitad que con 10 (3.20 frente a 6.92), con la misma cobertura.]{componente="IntervalCoverage"}
+:::figura[Muestras de 40 entregas: los intervalos miden poco menos de la mitad que con 10 (3.18 frente a 6.98), con la misma cobertura.]{componente="IntervalCoverage"}
 ```yaml
 modo: media
 metodo: t

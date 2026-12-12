@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { contourSegments } from '../../../../lib/multivariable/index.ts';
 import { buildAxes, disposeGroup } from '../axes.ts';
+import type { Label } from '../labels.ts';
 import type { ScenePalette } from '../palette.ts';
 import type { HoverInfo, SceneBuilder } from '../runtime.ts';
 import { boxMaps, WORLD, type AxisDef, type BoxMaps } from '../space.ts';
@@ -10,6 +11,35 @@ export interface SurfaceSlice {
   /** The coordinate held fixed: a slice at x = value runs along y, and vice versa. */
   axis: 'x' | 'y';
   value: number;
+}
+
+/** Color of an overlay: a data series index or the highlight color (the default). */
+export type SurfaceTone = number | 'highlight';
+
+export interface SurfacePoint {
+  x: number;
+  y: number;
+  label?: string;
+  tone?: SurfaceTone;
+}
+
+export interface SurfaceSliceSpec extends SurfaceSlice {
+  tone?: SurfaceTone;
+}
+
+export interface SurfaceArrow {
+  from: readonly [number, number];
+  to: readonly [number, number];
+  /** On the surface: both ends are lifted to their height; otherwise the arrow lies on the floor. */
+  onSurface?: boolean;
+  label?: string;
+  tone?: SurfaceTone;
+}
+
+export interface SecondarySurface {
+  /** Second function drawn translucent over the main one, such as a tangent plane. */
+  f: (x: number, y: number) => number;
+  tone?: SurfaceTone;
 }
 
 export interface SurfaceSpec {
@@ -24,8 +54,14 @@ export interface SurfaceSpec {
   levels?: readonly number[];
   /** Level drawn thicker in the highlight color, such as the level of the point. */
   highlightLevel?: number | null;
-  point?: { x: number; y: number; label?: string } | null;
+  point?: SurfacePoint | null;
+  /** Several marked points, such as the critical points with one tone per kind. */
+  points?: readonly SurfacePoint[];
   slice?: SurfaceSlice | null;
+  /** Several slices at once, such as the two partial derivatives at a point. */
+  slices?: readonly SurfaceSliceSpec[];
+  secondary?: SecondarySurface | null;
+  arrows?: readonly SurfaceArrow[];
   /** Polyline over the domain lifted onto the surface, such as an optimizer path. */
   path?: readonly (readonly [number, number])[] | null;
   /** Text shown under the pointer; defaults to the three coordinates. */
@@ -43,6 +79,18 @@ const POINT_RADIUS = 0.09;
 /** Finer grid for the highlighted level, which is drawn alone and must look smooth. */
 const HIGHLIGHT_GRID = 90;
 const POINT_LABEL_SIZE = 0.26;
+const POINT_LABEL_LIFT = 0.45;
+const SLICE_OPACITY = 0.16;
+const SECONDARY_CELLS = 36;
+const SECONDARY_OPACITY = 0.32;
+const ARROW_HEAD = 0.2;
+const ARROW_HEAD_WIDTH = 0.12;
+
+function toneColor(palette: ScenePalette, tone: SurfaceTone | undefined): string {
+  return tone === undefined || tone === 'highlight'
+    ? palette.highlight
+    : (palette.series[tone % palette.series.length] ?? palette.highlight);
+}
 
 const color = (value: string) => new THREE.Color(value);
 
@@ -83,6 +131,7 @@ export const surfaceBuilder: SceneBuilder<SurfaceSpec> = ({ root, labels }) => {
   let maps: BoxMaps | null = null;
   let previous: { spec: SurfaceSpec; palette: ScenePalette } | null = null;
   let current: SurfaceSpec | null = null;
+  let overlayLabels: Label[] = [];
 
   const height = (spec: SurfaceSpec, m: BoxMaps, x: number, y: number) => {
     const value = spec.f(x, y);
@@ -199,6 +248,8 @@ export const surfaceBuilder: SceneBuilder<SurfaceSpec> = ({ root, labels }) => {
 
   function buildOverlay(spec: SurfaceSpec, palette: ScenePalette, m: BoxMaps) {
     if (overlay) disposeGroup(overlay);
+    for (const label of overlayLabels) labels.remove(label);
+    overlayLabels = [];
     const group = new THREE.Group();
     const accent = palette.highlight;
     const domain: [[number, number], [number, number]] = [
@@ -228,17 +279,21 @@ export const surfaceBuilder: SceneBuilder<SurfaceSpec> = ({ root, labels }) => {
       );
     }
 
-    if (spec.slice) {
-      const { axis, value } = spec.slice;
+    const slices: SurfaceSliceSpec[] = [
+      ...(spec.slice ? [spec.slice] : []),
+      ...(spec.slices ?? []),
+    ];
+    for (const { axis, value, tone } of slices) {
+      const tint = toneColor(palette, tone);
       const plane = new THREE.Mesh(
         new THREE.PlaneGeometry(
           2 * (axis === 'x' ? WORLD.halfDepth : WORLD.halfWidth),
           WORLD.height,
         ),
         new THREE.MeshBasicMaterial({
-          color: accent,
+          color: tint,
           transparent: true,
-          opacity: 0.16,
+          opacity: SLICE_OPACITY,
           side: THREE.DoubleSide,
           depthWrite: false,
         }),
@@ -253,13 +308,72 @@ export const surfaceBuilder: SceneBuilder<SurfaceSpec> = ({ root, labels }) => {
       }
       group.add(plane);
       const points: THREE.Vector3[] = [];
-      for (let s = 0; s <= SLICE_SAMPLES; s += 1) {
-        const t = s / SLICE_SAMPLES;
+      for (let k = 0; k <= SLICE_SAMPLES; k += 1) {
+        const t = k / SLICE_SAMPLES;
         const x = axis === 'x' ? value : spec.x.min + (spec.x.max - spec.x.min) * t;
         const y = axis === 'y' ? value : spec.y.min + (spec.y.max - spec.y.min) * t;
         points.push(new THREE.Vector3(m.x(x), m.y(y), height(spec, m, x, y) + LIFT * 3));
       }
-      group.add(tube(points, accent));
+      group.add(tube(points, tint));
+    }
+
+    if (spec.secondary) {
+      const g = spec.secondary.f;
+      const tint = toneColor(palette, spec.secondary.tone ?? 1);
+      const geometry = new THREE.PlaneGeometry(1, 1, SECONDARY_CELLS, SECONDARY_CELLS);
+      const position = geometry.getAttribute('position');
+      for (let k = 0; k < position.count; k += 1) {
+        const x = spec.x.min + (position.getX(k) + 0.5) * (spec.x.max - spec.x.min);
+        const y = spec.y.min + (position.getY(k) + 0.5) * (spec.y.max - spec.y.min);
+        const value = g(x, y);
+        const z = Number.isFinite(value)
+          ? Math.min(spec.z.max, Math.max(spec.z.min, value))
+          : spec.z.min;
+        position.setXYZ(k, m.x(x), m.y(y), m.z(z));
+      }
+      geometry.computeVertexNormals();
+      group.add(
+        new THREE.Mesh(
+          geometry,
+          new THREE.MeshStandardMaterial({
+            color: tint,
+            transparent: true,
+            opacity: SECONDARY_OPACITY,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+          }),
+        ),
+      );
+    }
+
+    for (const arrow of spec.arrows ?? []) {
+      const tint = toneColor(palette, arrow.tone);
+      const lift = (x: number, y: number) =>
+        arrow.onSurface ? height(spec, m, x, y) + LIFT * 6 : LIFT * 2;
+      const start = new THREE.Vector3(m.x(arrow.from[0]), m.y(arrow.from[1]), lift(...arrow.from));
+      const end = new THREE.Vector3(m.x(arrow.to[0]), m.y(arrow.to[1]), lift(...arrow.to));
+      const direction = end.clone().sub(start);
+      const length = direction.length();
+      if (length < 1e-9) continue;
+      group.add(
+        new THREE.ArrowHelper(
+          direction.normalize(),
+          start,
+          length,
+          tint,
+          Math.min(ARROW_HEAD, length * 0.4),
+          ARROW_HEAD_WIDTH,
+        ),
+      );
+      if (arrow.label) {
+        overlayLabels.push(
+          labels.add(arrow.label, [end.x, end.y, end.z + POINT_LABEL_LIFT / 2], {
+            plate: true,
+            weight: 600,
+            size: POINT_LABEL_SIZE,
+          }),
+        );
+      }
     }
 
     if (spec.path && spec.path.length > 1) {
@@ -269,12 +383,14 @@ export const surfaceBuilder: SceneBuilder<SurfaceSpec> = ({ root, labels }) => {
       group.add(tube(points, palette.series[1] ?? accent, TUBE_RADIUS * 0.8));
     }
 
-    if (spec.point) {
-      const { x, y } = spec.point;
+    const marked: SurfacePoint[] = [...(spec.point ? [spec.point] : []), ...(spec.points ?? [])];
+    for (const point of marked) {
+      const { x, y } = point;
+      const tint = toneColor(palette, point.tone);
       const top = height(spec, m, x, y);
       const sphere = new THREE.Mesh(
         new THREE.SphereGeometry(POINT_RADIUS, 24, 16),
-        new THREE.MeshStandardMaterial({ color: accent, emissive: accent, emissiveIntensity: 0.3 }),
+        new THREE.MeshStandardMaterial({ color: tint, emissive: tint, emissiveIntensity: 0.3 }),
       );
       sphere.position.set(m.x(x), m.y(y), top + POINT_RADIUS * 0.6);
       const post = new THREE.Line(
@@ -284,16 +400,24 @@ export const surfaceBuilder: SceneBuilder<SurfaceSpec> = ({ root, labels }) => {
       post.computeLineDistances();
       const ring = new THREE.Mesh(
         new THREE.RingGeometry(POINT_RADIUS * 0.9, POINT_RADIUS * 1.4, 32),
-        new THREE.MeshBasicMaterial({ color: accent, side: THREE.DoubleSide }),
+        new THREE.MeshBasicMaterial({ color: tint, side: THREE.DoubleSide }),
       );
       ring.position.set(m.x(x), m.y(y), LIFT);
       group.add(sphere, post, ring);
+      if (point.label) {
+        overlayLabels.push(
+          labels.add(point.label, [m.x(x), m.y(y), top + POINT_LABEL_LIFT], {
+            plate: true,
+            weight: 600,
+            size: POINT_LABEL_SIZE,
+            color: (p) => p.text,
+          }),
+        );
+      }
     }
     root.add(group);
     overlay = group;
   }
-
-  let pointLabel: ReturnType<typeof labels.add> | null = null;
 
   return {
     update(spec, palette) {
@@ -311,31 +435,11 @@ export const surfaceBuilder: SceneBuilder<SurfaceSpec> = ({ root, labels }) => {
         prev.spec.levels !== spec.levels;
       if (rebuildBase) {
         buildBase(spec, palette);
-        pointLabel = null;
+        // buildBase cleared every label, overlay ones included.
+        overlayLabels = [];
       }
       if (!maps) return;
       buildOverlay(spec, palette, maps);
-      if (spec.point?.label) {
-        const at: [number, number, number] = [
-          maps.x(spec.point.x),
-          maps.y(spec.point.y),
-          height(spec, maps, spec.point.x, spec.point.y) + 0.45,
-        ];
-        if (!pointLabel) {
-          pointLabel = labels.add(spec.point.label, at, {
-            plate: true,
-            weight: 600,
-            size: POINT_LABEL_SIZE,
-            color: (p) => p.text,
-          });
-        } else {
-          pointLabel.setText(spec.point.label);
-          pointLabel.setPosition(at);
-          pointLabel.setVisible(true);
-        }
-      } else {
-        pointLabel?.setVisible(false);
-      }
       previous = { spec, palette };
     },
     hover(raycaster): HoverInfo | null {

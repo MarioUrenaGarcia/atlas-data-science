@@ -160,7 +160,7 @@ export function AncillaryView({ title, n: n0, sigma: s0, seed }: AncillaryViewPr
                 scale={x}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
-                ticks={9}
+                ticks={Math.max(3, Math.round(box.inner.width / 70))}
                 label="Media de la muestra"
               />
               <g aria-hidden="true">
@@ -183,8 +183,12 @@ export function AncillaryView({ title, n: n0, sigma: s0, seed }: AncillaryViewPr
                   />
                 ))}
               </g>
+              {/* Two short lines instead of one long one, so the note fits on narrow screens. */}
               <text x={box.inner.left + 6} y={box.inner.top + 14} className={styles.chartLabel}>
-                al mover μ la nube se desplaza de lado, pero no sube ni baja
+                al mover μ la nube se desplaza de lado,
+              </text>
+              <text x={box.inner.left + 6} y={box.inner.top + 30} className={styles.chartLabel}>
+                pero no sube ni baja
               </text>
             </g>
           );

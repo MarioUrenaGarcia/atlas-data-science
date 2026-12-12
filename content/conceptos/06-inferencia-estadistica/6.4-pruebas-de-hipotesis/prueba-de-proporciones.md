@@ -62,7 +62,7 @@ Dos grupos de 80 personas con proporciones 0.3 y 0.4. La tabla muestra los conte
 
 Experimentos sugeridos:
 
-1. Con efecto 0.1 la prueba rechaza en alrededor de una cuarta parte de los estudios.
+1. Con efecto 0.1 la prueba rechaza en menos de un tercio de los estudios: la potencia es baja.
 2. Subir $n$ a 300: la potencia sube a cerca de 75 %.
 3. Poner el efecto en 0: los rechazos rondan el 5 %.
 

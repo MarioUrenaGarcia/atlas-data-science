@@ -111,7 +111,7 @@ relevante: 0.2
 - **"p > 0.05 demuestra que no hay efecto".** Solo indica que los datos son compatibles con la nula, y quizá con muchos efectos.
 - **"p = 0.001 indica un efecto más importante que p = 0.04".** La diferencia puede venir solo del tamaño de muestra.
 
-:::figura[El mismo efecto de 0.5 con 40 observaciones: casi todas las réplicas son significativas y los valores p cambian menos.]{componente="HypothesisTestViz"}
+:::figura[El mismo efecto de 0.5 con 40 observaciones: cerca del 88 % de las réplicas son significativas y los valores p cambian menos.]{componente="HypothesisTestViz"}
 ```yaml
 modo: valor-p
 efecto: 0.5

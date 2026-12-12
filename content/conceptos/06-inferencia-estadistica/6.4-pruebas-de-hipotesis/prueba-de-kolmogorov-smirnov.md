@@ -77,7 +77,7 @@ Los 12 tiempos de espera (media 2.96) se prueban contra una normal con media 2.5
 3. Valor crítico al 5 %: aproximadamente $1.358/\sqrt{12} = 0.39$ (con corrección para $n$ pequeño, algo menos).
 4. $p = 0.86$: no se rechaza esa normal específica.
 
-:::figura[Doce datos asimétricos: con tan pocos datos Kolmogorov-Smirnov casi nunca rechaza.]{componente="HypothesisTestViz"}
+:::figura[Doce datos asimétricos: Kolmogorov-Smirnov rechaza en apenas 16 % de las muestras, frente a 54 % de Shapiro-Wilk.]{componente="HypothesisTestViz"}
 ```yaml
 modo: normalidad
 poblacion: asimetrica
