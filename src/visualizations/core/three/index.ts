@@ -24,6 +24,8 @@ export {
   determinant3,
   imageSemiAxes,
   interpolateMatrix,
+  toMatrix3,
+  type Matrix2,
   type Matrix3,
 } from './linearMath.ts';
 export { PointCloud3D, type PointCloud3DProps } from './PointCloud3D.tsx';
