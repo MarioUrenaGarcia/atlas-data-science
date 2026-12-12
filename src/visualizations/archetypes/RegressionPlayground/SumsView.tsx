@@ -4,8 +4,7 @@ import { DATA_COLORS } from '../../core/colors.ts';
 import { FormulaLine } from '../../core/FormulaLine.tsx';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 import { FunctionPlot } from '../../core/svg/FunctionPlot.tsx';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { DEFAULT_NAMES, leastSquares, paddedDomain, toPairs } from './common.ts';
 import type { RegressionConfig } from './schema.ts';
@@ -35,14 +34,14 @@ export function SumsView({ config, title }: SumsViewProps) {
   const mean = pairs.reduce((s, p) => s + p.y, 0) / Math.max(1, pairs.length);
   const xDomain = useMemo(() => paddedDomain(pairs.map((p) => p.x)), [pairs]);
   const yDomain = useMemo(() => paddedDomain(pairs.map((p) => p.y), 0.2), [pairs]);
-  const [count, setCount] = useResettableState(`${pairs.length}`, () => pairs.length);
-  const playback = usePlayback({
-    step: () => setCount((c) => Math.min(pairs.length, c + 1)),
-    reset: () => setCount(() => 1),
+  const { index, playback } = useStepTimeline({
+    count: pairs.length - 1,
     rate: POINTS_PER_SECOND,
-    done: count >= pairs.length,
+    resetKey: `${pairs.length}`,
     autoplay: false,
+    startAtEnd: true,
   });
+  const count = index + 1;
   const parts = pairs.map((p) => {
     const fitted = line.intercept + line.slope * p.x;
     return { total: (p.y - mean) ** 2, explained: (fitted - mean) ** 2, residual: (p.y - fitted) ** 2, fitted };

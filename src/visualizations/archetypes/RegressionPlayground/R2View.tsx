@@ -7,8 +7,8 @@ import { FormulaLine } from '../../core/FormulaLine.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
 import { FunctionPlot } from '../../core/svg/FunctionPlot.tsx';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
+import { useSeed } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { CasePanel } from '../MultivariateExplorer/CasePanel.tsx';
 import { loadPreset, num } from '../MultivariateExplorer/shared.ts';
@@ -62,13 +62,12 @@ export function R2View({ config, conceptId, title }: R2ViewProps) {
       z: random.normal(0, 1),
     }));
   }, [seed.seed, n]);
-  const [step, setStep] = useResettableState(`${seed.seed}|${n}|${sigma}|${slope}|${intercept}`, () => STEPS);
-  const playback = usePlayback({
-    step: () => setStep((s) => Math.min(STEPS, s + 1)),
-    reset: () => setStep(() => 0),
+  const { index: step, playback } = useStepTimeline({
+    count: STEPS,
     rate: STEPS_PER_SECOND,
-    done: step >= STEPS,
+    resetKey: `${seed.seed}|${n}|${sigma}|${slope}|${intercept}`,
     autoplay: false,
+    startAtEnd: true,
   });
   const noise = (sigma * step) / STEPS;
   const pairs: Pair[] = base.map((b) => ({ x: b.x, y: intercept + slope * b.x + noise * b.z }));

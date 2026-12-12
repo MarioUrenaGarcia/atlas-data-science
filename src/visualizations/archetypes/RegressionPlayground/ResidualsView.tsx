@@ -3,8 +3,7 @@ import { formatNumber } from '../../../lib/format/number.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { FormulaLine } from '../../core/FormulaLine.tsx';
 import { FunctionPlot } from '../../core/svg/FunctionPlot.tsx';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { DEFAULT_NAMES, leastSquares, paddedDomain, toPairs } from './common.ts';
 import type { RegressionConfig } from './schema.ts';
@@ -35,13 +34,12 @@ export function ResidualsView({ config, title }: ResidualsViewProps) {
   const yDomain = useMemo(() => paddedDomain(pairs.map((p) => p.y), 0.2), [pairs]);
   const rMax = Math.max(1e-9, ...residuals.map(Math.abs)) * 1.3;
   // Index of the highlighted observation; the view opens on the last one.
-  const [current, setCurrent] = useResettableState(`${pairs.length}`, () => pairs.length - 1);
-  const playback = usePlayback({
-    step: () => setCurrent((c) => Math.min(pairs.length - 1, c + 1)),
-    reset: () => setCurrent(() => 0),
+  const { index: current, playback } = useStepTimeline({
+    count: pairs.length - 1,
     rate: POINTS_PER_SECOND,
-    done: current >= pairs.length - 1,
+    resetKey: `${pairs.length}`,
     autoplay: false,
+    startAtEnd: true,
   });
   const p = pairs[current] ?? { x: 0, y: 0 };
   const r = residuals[current] ?? 0;

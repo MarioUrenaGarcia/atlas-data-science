@@ -7,8 +7,7 @@ import { MatrixDisplay } from '../../core/MatrixDisplay.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
 import { LinearSpace3D, type LinearArrow, type LinearCurve, type LinearPlane, type LinearPoint, type Vec3 } from '../../core/three/index.ts';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { CasePanel } from '../MultivariateExplorer/CasePanel.tsx';
 import { loadPreset, num } from '../MultivariateExplorer/shared.ts';
@@ -55,13 +54,12 @@ export function ProjectionView({ config, title }: ProjectionViewProps) {
   const fitted = useMemo(() => vec(fit?.fitted ?? [0, 0, 0]), [fit]);
   const residual = useMemo<Vec3>(() => [y[0] - fitted[0], y[1] - fitted[1], y[2] - fitted[2]], [y, fitted]);
   const hat = fit ? hatMatrix(design, fit.xtxInverse) : [];
-  const [step, setStep] = useResettableState(`${y.join('|')}|${xs.join('|')}`, () => STEPS);
-  const playback = usePlayback({
-    step: () => setStep((s) => Math.min(STEPS, s + 1)),
-    reset: () => setStep(() => 0),
+  const { index: step, playback } = useStepTimeline({
+    count: STEPS,
     rate: STEPS_PER_SECOND,
-    done: step >= STEPS,
+    resetKey: `${y.join('|')}|${xs.join('|')}`,
     autoplay: false,
+    startAtEnd: true,
   });
   const t = step / STEPS;
   const falling = useMemo<Vec3>(() => [y[0] - t * residual[0], y[1] - t * residual[1], y[2] - t * residual[2]], [y, residual, t]);

@@ -9,8 +9,8 @@ import type { ParameterDefinition } from '../../core/parameters.ts';
 import { FunctionPlot } from '../../core/svg/FunctionPlot.tsx';
 import { PointCloud3D, type AxisDef, type CloudPoint } from '../../core/three/index.ts';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
+import { useSeed } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { CasePanel } from '../MultivariateExplorer/CasePanel.tsx';
 import { loadPreset, num } from '../MultivariateExplorer/shared.ts';
@@ -58,14 +58,14 @@ export function PlaneView({ config, conceptId, title }: PlaneViewProps) {
   const rho = Number(v.rho);
   const seed = useSeed(defaultSeed(conceptId, config.semilla));
   const all = useMemo(() => twoPredictorData(seed.seed, n, b1, b2, sigma, rho), [seed.seed, n, b1, b2, sigma, rho]);
-  const [count, setCount] = useResettableState(`${seed.seed}|${n}|${b1}|${b2}|${sigma}|${rho}`, () => n);
-  const playback = usePlayback({
-    step: () => setCount((c) => Math.min(n, c + 1)),
-    reset: () => setCount(() => START_ROWS),
+  const { index, playback } = useStepTimeline({
+    count: n - START_ROWS,
     rate: ROWS_PER_SECOND,
-    done: count >= n,
+    resetKey: `${seed.seed}|${n}|${b1}|${b2}|${sigma}|${rho}`,
     autoplay: false,
+    startAtEnd: true,
   });
+  const count = index + START_ROWS;
   const rows = all.slice(0, count);
   const x = designMatrix([rows.map((r) => r.x1), rows.map((r) => r.x2)]);
   const fit = ols(x, rows.map((r) => r.y));

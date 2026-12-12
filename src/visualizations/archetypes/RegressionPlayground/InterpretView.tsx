@@ -5,8 +5,7 @@ import { FormulaLine } from '../../core/FormulaLine.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
 import { FunctionPlot } from '../../core/svg/FunctionPlot.tsx';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { leastSquares, paddedDomain, toPairs, DEFAULT_NAMES } from './common.ts';
 import type { RegressionConfig } from './schema.ts';
@@ -47,12 +46,10 @@ export function InterpretView({ config, title }: InterpretViewProps) {
   const yValues = [...pairs.map((p) => p.y), line.intercept + line.slope * origin];
   const yDomain = paddedDomain(yValues, 0.15);
   const positions = Math.max(1, Math.floor(xMax - xMin));
-  const [k, setK] = useResettableState(`${positions}`, () => 0);
-  const playback = usePlayback({
-    step: () => setK((s) => Math.min(positions - 1, s + 1)),
-    reset: () => setK(() => 0),
+  const { index: k, playback } = useStepTimeline({
+    count: positions - 1,
     rate: STEPS_PER_SECOND,
-    done: k >= positions - 1,
+    resetKey: `${positions}`,
     autoplay: false,
   });
   const a = xMin + k;

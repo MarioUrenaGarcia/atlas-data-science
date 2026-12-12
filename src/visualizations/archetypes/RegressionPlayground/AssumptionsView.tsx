@@ -9,8 +9,8 @@ import { FormulaLine } from '../../core/FormulaLine.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
 import { FunctionPlot } from '../../core/svg/FunctionPlot.tsx';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
+import { useSeed } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { CasePanel } from '../MultivariateExplorer/CasePanel.tsx';
 import { loadPreset, num } from '../MultivariateExplorer/shared.ts';
@@ -98,14 +98,14 @@ export function AssumptionsView({ config, conceptId, title }: AssumptionsViewPro
   const n = Number(v.n);
   const seed = useSeed(defaultSeed(conceptId, config.semilla));
   const all = useMemo(() => generate(violation, n, strength, seed.seed), [violation, n, strength, seed.seed]);
-  const [count, setCount] = useResettableState(`${violation}|${n}|${strength}|${seed.seed}`, () => n);
-  const playback = usePlayback({
-    step: () => setCount((c) => Math.min(n, c + 1)),
-    reset: () => setCount(() => START_POINTS),
+  const { index, playback } = useStepTimeline({
+    count: n - START_POINTS,
     rate: POINTS_PER_SECOND,
-    done: count >= n,
+    resetKey: `${violation}|${n}|${strength}|${seed.seed}`,
     autoplay: false,
+    startAtEnd: true,
   });
+  const count = index + START_POINTS;
   const pairs = all.slice(0, count);
   const line = leastSquares(pairs) ?? { intercept: 0, slope: 0 };
   const fitted = pairs.map((p) => line.intercept + line.slope * p.x);

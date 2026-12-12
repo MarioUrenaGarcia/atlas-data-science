@@ -5,8 +5,7 @@ import { FormulaLine } from '../../core/FormulaLine.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
 import { FunctionPlot } from '../../core/svg/FunctionPlot.tsx';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { CasePanel } from '../MultivariateExplorer/CasePanel.tsx';
 import { loadPreset, num } from '../MultivariateExplorer/shared.ts';
@@ -50,12 +49,10 @@ export function SquaresView({ config, title }: SquaresViewProps) {
   const v = parameters.values as Record<string, number>;
   const candidate: LineFit = { intercept: Number(v.ordenada), slope: Number(v.pendiente) };
   // Progress along the straight path from the candidate to the least squares line.
-  const [progress, setProgress] = useResettableState(`${candidate.intercept}|${candidate.slope}`, () => 0);
-  const playback = usePlayback({
-    step: () => setProgress((p) => Math.min(STEPS, p + 1)),
-    reset: () => setProgress(() => 0),
+  const { index: progress, playback } = useStepTimeline({
+    count: STEPS,
     rate: STEPS_PER_SECOND,
-    done: progress >= STEPS,
+    resetKey: `${candidate.intercept}|${candidate.slope}`,
     autoplay: false,
   });
   const t = progress / STEPS;

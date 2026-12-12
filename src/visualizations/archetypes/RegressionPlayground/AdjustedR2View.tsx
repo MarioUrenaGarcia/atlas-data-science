@@ -6,8 +6,8 @@ import { FormulaLine } from '../../core/FormulaLine.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
 import { FunctionPlot } from '../../core/svg/FunctionPlot.tsx';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
+import { useSeed } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { CasePanel } from '../MultivariateExplorer/CasePanel.tsx';
 import { loadPreset, num } from '../MultivariateExplorer/shared.ts';
@@ -47,13 +47,12 @@ export function AdjustedR2View({ config, conceptId, title }: AdjustedR2ViewProps
   const junk = Number(v.extra);
   const seed = useSeed(defaultSeed(conceptId, config.semilla));
   const path = useMemo(() => junkPath(seed.seed, n, effect, junk), [seed.seed, n, effect, junk]);
-  const [shown, setShown] = useResettableState(`${seed.seed}|${n}|${effect}|${junk}`, () => path.k.length - 1);
-  const playback = usePlayback({
-    step: () => setShown((s) => Math.min(path.k.length - 1, s + 1)),
-    reset: () => setShown(() => 0),
+  const { index: shown, playback } = useStepTimeline({
+    count: path.k.length - 1,
     rate: PREDICTORS_PER_SECOND,
-    done: shown >= path.k.length - 1,
+    resetKey: `${seed.seed}|${n}|${effect}|${junk}`,
     autoplay: false,
+    startAtEnd: true,
   });
   const k = path.k[shown] ?? 1;
   const r2 = path.r2[shown] ?? 0;

@@ -7,8 +7,7 @@ import { MatrixDisplay } from '../../core/MatrixDisplay.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
 import { FunctionPlot } from '../../core/svg/FunctionPlot.tsx';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { CasePanel } from '../MultivariateExplorer/CasePanel.tsx';
 import { loadPreset, num } from '../MultivariateExplorer/shared.ts';
@@ -52,13 +51,12 @@ export function HatView({ config, title }: HatViewProps) {
   const v = parameters.values as Record<string, number>;
   const target = Number(v.posicion);
   const center = others.reduce((s, p) => s + p.x, 0) / Math.max(1, others.length);
-  const [step, setStep] = useResettableState(`${target}`, () => STEPS);
-  const playback = usePlayback({
-    step: () => setStep((s) => Math.min(STEPS, s + 1)),
-    reset: () => setStep(() => 0),
+  const { index: step, playback } = useStepTimeline({
+    count: STEPS,
     rate: STEPS_PER_SECOND,
-    done: step >= STEPS,
+    resetKey: `${target}`,
     autoplay: false,
+    startAtEnd: true,
   });
   const moving = center + ((target - center) * step) / STEPS;
   const pairs = [...others, { x: moving, y: last.y }];

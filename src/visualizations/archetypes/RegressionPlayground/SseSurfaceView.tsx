@@ -5,8 +5,7 @@ import { FormulaLine } from '../../core/FormulaLine.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
 import { SurfacePlot3D, type AxisDef } from '../../core/three/index.ts';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { CasePanel } from '../MultivariateExplorer/CasePanel.tsx';
 import { loadPreset, num } from '../MultivariateExplorer/shared.ts';
@@ -73,12 +72,10 @@ export function SseSurfaceView({ config, title }: SseSurfaceViewProps) {
     }
     return list;
   }, [pairs, start.intercept, start.slope, rate]);
-  const [step, setStep] = useResettableState(`${start.intercept}|${start.slope}`, () => 0);
-  const playback = usePlayback({
-    step: () => setStep((s) => Math.min(STEPS, s + 1)),
-    reset: () => setStep(() => 0),
+  const { index: step, playback } = useStepTimeline({
+    count: STEPS,
     rate: STEPS_PER_SECOND,
-    done: step >= STEPS,
+    resetKey: `${start.intercept}|${start.slope}`,
     autoplay: false,
   });
   const [b0, b1] = path[step] ?? [start.intercept, start.slope];

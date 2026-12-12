@@ -6,8 +6,7 @@ import type { ParameterDefinition } from '../../core/parameters.ts';
 import { DraggablePoint } from '../../core/svg/DraggablePoint.tsx';
 import { FunctionPlot } from '../../core/svg/FunctionPlot.tsx';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { CasePanel } from '../MultivariateExplorer/CasePanel.tsx';
 import { loadPreset, num } from '../MultivariateExplorer/shared.ts';
@@ -47,15 +46,15 @@ export function LineView({ config, title }: LineViewProps) {
   const v = parameters.values as Record<string, number>;
   const query = Number(v.consulta);
   const [points, setPoints] = useState<Pair[]>(original);
-  const [shown, setShown] = useResettableState(`${original.length}`, () => original.length);
-  const visible = points.slice(0, Math.min(shown, points.length));
-  const playback = usePlayback({
-    step: () => setShown((s) => Math.min(points.length, s + 1)),
-    reset: () => setShown(() => 2),
+  const { index, playback } = useStepTimeline({
+    count: points.length - 2,
     rate: POINTS_PER_SECOND,
-    done: shown >= points.length,
+    resetKey: `${original.length}`,
     autoplay: false,
+    startAtEnd: true,
   });
+  const shown = index + 2;
+  const visible = points.slice(0, Math.min(shown, points.length));
   const line = leastSquares(visible);
   const prediction = line ? line.intercept + line.slope * query : NaN;
   const mx = visible.reduce((s, p) => s + p.x, 0) / Math.max(1, visible.length);
