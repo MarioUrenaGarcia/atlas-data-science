@@ -125,7 +125,7 @@ $$
 \pi_\phi(\theta) \ge \pi_\psi(\theta)\quad \forall \theta \in \Theta_1
 $$
 
-- $\phi$: prueba UMP; $\psi$: cualquier prueba del mismo nivel.
+- $\pi_\phi$, $\pi_\psi$: funciones de potencia; $\phi$: prueba UMP; $\psi$: cualquier prueba del mismo nivel; $\theta$: parámetro; $\Theta_1$: valores de la alternativa.
 :::
 
 :::formula[Razón de verosimilitudes monótona]
@@ -133,7 +133,7 @@ $$
 \theta_2 > \theta_1 \implies \frac{L(\theta_2;\, \mathbf{x})}{L(\theta_1;\, \mathbf{x})}\ \text{creciente en}\ T(\mathbf{x})
 $$
 
-- $T$: estadístico; $L$: verosimilitud.
+- $\theta_1$, $\theta_2$: dos valores del parámetro; $L(\theta;\, \mathbf{x})$: verosimilitud con los datos $\mathbf{x}$; $T(\mathbf{x})$: estadístico.
 :::
 
 :::formula[Prueba UMP normal de cola derecha]
@@ -141,5 +141,5 @@ $$
 \bar{x} > \mu_0 + z_{1-\alpha}\frac{\sigma}{\sqrt{n}}
 $$
 
-- $\mu_0$: frontera de la nula; $\sigma$: desviación; $n$: tamaño.
+- $\bar{x}$: media muestral; $\mu_0$: frontera de la nula; $z_{1-\alpha}$: cuantil normal; $\sigma$: desviación; $n$: tamaño.
 :::

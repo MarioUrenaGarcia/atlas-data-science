@@ -129,7 +129,7 @@ $$
 \chi^2 = \sum_{i=1}^{k}\frac{(O_i - E_i)^2}{E_i}
 $$
 
-- $O_i$: observados; $E_i = np_i$: esperados; $k$: categorías.
+- $\chi^2$: estadístico; $k$: número de categorías; $O_i$: conteo observado en la categoría $i$; $E_i = np_i$: conteo esperado; $n$: total; $p_i$: probabilidad de la categoría bajo $H_0$.
 :::
 
 :::formula[Grados de libertad]
@@ -137,7 +137,7 @@ $$
 \nu = k - 1 - m
 $$
 
-- $m$: parámetros estimados.
+- $\nu$: grados de libertad; $k$: categorías; $m$: parámetros estimados con los datos.
 :::
 
 :::formula[Estadístico de razón de verosimilitudes]
@@ -145,5 +145,5 @@ $$
 G^2 = 2\sum_{i=1}^{k} O_i\log\frac{O_i}{E_i}
 $$
 
-- Asintóticamente equivalente a la ji cuadrada de Pearson.
+- $G^2$: estadístico; $k$: categorías; $O_i$, $E_i$: observados y esperados; $\log$: logaritmo natural. Es asintóticamente equivalente a la ji cuadrada de Pearson.
 :::

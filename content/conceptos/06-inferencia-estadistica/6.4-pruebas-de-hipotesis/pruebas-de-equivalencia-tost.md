@@ -75,7 +75,7 @@ Experimentos sugeridos:
 
 Dos básculas pesan los mismos 12 paquetes; las diferencias (kg) tienen $\bar{d} = 0.108$ y $s = 0.318$. Margen: 0.5 kg.
 
-1. $t_1 = (0.108 + 0.5)/(0.318/\sqrt{12}) = 6.64$, $p_1 < 0.0001$.
+1. $t_1 = (0.108 + 0.5)/(0.318/\sqrt{12}) = 6.62$, $p_1 < 0.0001$.
 2. $t_2 = (0.108 - 0.5)/(0.318/\sqrt{12}) = -4.27$, $p_2 = 0.0007$.
 3. $p_{\text{TOST}} = 0.0007$: las básculas son equivalentes dentro de medio kilo.
 4. La prueba usual de diferencia cero da $p = 0.26$, que por sí sola no permitía concluir nada.
@@ -134,7 +134,7 @@ $$
 t_1 = \frac{\bar{x} - \mu_0 + \delta}{s/\sqrt{n}},\qquad t_2 = \frac{\bar{x} - \mu_0 - \delta}{s/\sqrt{n}}
 $$
 
-- $\delta$: margen; $\bar{x}$, $s$, $n$: datos.
+- $t_1$, $t_2$: estadísticos de las dos pruebas unilaterales; $\bar{x}$: media muestral; $\mu_0$: valor de referencia; $\delta$: margen de equivalencia; $s$: desviación muestral; $n$: tamaño.
 :::
 
 :::formula[Decisión equivalente con intervalo]
@@ -142,7 +142,7 @@ $$
 \bar{x} \pm t_{n-1,\,1-\alpha}\frac{s}{\sqrt{n}} \subset (\mu_0 - \delta,\ \mu_0 + \delta)
 $$
 
-- Intervalo al $1 - 2\alpha$ dentro del margen.
+- $\bar{x}$, $s$, $n$: media, desviación y tamaño; $t_{n-1,\,1-\alpha}$: cuantil de Student; $\mu_0$: referencia; $\delta$: margen; $\alpha$: nivel de cada prueba unilateral. Es un intervalo al $1 - 2\alpha$ dentro del margen.
 :::
 
 :::formula[Valor p]
@@ -150,5 +150,5 @@ $$
 p_{\text{TOST}} = \max(p_1,\ p_2)
 $$
 
-- $p_1$, $p_2$: valores p de cada prueba unilateral.
+- $p_{\text{TOST}}$: valor p de la prueba de equivalencia; $p_1$, $p_2$: valores p de cada prueba unilateral.
 :::

@@ -130,7 +130,7 @@ $$
 \Lambda = \frac{\sup_{\Theta_0} L(\theta)}{\sup_{\Theta} L(\theta)}
 $$
 
-- $L$: verosimilitud; $\Theta_0$: valores bajo $H_0$.
+- $\Lambda$: razón de verosimilitudes; $L(\theta)$: verosimilitud; $\sup$: supremo; $\Theta_0$: valores bajo $H_0$; $\Theta$: todos los valores posibles.
 :::
 
 :::formula[Estadístico]
@@ -138,7 +138,7 @@ $$
 -2\log\Lambda = 2\big[\ell(\hat{\theta}) - \ell(\hat{\theta}_0)\big] \;\dot\sim\; \chi^2_r
 $$
 
-- $\hat{\theta}$, $\hat{\theta}_0$: estimadores sin y con restricción; $r$: restricciones.
+- $\Lambda$: razón de verosimilitudes; $\ell$: log-verosimilitud; $\hat{\theta}$, $\hat{\theta}_0$: estimadores sin y con la restricción de $H_0$; $\chi^2_r$: ji cuadrada con $r$ grados de libertad; $r$: número de restricciones.
 :::
 
 :::formula[Caso binomial]
@@ -146,5 +146,5 @@ $$
 -2\log\Lambda = 2\Big[x\log\frac{\hat{p}}{p_0} + (n - x)\log\frac{1 - \hat{p}}{1 - p_0}\Big]
 $$
 
-- $x$: éxitos; $n$: ensayos; $\hat{p} = x/n$; $p_0$: valor bajo $H_0$.
+- $\Lambda$: razón de verosimilitudes; $x$: éxitos; $n$: ensayos; $\hat{p} = x/n$; $p_0$: valor bajo $H_0$; $\log$: logaritmo natural.
 :::

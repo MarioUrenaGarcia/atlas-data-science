@@ -54,8 +54,8 @@ R_{\ne} = \{|z| > z_{1-\alpha/2}\},\qquad R_{>} = \{z > z_{1-\alpha}\},\qquad R_
 $$
 
 :::nota[Qué significa cada símbolo]
-- $R$: región de rechazo; $\mathbf{x}$: muestra observada; $z(\mathbf{x})$: estadístico calculado.
-- $\alpha$: nivel de significancia; $\Theta_0$: valores del parámetro bajo $H_0$; $\sup$: máximo.
+- $R$: región de rechazo; $\mathbf{X}$: muestra aleatoria; $z$: estadístico calculado con ella; $R_{\ne}$, $R_{>}$, $R_{<}$: regiones bilateral, de cola derecha y de cola izquierda.
+- $\alpha$: nivel de significancia; $\theta$: parámetro; $P_\theta$: probabilidad cuando el parámetro vale $\theta$; $\Theta_0$: valores del parámetro bajo $H_0$; $\sup$: supremo.
 - $z_q$: cuantil $q$ de la normal estándar ($z_{0.975} = 1.96$, $z_{0.95} = 1.645$).
 :::
 
@@ -71,14 +71,14 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Bolsas: $z = -1.83$ con $n = 25$.
+Varillas de acero de longitud nominal 500 mm, con $\sigma = 6$ mm: $z = -1.83$ con $n = 25$.
 
 1. Dos colas al 5 %: $R = \{|z| > 1.96\}$; $|-1.83| < 1.96$, no se rechaza.
 2. Cola izquierda al 5 %: $R = \{z < -1.645\}$; $-1.83 < -1.645$, se rechaza.
 3. En términos de la media: dos colas rechaza si $\bar{x} < 500 - 1.96 \times 1.2 = 497.65$ o $\bar{x} > 502.35$.
 4. La media observada, 497.8, queda justo fuera de esa región.
 
-:::figura[Prueba de cola izquierda para las bolsas: el valor crítico está en -1.645.]{componente="HypothesisTestViz"}
+:::figura[Prueba de cola izquierda para las varillas, que interesa si salen cortas: el valor crítico está en -1.645.]{componente="HypothesisTestViz"}
 ```yaml
 modo: potencia
 efecto: -0.35
@@ -132,7 +132,7 @@ $$
 \sup_{\theta \in \Theta_0} P_\theta(\mathbf{X} \in R) \le \alpha
 $$
 
-- $R$: región de rechazo; $\Theta_0$: valores bajo $H_0$; $\alpha$: nivel.
+- $\sup$: supremo; $\theta$: parámetro; $\Theta_0$: valores bajo $H_0$; $P_\theta$: probabilidad cuando el parámetro vale $\theta$; $\mathbf{X}$: datos; $R$: región de rechazo; $\alpha$: nivel.
 :::
 
 :::formula[Regiones de la prueba z]
@@ -140,7 +140,7 @@ $$
 |z| > z_{1-\alpha/2},\qquad z > z_{1-\alpha},\qquad z < -z_{1-\alpha}
 $$
 
-- Bilateral, cola derecha y cola izquierda; $z_q$: cuantil normal.
+- $z$: estadístico observado; $z_q$: cuantil normal; $\alpha$: nivel. Son, en orden, las regiones bilateral, de cola derecha y de cola izquierda.
 :::
 
 :::formula[Región en la escala de la media]
@@ -148,5 +148,5 @@ $$
 \bar{x} < \mu_0 - z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}\quad \text{o}\quad \bar{x} > \mu_0 + z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}
 $$
 
-- $\mu_0$: media bajo $H_0$; $\sigma/\sqrt{n}$: error estándar.
+- $\bar{x}$: media muestral; $\mu_0$: media bajo $H_0$; $z_{1-\alpha/2}$: cuantil normal que deja $\alpha/2$ en la cola derecha; $\sigma/\sqrt{n}$: error estándar.
 :::

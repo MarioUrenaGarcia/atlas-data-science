@@ -63,7 +63,7 @@ Muestra de 16 botellas de una población con media 498.5 ml y $\sigma = 4$. Un v
 
 Experimentos sugeridos:
 
-1. Detener el recorrido cerca de 500: el valor p es moderado y no se rechaza.
+1. Detener el recorrido cerca de 500: con la semilla inicial la media muestral es 499.9, el valor p es grande y no se rechaza.
 2. Cambiar la semilla: con otra muestra la media y la decisión cambian.
 3. Subir $n$ a 100: el intervalo se estrecha y 500 queda fuera.
 
@@ -76,7 +76,7 @@ Botellas: $n = 16$, $\bar{x} = 498.5$ ml, $\sigma = 4$ ml, $H_0: \mu = 500$.
 3. $p = 2(1 - \Phi(1.5)) = 0.134$.
 4. No se rechaza al 5 %: un desvío de 1.5 ml en el promedio es compatible con una máquina bien calibrada.
 
-:::figura[Prueba z para las botellas con media real 498.5: el estadístico se reparte alrededor de -1.4 cuando la nula es 500.]{componente="HypothesisTestViz"}
+:::figura[Prueba z para botellas con media real 498.6, un efecto de -0.35 desviaciones: el estadístico se reparte alrededor de -1.4 cuando la nula es 500.]{componente="HypothesisTestViz"}
 ```yaml
 modo: potencia
 efecto: -0.35
@@ -127,7 +127,7 @@ $$
 Z = \frac{\bar{X} - \mu_0}{\sigma/\sqrt{n}}
 $$
 
-- $\bar{X}$: media; $\mu_0$: media nula; $\sigma$: desviación conocida; $n$: tamaño.
+- $Z$: estadístico; $\bar{X}$: media; $\mu_0$: media nula; $\sigma$: desviación conocida; $n$: tamaño.
 :::
 
 :::formula[Valor p bilateral]
@@ -135,5 +135,5 @@ $$
 p = 2\big(1 - \Phi(|z|)\big)
 $$
 
-- $\Phi$: normal estándar.
+- $p$: valor p; $z$: estadístico observado; $\Phi$: normal estándar.
 :::

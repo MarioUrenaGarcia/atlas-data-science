@@ -124,5 +124,5 @@ $$
 P_{H_0}\big(p_{a(\mathbf{X})} < \alpha\big) \le P_{H_0}\Big(\min_{a \in \mathcal{A}} p_a < \alpha\Big) \le |\mathcal{A}|\,\alpha
 $$
 
-- La última es la cota de Bonferroni; $|\mathcal{A}|$: número de caminos. Con análisis independientes, la probabilidad intermedia vale $1 - (1 - \alpha)^{|\mathcal{A}|}$.
+- $P_{H_0}$: probabilidad cuando la nula es cierta; $\mathbf{X}$: datos; $a(\mathbf{X})$: análisis elegido después de ver los datos; $p_a$: valor p del análisis $a$; $\mathcal{A}$: conjunto de análisis posibles y $|\mathcal{A}|$ su número; $\alpha$: nivel. La última desigualdad es la cota de Bonferroni; con análisis independientes la probabilidad intermedia vale $1 - (1 - \alpha)^{|\mathcal{A}|}$.
 :::

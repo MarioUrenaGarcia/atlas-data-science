@@ -130,7 +130,7 @@ $$
 \Lambda(\mathbf{x}) = \frac{L(\theta_1;\, \mathbf{x})}{L(\theta_0;\, \mathbf{x})} > k,\qquad P_{\theta_0}(\Lambda > k) = \alpha
 $$
 
-- $L$: verosimilitud; $k$: umbral; $\alpha$: nivel.
+- $\Lambda(\mathbf{x})$: razón de verosimilitudes; $L(\theta;\, \mathbf{x})$: verosimilitud de $\theta$ con los datos $\mathbf{x}$; $\theta_0$, $\theta_1$: valores de la nula y la alternativa simples; $k$: umbral; $P_{\theta_0}$: probabilidad bajo la nula; $\alpha$: nivel.
 :::
 
 :::formula[Caso normal]
@@ -138,5 +138,5 @@ $$
 \Lambda = e^{n\delta\bar{x} - n\delta^2/2} > k \iff \bar{x} > \frac{z_{1-\alpha}}{\sqrt{n}}
 $$
 
-- $\delta > 0$: media bajo la alternativa; $\sigma = 1$.
+- $\Lambda$: razón de verosimilitudes; $n$: tamaño; $\bar{x}$: media muestral; $\delta > 0$: media bajo la alternativa, con media 0 bajo la nula y $\sigma = 1$; $k$: umbral; $z_{1-\alpha}$: cuantil normal; $e$: base del logaritmo natural.
 :::

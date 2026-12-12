@@ -36,7 +36,7 @@ publicado: true
 
 ## Intuición
 
-Para decidir si los datos contradicen la hipótesis nula hace falta reducirlos a un solo número que mida la discrepancia. Con el peso de las bolsas, la diferencia entre la media muestral y los 500 g prometidos es un buen comienzo, pero 2 g pueden ser mucho o poco según la variabilidad y el tamaño de muestra. Dividir la diferencia entre su error estándar da una medida sin unidades: cuántos errores estándar se aleja la muestra de lo esperado.
+Para decidir si los datos contradicen la hipótesis nula hace falta reducirlos a un solo número que mida la discrepancia. Con el contenido de unas tabletas de analgésico, la diferencia entre la media muestral y los 500 mg declarados es un buen comienzo, pero 2 mg pueden ser mucho o poco según la variabilidad y el tamaño de muestra. Dividir la diferencia entre su error estándar da una medida sin unidades: cuántos errores estándar se aleja la muestra de lo esperado.
 
 Lo esencial de un **estadístico de prueba** es que su distribución bajo $H_0$ se conoce. Eso permite responder la pregunta clave: si $H_0$ fuera cierta, ¿qué tan raro sería obtener un valor como el observado? Valores en las colas de esa distribución son evidencia contra $H_0$.
 
@@ -66,14 +66,14 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Bolsas con $\mu_0 = 500$ g, $\sigma = 6$ g, $n = 25$ y $\bar{x} = 497.8$ g.
+Tabletas con $\mu_0 = 500$ mg, $\sigma = 6$ mg, $n = 25$ y $\bar{x} = 497.8$ mg.
 
-1. Error estándar: $6/\sqrt{25} = 1.2$ g.
+1. Error estándar: $6/\sqrt{25} = 1.2$ mg.
 2. Estadístico: $z = (497.8 - 500)/1.2 = -1.83$.
 3. Bajo $H_0$, $Z \sim \mathcal{N}(0, 1)$: un valor tan alejado como $|z| = 1.83$ o más ocurre con probabilidad $0.067$.
 4. Si se desconociera $\sigma$ y $s = 6.4$, se usaría $t = -2.2/(6.4/5) = -1.72$ con 24 grados de libertad.
 
-:::figura[Estudios del inspector bajo la nula: el estadístico se reparte como una normal estándar.]{componente="HypothesisTestViz"}
+:::figura[Lotes de tabletas analizados bajo la nula: el estadístico se reparte como una normal estándar.]{componente="HypothesisTestViz"}
 ```yaml
 modo: potencia
 efecto: -0.35
@@ -86,7 +86,7 @@ verdad: nula
 
 - **Distribución nula conocida:** es lo que permite calcular valores críticos y valores p.
 - **Sensibilidad al efecto:** bajo $H_1$, su distribución se desplaza; cuanto más, mayor la potencia.
-- **Invariancia a las unidades:** al estandarizar, la decisión no depende de medir en gramos o kilogramos.
+- **Invariancia a las unidades:** al estandarizar, la decisión no depende de medir en miligramos o en gramos.
 - **Elección:** entre varios estadísticos posibles, conviene el que da mayor potencia para la alternativa de interés.
 
 :::figura[El mismo efecto con 120 observaciones: la distribución real del estadístico se aleja mucho de la nula.]{componente="HypothesisTestViz"}
@@ -124,7 +124,7 @@ $$
 Z = \frac{\bar{X} - \mu_0}{\sigma/\sqrt{n}}
 $$
 
-- $\bar{X}$: media muestral; $\mu_0$: media bajo $H_0$; $\sigma$: desviación conocida; $n$: tamaño.
+- $Z$: estadístico; $\bar{X}$: media muestral; $\mu_0$: media bajo $H_0$; $\sigma$: desviación conocida; $n$: tamaño.
 :::
 
 :::formula[Estadístico t]
@@ -132,5 +132,5 @@ $$
 T = \frac{\bar{X} - \mu_0}{S/\sqrt{n}} \sim t_{n-1}\ \text{bajo}\ H_0
 $$
 
-- $S$: desviación muestral; $t_{n-1}$: Student con $n - 1$ grados de libertad.
+- $T$: estadístico; $\bar{X}$: media muestral; $\mu_0$: media bajo $H_0$; $S$: desviación muestral; $n$: tamaño; $t_{n-1}$: Student con $n - 1$ grados de libertad.
 :::

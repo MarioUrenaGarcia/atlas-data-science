@@ -50,6 +50,13 @@ describe('tests with estimated parameters', () => {
     expect(andersonDarlingNormal(exponentialSample(100, 7)).pValue).toBeLessThan(0.01);
     expect(jarqueBera(exponentialSample(200, 9)).pValue).toBeLessThan(0.001);
   });
+
+  it('Jarque-Bera uses the plain moment ratios, as R and scipy do', () => {
+    // Skewness 1.125 and excess kurtosis 0.598 from moments with divisor n.
+    const r = jarqueBera([2.1, 3.4, 1.2, 2.8, 0.5, 2.2, 2.9, 5.8, 1.9, 2.4, 3.1, 7.2]);
+    expect(r.statistic).toBeCloseTo(2.709, 3);
+    expect(r.pValue).toBeCloseTo(0.258, 3);
+  });
 });
 
 describe('Shapiro-Wilk', () => {

@@ -71,14 +71,14 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Trigo: $s_1^2 = 0.358$ con $n_1 = 6$; $s_2^2 = 0.194$ con $n_2 = 8$.
+Dos balanzas de laboratorio pesan repetidamente la misma pieza: la primera da varianza $s_1^2 = 0.358$ mg² con $n_1 = 6$ lecturas y la segunda $s_2^2 = 0.194$ mg² con $n_2 = 8$.
 
 1. $f = 0.358/0.194 = 1.85$.
 2. Distribución de referencia: $F_{5,7}$; cuantiles $F_{0.025} = 0.146$ y $F_{0.975} = 5.29$.
 3. $f$ cae entre ambos: no se rechaza.
 4. Valor p bilateral: 0.44.
 
-:::figura[Grupos pequeños, de 6, con razón de desviaciones 1.4 como en el trigo: la prueba F casi nunca detecta la diferencia.]{componente="HypothesisTestViz"}
+:::figura[Grupos pequeños, de 6, con razón de desviaciones 1.4 como en las balanzas: la prueba F casi nunca detecta la diferencia.]{componente="HypothesisTestViz"}
 ```yaml
 modo: varianzas
 grupos: 2
@@ -135,7 +135,7 @@ $$
 F = \frac{S_1^2}{S_2^2}
 $$
 
-- $S_i^2$: varianzas muestrales.
+- $F$: estadístico; $S_1^2$, $S_2^2$: varianzas muestrales de cada grupo.
 :::
 
 :::formula[Valor p bilateral]
@@ -143,5 +143,5 @@ $$
 p = 2\min\big\{P(F_{n_1-1,n_2-1} \le f),\ P(F_{n_1-1,n_2-1} \ge f)\big\}
 $$
 
-- $f$: cociente observado.
+- $p$: valor p; $f$: cociente observado; $F_{n_1-1,n_2-1}$: distribución $F$ con $n_1 - 1$ y $n_2 - 1$ grados de libertad; $n_1$, $n_2$: tamaños.
 :::
