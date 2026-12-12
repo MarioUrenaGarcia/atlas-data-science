@@ -21,4 +21,11 @@ export const REGRESSION_EXAMPLES: CatalogExample[] = [
   { component: 'RegressionPlayground', title: 'Bandas de confianza y predicción', params: { modo: 'bandas' } },
   { component: 'RegressionPlayground', title: 'Regresión a la media', params: { modo: 'regresion-a-la-media' } },
   { component: 'RegressionPlayground', title: 'Supuestos: heterocedasticidad', params: { modo: 'supuestos', violacion: 'heterocedasticidad' } },
+  { component: 'RegressionPlayground', title: 'Plano de regresión', params: { modo: 'plano' } },
+  { component: 'RegressionPlayground', title: 'Superficie de la suma de cuadrados', params: { modo: 'superficie', puntos: ICE_CREAM } },
+  { component: 'RegressionPlayground', title: 'Proyección sobre el espacio columna', params: { modo: 'proyeccion' } },
+  { component: 'RegressionPlayground', title: 'Matriz sombrero', params: { modo: 'sombrero', puntos: ICE_CREAM, nombres: ICE_CREAM_NAMES } },
+  { component: 'RegressionPlayground', title: 'Teorema de Gauss-Markov', params: { modo: 'gauss-markov' } },
+  { component: 'RegressionPlayground', title: 'R cuadrada ajustada', params: { modo: 'r2-ajustada' } },
+  { component: 'RegressionPlayground', title: 'Prueba F parcial', params: { modo: 'prueba-f', prueba: 'parcial' } },
 ];

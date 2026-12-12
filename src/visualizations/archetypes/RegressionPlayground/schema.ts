@@ -11,6 +11,13 @@ export const MODES = [
   'bandas',
   'regresion-a-la-media',
   'supuestos',
+  'plano',
+  'superficie',
+  'proyeccion',
+  'sombrero',
+  'gauss-markov',
+  'r2-ajustada',
+  'prueba-f',
 ] as const;
 
 export const VIOLATIONS = ['ninguna', 'curvatura', 'heterocedasticidad', 'colas-pesadas', 'dependencia'] as const;
@@ -32,9 +39,11 @@ export const parametersSchema = z
     /** Observed pairs (x, y); without them the view simulates data from a true line. */
     puntos: z.array(z.tuple([z.number(), z.number()])).min(3).max(60).optional(),
     /** Axis names with units, in the language of the story. */
-    nombres: z.object({ x: z.string().min(1), y: z.string().min(1) }).strict().optional(),
+    nombres: z.object({ x: z.string().min(1), y: z.string().min(1), x2: z.string().min(1).optional() }).strict().optional(),
     /** Assumption that the simulated data break, in the supuestos mode. */
     violacion: z.enum(VIOLATIONS).optional(),
+    /** Hypothesis of the prueba-f mode: all slopes, or two of them given the first. */
+    prueba: z.enum(['global', 'parcial']).optional(),
     casos: z.array(preset).max(6).optional(),
     semilla: z.number().int().nonnegative().optional(),
   })

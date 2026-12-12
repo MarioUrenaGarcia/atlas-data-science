@@ -1,0 +1,135 @@
+import { Random } from '../../../lib/random/index.ts';
+import { designMatrix, ols, partialF } from '../../../lib/regression/linear.ts';
+
+/** Range of the two predictors of the plane view. */
+export const PLANE_RANGE = 10;
+/** Intercept of the true plane in the plane view. */
+export const PLANE_INTERCEPT = 5;
+/** Largest number of noise predictors added in the adjusted R squared view. */
+export const MAX_JUNK = 15;
+
+export interface TwoPredictorRow {
+  x1: number;
+  x2: number;
+  y: number;
+}
+
+/**
+ * Observations with two predictors in [0, 10]: the second is the mix
+ * rho u + (1 - rho) w of the first and an independent uniform, so it stays
+ * in the same range and leans more on the first as rho grows. The response
+ * lies on the true plane plus normal noise.
+ */
+export function twoPredictorData(seed: number, n: number, b1: number, b2: number, sigma: number, rho: number): TwoPredictorRow[] {
+  const random = new Random(seed);
+  return Array.from({ length: n }, () => {
+    const u = random.uniform(0, PLANE_RANGE);
+    const w = random.uniform(0, PLANE_RANGE);
+    const x2 = rho * u + (1 - rho) * w;
+    return { x1: u, x2, y: PLANE_INTERCEPT + b1 * u + b2 * x2 + random.normal(0, sigma) };
+  });
+}
+
+/** Pearson correlation of two samples, 0 when either is constant. */
+export function sampleCorrelation(a: readonly number[], b: readonly number[]): number {
+  const n = a.length;
+  const ma = a.reduce((s, v) => s + v, 0) / n;
+  const mb = b.reduce((s, v) => s + v, 0) / n;
+  let sab = 0;
+  let saa = 0;
+  let sbb = 0;
+  a.forEach((v, i) => {
+    sab += (v - ma) * ((b[i] ?? 0) - mb);
+    saa += (v - ma) ** 2;
+    sbb += ((b[i] ?? 0) - mb) ** 2;
+  });
+  return saa > 0 && sbb > 0 ? sab / Math.sqrt(saa * sbb) : 0;
+}
+
+export interface Estimates {
+  ols: number;
+  ends: number;
+}
+
+/** Equally spaced x values 0, 1, ..., n - 1, the fixed design of the simulation. */
+export function designX(n: number): number[] {
+  return Array.from({ length: n }, (_, i) => i);
+}
+
+/**
+ * Two linear unbiased estimators of the slope from the same sample: least
+ * squares, sum (x_i - xbar) y_i / Sxx, and the slope through the two end
+ * points, (y_n - y_1) / (x_n - x_1).
+ */
+export function slopeEstimates(xs: readonly number[], ys: readonly number[]): Estimates {
+  const n = xs.length;
+  const mx = xs.reduce((s, x) => s + x, 0) / n;
+  const sxx = xs.reduce((s, x) => s + (x - mx) ** 2, 0);
+  const ols = xs.reduce((s, x, i) => s + (x - mx) * (ys[i] ?? 0), 0) / sxx;
+  const ends = ((ys[n - 1] ?? 0) - (ys[0] ?? 0)) / ((xs[n - 1] ?? 0) - (xs[0] ?? 0));
+  return { ols, ends };
+}
+
+/** Standard deviations of the two estimators: sigma / sqrt(Sxx) and sigma sqrt(2) / (x_n - x_1). */
+export function theoreticalSd(xs: readonly number[], sigma: number): Estimates {
+  const n = xs.length;
+  const mx = xs.reduce((s, x) => s + x, 0) / n;
+  const sxx = xs.reduce((s, x) => s + (x - mx) ** 2, 0);
+  return { ols: sigma / Math.sqrt(sxx), ends: (sigma * Math.SQRT2) / ((xs[n - 1] ?? 1) - (xs[0] ?? 0)) };
+}
+
+export type FTestKind = 'global' | 'parcial';
+
+export interface FDraw {
+  f: number;
+  df1: number;
+  df2: number;
+  pValue: number;
+}
+
+/**
+ * One sample of the three predictor model y = 2 + b1 x1 + b2 x2 + b3 x3 + e
+ * and its F statistic: the global test compares it with the intercept only
+ * model; the partial test asks whether x2 and x3 add anything to x1.
+ */
+export function drawFTest(random: Random, n: number, effects: readonly [number, number, number], sigma: number, kind: FTestKind): FDraw {
+  const columns = [0, 1, 2].map(() => Array.from({ length: n }, () => random.normal(0, 1)));
+  const y = Array.from({ length: n }, (_, i) => 2 + effects.reduce((s, b, j) => s + b * (columns[j]?.[i] ?? 0), 0) + random.normal(0, sigma));
+  const full = ols(designMatrix(columns), y);
+  if (!full) return { f: NaN, df1: 3, df2: n - 4, pValue: NaN };
+  if (kind === 'global') return { f: full.fStatistic ?? NaN, df1: 3, df2: full.df, pValue: full.fPValue ?? NaN };
+  const reduced = ols(designMatrix([columns[0] ?? []]), y);
+  if (!reduced) return { f: NaN, df1: 2, df2: full.df, pValue: NaN };
+  const test = partialF(full, reduced);
+  return { f: test.f, df1: test.df1, df2: test.df2, pValue: test.pValue };
+}
+
+export interface JunkPath {
+  /** Number of predictors in the model, from 1 (only the real one) to 1 + MAX_JUNK. */
+  k: number[];
+  r2: number[];
+  adjusted: number[];
+}
+
+/**
+ * Fits the response first on the one real predictor and then adding, one
+ * at a time, predictors of pure noise unrelated to it. R squared can only
+ * go up; adjusted R squared charges each added coefficient and usually
+ * goes down once the added columns carry nothing.
+ */
+export function junkPath(seed: number, n: number, effect: number, junk: number): JunkPath {
+  const random = new Random(seed);
+  const x = Array.from({ length: n }, () => random.normal(0, 1));
+  const y = x.map((value) => effect * value + random.normal(0, 1));
+  const noise = Array.from({ length: junk }, () => Array.from({ length: n }, () => random.normal(0, 1)));
+  const path: JunkPath = { k: [], r2: [], adjusted: [] };
+  for (let extra = 0; extra <= junk; extra += 1) {
+    const fit = ols(designMatrix([x, ...noise.slice(0, extra)]), y);
+    if (!fit) break;
+    path.k.push(1 + extra);
+    path.r2.push(fit.r2);
+    path.adjusted.push(fit.adjustedR2);
+  }
+  return path;
+}
+
