@@ -11,6 +11,7 @@ import { PROCESS_EXAMPLES } from './examples/processes.ts';
 import { SAMPLING_EXAMPLES } from './examples/sampling.ts';
 import { EXPERIMENT_EXAMPLES } from './examples/experiments.ts';
 import { INFERENCE_EXAMPLES } from './examples/inference.ts';
+import { ML_PARADIGM_EXAMPLES } from './examples/mlParadigms.ts';
 import { MULTIVARIATE_ANALYSIS_EXAMPLES } from './examples/multivariateAnalysis.ts';
 import { ML_EXAMPLES } from './examples/ml.ts';
 
@@ -22,6 +23,7 @@ export interface CatalogExample {
 }
 
 export const CATALOG_EXAMPLES: CatalogExample[] = [
+  ...ML_PARADIGM_EXAMPLES,
   ...MULTIVARIATE_ANALYSIS_EXAMPLES,
   {
     component: 'InequalityBound',

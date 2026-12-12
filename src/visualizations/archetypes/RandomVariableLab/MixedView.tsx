@@ -193,9 +193,15 @@ export function MixedView({ title, config }: MixedViewProps) {
                         strokeWidth={3}
                       />
                       <circle cx={sx(atom.x)} cy={top} r={5.5} fill={DATA_COLORS.highlight} />
+                      {/* An atom near the right edge writes its mass on its left side. */}
                       <text
-                        x={sx(atom.x) + 8}
+                        x={
+                          sx(atom.x) + (sx(atom.x) > box.inner.left + box.inner.width - 64 ? -8 : 8)
+                        }
                         y={top + 4}
+                        textAnchor={
+                          sx(atom.x) > box.inner.left + box.inner.width - 64 ? 'end' : 'start'
+                        }
                         fontSize={12}
                         fill={DATA_COLORS.text}
                       >{`P = ${f(atom.p)}`}</text>

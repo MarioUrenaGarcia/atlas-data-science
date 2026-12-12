@@ -61,7 +61,9 @@ export function CopulaView({ title, conceptId, config }: CopulaViewProps) {
       legend={[
         { label: 'Pares (U, V)', color: DATA_COLORS.primary, shape: 'circle' },
         { label: 'Cuadrante U ≤ 1/2, V ≤ 1/2', color: DATA_COLORS.highlight },
-        { label: 'Histograma de U (arriba) y de V (derecha)', color: DATA_COLORS.secondary },
+        { label: 'Histograma de U (arriba, número de pares)', color: DATA_COLORS.primary },
+        { label: 'Histograma de V (derecha, número de pares)', color: DATA_COLORS.secondary },
+        { label: 'Altura de un histograma uniforme', color: 'var(--color-text)', shape: 'dashed' },
       ]}
       description={description}
     >
@@ -74,6 +76,7 @@ export function CopulaView({ title, conceptId, config }: CopulaViewProps) {
         xLabel="u"
         yLabel="v"
         label={description}
+        uniformReference
         underlay={({ x, y }) => (
           <rect
             aria-hidden="true"
@@ -87,8 +90,9 @@ export function CopulaView({ title, conceptId, config }: CopulaViewProps) {
         )}
       />
       <p className={styles.caption}>
-        Los histogramas de los bordes quedan planos: cada coordenada es uniforme sin importar la
-        familia. Toda la dependencia está en la forma de la nube.
+        Los histogramas de los bordes oscilan alrededor de la línea punteada, la altura que tendrían
+        si fueran planos: cada coordenada es uniforme sin importar la familia, y con más pares las
+        barras se acercan a esa línea. Toda la dependencia está en la forma de la nube.
       </p>
     </VizFrame>
   );

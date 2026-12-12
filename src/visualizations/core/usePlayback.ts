@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { queueSkipSteps, SKIP_CHUNK } from './skipToEnd.ts';
 import { useReducedMotion } from './useReducedMotion.ts';
 
@@ -16,6 +16,33 @@ const MAX_STEPS_PER_FRAME = 200;
 const SKIP_GROWTH = 1 / 8;
 /** Longest replay allowed when jumping back, so a long-running loop never freezes the page. */
 const MAX_REPLAY_STEPS = 200_000;
+/**
+ * Finding the final step of an animation that does not declare it: beyond this
+ * many steps, or after this much time, the bar falls back to growing as the
+ * animation advances.
+ */
+const DISCOVERY_MAX_STEPS = 20_000;
+const DISCOVERY_BUDGET_MS = 1500;
+/**
+ * The search yields to the browser between slices, so it never blocks the
+ * page for long: a slice ends after this many passes (React allows about fifty
+ * synchronous re-renders in a row from layout effects) or this much time.
+ */
+const DISCOVERY_PASSES_PER_SLICE = 45;
+const DISCOVERY_SLICE_MS = 40;
+
+/**
+ * State of the search for the final step. Each pass needs a render, because
+ * `done` is computed from the rendered state: the search doubles the steps
+ * until the end shows up, then halves the interval with a reset and a replay
+ * per probe (two renders, so the replay applies to the fresh state), and ends
+ * with a reset to step 0.
+ */
+type Discovery =
+  | { phase: 'grow'; before: number }
+  | { phase: 'replay'; low: number; high: number; probe: number }
+  | { phase: 'probe'; low: number; high: number; probe: number }
+  | { phase: 'finish'; end: number | null };
 
 interface PlaybackOptions {
   /** Advances the simulation by one step. */
@@ -31,6 +58,11 @@ interface PlaybackOptions {
    * have a final state and get the skip-to-end action; endless loops omit it.
    */
   done?: boolean;
+  /**
+   * Index of the final step when the animation knows it in advance. Without
+   * it, a finite animation finds its final step before it is first painted.
+   */
+  steps?: number;
   autoplay?: boolean;
 }
 
@@ -60,6 +92,8 @@ export interface Playback {
   skipToEnd: (() => void) | null;
   /** True while a skip to the end is in progress. */
   skipping: boolean;
+  /** True while the final step is being found; the drawing is hidden meanwhile. */
+  preparing: boolean;
   setSpeed: (speed: Speed) => void;
   /** Called by the frame loop with the simulated seconds since the last frame. */
   advance: (seconds: number) => void;
@@ -86,6 +120,7 @@ export function usePlayback({
   reset,
   rate,
   done: doneOption,
+  steps,
   autoplay = true,
 }: PlaybackOptions): Playback {
   const finite = doneOption !== undefined;
@@ -102,6 +137,16 @@ export function usePlayback({
   const [endAt, setEndAt] = useState<number | null>(null);
   const pendingReplay = useRef<number | null>(null);
   const [replayToken, setReplayToken] = useState(0);
+
+  const discovery = useRef<Discovery | null>(null);
+  const discoveryStart = useRef(0);
+  const discoveryPasses = useRef(0);
+  const sliceStart = useRef(0);
+  const [discoveryToken, setDiscoveryToken] = useState(0);
+  const handledToken = useRef(-1);
+  const discoveryFrame = useRef<number | null>(null);
+  const [preparing, setPreparing] = useState(false);
+  const [discoveryFailed, setDiscoveryFailed] = useState(false);
 
   const sync = useCallback(() => {
     const value = position.current;
@@ -126,6 +171,7 @@ export function usePlayback({
 
   const advance = useCallback(
     (seconds: number) => {
+      if (preparing) return;
       if (done) {
         setPlaying(false);
         setSkipping(false);
@@ -148,7 +194,7 @@ export function usePlayback({
       run(count);
       sync();
     },
-    [done, skipping, rate, step, stepMany, run, sync],
+    [preparing, done, skipping, rate, step, stepMany, run, sync],
   );
 
   // The first time the final state is rendered, its step becomes the end of the bar.
@@ -164,10 +210,102 @@ export function usePlayback({
     run(target);
   }, [replayToken, run]);
 
+  // A finite animation without a declared length finds its final step before
+  // the first paint, so the bar spans the whole process from the start. The
+  // search runs inside layout effects, which re-render synchronously before
+  // the browser paints; only a long search spills into later frames, and the
+  // drawing stays hidden until it ends.
+  const searching = finite && steps === undefined && endAt === null && !discoveryFailed;
+  useLayoutEffect(() => {
+    if (!searching && discovery.current === null) return;
+    if (handledToken.current === discoveryToken) return;
+    handledToken.current = discoveryToken;
+    const next = () => setDiscoveryToken((token) => token + 1);
+    const restartAt = (state: Discovery) => {
+      discovery.current = state;
+      reset();
+      position.current = 0;
+      next();
+    };
+    const current = discovery.current;
+    if (current === null) {
+      discoveryStart.current = performance.now();
+      sliceStart.current = discoveryStart.current;
+      discoveryPasses.current = 0;
+      setPreparing(true);
+      restartAt({ phase: 'grow', before: 0 });
+      return;
+    }
+    if (current.phase !== 'finish') {
+      const tooLong = performance.now() - discoveryStart.current > DISCOVERY_BUDGET_MS;
+      const tooFar = current.phase === 'grow' && !done && position.current >= DISCOVERY_MAX_STEPS;
+      if (tooLong || tooFar) {
+        restartAt({ phase: 'finish', end: null });
+        return;
+      }
+    }
+    discoveryPasses.current += 1;
+    const sliceOver =
+      discoveryPasses.current > DISCOVERY_PASSES_PER_SLICE ||
+      performance.now() - sliceStart.current > DISCOVERY_SLICE_MS;
+    if (sliceOver) {
+      discoveryPasses.current = 0;
+      // Lets the frame end before the next slice; the same phase is handled
+      // again when the frame bumps the token.
+      discoveryFrame.current = requestAnimationFrame(() => {
+        sliceStart.current = performance.now();
+        next();
+      });
+      return;
+    }
+    const narrow = (low: number, high: number) => {
+      if (high - low <= 1) restartAt({ phase: 'finish', end: high });
+      else {
+        const probe = Math.floor((low + high) / 2);
+        restartAt({ phase: 'replay', low, high, probe });
+      }
+    };
+    switch (current.phase) {
+      case 'grow':
+        if (done) narrow(current.before, position.current);
+        else {
+          discovery.current = { phase: 'grow', before: position.current };
+          run(Math.max(1, position.current));
+          next();
+        }
+        return;
+      case 'replay':
+        discovery.current = { ...current, phase: 'probe' };
+        run(current.probe);
+        next();
+        return;
+      case 'probe':
+        if (done) narrow(current.low, current.probe);
+        else narrow(current.probe, current.high);
+        return;
+      case 'finish':
+        discovery.current = null;
+        setPreparing(false);
+        setShown(0);
+        setFurthest(0);
+        if (current.end === null) setDiscoveryFailed(true);
+        else setEndAt(current.end);
+        return;
+    }
+  }, [searching, discoveryToken, reset, done, run]);
+
+  useEffect(
+    () => () => {
+      if (discoveryFrame.current !== null) cancelAnimationFrame(discoveryFrame.current);
+    },
+    [],
+  );
+
   // Until the end has been reached once its step is unknown, so the bar keeps
   // one extra position past the furthest step: moving there runs to the end.
-  const unknownEnd = finite && endAt === null;
-  const count = Math.min(MAX_REPLAY_STEPS, endAt ?? (unknownEnd ? furthest + 1 : furthest));
+  const knownEnd = steps !== undefined ? Math.max(0, Math.floor(steps)) : endAt;
+  const unknownEnd = finite && knownEnd === null;
+  const count = Math.min(MAX_REPLAY_STEPS, knownEnd ?? (unknownEnd ? furthest + 1 : furthest));
   const index = Math.min(shown, count);
   const goTo = (target: number) => {
     const clamped = Math.min(Math.max(0, Math.round(target)), count);
@@ -191,18 +329,21 @@ export function usePlayback({
     position.current = 0;
     setShown(0);
     setFurthest(0);
+    // New parameters can change where the animation ends, so it is found again.
     setEndAt(null);
+    setDiscoveryFailed(false);
+  }, []);
+  const pause = useCallback(() => {
+    setSkipping(false);
+    setPlaying(false);
   }, []);
 
   return {
-    playing: playing && !done,
+    playing: playing && !done && !preparing,
     speed,
     done,
     play: () => setPlaying(true),
-    pause: () => {
-      setSkipping(false);
-      setPlaying(false);
-    },
+    pause,
     toggle: () => {
       setSkipping(false);
       setPlaying((value) => !value);
@@ -230,6 +371,7 @@ export function usePlayback({
         }
       : null,
     skipping: skipping && !done,
+    preparing,
     setSpeed,
     advance,
     timeline: {

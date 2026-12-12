@@ -3,6 +3,23 @@ import type { Vec3 } from './space.ts';
 
 export type Matrix3 = readonly [Vec3, Vec3, Vec3];
 
+export type Matrix2 = readonly [readonly [number, number], readonly [number, number]];
+
+/** A 2x2 matrix acts on the plane z = 0 and leaves z alone, so it embeds as a block. */
+export function toMatrix3(m: Matrix3 | Matrix2): Matrix3 {
+  if (m.length === 3) return m as Matrix3;
+  const [[a, b], [c, d]] = m as Matrix2;
+  return [
+    [a, b, 0],
+    [c, d, 0],
+    [0, 0, 1],
+  ];
+}
+
+export function isPlanar(m: Matrix3 | Matrix2 | undefined): boolean {
+  return m !== undefined && m.length === 2;
+}
+
 export const IDENTITY3: Matrix3 = [
   [1, 0, 0],
   [0, 1, 0],
