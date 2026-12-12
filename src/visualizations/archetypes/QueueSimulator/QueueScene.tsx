@@ -1,8 +1,6 @@
 import type { StationState } from '../../../lib/stochastic/queueNetwork.ts';
-import { DATA_COLORS } from '../../core/colors.ts';
-import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
-import { useReducedMotion } from '../../core/useReducedMotion.ts';
-import styles from './QueueSimulator.module.css';
+import { Person, Scene, sceneFont, Server, Shop } from '../../core/illustrations/index.ts';
+import { toneColor } from '../../core/illustrations/tones.ts';
 
 interface QueueSceneProps {
   station: StationState;
@@ -14,25 +12,30 @@ interface QueueSceneProps {
   /** How long a rejection stays visible, in simulated time. */
   flash: number;
   label: string;
-  /** Shows customer numbers inside the circles. */
+  /** Shows customer numbers above the people. */
   showIds?: boolean;
 }
 
-const SLOT = 22;
-const RADIUS = 8;
-const SERVER_HEIGHT = 28;
-const SERVER_GAP = 6;
-const SERVER_WIDTH = 92;
-/** Above this many servers the service area is drawn as a pool of dots. */
+const WIDTH = 640;
+/** Vertical space of one server row, enough for a person and its service bar. */
+const ROW = 62;
+const PERSON = 0.72;
+const SLOT = 28;
+const QUEUE_RIGHT = 440;
+const QUEUE_LEFT = 70;
+const SERVER_X = 560;
+const SERVED_X = 512;
+/** Above this many servers the service area is drawn as a shop with a counter. */
 const MAX_DRAWN_SERVERS = 6;
-const POOL_COLUMNS = 8;
-const ENTRY_WIDTH = 64;
-const EXIT_WIDTH = 56;
+const MAX_SHOWN_INSIDE = 10;
+const BAR_WIDTH = 46;
 
 /**
- * Snapshot of one station: customers waiting in line from right to left,
- * servers with the customer in service and a bar with the elapsed fraction
- * of the service, and the waiting room limit when capacity is finite.
+ * Illustrated snapshot of one station: people waiting in line from right to
+ * left, each server with the person it is serving and a bar with the elapsed
+ * fraction of that service, and the waiting room limit when capacity is
+ * finite. Waiting customers use tone 0 and customers in service tone 1, the
+ * same colors as the counts in the charts below.
  */
 export function QueueScene({
   station,
@@ -44,215 +47,177 @@ export function QueueScene({
   label,
   showIds = false,
 }: QueueSceneProps) {
-  const reduced = useReducedMotion();
   const pooled = !Number.isFinite(servers) || servers > MAX_DRAWN_SERVERS;
-  const rows = pooled ? 4 : servers;
-  const serviceHeight = rows * SERVER_HEIGHT + (rows - 1) * SERVER_GAP;
-  const height = Math.max(110, serviceHeight + 48);
-  const transition = reduced ? undefined : 'transform 260ms ease-out';
+  const rows = pooled ? 2 : servers;
+  const height = Math.max(170, rows * ROW + 60);
+  const top = (height - rows * ROW) / 2;
+  const floor = top + rows * ROW - 14;
+  const lineFloor = pooled ? floor : top + ((rows - 1) / 2) * ROW + ROW - 14;
+  const visibleSlots = Math.floor((QUEUE_RIGHT - QUEUE_LEFT) / SLOT) + 1;
+  const waitingRoom = Number.isFinite(capacity)
+    ? Math.max(0, capacity - (Number.isFinite(servers) ? servers : capacity))
+    : null;
+  const shown = station.queue.slice(0, visibleSlots);
+  const hidden = station.queue.length - shown.length;
+  const slotX = (i: number) => QUEUE_RIGHT - i * SLOT;
   const blockedVisible = lastBlocked !== null && clock - lastBlocked < flash;
+  const text = { fontSize: sceneFont(12), fill: 'var(--color-text-muted)' };
 
   return (
-    <ChartSvg
-      label={label}
-      aspect={0}
-      minHeight={height}
-      maxHeight={height}
-      margins={{ top: 0, right: 0, bottom: 0, left: 0 }}
-    >
-      {(box) => {
-        const width = box.width;
-        const serviceWidth = pooled ? Math.min(200, width * 0.36) : SERVER_WIDTH;
-        const serviceX = width - EXIT_WIDTH - serviceWidth;
-        const top = (height - serviceHeight) / 2;
-        const midY = height / 2;
-        const queueRight = serviceX - 18;
-        const queueLeft = ENTRY_WIDTH;
-        const visibleSlots = Math.max(1, Math.floor((queueRight - queueLeft) / SLOT));
-        const waitingRoom = Number.isFinite(capacity)
-          ? Math.max(0, capacity - (Number.isFinite(servers) ? servers : capacity))
-          : null;
-        const shown = station.queue.slice(0, visibleSlots);
-        const hidden = station.queue.length - shown.length;
-        const slotX = (i: number) => queueRight - RADIUS - i * SLOT;
-        const poolDot = (i: number) => {
-          const cell = (serviceWidth - 16) / POOL_COLUMNS;
-          return {
-            x: serviceX + 8 + cell * ((i % POOL_COLUMNS) + 0.5),
-            y: top + 12 + Math.floor(i / POOL_COLUMNS) * 16,
-          };
-        };
-        const poolCapacity = POOL_COLUMNS * Math.max(1, Math.floor((serviceHeight - 12) / 16));
-        return (
-          <>
-            <g aria-hidden="true" className={styles.sceneText}>
-              <text x={6} y={midY - 14}>
-                llegan
-              </text>
-              <path
-                d={`M 6 ${midY} L ${queueLeft - 12} ${midY} M ${queueLeft - 18} ${midY - 5} L ${queueLeft - 12} ${midY} L ${queueLeft - 18} ${midY + 5}`}
+    <Scene width={WIDTH} height={height} label={label}>
+      <g aria-hidden="true">
+        <text x={8} y={lineFloor - 52} style={text}>
+          llegan
+        </text>
+        <path
+          d={`M 8 ${lineFloor - 40} L ${QUEUE_LEFT - 30} ${lineFloor - 40} M ${QUEUE_LEFT - 36} ${lineFloor - 45} L ${QUEUE_LEFT - 30} ${lineFloor - 40} L ${QUEUE_LEFT - 36} ${lineFloor - 35}`}
+          fill="none"
+          stroke="var(--color-border-strong)"
+          strokeWidth={1.5}
+        />
+        <line
+          x1={QUEUE_LEFT - 20}
+          x2={QUEUE_RIGHT + 16}
+          y1={lineFloor}
+          y2={lineFloor}
+          stroke="var(--color-border-strong)"
+          strokeWidth={2}
+        />
+        <text x={WIDTH - 46} y={floor - 52} style={text}>
+          salen
+        </text>
+        {waitingRoom !== null && waitingRoom <= visibleSlots && waitingRoom > 0 && (
+          <g>
+            {Array.from({ length: waitingRoom }, (_, i) => (
+              <rect
+                key={i}
+                x={slotX(i) - 11}
+                y={lineFloor - 38}
+                width={22}
+                height={38}
+                rx={4}
                 fill="none"
-                stroke={DATA_COLORS.muted}
-                strokeWidth={1.5}
+                stroke="var(--color-border-strong)"
+                strokeDasharray="3 3"
               />
-              <text x={width - EXIT_WIDTH + 12} y={midY - 14}>
-                salen
-              </text>
-              <path
-                d={`M ${width - EXIT_WIDTH + 8} ${midY} L ${width - 8} ${midY} M ${width - 14} ${midY - 5} L ${width - 8} ${midY} L ${width - 14} ${midY + 5}`}
-                fill="none"
-                stroke={DATA_COLORS.muted}
-                strokeWidth={1.5}
-              />
-              <line
-                x1={queueLeft - 6}
-                x2={queueRight + 4}
-                y1={midY + RADIUS + 5}
-                y2={midY + RADIUS + 5}
-                stroke={DATA_COLORS.grid}
-                strokeWidth={2}
-              />
-              {waitingRoom !== null && waitingRoom <= visibleSlots && (
-                <g>
-                  {Array.from({ length: waitingRoom }, (_, i) => (
-                    <circle
-                      key={i}
-                      cx={slotX(i)}
-                      cy={midY}
-                      r={RADIUS + 1}
-                      fill="none"
-                      stroke={DATA_COLORS.muted}
-                      strokeDasharray="2 2"
-                    />
-                  ))}
-                  <line
-                    x1={slotX(waitingRoom - 1) - RADIUS - 5}
-                    x2={slotX(waitingRoom - 1) - RADIUS - 5}
-                    y1={midY - 16}
-                    y2={midY + 16}
-                    stroke={DATA_COLORS.negative}
-                    strokeWidth={2}
-                  />
-                </g>
-              )}
-              {hidden > 0 && (
-                <text x={queueLeft} y={midY + 34}>
-                  {`y ${hidden} más en la fila`}
-                </text>
-              )}
-              {blockedVisible && (
-                <text x={6} y={midY + 30} className={styles.blocked}>
-                  rechazado
-                </text>
-              )}
-            </g>
-            {pooled ? (
-              <g aria-hidden="true">
-                <rect
-                  x={serviceX}
-                  y={top}
-                  width={serviceWidth}
-                  height={serviceHeight}
-                  rx={6}
-                  className={styles.server}
+            ))}
+            <line
+              x1={slotX(waitingRoom - 1) - 18}
+              x2={slotX(waitingRoom - 1) - 18}
+              y1={lineFloor - 48}
+              y2={lineFloor + 4}
+              stroke="var(--data-negative)"
+              strokeWidth={2.5}
+            />
+          </g>
+        )}
+        {hidden > 0 && (
+          <text x={QUEUE_LEFT - 20} y={lineFloor + 20} style={text}>
+            {`y ${hidden} más en la fila`}
+          </text>
+        )}
+        {blockedVisible && (
+          <text x={8} y={lineFloor + 20} style={{ ...text, fill: 'var(--data-negative)' }}>
+            rechazado
+          </text>
+        )}
+      </g>
+
+      {pooled ? (
+        <g>
+          <Shop
+            x={SERVER_X - 20}
+            y={floor}
+            size={1.4}
+            tone={1}
+            open={1}
+            sign={`en servicio: ${station.inService.length}`}
+          />
+          {station.inService.slice(0, MAX_SHOWN_INSIDE).map((entry, i) => (
+            <Person
+              key={entry.customer}
+              x={SERVER_X - 60 + (i % 5) * 20}
+              y={floor - (i < 5 ? 0 : 30)}
+              size={0.45}
+              tone={1}
+            />
+          ))}
+        </g>
+      ) : (
+        <g>
+          {Array.from({ length: servers }, (_, s) => {
+            const base = top + s * ROW + ROW - 14;
+            const entry = station.inService.find((item) => item.server === s);
+            const total = entry ? entry.end - entry.start : 0;
+            const fraction = entry && total > 0 ? Math.min(1, (clock - entry.start) / total) : 0;
+            return (
+              <g key={s}>
+                <Server
+                  x={SERVER_X}
+                  y={base}
+                  size={0.8}
+                  tone={1}
+                  busy={entry ? 3 : 0}
+                  title={entry ? `Servidor ${s + 1} ocupado` : `Servidor ${s + 1} libre`}
                 />
-                <text
-                  x={serviceX + serviceWidth / 2}
-                  y={top + serviceHeight + 16}
-                  textAnchor="middle"
-                  className={styles.sceneText}
-                >
-                  {`en servicio: ${station.inService.length}`}
-                </text>
-                {station.inService.slice(0, poolCapacity).map((entry, i) => {
-                  const p = poolDot(i);
-                  return (
-                    <circle
-                      key={entry.customer}
-                      cx={p.x}
-                      cy={p.y}
-                      r={5}
-                      fill={DATA_COLORS.secondary}
-                    />
-                  );
-                })}
+                <rect
+                  x={SERVED_X - BAR_WIDTH / 2}
+                  y={base + 4}
+                  width={BAR_WIDTH}
+                  height={5}
+                  rx={2.5}
+                  fill="var(--data-grid)"
+                />
+                <rect
+                  x={SERVED_X - BAR_WIDTH / 2}
+                  y={base + 4}
+                  width={BAR_WIDTH * fraction}
+                  height={5}
+                  rx={2.5}
+                  fill={toneColor(1)}
+                />
               </g>
-            ) : (
-              <g aria-hidden="true">
-                {Array.from({ length: servers }, (_, s) => {
-                  const y = top + s * (SERVER_HEIGHT + SERVER_GAP);
-                  return (
-                    <rect
-                      key={s}
-                      x={serviceX}
-                      y={y}
-                      width={serviceWidth}
-                      height={SERVER_HEIGHT}
-                      rx={5}
-                      className={styles.server}
-                    />
-                  );
-                })}
-                {station.inService.map((entry) => {
-                  const y = top + entry.server * (SERVER_HEIGHT + SERVER_GAP);
-                  const total = entry.end - entry.start;
-                  const fraction = total > 0 ? Math.min(1, (clock - entry.start) / total) : 1;
-                  const barWidth = serviceWidth - 34;
-                  return (
-                    <g key={entry.customer}>
-                      <rect
-                        x={serviceX + 26}
-                        y={y + SERVER_HEIGHT / 2 - 3}
-                        width={barWidth}
-                        height={6}
-                        rx={3}
-                        fill={DATA_COLORS.grid}
-                      />
-                      <rect
-                        x={serviceX + 26}
-                        y={y + SERVER_HEIGHT / 2 - 3}
-                        width={barWidth * fraction}
-                        height={6}
-                        rx={3}
-                        fill={DATA_COLORS.secondary}
-                      />
-                    </g>
-                  );
-                })}
-              </g>
+            );
+          })}
+        </g>
+      )}
+
+      {/* One keyed list for the line and the servers keeps each person mounted,
+          so moving from the line to a server is drawn as a walk. */}
+      <g>
+        {[
+          ...(pooled
+            ? []
+            : station.inService.map((entry) => ({
+                id: entry.customer,
+                x: SERVED_X,
+                y: top + entry.server * ROW + ROW - 14,
+                tone: 1,
+              }))),
+          ...shown.map((customer, i) => ({ id: customer, x: slotX(i), y: lineFloor, tone: 0 })),
+        ].map((c) => (
+          <g key={c.id}>
+            <Person
+              x={c.x}
+              y={c.y}
+              size={PERSON}
+              tone={c.tone}
+              animate
+              title={`Cliente ${c.id + 1}`}
+            />
+            {showIds && (
+              <text
+                x={c.x}
+                y={c.y - 40}
+                textAnchor="middle"
+                style={{ ...text, fill: 'var(--color-text)' }}
+              >
+                {c.id + 1}
+              </text>
             )}
-            {/* One keyed list for the line and the servers keeps each customer's
-                element, so moving from the line to a server is drawn as a slide. */}
-            <g aria-hidden="true">
-              {[
-                ...(pooled
-                  ? []
-                  : station.inService.map((entry) => ({
-                      id: entry.customer,
-                      x: serviceX + 13,
-                      y: top + entry.server * (SERVER_HEIGHT + SERVER_GAP) + SERVER_HEIGHT / 2,
-                      color: DATA_COLORS.secondary,
-                    }))),
-                ...shown.map((customer, i) => ({
-                  id: customer,
-                  x: slotX(i),
-                  y: midY,
-                  color: DATA_COLORS.primary,
-                })),
-              ].map((c) => (
-                <g key={c.id} style={{ transform: `translate(${c.x}px, ${c.y}px)`, transition }}>
-                  <circle r={RADIUS} fill={c.color} />
-                  {showIds && (
-                    <text dy="0.35em" textAnchor="middle" className={styles.customerId}>
-                      {c.id + 1}
-                    </text>
-                  )}
-                </g>
-              ))}
-            </g>
-          </>
-        );
-      }}
-    </ChartSvg>
+          </g>
+        ))}
+      </g>
+    </Scene>
   );
 }

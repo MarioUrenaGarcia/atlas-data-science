@@ -64,8 +64,7 @@ export function MG1View({ title, seed, customers, ...config }: MG1ViewProps) {
         rateParameter('lambda', config.lambda, 0.8),
         rateParameter('mu', config.mu, 1),
       ]),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
+    [config.service, config.cv2, config.lambda, config.mu],
   );
   const parameters = useParameters(definitions);
   const values = parameters.values as Record<string, number | string>;
@@ -96,7 +95,9 @@ export function MG1View({ title, seed, customers, ...config }: MG1ViewProps) {
   });
   const { sim } = run;
   const station = sim.stations[0];
-  const running = useMemo(() => {
+  // The simulation is mutable and advances between renders, so the running
+  // mean is recomputed on every render instead of being memoized.
+  const running = (() => {
     const waits = station?.waits ?? [];
     const stride = Math.max(1, Math.ceil(waits.length / 600));
     const points: { x: number; y: number }[] = [];
@@ -106,8 +107,7 @@ export function MG1View({ title, seed, customers, ...config }: MG1ViewProps) {
       if (i % stride === 0 || i === waits.length - 1) points.push({ x: i + 1, y: sum / (i + 1) });
     });
     return points;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [station, run.version]);
+  })();
   if (!station) return null;
 
   const simulatedWq = station.started > 0 ? station.sumWait / station.started : 0;

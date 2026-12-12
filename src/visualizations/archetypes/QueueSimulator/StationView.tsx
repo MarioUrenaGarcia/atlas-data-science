@@ -53,7 +53,10 @@ interface StationViewProps {
 
 const CAPACITY_OPTIONS: CapacityOption[] = ['sin-limite', '1', '2', '3', '5', '8', '12', '20'];
 
-function definitionsFor(mode: StationMode, props: StationViewProps): ParameterDefinition[] {
+function definitionsFor(
+  mode: StationMode,
+  props: Pick<StationViewProps, 'lambda' | 'mu' | 'servers' | 'arrivals' | 'service' | 'capacity'>,
+): ParameterDefinition[] {
   switch (mode) {
     case 'kendall':
       return [
@@ -96,11 +99,19 @@ function definitionsFor(mode: StationMode, props: StationViewProps): ParameterDe
  */
 export function StationView(props: StationViewProps) {
   const { mode, title } = props;
+  const { lambda: lambda0, mu: mu0, servers: servers0, arrivals: arrivals0 } = props;
+  const { service: service0, capacity: capacity0 } = props;
   const definitions = useMemo(
-    () => definitionsFor(mode, props),
-    // Definitions depend only on the configured defaults, which never change for a mounted view.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [mode],
+    () =>
+      definitionsFor(mode, {
+        lambda: lambda0,
+        mu: mu0,
+        servers: servers0,
+        arrivals: arrivals0,
+        service: service0,
+        capacity: capacity0,
+      }),
+    [mode, lambda0, mu0, servers0, arrivals0, service0, capacity0],
   );
   const parameters = useParameters(definitions);
   const values = parameters.values as Record<string, number | string>;
@@ -163,12 +174,9 @@ export function StationView(props: StationViewProps) {
   });
   const { sim } = run;
   const station = sim.stations[0];
-  const summary = useMemo(
-    () => (station ? summarize(sim, station, servers, bins) : null),
-    // The simulation object is mutable; the version counter marks each advance.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [sim, station, servers, bins, run.version],
-  );
+  // The simulation is mutable and advances between renders, so the summary is
+  // recomputed on every render instead of being memoized.
+  const summary = station ? summarize(sim, station, servers, bins) : null;
   if (!station || !summary) return null;
 
   const rho = lambda / (servers * mu);

@@ -51,8 +51,7 @@ export function LittleView({ title, seed, customers, ...config }: LittleViewProp
       rateParameter('lambda', config.lambda, 0.5),
       rateParameter('mu', config.mu, 0.7),
     ],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
+    [config.arrivals, config.service, config.servers, config.lambda, config.mu],
   );
   const parameters = useParameters(definitions);
   const values = parameters.values as Record<string, number | string>;

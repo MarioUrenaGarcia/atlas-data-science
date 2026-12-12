@@ -41,8 +41,7 @@ export function StabilityView({ title, seed, customers, ...config }: StabilityVi
       rateParameter('mu', config.mu, 1),
       serversParameter(config.servers, 1, 6),
     ],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
+    [config.lambda, config.mu, config.servers],
   );
   const parameters = useParameters(definitions);
   const values = parameters.values as Record<string, number>;
