@@ -59,6 +59,14 @@ const LINEAR_ARROWS = [
   { to: [0, 1, 0] as const, label: 'A e₂', tone: 1, transformed: true },
   { to: [0, 0, 1] as const, label: 'A e₃', tone: 2, transformed: true },
 ];
+const PLANAR: [[number, number], [number, number]] = [
+  [2, 1],
+  [0, 1],
+];
+const PLANAR_ARROWS = [
+  { to: [1, 0, 0] as const, label: 'A e₁', tone: 0, transformed: true },
+  { to: [0, 1, 0] as const, label: 'A e₂', tone: 1, transformed: true },
+];
 const LINEAR_PLANES = [{ normal: [1, 1, 1] as const, tone: 3, label: 'x + y + z = 0' }];
 
 const SCENERY: StoryProp[] = [
@@ -154,6 +162,19 @@ export function EngineGallery() {
           unitSphere
           arrows={LINEAR_ARROWS}
           planes={LINEAR_PLANES}
+        />
+      </section>
+      <section>
+        <h2>LinearSpace3D con una matriz 2x2</h2>
+        <LinearSpace3D
+          label="Rejilla del plano, cuadrado y círculo unidad deformados por una matriz 2x2"
+          extent={3}
+          matrix={PLANAR}
+          t={t}
+          grid
+          unitCube
+          unitSphere
+          arrows={PLANAR_ARROWS}
         />
       </section>
       <section>

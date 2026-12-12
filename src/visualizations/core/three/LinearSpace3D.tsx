@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
 import type { LinearSpaceSpec } from './builders/linear.ts';
 import { formatAxisValue } from './builders/format.ts';
-import { applyMatrix3, IDENTITY3, interpolateMatrix } from './linearMath.ts';
+import { applyMatrix3, IDENTITY3, interpolateMatrix, isPlanar, toMatrix3 } from './linearMath.ts';
 import type { CameraView } from './runtime.ts';
 import { WORLD } from './space.ts';
 import styles from './three.module.css';
@@ -12,6 +12,13 @@ const loadLinear = () => import('./builders/linear.ts').then((module) => module.
 /** Front right and above, aimed at the origin, which sits in the middle of the box height. */
 const LINEAR_VIEW: CameraView = {
   position: [9.2, -12.4, 8.6 + WORLD.height / 2],
+  target: [0, 0, WORLD.height / 2],
+  fitWidth: 9,
+};
+
+/** Seen almost from above, for maps of the plane: z = 0 faces the reader with a slight tilt. */
+const PLANAR_VIEW: CameraView = {
+  position: [0, -7.5, 19 + WORLD.height / 2],
   target: [0, 0, WORLD.height / 2],
   fitWidth: 9,
 };
@@ -35,7 +42,7 @@ const triple = (v: readonly number[]) => `(${v.map((x) => formatAxisValue(x)).jo
  */
 export function LinearSpace3D({
   label,
-  view = LINEAR_VIEW,
+  view,
   aspect,
   overlay,
   note = null,
@@ -47,12 +54,12 @@ export function LinearSpace3D({
     () => ({ extent, matrix, t, grid, unitCube, unitSphere, arrows, planes, curves, points }),
     [extent, matrix, t, grid, unitCube, unitSphere, arrows, planes, curves, points],
   );
-  const current = matrix ? interpolateMatrix(matrix, t ?? 1) : IDENTITY3;
+  const current = matrix ? interpolateMatrix(toMatrix3(matrix), t ?? 1) : IDENTITY3;
   return (
     <ThreeStage
       load={loadLinear}
       props={props}
-      view={view}
+      view={view ?? (isPlanar(matrix) ? PLANAR_VIEW : LINEAR_VIEW)}
       label={label}
       aspect={aspect}
       overlay={overlay}
