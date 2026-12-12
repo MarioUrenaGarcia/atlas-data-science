@@ -36,16 +36,20 @@ visualizacion:
         lambda: 2.5
       casos:
         - nombre: 'Sin inflación'
+          eje: 'conteo de eventos'
           descripcion: 'π = 0: es la Poisson(2.5); la barra del cero mide 0.082.'
           valores: {pi: 0, lambda: 2.5}
         - nombre: 'Pesca en el parque'
+          eje: 'peces capturados por grupo'
           descripcion: 'π = 0.4 y λ = 2.5: la barra del cero sube a 0.449 porque el 40 % de los grupos no pesca.'
           valores: {pi: 0.4, lambda: 2.5}
         - nombre: 'Visitas al dentista'
+          eje: 'visitas al dentista'
           descripcion: 'π = 0.35 y λ = 3: muchos ceros y, entre quienes van, un conteo de Poisson alrededor de 3.'
           valores: {pi: 0.35, lambda: 3}
       ejemplo:
         titulo: 'Grupos sin pesca'
+        eje: 'peces capturados por grupo'
         contexto: 'El número de peces que captura un grupo de visitantes sigue una Poisson inflada en ceros con π = 0.4 y λ = 2.5.'
         pregunta: '¿Qué probabilidad hay de que un grupo no capture ningún pez?'
         valores: {pi: 0.4, lambda: 2.5}
@@ -146,6 +150,7 @@ valores:
   lambda: 2.5
 ejemplo:
   titulo: 'Grupos sin pesca'
+  eje: 'peces capturados por grupo'
   contexto: 'El número de peces que captura un grupo de visitantes sigue una Poisson inflada en ceros con π = 0.4 y λ = 2.5.'
   pregunta: '¿Qué probabilidad hay de que un grupo no capture ningún pez?'
   valores: {pi: 0.4, lambda: 2.5}
@@ -178,12 +183,15 @@ valores:
   lambda: 2.5
 casos:
   - nombre: 'Sin inflación'
+    eje: 'conteo de eventos'
     descripcion: 'π = 0: es la Poisson(2.5); la barra del cero mide 0.082.'
     valores: {pi: 0, lambda: 2.5}
   - nombre: 'Pesca en el parque'
+    eje: 'peces capturados por grupo'
     descripcion: 'π = 0.4 y λ = 2.5: la barra del cero sube a 0.449 porque el 40 % de los grupos no pesca.'
     valores: {pi: 0.4, lambda: 2.5}
   - nombre: 'Visitas al dentista'
+    eje: 'visitas al dentista'
     descripcion: 'π = 0.35 y λ = 3: muchos ceros y, entre quienes van, un conteo de Poisson alrededor de 3.'
     valores: {pi: 0.35, lambda: 3}
 referencia:

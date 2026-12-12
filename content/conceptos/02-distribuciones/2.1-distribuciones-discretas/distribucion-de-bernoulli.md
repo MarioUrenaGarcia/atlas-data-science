@@ -35,22 +35,28 @@ visualizacion:
         p: 0.12
       casos:
         - nombre: 'Fiebre tras vacuna'
+          eje: 'fiebre tras la vacuna (1 = sí, 0 = no)'
           descripcion: 'p = 0.12: la barra del 1 es baja; el evento ocurre en uno de cada ocho casos aproximadamente.'
           valores: {p: 0.12}
         - nombre: 'Tiro libre'
+          eje: 'enceste (1 = sí, 0 = no)'
           descripcion: 'p = 0.75: la barra del 1 domina; una jugadora encesta tres de cada cuatro tiros.'
           valores: {p: 0.75}
         - nombre: 'Prueba A/B'
+          eje: 'grupo asignado (1 = B, 0 = A)'
           descripcion: 'p = 0.5: asignar a cada usuario al grupo A o al B al azar; los dos resultados pesan igual.'
           valores: {p: 0.5}
         - nombre: 'Clic en un anuncio'
+          eje: 'clic en el anuncio (1 = sí, 0 = no)'
           descripcion: 'p = 0.1: éxito raro; un visitante hace clic en uno de cada diez casos y la barra del 1 es baja.'
           valores: {p: 0.1}
         - nombre: 'Máquina confiable'
+          eje: 'arranque correcto (1 = sí, 0 = no)'
           descripcion: 'p = 0.9: éxito casi seguro; una máquina arranca bien nueve de cada diez veces.'
           valores: {p: 0.9}
       ejemplo:
         titulo: 'Fiebre tras la vacuna'
+        eje: 'fiebre tras la vacuna (1 = sí, 0 = no)'
         contexto: 'El 12 % de los pacientes presenta fiebre leve después de una vacuna.'
         pregunta: '¿Qué probabilidad hay de que un paciente elegido al azar presente fiebre?'
         valores: {p: 0.12}
@@ -140,6 +146,7 @@ valores:
   p: 0.12
 ejemplo:
   titulo: 'Fiebre tras la vacuna'
+  eje: 'fiebre tras la vacuna (1 = sí, 0 = no)'
   contexto: 'El 12 % de los pacientes presenta fiebre leve después de una vacuna.'
   pregunta: '¿Qué probabilidad hay de que un paciente elegido al azar presente fiebre?'
   valores: {p: 0.12}
@@ -164,6 +171,7 @@ valores:
   p: 0.1
 ejemplo:
   titulo: 'Clic en un anuncio'
+  eje: 'clic en el anuncio (1 = sí, 0 = no)'
   contexto: 'Un anuncio tiene una tasa de clics del 10 %.'
   pregunta: '¿Qué probabilidad hay de que un visitante haga clic?'
   valores: {p: 0.1}
@@ -190,18 +198,23 @@ valores:
   p: 0.12
 casos:
   - nombre: 'Fiebre tras vacuna'
+    eje: 'fiebre tras la vacuna (1 = sí, 0 = no)'
     descripcion: 'p = 0.12: la barra del 1 es baja; el evento ocurre en uno de cada ocho casos aproximadamente.'
     valores: {p: 0.12}
   - nombre: 'Tiro libre'
+    eje: 'enceste (1 = sí, 0 = no)'
     descripcion: 'p = 0.75: la barra del 1 domina; una jugadora encesta tres de cada cuatro tiros.'
     valores: {p: 0.75}
   - nombre: 'Prueba A/B'
+    eje: 'grupo asignado (1 = B, 0 = A)'
     descripcion: 'p = 0.5: asignar a cada usuario al grupo A o al B al azar; los dos resultados pesan igual.'
     valores: {p: 0.5}
   - nombre: 'Clic en un anuncio'
+    eje: 'clic en el anuncio (1 = sí, 0 = no)'
     descripcion: 'p = 0.1: éxito raro; un visitante hace clic en uno de cada diez casos y la barra del 1 es baja.'
     valores: {p: 0.1}
   - nombre: 'Máquina confiable'
+    eje: 'arranque correcto (1 = sí, 0 = no)'
     descripcion: 'p = 0.9: éxito casi seguro; una máquina arranca bien nueve de cada diez veces.'
     valores: {p: 0.9}
 ```

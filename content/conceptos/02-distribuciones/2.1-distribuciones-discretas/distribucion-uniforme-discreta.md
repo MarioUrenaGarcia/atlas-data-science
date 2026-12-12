@@ -37,16 +37,20 @@ visualizacion:
         b: 20
       casos:
         - nombre: 'Dado de seis caras'
+          eje: 'cara del dado'
           descripcion: 'Valores del 1 al 6: seis barras iguales de 1/6; ninguna cara tiene ventaja.'
           valores: {a: 1, b: 6}
         - nombre: 'Día de auditoría'
+          eje: 'día hábil de la auditoría'
           descripcion: 'Un día hábil al azar entre 1 y 20: veinte barras de 0.05, media 10.5.'
           valores: {a: 1, b: 20}
         - nombre: 'Dígito aleatorio'
+          eje: 'dígito'
           descripcion: 'Un dígito del 0 al 9: diez barras de 0.1; la media 4.5 no es un valor posible.'
           valores: {a: 0, b: 9}
       ejemplo:
         titulo: 'Auditoría en la primera semana'
+        eje: 'día hábil de la auditoría'
         contexto: 'Una planta elige al azar uno de sus 20 días hábiles del mes para una auditoría sorpresa.'
         pregunta: '¿Qué probabilidad hay de que la auditoría caiga en los primeros 5 días?'
         valores: {a: 1, b: 20}
@@ -132,6 +136,7 @@ valores:
   b: 20
 ejemplo:
   titulo: 'Auditoría en la primera semana'
+  eje: 'día hábil de la auditoría'
   contexto: 'Una planta elige al azar uno de sus 20 días hábiles del mes para una auditoría sorpresa.'
   pregunta: '¿Qué probabilidad hay de que la auditoría caiga en los primeros 5 días?'
   valores: {a: 1, b: 20}
@@ -159,12 +164,15 @@ valores:
   b: 20
 casos:
   - nombre: 'Dado de seis caras'
+    eje: 'cara del dado'
     descripcion: 'Valores del 1 al 6: seis barras iguales de 1/6; ninguna cara tiene ventaja.'
     valores: {a: 1, b: 6}
   - nombre: 'Día de auditoría'
+    eje: 'día hábil de la auditoría'
     descripcion: 'Un día hábil al azar entre 1 y 20: veinte barras de 0.05, media 10.5.'
     valores: {a: 1, b: 20}
   - nombre: 'Dígito aleatorio'
+    eje: 'dígito'
     descripcion: 'Un dígito del 0 al 9: diez barras de 0.1; la media 4.5 no es un valor posible.'
     valores: {a: 0, b: 9}
 ```

@@ -29,6 +29,8 @@ const preset = z
     region: z.enum(REGIONS).optional(),
     desde: z.number().optional(),
     hasta: z.number().optional(),
+    /** Name of the horizontal axis with the unit of this story, such as "tiempo de espera (min)". */
+    eje: z.string().min(1).max(60).optional(),
   })
   .strict();
 
@@ -39,7 +41,10 @@ export const parametersSchema = z
     valores: values.optional(),
     /** Distribution parameters shown as fixed instead of adjustable. */
     fijos: z.array(z.string()).optional(),
-    vista: z.enum(['densidad', 'acumulada']).optional(),
+    /** Initial view; 'familia' is the 3D view of discrete families. */
+    vista: z.enum(['densidad', 'acumulada', 'familia']).optional(),
+    /** Parameter swept in the 3D family view, when not the default shaping parameter. */
+    barrido: z.string().min(1).optional(),
     /** Kind of probability region: a <= X <= b, X <= a, X >= a or both tails. */
     region: z.enum(REGIONS).optional(),
     /** Initial region bounds a and b. */
@@ -79,10 +84,14 @@ export const parametersSchema = z
         region: z.enum(REGIONS),
         desde: z.number(),
         hasta: z.number().optional(),
+        /** Name of the horizontal axis with the unit of this story, such as "tiempo de espera (min)". */
+        eje: z.string().min(1).max(60).optional(),
       })
       .strict()
       .optional(),
     semilla: z.number().int().nonnegative().optional(),
+    /** Default name of the horizontal axis with the unit of this story, used until a case or the example brings its own, such as "tiempo de espera (min)". */
+    eje: z.string().min(1).max(60).optional(),
   })
   .strict();
 
