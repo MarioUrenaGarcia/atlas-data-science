@@ -75,7 +75,7 @@ Experimentos sugeridos:
 
 1. Con $c = 0.7$, la contracción gana cerca del objetivo y pierde lejos; el cruce está donde termina la franja.
 2. Bajar $c$ a 0.2: la ganancia junto al objetivo es grande, pero la franja se estrecha y la pérdida lejos de él es mayor.
-3. Subir $n$ a 200: el eje horizontal se mide en errores estándar, así que la imagen no cambia; la ganancia relativa en el objetivo sigue siendo $1 - c^2$. Lo que cambia son las cifras absolutas: la franja favorable se vuelve muy estrecha en las unidades de los datos.
+3. Subir $n$ a 200: la curva conserva su forma, porque el eje se reescala con el error estándar, pero las marcas del eje muestran que la franja favorable se vuelve muy estrecha en las unidades de los datos; la ganancia relativa en el objetivo sigue siendo $1 - c^2$.
 
 ## Ejemplo
 

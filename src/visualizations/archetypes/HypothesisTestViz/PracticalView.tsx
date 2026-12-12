@@ -1,7 +1,8 @@
 import { scaleLinear, scaleLog } from 'd3-scale';
 import { useMemo, useState } from 'react';
 import { normal } from '../../../lib/distributions/index.ts';
-import { formatNumber } from '../../../lib/format/number.ts';
+import { formatNumber, texExponents } from '../../../lib/format/number.ts';
+import { powerOfTen } from '../../../lib/format/ticks.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { FormulaLine } from '../../core/FormulaLine.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
@@ -167,7 +168,7 @@ export function PracticalView({ title, d: d0, relevant: r0, seed }: PracticalVie
       ]}
       description={description}
     >
-      <FormulaLine tex={header} />
+      <FormulaLine tex={texExponents(header)} />
       <div className={styles.pair}>
         <ChartSvg
           label="Valor p frente al tamaño de muestra."
@@ -192,7 +193,7 @@ export function PracticalView({ title, d: d0, relevant: r0, seed }: PracticalVie
                   position={box.inner.left}
                   gridLength={box.inner.width}
                   tickValues={[1e-12, 1e-8, 1e-4, 0.05, 1]}
-                  format={(v) => (v === 0.05 ? '0.05' : formatNumber(v, 0))}
+                  format={(v) => (v === 0.05 ? '0.05' : v === 1 ? '1' : powerOfTen(Math.log10(v)))}
                   label="Valor p"
                 />
                 <Axis

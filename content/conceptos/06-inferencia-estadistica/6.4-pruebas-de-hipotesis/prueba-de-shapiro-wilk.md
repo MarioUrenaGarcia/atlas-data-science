@@ -107,7 +107,7 @@ resaltar: shapiro-wilk
 - **Exigir normalidad perfecta con muestras grandes.** Muchos métodos son robustos a desviaciones pequeñas que la prueba sí detecta.
 - **Probar normalidad de los datos crudos cuando el supuesto es sobre residuos.** En regresión importa la normalidad de los errores.
 
-:::figura[Ocho datos de una población asimétrica: la prueba rechaza solo en unas tres de cada diez muestras, aunque la población no sea normal.]{componente="HypothesisTestViz"}
+:::figura[Ocho datos de una población asimétrica: la prueba rechaza solo en poco más de un tercio de las muestras, aunque la población no sea normal.]{componente="HypothesisTestViz"}
 ```yaml
 modo: normalidad
 poblacion: asimetrica
