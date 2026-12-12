@@ -18,6 +18,7 @@ import { plotWindow } from '../../shared/plotWindow.ts';
 import type { VisualizationProps } from '../../types.ts';
 import { Button } from '../../../components/ui/Button.tsx';
 import { DistributionChart, type ChartView } from './DistributionChart.tsx';
+import { fitStep } from './fitStep.ts';
 import { linkedValues } from './linkedValues.ts';
 import { PresetPanel } from './PresetPanel.tsx';
 import { regionLabel, regionProbability, usesSecondBound } from './regions.ts';
@@ -61,6 +62,19 @@ export default function DistributionExplorer({ params, conceptId, title }: Visua
   // Discrete windows end on halves; the bound sliders must sit on integers.
   const boundMin = spec.discrete ? Math.ceil(limits[0]) : limits[0];
   const boundMax = spec.discrete ? Math.floor(limits[1]) : limits[1];
+  // Every number written in the frontmatter (initial values, cases and the
+  // worked example) must survive the snapping of the controls unchanged.
+  const presets = useMemo(
+    () => [config, ...(config.casos ?? []), ...(config.ejemplo ? [config.ejemplo] : [])],
+    [config],
+  );
+  const boundStep = fitStep(
+    boundMin,
+    intervalStep,
+    [defaultFrom, defaultTo, ...presets.flatMap((preset) => [preset.desde, preset.hasta])],
+    spec.discrete,
+  );
+  const probabilityStep = fitStep(0.01, 0.01, [config.probabilidad]);
 
   const definitions = useMemo<ParameterDefinition[]>(
     () => [
@@ -68,6 +82,12 @@ export default function DistributionExplorer({ params, conceptId, title }: Visua
         .filter((parameter) => !fixed.has(parameter.key))
         .map((parameter) => ({
           ...parameter,
+          step: fitStep(
+            parameter.min,
+            parameter.step,
+            [initial[parameter.key], ...presets.map((preset) => preset.valores?.[parameter.key])],
+            parameter.step >= 1 && Number.isInteger(parameter.min),
+          ),
           default: initial[parameter.key] ?? parameter.default,
         })),
       {
@@ -84,7 +104,7 @@ export default function DistributionExplorer({ params, conceptId, title }: Visua
         symbol: 'a',
         min: boundMin,
         max: boundMax,
-        step: intervalStep,
+        step: boundStep,
         default: defaultFrom,
       },
       {
@@ -94,7 +114,7 @@ export default function DistributionExplorer({ params, conceptId, title }: Visua
         symbol: 'b',
         min: boundMin,
         max: boundMax,
-        step: intervalStep,
+        step: boundStep,
         default: defaultTo,
       },
       {
@@ -104,7 +124,7 @@ export default function DistributionExplorer({ params, conceptId, title }: Visua
         symbol: 'p',
         min: 0.01,
         max: 0.99,
-        step: 0.01,
+        step: probabilityStep,
         default: config.probabilidad ?? 0.9,
       },
       {
@@ -128,9 +148,11 @@ export default function DistributionExplorer({ params, conceptId, title }: Visua
       spec,
       fixed,
       initial,
+      presets,
       boundMin,
       boundMax,
-      intervalStep,
+      boundStep,
+      probabilityStep,
       defaultFrom,
       defaultTo,
       config.probabilidad,
@@ -369,6 +391,7 @@ export default function DistributionExplorer({ params, conceptId, title }: Visua
         probability={probability}
         samples={currentSamples}
         showSamples={showSamples}
+        regionAnnotation={`${regionText} = ${formatProbability(intervalProbability)}`}
         label={description}
         onIntervalChange={(nextFrom, nextTo) => {
           parameters.set('desde', nextFrom);

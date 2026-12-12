@@ -164,7 +164,8 @@ $$
 \prod_{\ell=1}^{k} a_\ell, \qquad 2^k \text{ con dos niveles por factor}
 $$
 
-- $k$: número de factores; $a_\ell$: niveles del factor $\ell$.
+- $\prod$: producto; $k$: número de factores; $a_\ell$: niveles del factor $\ell$.
+- Con dos niveles por factor, el número de combinaciones es $2^k$.
 :::
 
 :::formula[Efecto estimado en un diseño 2 a la k]
@@ -172,8 +173,9 @@ $$
 \text{efecto}(w) = \bar{y}_{w+} - \bar{y}_{w-} = \frac{1}{2^{k-1}}\sum_{i=1}^{2^k} s_{iw}\,y_i
 $$
 
-- $s_{iw}$: signo de la corrida $i$ en la columna del efecto $w$.
-- $y_i$: respuesta de la corrida $i$.
+- $w$: el efecto, por ejemplo $A$ o $AB$; $k$: número de factores.
+- $\bar{y}_{w+}$, $\bar{y}_{w-}$: medias de las corridas con signo $+$ y con signo $-$ en la columna de $w$.
+- $s_{iw}$: signo de la corrida $i$ en la columna del efecto $w$; $y_i$: respuesta de la corrida $i$.
 :::
 
 :::formula[Signo de una interacción]
@@ -181,5 +183,6 @@ $$
 s_{i,AB} = s_{iA}\,s_{iB}
 $$
 
-- El signo de una interacción es el producto de los signos de los factores que la forman.
+- $s_{iA}$, $s_{iB}$: signos de la corrida $i$ en las columnas de $A$ y $B$.
+- $s_{i,AB}$: signo de la interacción, el producto de los signos de los factores que la forman.
 :::

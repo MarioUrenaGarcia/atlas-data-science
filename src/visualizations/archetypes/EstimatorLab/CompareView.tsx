@@ -22,7 +22,9 @@ const MAX_SAMPLES = 2000;
 const DOTS_SHOWN = 250;
 const BINS = 30;
 const ROW = 70;
-const LABEL_WIDTH = 150;
+const TICK_SPACING = 80;
+// Room at the top of each row for the estimator's name.
+const NAME_SPACE = 18;
 
 interface CompareViewProps {
   title: string;
@@ -164,7 +166,7 @@ export function CompareView({
         aspect={0.5}
         minHeight={estimators.length * ROW + 60}
         maxHeight={estimators.length * ROW + 90}
-        margins={{ top: 8, right: 20, bottom: 44, left: LABEL_WIDTH }}
+        margins={{ top: 8, right: 20, bottom: 44, left: 20 }}
       >
         {(box) => {
           const x = scaleLinear()
@@ -178,7 +180,7 @@ export function CompareView({
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
                 gridLength={box.inner.height}
-                ticks={8}
+                ticks={Math.max(3, Math.round(box.inner.width / TICK_SPACING))}
                 label="Estimación"
               />
               <line
@@ -203,19 +205,14 @@ export function CompareView({
                 const m = summaries[i]?.mean;
                 return (
                   <g key={e.id}>
-                    <text
-                      x={box.inner.left - 8}
-                      y={top + rowH / 2}
-                      dy="0.32em"
-                      textAnchor="end"
-                      className={styles.chartLabel}
-                    >
+                    {/* The name sits above its row so long names fit on narrow screens. */}
+                    <text x={box.inner.left + 4} y={top + 12} className={styles.chartLabel}>
                       {e.name}
                       {i === best && list.length > 30 ? ' (menor ECM)' : ''}
                     </text>
                     <g aria-hidden="true">
                       {counts.map((c, k) => {
-                        const h = ((rowH - 10) * c) / peak;
+                        const h = ((rowH - NAME_SPACE - 6) * c) / peak;
                         return (
                           <rect
                             key={k}
@@ -242,7 +239,7 @@ export function CompareView({
                         <line
                           x1={x(m)}
                           x2={x(m)}
-                          y1={top + 4}
+                          y1={top + NAME_SPACE}
                           y2={top + rowH - 4}
                           stroke={seriesColor(i)}
                           strokeWidth={3}

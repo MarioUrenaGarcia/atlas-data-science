@@ -9,6 +9,7 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './ChartGallery.module.css';
+import { wrapLabel } from './labels.ts';
 
 const CELLS_PER_SECOND = 3;
 const GAP = 6;
@@ -99,7 +100,7 @@ export function SplomView({ title, variables, groups, groupNames }: SplomViewPro
         aspect={1}
         minHeight={320}
         maxHeight={620}
-        margins={{ top: LABEL_SPACE, right: 8, bottom: 8, left: LABEL_SPACE }}
+        margins={{ top: LABEL_SPACE + 14, right: 8, bottom: 8, left: LABEL_SPACE + 14 }}
       >
         {(box) => {
           const size = Math.min(box.inner.width, box.inner.height);
@@ -114,14 +115,30 @@ export function SplomView({ title, variables, groups, groupNames }: SplomViewPro
                     textAnchor="middle"
                     className={styles.chartLabel}
                   >
-                    {v.nombre}
+                    {wrapLabel(v.nombre, cell).map((line, j, lines) => (
+                      <tspan
+                        key={j}
+                        x={box.inner.left + k * (cell + GAP) + cell / 2}
+                        dy={j === 0 ? `${-(lines.length - 1) * 1.15}em` : '1.15em'}
+                      >
+                        {line}
+                      </tspan>
+                    ))}
                   </text>
                   <text
                     transform={`translate(${box.inner.left - 8},${box.inner.top + k * (cell + GAP) + cell / 2}) rotate(-90)`}
                     textAnchor="middle"
                     className={styles.chartLabel}
                   >
-                    {v.nombre}
+                    {wrapLabel(v.nombre, cell).map((line, j, lines) => (
+                      <tspan
+                        key={j}
+                        x={0}
+                        dy={j === 0 ? `${-(lines.length - 1) * 1.15}em` : '1.15em'}
+                      >
+                        {line}
+                      </tspan>
+                    ))}
                   </text>
                 </g>
               ))}

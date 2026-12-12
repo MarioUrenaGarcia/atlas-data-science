@@ -38,7 +38,7 @@ const COLUMNS: readonly DateColumn[] = [
   {
     key: 'diaAnio',
     name: 'Día del año',
-    tex: '\\text{díaaño}(t)',
+    tex: '\\text{día del año}(t)',
     value: (p) => String(p.dayOfYear),
   },
 ];

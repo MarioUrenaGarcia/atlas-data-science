@@ -5,10 +5,14 @@ import { OPTIMIZATION_EXAMPLES } from './examples/optimization.ts';
 import { NUMERICS_EXAMPLES } from './examples/numerics.ts';
 import { INFORMATION_EXAMPLES } from './examples/information.ts';
 import { MEASURE_EXAMPLES } from './examples/measure.ts';
+import { GAUSSIAN_GRAPHICAL_EXAMPLES } from './examples/gaussianGraphical.ts';
 import { LIMIT_EXAMPLES } from './examples/limits.ts';
+import { PROCESS_EXAMPLES } from './examples/processes.ts';
 import { SAMPLING_EXAMPLES } from './examples/sampling.ts';
 import { EXPERIMENT_EXAMPLES } from './examples/experiments.ts';
 import { INFERENCE_EXAMPLES } from './examples/inference.ts';
+import { ML_PARADIGM_EXAMPLES } from './examples/mlParadigms.ts';
+import { MULTIVARIATE_ANALYSIS_EXAMPLES } from './examples/multivariateAnalysis.ts';
 import { ML_EXAMPLES } from './examples/ml.ts';
 
 /** Sample configurations shown in the development catalog, one or more per visualization. */
@@ -19,6 +23,8 @@ export interface CatalogExample {
 }
 
 export const CATALOG_EXAMPLES: CatalogExample[] = [
+  ...ML_PARADIGM_EXAMPLES,
+  ...MULTIVARIATE_ANALYSIS_EXAMPLES,
   {
     component: 'InequalityBound',
     title: 'Markov',
@@ -1345,7 +1351,9 @@ export const CATALOG_EXAMPLES: CatalogExample[] = [
   ...NUMERICS_EXAMPLES,
   ...INFORMATION_EXAMPLES,
   ...MEASURE_EXAMPLES,
+  ...GAUSSIAN_GRAPHICAL_EXAMPLES,
   ...LIMIT_EXAMPLES,
+  ...PROCESS_EXAMPLES,
   ...SAMPLING_EXAMPLES,
   ...EXPERIMENT_EXAMPLES,
   ...INFERENCE_EXAMPLES,

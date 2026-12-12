@@ -19,6 +19,29 @@ export function clampStep(index: number, count: number): number {
   return Math.min(Math.max(0, Math.round(index)), Math.max(0, count));
 }
 
+export type StepAction =
+  | { type: 'next' }
+  | { type: 'back' }
+  | { type: 'first' }
+  | { type: 'last' }
+  | { type: 'goTo'; index: number };
+
+/** Index reached from `index` by an action, always within the states 0 to count. */
+export function stepAction(index: number, action: StepAction, count: number): number {
+  switch (action.type) {
+    case 'next':
+      return clampStep(index + 1, count);
+    case 'back':
+      return clampStep(index - 1, count);
+    case 'first':
+      return 0;
+    case 'last':
+      return clampStep(count, count);
+    case 'goTo':
+      return clampStep(action.index, count);
+  }
+}
+
 /**
  * Playback for animations whose state is a pure function of the step index
  * and the seed. Only the index is stored, so going back one step or jumping to
@@ -39,10 +62,12 @@ export function useStepTimeline({
   const done = index >= last;
 
   const base = usePlayback({
-    step: () => setIndex((value) => clampStep(value + 1, last)),
+    step: () => setIndex((value) => stepAction(value, { type: 'next' }, last)),
     reset: () => setIndex(() => 0),
     rate,
     done,
+    // The length is known, so the generic step bar needs no search.
+    steps: last,
     autoplay,
   });
   const { pause } = base;

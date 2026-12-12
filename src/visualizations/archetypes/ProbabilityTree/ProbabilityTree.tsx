@@ -21,6 +21,29 @@ const DIGITS = 3;
 
 const f = (value: number) => formatNumber(value, DIGITS);
 const tex = (name: string) => `\\text{${name}}`;
+const LEVEL_LINE = 13;
+/** Average width of a label character at the chart font size, to wrap stage names. */
+const CHAR_WIDTH = 6.6;
+/** Branch probabilities sit closer to the parent so they do not meet the child's name. */
+const BRANCH_LABEL_AT = 0.4;
+const HALO = { paintOrder: 'stroke', stroke: 'var(--color-surface)', strokeWidth: 3 } as const;
+const HALO_SMALL = { ...HALO, fontSize: 11 } as const;
+
+/** Splits a stage name into lines no wider than the column. */
+function wrapWords(text: string, width: number, rows: number): string[] {
+  const max = Math.max(4, Math.floor(width / CHAR_WIDTH));
+  const lines: string[] = [];
+  for (const word of text.split(' ')) {
+    const last = lines[lines.length - 1];
+    if (last !== undefined && (last + ' ' + word).length <= max)
+      lines[lines.length - 1] = last + ' ' + word;
+    else lines.push(word);
+  }
+  // Words beyond the reserved rows stay on the last one rather than leaving the drawing.
+  return lines.length <= rows
+    ? lines
+    : [...lines.slice(0, rows - 1), lines.slice(rows - 1).join(' ')];
+}
 /** Event of a path, such as "A y B", written as an intersection. */
 const pathTex = (path: string) => path.split('/').map(tex).join(' \\cap ');
 
@@ -85,6 +108,11 @@ export default function ProbabilityTree({ params, title }: VisualizationProps) {
   const pCondition = leafSum(nodes, query?.condicion ?? []);
   const pBoth = leafSum(nodes, both);
 
+  // Room above the tree for stage names: one row per word, up to three.
+  const levelRows = Math.min(
+    3,
+    Math.max(1, ...(config.niveles ?? []).map((name) => name.split(' ').length)),
+  );
   const header = (() => {
     if (stage === 0) return '\\text{Cada rama lleva una probabilidad condicional}';
     if (stage <= growSteps) {
@@ -189,11 +217,14 @@ export default function ProbabilityTree({ params, title }: VisualizationProps) {
         aspect={0}
         minHeight={leaves.length * ROW_HEIGHT + 50}
         maxHeight={leaves.length * ROW_HEIGHT + 50}
-        margins={{ top: 26, right: 8, bottom: 8, left: 12 }}
+        margins={{ top: 26 + LEVEL_LINE * (levelRows - 1), right: 8, bottom: 8, left: 12 }}
       >
         {(box) => {
           const depth = Math.max(...nodes.map((node) => node.depth));
           const columnWidth = (box.inner.width - LEAF_TEXT_WIDTH) / Math.max(1, depth);
+          const levelLines = (config.niveles ?? []).map((name) =>
+            wrapWords(name, columnWidth, levelRows),
+          );
           const position = new Map<string, { x: number; y: number }>();
           leaves.forEach((leaf, index) =>
             position.set(leaf.path, {
@@ -214,15 +245,23 @@ export default function ProbabilityTree({ params, title }: VisualizationProps) {
             });
           return (
             <g aria-hidden="true">
-              {(config.niveles ?? []).map((name, index) => (
+              {levelLines.map((lines, index) => (
                 <text
-                  key={name}
+                  key={index}
                   x={box.inner.left + (index + 0.5) * columnWidth}
-                  y={box.inner.top - 12}
+                  y={box.inner.top - 12 - (lines.length - 1) * LEVEL_LINE}
                   textAnchor="middle"
                   className={svgStyles.label}
                 >
-                  {name}
+                  {lines.map((line, k) => (
+                    <tspan
+                      key={k}
+                      x={box.inner.left + (index + 0.5) * columnWidth}
+                      dy={k === 0 ? 0 : LEVEL_LINE}
+                    >
+                      {line}
+                    </tspan>
+                  ))}
                 </text>
               ))}
               {nodes.map((node) => {
@@ -242,11 +281,11 @@ export default function ProbabilityTree({ params, title }: VisualizationProps) {
                       strokeWidth={leafHighlight ? 2.5 : 1.5}
                     />
                     <text
-                      x={(from.x + to.x) / 2}
-                      y={(from.y + to.y) / 2 + (to.y > from.y ? 14 : -6)}
+                      x={from.x + (to.x - from.x) * BRANCH_LABEL_AT}
+                      y={from.y + (to.y - from.y) * BRANCH_LABEL_AT + (to.y > from.y ? 14 : -6)}
                       textAnchor="middle"
                       className={svgStyles.label}
-                      style={{ fontSize: 11 }}
+                      style={HALO_SMALL}
                     >
                       {f(node.prob)}
                     </text>
@@ -262,7 +301,7 @@ export default function ProbabilityTree({ params, title }: VisualizationProps) {
                       dy={node.children.length === 0 ? '0.35em' : undefined}
                       textAnchor={node.children.length === 0 ? 'start' : 'middle'}
                       className={svgStyles.label}
-                      style={node.children.length === 0 ? undefined : { fontWeight: 700 }}
+                      style={node.children.length === 0 ? HALO : { ...HALO, fontWeight: 700 }}
                     >
                       {node.label}
                       {node.children.length === 0 && shownLeaves.has(node.path)

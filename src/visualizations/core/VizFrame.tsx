@@ -53,9 +53,12 @@ const DESCRIPTION_INTERVAL_MS = 1500;
 
 function isEditable(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
-  return (
-    ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(target.tagName) || target.isContentEditable
-  );
+  return ['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName) || target.isContentEditable;
+}
+
+/** A focused button uses the space bar itself; the other shortcuts still apply. */
+function ownsKey(target: EventTarget | null, key: string): boolean {
+  return target instanceof HTMLButtonElement && (key === ' ' || key === 'Enter');
 }
 
 /**
@@ -89,6 +92,17 @@ export function VizFrame({
     target: rootRef,
   });
 
+  // A new seed or parameter restarts most simulations through their reset
+  // keys, so the step counter of the generic step bar starts over as well.
+  const restartKey = JSON.stringify([seed?.seed, parameters?.values]);
+  const resetTimeline = playback?.resetTimeline;
+  const lastRestartKey = useRef(restartKey);
+  useEffect(() => {
+    if (lastRestartKey.current === restartKey) return;
+    lastRestartKey.current = restartKey;
+    resetTimeline?.();
+  }, [restartKey, resetTimeline]);
+
   useEffect(() => {
     const onChange = () => setFullscreen(document.fullscreenElement === rootRef.current);
     document.addEventListener('fullscreenchange', onChange);
@@ -107,7 +121,7 @@ export function VizFrame({
   const fileName = slugify(title) || 'visualizacion';
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (!playback || isEditable(event.target)) return;
+    if (!playback || isEditable(event.target) || ownsKey(event.target, event.key)) return;
     if (event.key === ' ') {
       event.preventDefault();
       playback.toggle();
@@ -198,6 +212,7 @@ export function VizFrame({
       aria-label={strings.viz.frameLabel(title)}
       aria-describedby={playback ? `${fileName}-atajos` : undefined}
       tabIndex={playback ? 0 : undefined}
+      aria-busy={playback?.preparing || undefined}
       onKeyDown={onKeyDown}
     >
       {views && (
@@ -212,8 +227,14 @@ export function VizFrame({
       )}
       <div className={styles.body}>
         <div className={styles.main}>
-          <div ref={stageRef} className={styles.stage}>
-            {children}
+          <div
+            ref={stageRef}
+            className={playback?.preparing ? `${styles.stage} ${styles.preparing}` : styles.stage}
+          >
+            {/* While the final step is found the view still computes its state,
+                which is all the search reads; the drawing is mounted once at
+                the end instead of on every probe. */}
+            {playback?.preparing ? null : children}
             {progress !== null && progress < 1 && (
               <div className={styles.progress} role="status">
                 {strings.viz.computing(Math.round(progress * 100))}

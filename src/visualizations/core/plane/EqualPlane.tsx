@@ -3,10 +3,16 @@ import { useId, type ReactNode } from 'react';
 import type { Point2 } from '../../../lib/multivariable/index.ts';
 import { Axis } from '../svg/Axis.tsx';
 import { ChartSvg } from '../svg/ChartSvg.tsx';
+import { axisTicks } from '../../shared/axisTicks.ts';
+import { FitText } from '../../shared/FitText.tsx';
+import svgStyles from '../svg/svg.module.css';
+
+const X_TITLE_OFFSET = 28;
+const Y_TITLE_OFFSET = 44;
 
 const MIN_HEIGHT = 240;
 const MAX_HEIGHT = 440;
-const MARGINS = { top: 10, right: 12, bottom: 34, left: 40 };
+const MARGINS = { top: 10, right: 12, bottom: 46, left: 54 };
 
 export interface MapScales {
   x: ScaleLinear<number, number>;
@@ -72,8 +78,35 @@ export function EqualPlane({
           .range([top + height, top]);
         return (
           <>
-            <Axis scale={x} orientation="bottom" position={top + height} ticks={6} label={xLabel} />
-            <Axis scale={y} orientation="left" position={left} ticks={5} label={yLabel} />
+            <Axis
+              scale={x}
+              orientation="bottom"
+              position={top + height}
+              ticks={axisTicks(width, 6)}
+            />
+            <Axis scale={y} orientation="left" position={left} ticks={5} />
+            {/* Titles shrink or wrap to the plane, so long names stay inside small screens. */}
+            <FitText
+              x={left + width / 2}
+              y={top + height + X_TITLE_OFFSET}
+              text={xLabel}
+              maxWidth={width}
+              fontSize={12}
+              minFontSize={9}
+              verticalAlign="top"
+              className={svgStyles.axisLabel}
+            />
+            <FitText
+              x={left - Y_TITLE_OFFSET}
+              y={top + height / 2}
+              text={yLabel}
+              maxWidth={height}
+              fontSize={12}
+              minFontSize={9}
+              maxLines={1}
+              rotate={-90}
+              className={svgStyles.axisLabel}
+            />
             <clipPath id={clipId}>
               <rect x={left} y={top} width={width} height={height} />
             </clipPath>

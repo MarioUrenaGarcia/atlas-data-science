@@ -1,7 +1,7 @@
 import { scaleBand, scaleLinear } from 'd3-scale';
 import { useMemo, useState } from 'react';
 import { chiSquare, hypergeometric } from '../../../lib/distributions/index.ts';
-import { formatNumber } from '../../../lib/format/number.ts';
+import { formatNumber, texExponents } from '../../../lib/format/number.ts';
 import {
   chiSquareGoodnessOfFit,
   chiSquareIndependence,
@@ -320,7 +320,7 @@ export function ContingencyView({ title, test, n: n0, effect: e0, seed }: Contin
       ]}
       description={description}
     >
-      <FormulaLine tex={header} />
+      <FormulaLine tex={texExponents(header)} />
       <div className={styles.pair}>
         <ChartSvg
           label={`Tabla observada con esperados. ${description}`}

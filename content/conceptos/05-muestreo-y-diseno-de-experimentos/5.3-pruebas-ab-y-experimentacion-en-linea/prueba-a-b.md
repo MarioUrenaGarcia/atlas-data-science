@@ -76,7 +76,7 @@ Cada día llegan 4000 visitantes que se reparten al azar entre las dos páginas.
 Experimentos sugeridos:
 
 - Observa que en los primeros días las tasas saltan y el intervalo es muy ancho; con el tiempo se estrecha alrededor de la diferencia real.
-- Lleva la mejora real a 0 y observa que el intervalo casi siempre contiene el cero.
+- Lleva la mejora real a 0: con esta semilla, la diferencia acumulada empieza lejos del cero y el intervalo lo excluye en 17 de los 21 días, porque cada día reutiliza los datos de los anteriores; al final se acerca al cero y el valor p del día 21 es 0.077. Quedarse con el día en que sale significativo es justo el problema de espiar resultados.
 - Reduce las visitas diarias a 1000: al terminar los 21 días, el intervalo es unas dos veces más ancho y apenas se separa del cero.
 
 ## Ejemplo
@@ -86,8 +86,9 @@ Durante dos semanas, 8000 usuarios vieron la página actual y 8000 la nueva.
 1. Conversiones: 400 en $A$ y 460 en $B$; $\hat{p}_A = 0.0500$ y $\hat{p}_B = 0.0575$.
 2. Diferencia: $0.0075$, una mejora relativa de 15 %.
 3. Tasa combinada: $\hat{p} = 860/16000 = 0.05375$; error estándar combinado $\sqrt{0.05375 \cdot 0.94625 \cdot 2/8000} = 0.00357$.
-4. Estadístico: $z = 0.0075/0.00357 = 2.10$; valor p bilateral $0.036$.
-5. Intervalo de 95 %: $0.0075 \pm 1.96 \cdot 0.00357 = [0.0005,\ 0.0145]$: la página nueva mejora la conversión, aunque la mejora podría ser desde casi nada hasta 1.45 puntos.
+4. Estadístico: $z = 0.0075/0.00357 = 2.10$; valor p bilateral $0.035$.
+5. Error estándar no agrupado, el que usa el intervalo: las varianzas de las tasas son $0.05 \cdot 0.95/8000 = 5.94 \times 10^{-6}$ y $0.0575 \cdot 0.9425/8000 = 6.77 \times 10^{-6}$, y su suma da $\sqrt{1.27 \times 10^{-5}} = 0.00357$; con tasas tan parecidas coincide con el agrupado hasta la quinta cifra decimal.
+6. Intervalo de 95 %: $0.0075 \pm 1.96 \cdot 0.00357 = [0.0005,\ 0.0145]$: la página nueva mejora la conversión, aunque la mejora podría ser desde casi nada hasta 1.45 puntos.
 
 :::figura[Una prueba A/B de un correo de bienvenida con un asunto nuevo: con 1500 envíos diarios durante 14 días, la diferencia de apertura se estima con un intervalo que todavía es amplio.]{componente="ABTestSimulator"}
 ```yaml
@@ -127,6 +128,16 @@ variantes: [Página actual, Página nueva]
 - **Elegir la métrica después de ver los datos**, entre decenas de métricas posibles: alguna saldrá significativa por azar.
 - **Asignar por algo distinto del azar**, por ejemplo mostrar la variante solo a usuarios nuevos, que no son comparables con los recurrentes.
 
+:::figura[Error de detener la prueba en cuanto el valor p baja de 0.05: en 400 pruebas sin ninguna diferencia real, revisadas en 21 días, la proporción que en algún momento muestra p menor que 0.05 es varias veces el 5 % nominal.]{componente="ABTestSimulator"}
+```yaml
+modo: espiar
+experimentos: 400
+revisiones: 21
+usuariosPorRevision: 4000
+tasa: 0.05
+```
+:::
+
 ## Conexiones
 
 La prueba A/B es la [[aleatorizacion]] aplicada a productos digitales, con un [[tratamiento-y-grupo-de-control|grupo de control]] que ve la versión actual; por eso es un estudio [[estudios-observacionales-vs-experimentales|experimental]] y no observacional. Con métricas de conversión, cada usuario es un ensayo de [[distribucion-de-bernoulli|Bernoulli]] y la comparación es una prueba de dos proporciones. Su planeación usa el efecto mínimo detectable y la duración del experimento, y sus fallas típicas incluyen espiar resultados y el desajuste en la proporción de usuarios.
@@ -138,7 +149,8 @@ $$
 \hat{p}_A = \frac{x_A}{n_A}, \qquad \hat{p}_B = \frac{x_B}{n_B}
 $$
 
-- $x$: conversiones; $n$: usuarios de cada versión.
+- $\hat{p}_A$, $\hat{p}_B$: tasas estimadas de cada versión.
+- $x_A$, $x_B$: conversiones; $n_A$, $n_B$: usuarios de cada versión.
 :::
 
 :::formula[Estadístico de dos proporciones]
@@ -146,6 +158,8 @@ $$
 z = \frac{\hat{p}_B - \hat{p}_A}{\sqrt{\hat{p}(1-\hat{p})\left(\frac{1}{n_A} + \frac{1}{n_B}\right)}}, \qquad \hat{p} = \frac{x_A + x_B}{n_A + n_B}
 $$
 
+- $z$: estadístico de la prueba, aproximadamente normal estándar si no hay diferencia.
+- $\hat{p}_A$, $\hat{p}_B$: tasas de cada versión; $n_A$, $n_B$: usuarios; $x_A$, $x_B$: conversiones.
 - $\hat{p}$: tasa combinada, que se usa bajo la hipótesis de igualdad.
 :::
 
@@ -154,7 +168,9 @@ $$
 (\hat{p}_B - \hat{p}_A) \pm z_{1-\alpha/2}\sqrt{\frac{\hat{p}_A(1-\hat{p}_A)}{n_A} + \frac{\hat{p}_B(1-\hat{p}_B)}{n_B}}
 $$
 
-- $z_{1-\alpha/2}$: 1.96 para 95 % de confianza.
+- $\hat{p}_A$, $\hat{p}_B$: tasas de cada versión; $n_A$, $n_B$: usuarios.
+- $z_{1-\alpha/2}$: cuantil de la normal estándar, 1.96 para 95 % de confianza; $\alpha$: uno menos el nivel de confianza.
+- La raíz es el error estándar no agrupado, porque el intervalo no supone que las tasas sean iguales.
 :::
 
 :::formula[Mejora relativa]
@@ -162,5 +178,6 @@ $$
 \text{mejora} = \frac{\hat{p}_B - \hat{p}_A}{\hat{p}_A}
 $$
 
+- $\hat{p}_A$, $\hat{p}_B$: tasas del control y de la variante.
 - Expresa la diferencia como fracción de la tasa del control.
 :::

@@ -236,7 +236,7 @@ export function EmView({ title, n: n0, separation: s0, seed }: EmViewProps) {
           aspect={0.7}
           minHeight={220}
           maxHeight={360}
-          margins={{ top: 12, right: 16, bottom: 46, left: 72 }}
+          margins={{ top: 24, right: 16, bottom: 46, left: 60 }}
         >
           {(box) => {
             const x = scaleLinear()
@@ -254,8 +254,11 @@ export function EmView({ title, n: n0, separation: s0, seed }: EmViewProps) {
                   gridLength={box.inner.width}
                   ticks={4}
                   format={(v) => formatNumber(v, 0)}
-                  label="ℓ"
                 />
+                {/* The axis title goes above the axis: values such as -1725 leave no room beside it. */}
+                <text x={box.inner.left} y={box.inner.top - 10} className={styles.chartLabel}>
+                  ℓ
+                </text>
                 <Axis
                   scale={x}
                   orientation="bottom"

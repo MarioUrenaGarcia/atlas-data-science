@@ -18,6 +18,7 @@ const SEAT_RADIUS = 20;
 interface CircularViewProps {
   title: string;
   people: readonly string[];
+  initial?: number | undefined;
 }
 
 /**
@@ -25,7 +26,7 @@ interface CircularViewProps {
  * differ by a rotation (and, optionally, by a reflection) describe the same
  * seating and fall into the same class, which has n (or 2n) members.
  */
-export function CircularView({ title, people }: CircularViewProps) {
+export function CircularView({ title, people, initial }: CircularViewProps) {
   const definitions = useMemo(
     () => [
       {
@@ -36,7 +37,7 @@ export function CircularView({ title, people }: CircularViewProps) {
         min: 3,
         max: people.length,
         step: 1,
-        default: Math.min(4, people.length),
+        default: Math.min(initial ?? 4, people.length),
       },
       {
         type: 'toggle' as const,
@@ -45,7 +46,7 @@ export function CircularView({ title, people }: CircularViewProps) {
         default: false,
       },
     ],
-    [people.length],
+    [people.length, initial],
   );
   const parameters = useParameters(definitions);
   const values = parameters.values as Record<string, number | boolean>;

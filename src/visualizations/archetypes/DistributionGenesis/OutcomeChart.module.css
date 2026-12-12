@@ -1,0 +1,11 @@
+/* Reading of the latest outcome, with a halo so it stays legible over the grid. */
+.latest {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}

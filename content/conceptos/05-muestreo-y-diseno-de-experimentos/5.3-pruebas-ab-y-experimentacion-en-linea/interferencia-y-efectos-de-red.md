@@ -171,7 +171,8 @@ $$
 e_i = \frac{1}{|\mathcal{N}(i)|}\sum_{j \in \mathcal{N}(i)} T_j
 $$
 
-- $\mathcal{N}(i)$: vecinos del usuario $i$; $T_j$: tratamiento del vecino $j$.
+- $e_i$: fracción de vecinos tratados del usuario $i$.
+- $\mathcal{N}(i)$: vecinos del usuario $i$; $|\mathcal{N}(i)|$: cuántos son; $T_j$: tratamiento del vecino $j$.
 :::
 
 :::formula[Efecto total del lanzamiento]
@@ -179,7 +180,8 @@ $$
 \tau(1 + \gamma)
 $$
 
-- Diferencia entre tratar a todos y no tratar a nadie.
+- $\tau$: efecto directo; $\gamma$: fracción del efecto que se contagia.
+- Es la diferencia entre tratar a todos y no tratar a nadie.
 :::
 
 :::formula[Estimación con aleatorización por comunidades]
@@ -187,6 +189,7 @@ $$
 \mathbb{E}[\bar{y}_T - \bar{y}_C] \approx \tau(1 + \gamma w)
 $$
 
-- $\bar{y}_T$, $\bar{y}_C$: medias de tratados y controles.
+- $\mathbb{E}[\cdot]$: esperanza; $\bar{y}_T$, $\bar{y}_C$: medias de tratados y controles.
+- $\tau$: efecto directo; $\gamma$: fracción que se contagia.
 - $w$: fracción de contactos dentro de la propia comunidad.
 :::

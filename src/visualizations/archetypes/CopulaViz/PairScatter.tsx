@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { Axis } from '../../core/svg/Axis.tsx';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
+import svgStyles from '../../core/svg/svg.module.css';
 
 const BINS = 12;
 const BAND_SHARE = 0.16;
@@ -28,6 +29,11 @@ interface PairScatterProps {
   color?: (index: number) => string;
   /** Histograms of each coordinate along the top and right edges. */
   showMarginals?: boolean;
+  /**
+   * Dashed line at the count each bin would have if the coordinate were
+   * uniform on its domain, the reference for copula samples.
+   */
+  uniformReference?: boolean;
   underlay?: (scales: ScatterScales) => ReactNode;
   overlay?: (scales: ScatterScales) => ReactNode;
   maxHeight?: number;
@@ -56,6 +62,7 @@ export function PairScatter({
   label,
   color = () => DATA_COLORS.primary,
   showMarginals = true,
+  uniformReference = false,
   underlay,
   overlay,
   maxHeight = 400,
@@ -139,6 +146,49 @@ export function PairScatter({
                   );
                 })}
             </g>
+            {showMarginals && (
+              <g aria-hidden="true">
+                <text
+                  x={left - 6}
+                  y={top - 4 - (band - 6)}
+                  dy="0.7em"
+                  textAnchor="end"
+                  className={svgStyles.label}
+                  style={{ fontSize: 10 }}
+                >
+                  {maxCount}
+                </text>
+                <text
+                  x={right + 4 + (band - 6)}
+                  y={bottom + 14}
+                  textAnchor="end"
+                  className={svgStyles.label}
+                  style={{ fontSize: 10 }}
+                >
+                  {maxCount}
+                </text>
+                {uniformReference && points.length > 0 && (
+                  <>
+                    <line
+                      x1={left}
+                      x2={right}
+                      y1={top - 4 - ((band - 6) * points.length) / BINS / maxCount}
+                      y2={top - 4 - ((band - 6) * points.length) / BINS / maxCount}
+                      stroke="var(--color-text)"
+                      strokeDasharray="4 3"
+                    />
+                    <line
+                      x1={right + 4 + ((band - 6) * points.length) / BINS / maxCount}
+                      x2={right + 4 + ((band - 6) * points.length) / BINS / maxCount}
+                      y1={top}
+                      y2={bottom}
+                      stroke="var(--color-text)"
+                      strokeDasharray="4 3"
+                    />
+                  </>
+                )}
+              </g>
+            )}
             {overlay?.(scales)}
           </>
         );
