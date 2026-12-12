@@ -1,0 +1,189 @@
+import { defaultSeed } from '../../core/defaultSeed.ts';
+import type { VisualizationProps } from '../../types.ts';
+import { AutocovarianceView } from './AutocovarianceView.tsx';
+import { ClassicalView } from './ClassicalView.tsx';
+import { ComponentsView } from './ComponentsView.tsx';
+import { CorrelogramView } from './CorrelogramView.tsx';
+import { DifferencingView } from './DifferencingView.tsx';
+import { LagView } from './LagView.tsx';
+import { PortmanteauView } from './PortmanteauView.tsx';
+import { RandomWalkView } from './RandomWalkView.tsx';
+import type { TimeSeriesDecomposerConfig } from './schema.ts';
+import { SeasonalPlotsView } from './SeasonalPlotsView.tsx';
+import { SeriesView } from './SeriesView.tsx';
+import { StationarityView } from './StationarityView.tsx';
+import { StlView } from './StlView.tsx';
+import { VarianceView } from './VarianceView.tsx';
+import { WhiteNoiseView } from './WhiteNoiseView.tsx';
+import { X13View } from './X13View.tsx';
+
+/** Time series and their parts: components, decompositions, transformations and dependence. */
+export default function TimeSeriesDecomposer({ params, conceptId, title }: VisualizationProps) {
+  const config = params as unknown as TimeSeriesDecomposerConfig;
+  const seed = defaultSeed(conceptId, config.semilla);
+  switch (config.modo) {
+    case 'serie':
+      return (
+        <SeriesView
+          title={title}
+          data={config.datos}
+          shuffled={config.revuelta ?? false}
+          weekly={config.semanal ?? false}
+          seed={seed}
+        />
+      );
+    case 'componentes':
+      return (
+        <ComponentsView
+          title={title}
+          initial={{
+            trend: config.tendencia ?? true,
+            seasonal: config.estacionalidad ?? true,
+            cycle: config.ciclo ?? true,
+            noise: config.ruido ?? true,
+            slope: config.pendiente ?? 0.6,
+            amplitude: config.amplitud ?? 25,
+            cycleMonths: config.duracionCiclo ?? 54,
+            noiseSd: config.desviacion ?? 3,
+          }}
+          seed={seed}
+        />
+      );
+    case 'clasica':
+      return (
+        <ClassicalView
+          title={title}
+          type={config.tipo ?? 'aditiva'}
+          data={config.datos}
+          period={config.periodo}
+          growing={config.creciente ?? true}
+          seed={seed}
+        />
+      );
+    case 'stl':
+      return (
+        <StlView
+          title={title}
+          window={config.ventana ?? 7}
+          robust={config.robusta ?? false}
+          outlier={config.atipico ?? false}
+          pattern={config.patron ?? 'salto'}
+          noise={config.ruido ?? true}
+          seed={seed}
+        />
+      );
+    case 'x13':
+      return (
+        <X13View
+          title={title}
+          easter={config.pascua ?? true}
+          outlier={config.atipico ?? true}
+          seed={seed}
+        />
+      );
+    case 'ruido-blanco':
+      return (
+        <WhiteNoiseView
+          title={title}
+          spread={config.desviacion ?? 1}
+          length={config.n ?? 200}
+          dice={config.distribucion === 'dados'}
+          seed={seed}
+        />
+      );
+    case 'caminata':
+      return (
+        <RandomWalkView
+          title={title}
+          drift={config.deriva ?? 0}
+          horizon={config.tiempo ?? 100}
+          signSteps={config.paso !== 'normal'}
+          seed={seed}
+        />
+      );
+    case 'estacionariedad':
+      return (
+        <StationarityView
+          title={title}
+          process={config.proceso ?? 'ar1'}
+          phi={config.phi ?? 0.6}
+          seed={seed}
+        />
+      );
+    case 'diferenciacion':
+      return (
+        <DifferencingView
+          title={title}
+          seasonal={false}
+          order={config.orden ?? 1}
+          kind={config.serie ?? 'caminata'}
+          addOrdinary={false}
+          fixedSeason={false}
+          data={config.datos}
+          seed={seed}
+        />
+      );
+    case 'diferenciacion-estacional':
+      return (
+        <DifferencingView
+          title={title}
+          seasonal
+          order={0}
+          kind="ruido"
+          addOrdinary={config.ordinaria ?? false}
+          fixedSeason={config.fija ?? false}
+          data={config.datos}
+          period={config.periodo}
+          seed={seed}
+        />
+      );
+    case 'varianza':
+      return <VarianceView title={title} lambda={config.lambda ?? 0} seed={seed} />;
+    case 'rezagos':
+      return (
+        <LagView
+          title={title}
+          data={config.datos}
+          lag={config.k ?? 12}
+          polynomial={config.polinomio}
+          seed={seed}
+        />
+      );
+    case 'autocovarianza':
+      return (
+        <AutocovarianceView
+          title={title}
+          data={config.datos}
+          lag={config.rezago ?? 1}
+          kind={config.serie ?? 'ar1'}
+          seed={seed}
+        />
+      );
+    case 'correlograma':
+      return (
+        <CorrelogramView
+          title={title}
+          kind={config.serie ?? 'estacional'}
+          lags={config.rezagos ?? 30}
+          length={config.n ?? 120}
+          seed={seed}
+        />
+      );
+    case 'portmanteau':
+      return (
+        <PortmanteauView
+          title={title}
+          variant={config.variante ?? 'ljung-box'}
+          kind={config.serie ?? 'ar1'}
+          phi={config.phi ?? 0.3}
+          length={config.n ?? 100}
+          lags={config.h ?? 10}
+          compare={config.comparar ?? false}
+          given={config.autocorrelaciones}
+          seed={seed}
+        />
+      );
+    case 'graficas-estacionales':
+      return <SeasonalPlotsView title={title} plot={config.vista ?? 'estacional'} seed={seed} />;
+  }
+}

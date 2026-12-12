@@ -1,4 +1,5 @@
 export * from './arma.ts';
+export * from './calendar.ts';
 export * from './basics.ts';
 export * from './decomposition.ts';
 export * from './forecasting.ts';
