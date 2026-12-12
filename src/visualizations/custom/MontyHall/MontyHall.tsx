@@ -153,11 +153,13 @@ export default function MontyHall({ params, conceptId, title }: VisualizationPro
     if (!round)
       return `P(\\text{ganar cambiando}) = ${hostKnows ? `\\frac{${doors - 1}}{${doors}}` : '\\frac{1}{2}'}`;
     if (phase === 0)
-      return `\\text{El concursante elige la puerta ${round.pick + 1}: } P(\\text{auto ahí}) = \\frac{1}{${doors}}`;
+      return `\\text{Elige la ${round.pick + 1}: } P(\\text{auto ahí}) = \\frac{1}{${doors}}`;
     if (phase === 1)
       return round.valid
-        ? `\\text{Se abren ${round.opened.length} puertas con cabra; queda cerrada la ${round.other + 1}}`
-        : `\\text{El presentador abrió la puerta del auto: la ronda se descarta}`;
+        ? round.opened.length === 1
+          ? `\\text{Abre la ${(round.opened[0] ?? 0) + 1} (cabra); queda la ${round.other + 1}}`
+          : `\\text{Abre ${round.opened.length} con cabra; queda la ${round.other + 1}}`
+        : `\\text{Abrió el auto: ronda descartada}`;
     return `\\text{Quedarse: } \\frac{${sim.stayWins}}{${sim.valid}} = ${formatNumber(stayRate, 3)} \\qquad \\text{Cambiar: } \\frac{${sim.switchWins}}{${sim.valid}} = ${formatNumber(switchRate, 3)}`;
   })();
   const description =
@@ -173,11 +175,17 @@ export default function MontyHall({ params, conceptId, title }: VisualizationPro
       readouts={[
         { label: 'Rondas válidas', value: String(sim.valid) },
         {
-          label: 'Gana quedándose',
-          value: formatNumber(stayRate, 3),
+          label: 'Victorias quedándose',
+          value: `${sim.stayWins} de ${sim.valid}`,
           color: DATA_COLORS.secondary,
         },
-        { label: 'Gana cambiando', value: formatNumber(switchRate, 3), color: DATA_COLORS.primary },
+        {
+          label: 'Victorias cambiando',
+          value: `${sim.switchWins} de ${sim.valid}`,
+          color: DATA_COLORS.primary,
+        },
+        { label: 'Proporción quedándose', value: formatNumber(stayRate, 3) },
+        { label: 'Proporción cambiando', value: formatNumber(switchRate, 3) },
         { label: 'Teórico quedándose', value: formatNumber(exactStay, 3) },
         { label: 'Teórico cambiando', value: formatNumber(exactSwitch, 3) },
         ...(hostKnows
@@ -187,6 +195,11 @@ export default function MontyHall({ params, conceptId, title }: VisualizationPro
       legend={[
         { label: 'Cambiar', color: DATA_COLORS.primary, shape: 'line' },
         { label: 'Quedarse', color: DATA_COLORS.secondary, shape: 'line' },
+        {
+          label: 'Valor teórico de cada estrategia',
+          color: 'var(--color-text-muted)',
+          shape: 'dashed',
+        },
         { label: 'Puerta elegida', color: DATA_COLORS.highlight },
         { label: 'Puerta para cambiar', color: DATA_COLORS.primary },
       ]}

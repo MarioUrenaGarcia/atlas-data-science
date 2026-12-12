@@ -66,6 +66,8 @@ export function useStepTimeline({
     reset: () => setIndex(() => 0),
     rate,
     done,
+    // The length is known, so the generic step bar needs no search.
+    steps: last,
     autoplay,
   });
   const { pause } = base;

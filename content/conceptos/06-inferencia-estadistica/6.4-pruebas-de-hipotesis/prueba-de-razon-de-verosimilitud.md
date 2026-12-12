@@ -67,7 +67,7 @@ Log-verosimilitud relativa de una proporción con 6 éxitos en 20 ensayos. Para 
 Experimentos sugeridos:
 
 1. Cerca de $\hat{p} = 0.3$ las tres pruebas coinciden.
-2. Al alejarse $p_0$, la razón de verosimilitudes crece y su valor p cae bajo 0.05 cerca de $p_0 = 0.5$.
+2. Al alejarse $p_0$, la razón de verosimilitudes crece y su valor p cae bajo 0.05 poco después de $p_0 = 0.5$ (en 0.5 todavía vale 0.07).
 3. Subir $n$ a 100 con 30 éxitos: la curva se estrecha y las tres estadísticas se parecen aún más.
 
 ## Ejemplo

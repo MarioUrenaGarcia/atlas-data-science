@@ -93,7 +93,7 @@ exitos: 7
 - **Asintóticamente equivalente** a Wald y a la razón de verosimilitudes.
 - **Intervalos score:** invertida da intervalos con buena cobertura, como el de Wilson.
 
-:::figura[Intervalo de Wilson, la inversión de la prueba score, con 20 ensayos y p = 0.05: cobertura cercana a la nominal.]{componente="IntervalCoverage"}
+:::figura[Intervalo de Wilson, la inversión de la prueba score, con 20 ensayos y p = 0.05: cobertura de 93 %, muy superior al 65 % del intervalo de Wald en el mismo caso.]{componente="IntervalCoverage"}
 ```yaml
 modo: proporcion
 metodo: wilson

@@ -9,7 +9,15 @@ export type {
   StorySpec,
   Tone,
 } from './builders/story.ts';
-export type { SurfaceSlice, SurfaceSpec } from './builders/surface.ts';
+export type {
+  SecondarySurface,
+  SurfaceArrow,
+  SurfacePoint,
+  SurfaceSlice,
+  SurfaceSliceSpec,
+  SurfaceSpec,
+  SurfaceTone,
+} from './builders/surface.ts';
 export type {
   LinearArrow,
   LinearCurve,
@@ -24,6 +32,8 @@ export {
   determinant3,
   imageSemiAxes,
   interpolateMatrix,
+  toMatrix3,
+  type Matrix2,
   type Matrix3,
 } from './linearMath.ts';
 export { PointCloud3D, type PointCloud3DProps } from './PointCloud3D.tsx';

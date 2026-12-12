@@ -1,7 +1,7 @@
 import { scaleLinear } from 'd3-scale';
 import { useMemo, useState } from 'react';
 import { studentT } from '../../../lib/distributions/index.ts';
-import { formatNumber } from '../../../lib/format/number.ts';
+import { formatNumber, texExponents } from '../../../lib/format/number.ts';
 import {
   tTestOne,
   tTestPaired,
@@ -265,7 +265,7 @@ export function TTestView({
       ]}
       description={description}
     >
-      <FormulaLine tex={header} />
+      <FormulaLine tex={texExponents(header)} />
       <div className={styles.pair}>
         <ChartSvg
           label={`Datos del último estudio. ${description}`}

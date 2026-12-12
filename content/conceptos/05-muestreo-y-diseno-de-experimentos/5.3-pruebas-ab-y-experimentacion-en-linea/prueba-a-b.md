@@ -76,7 +76,7 @@ Cada día llegan 4000 visitantes que se reparten al azar entre las dos páginas.
 Experimentos sugeridos:
 
 - Observa que en los primeros días las tasas saltan y el intervalo es muy ancho; con el tiempo se estrecha alrededor de la diferencia real.
-- Lleva la mejora real a 0: la diferencia estimada ronda el cero, pero con esta semilla el intervalo diario lo excluye la mayoría de los días, porque cada día reutiliza los datos acumulados de los anteriores. Quedarse con el día en que sale significativo es justo el problema de espiar resultados.
+- Lleva la mejora real a 0: con esta semilla, la diferencia acumulada empieza lejos del cero y el intervalo lo excluye en 17 de los 21 días, porque cada día reutiliza los datos de los anteriores; al final se acerca al cero y el valor p del día 21 es 0.077. Quedarse con el día en que sale significativo es justo el problema de espiar resultados.
 - Reduce las visitas diarias a 1000: al terminar los 21 días, el intervalo es unas dos veces más ancho y apenas se separa del cero.
 
 ## Ejemplo
@@ -87,7 +87,7 @@ Durante dos semanas, 8000 usuarios vieron la página actual y 8000 la nueva.
 2. Diferencia: $0.0075$, una mejora relativa de 15 %.
 3. Tasa combinada: $\hat{p} = 860/16000 = 0.05375$; error estándar combinado $\sqrt{0.05375 \cdot 0.94625 \cdot 2/8000} = 0.00357$.
 4. Estadístico: $z = 0.0075/0.00357 = 2.10$; valor p bilateral $0.035$.
-5. Error estándar no agrupado, el que usa el intervalo: $\sqrt{0.05 \cdot 0.95/8000 + 0.0575 \cdot 0.9425/8000} = 0.00357$; con tasas tan parecidas coincide con el agrupado hasta la quinta cifra decimal.
+5. Error estándar no agrupado, el que usa el intervalo: las varianzas de las tasas son $0.05 \cdot 0.95/8000 = 5.94 \times 10^{-6}$ y $0.0575 \cdot 0.9425/8000 = 6.77 \times 10^{-6}$, y su suma da $\sqrt{1.27 \times 10^{-5}} = 0.00357$; con tasas tan parecidas coincide con el agrupado hasta la quinta cifra decimal.
 6. Intervalo de 95 %: $0.0075 \pm 1.96 \cdot 0.00357 = [0.0005,\ 0.0145]$: la página nueva mejora la conversión, aunque la mejora podría ser desde casi nada hasta 1.45 puntos.
 
 :::figura[Una prueba A/B de un correo de bienvenida con un asunto nuevo: con 1500 envíos diarios durante 14 días, la diferencia de apertura se estima con un intervalo que todavía es amplio.]{componente="ABTestSimulator"}

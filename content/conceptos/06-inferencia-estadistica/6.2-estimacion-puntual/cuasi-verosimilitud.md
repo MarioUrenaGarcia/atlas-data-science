@@ -21,7 +21,7 @@ etiquetas:
 resumen: >
   Estima parámetros especificando solo la media y la relación entre varianza y media, sin una distribución
   completa. Con conteos sobredispersos conserva la estimación de Poisson y corrige sus errores estándar.
-formula: 'U(\beta) = \sum_{i=1}^{n}\frac{\partial\mu_i}{\partial\beta}\,\frac{y_i - \mu_i}{\phi\,V(\mu_i)} = 0'
+formula: 'U(\boldsymbol{\beta}) = \sum_{i=1}^{n}\frac{\partial\mu_i}{\partial\boldsymbol{\beta}}\,\frac{y_i - \mu_i}{\phi\,V(\mu_i)} = 0'
 visualizacion:
   componente: LikelihoodLab
   parametros:
@@ -70,7 +70,7 @@ Se simulan muestras de 40 conteos con media 4 y varianza 3 veces la media. Para 
 
 Experimentos sugeridos:
 
-1. Reproducir: la cobertura de Poisson ronda el 74 % teórico (71.5 % con la semilla inicial), lejos del 95 %; la de cuasi-verosimilitud se acerca al 95 %.
+1. Reproducir: la cobertura de Poisson ronda el 74 % teórico (74.3 % con la semilla inicial), lejos del 95 %; la de cuasi-verosimilitud se acerca al 95 %.
 2. Bajar la razón varianza entre media a 1: no hay sobredispersión y ambos intervalos cubren cerca del 95 %.
 3. Bajar $n$ a 10 con razón 5: la dispersión estimada es muy variable y la cobertura cuasi también queda algo por debajo del nominal.
 
@@ -135,7 +135,7 @@ $$
 \sum_{i=1}^{n}\frac{\partial\mu_i}{\partial\boldsymbol{\beta}}\,\frac{y_i - \mu_i}{\phi\,V(\mu_i)} = 0
 $$
 
-- $\mu_i$: media; $V$: función de varianza; $\phi$: dispersión; $\boldsymbol{\beta}$: parámetros.
+- $y_i$: respuesta $i$; $n$: número de observaciones; $\mu_i$: su media, que depende de $\boldsymbol{\beta}$; $V$: función de varianza, con $\operatorname{Var}(y_i) = \phi\,V(\mu_i)$; $\phi$: dispersión; $\boldsymbol{\beta}$: parámetros.
 :::
 
 :::formula[Dispersión de Pearson]
@@ -143,7 +143,7 @@ $$
 \hat{\phi} = \frac{1}{n - q}\sum_{i=1}^{n}\frac{(y_i - \hat{\mu}_i)^2}{V(\hat{\mu}_i)}
 $$
 
-- $q$: número de parámetros de la media; $\hat{\mu}_i$: medias ajustadas.
+- $y_i$: respuestas; $n$: número de observaciones; $q$: número de parámetros de la media; $\hat{\mu}_i$: medias ajustadas; $V$: función de varianza.
 :::
 
 :::formula[Cuasi-Poisson con media común]
@@ -151,7 +151,7 @@ $$
 \hat{\lambda} = \bar{y},\qquad \operatorname{ee}(\hat{\lambda}) = \sqrt{\frac{\hat{\phi}\,\bar{y}}{n}}
 $$
 
-- $\bar{y}$: media de los conteos; $\operatorname{ee}$: error estándar.
+- $\bar{y}$: media de los conteos; $n$: número de conteos; $\hat{\phi}$: dispersión estimada; $\operatorname{ee}$: error estándar.
 :::
 
 :::formula[Cobertura del intervalo de Poisson con sobredispersión]
@@ -159,5 +159,5 @@ $$
 P\Big(|Z| \le \frac{1.96}{\sqrt{\phi}}\Big)
 $$
 
-- $Z$: normal estándar; con $\phi = 3$ da aproximadamente 0.74.
+- $Z$: normal estándar; $\phi$: dispersión, la razón entre la varianza y la media; 1.96: cuantil normal del intervalo al 95 %; con $\phi = 3$ da aproximadamente 0.74.
 :::

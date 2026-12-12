@@ -106,7 +106,7 @@ n: 50
 - **Usar el efecto de un piloto pequeño.** Suele estar sobreestimado y lleva a estudios con poca potencia.
 - **Planear sin considerar abandonos o datos faltantes.**
 
-:::figura[Veinte por grupo frente a un efecto de 0.5: el estudio rechaza solo en un tercio de las réplicas.]{componente="HypothesisTestViz"}
+:::figura[Veinte por grupo frente a un efecto de 0.5: el estudio rechaza solo en poco más de un tercio de las réplicas.]{componente="HypothesisTestViz"}
 ```yaml
 modo: t
 prueba: dos-muestras

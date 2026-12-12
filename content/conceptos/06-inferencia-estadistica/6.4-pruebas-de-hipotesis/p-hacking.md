@@ -65,7 +65,7 @@ Estudios sin ningún efecto real, con 3 variables de resultado y datos agregados
 
 Experimentos sugeridos:
 
-1. La tasa de falsos positivos ronda 50 %, diez veces el nominal.
+1. La tasa de falsos positivos ronda el 55 %, más de diez veces el nominal.
 2. Desactivar la parada opcional: con 3 variables y $n$ fijo, baja a cerca de 14 %.
 3. Una sola variable sin parada opcional: vuelve al 5 %.
 
@@ -78,7 +78,7 @@ Efecto nulo; cada prueba al 5 %.
 3. Una variable con parada opcional, revisando cada 5 datos de 10 a 100: por simulación, cerca de 0.24.
 4. Tres variables con parada opcional: cerca de 0.54. Más de la mitad de los estudios sin efecto reportarían un hallazgo.
 
-:::figura[Una sola variable, pero revisando el valor p cada cinco datos: la tasa de falsos positivos se multiplica por casi cinco.]{componente="HypothesisTestViz"}
+:::figura[Una sola variable, pero revisando el valor p cada cinco datos: la tasa de falsos positivos se multiplica por más de cuatro.]{componente="HypothesisTestViz"}
 ```yaml
 modo: replicacion
 escenario: p-hacking
@@ -95,7 +95,7 @@ nMaximo: 100
 - **Remedios:** prerregistro del análisis, corrección por comparaciones múltiples, diseños secuenciales con umbrales ajustados y reporte de todos los análisis.
 - **No requiere mala fe:** decisiones razonables tomadas a la vista de los datos bastan.
 
-:::figura[Diez variables analizadas una vez con 50 datos: sin parada opcional, la probabilidad de algún hallazgo falso es cercana al 40 %.]{componente="HypothesisTestViz"}
+:::figura[Diez variables analizadas una vez con 50 datos: sin parada opcional, la probabilidad teórica de algún hallazgo falso es de 40 %, y la simulación da 36 %.]{componente="HypothesisTestViz"}
 ```yaml
 modo: replicacion
 escenario: p-hacking
