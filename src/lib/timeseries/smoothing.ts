@@ -75,9 +75,11 @@ export function holt(
   beta: number,
   horizon: number,
   phi = 1,
+  initial?: { level: number; trend: number },
 ): HoltResult {
-  let l = series[0] ?? 0;
-  let b = (series[1] ?? l) - l;
+  // Without initial states, the first observation is the level and the first change the slope.
+  let l = initial?.level ?? series[0] ?? 0;
+  let b = initial?.trend ?? (series[1] ?? l) - l;
   const level: number[] = [];
   const trend: number[] = [];
   const fitted: number[] = [];
