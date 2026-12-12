@@ -273,6 +273,15 @@ export const strings = {
     play: 'Reproducir',
     pause: 'Pausar',
     step: 'Avanzar un paso',
+    stepBack: 'Retroceder un paso',
+    timeline: 'Línea de pasos',
+    stepOf: (index: number, count: number) =>
+      index === 0 ? 'Estado inicial' : `Paso ${index} de ${count}`,
+    stepValue: (index: number, count: number, label?: string) => {
+      const position = index === 0 ? 'Estado inicial' : `Paso ${index} de ${count}`;
+      return label ? `${position}: ${label}` : position;
+    },
+    stepList: 'Pasos del proceso',
     skipToEnd: 'Saltar al final',
     restart: 'Reiniciar',
     speed: 'Velocidad',
@@ -294,9 +303,33 @@ export const strings = {
     computing: (percent: number) => `Calculando: ${percent} %`,
     keyboardHint:
       'Con la visualización enfocada: espacio reproduce o pausa, flecha derecha avanza un paso, Fin salta al final y R reinicia.',
+    keyboardHintSteps:
+      'Con la visualización enfocada: espacio reproduce o pausa, las flechas avanzan o retroceden un paso, Inicio va al primer paso, Fin al último y R reinicia.',
     frameLabel: (title: string) => `Visualización interactiva: ${title}`,
     formulaRegion: 'Fórmula de la etapa actual',
     finished: 'Simulación terminada',
+  },
+
+  catalog: {
+    engineTitle: 'Motor visual',
+    engineIntro: 'Componentes 3D y elementos ilustrados del núcleo.',
+  },
+
+  viz3d: {
+    loading: 'Preparando la vista 3D',
+    unsupported:
+      'Este navegador no puede dibujar gráficos 3D (WebGL 2 no está disponible). Debajo se muestran los mismos datos en una vista plana.',
+    failed:
+      'No se pudo iniciar la vista 3D. Debajo se muestran los mismos datos en una vista plana.',
+    camera: 'Cámara de la vista 3D',
+    rotateLeft: 'Girar a la izquierda',
+    rotateRight: 'Girar a la derecha',
+    zoomIn: 'Acercar',
+    zoomOut: 'Alejar',
+    resetView: 'Volver a la vista inicial',
+    hint: 'Arrastrar para girar; Ctrl con la rueda, o pellizcar, para acercar. Los botones de la esquina hacen lo mismo con teclado.',
+    sceneLabel: (title: string) => `Escena 3D: ${title}`,
+    clippedPeaks: 'Picos recortados a la altura del eje',
   },
 
   notFound: {

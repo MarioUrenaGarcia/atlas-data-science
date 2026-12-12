@@ -8,6 +8,7 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import { FitText } from '../../shared/FitText.tsx';
 import type { RakingConfig } from './schema.ts';
 import styles from './SamplingWeights.module.css';
 
@@ -59,22 +60,22 @@ export function RakingView({ config, title }: { config: RakingConfig; title: str
   const f0 = (v: number) => formatNumber(v, 0);
   const header =
     step?.adjusted === 'filas'
-      ? `w_{ij} \\leftarrow w_{ij}\\,\\frac{T_i}{\\sum_j w_{ij}}:\\quad ${rowTargets
+      ? `\\begin{gathered} w_{ij} \\leftarrow w_{ij}\\,\\frac{T_i}{\\sum_j w_{ij}} \\\\ ${rowTargets
           .slice(0, 3)
           .map(
             (t, i) =>
               `\\frac{${f0(t)}}{${f0(prevRows[i] ?? 0)}} = ${formatNumber(t / (prevRows[i] || 1), 3)}`,
           )
-          .join(',\\ ')}`
+          .join(',\\ ')} \\end{gathered}`
       : step?.adjusted === 'columnas'
-        ? `w_{ij} \\leftarrow w_{ij}\\,\\frac{C_j}{\\sum_i w_{ij}}:\\quad ${columnTargets
+        ? `\\begin{gathered} w_{ij} \\leftarrow w_{ij}\\,\\frac{C_j}{\\sum_i w_{ij}} \\\\ ${columnTargets
             .slice(0, 3)
             .map(
               (t, j) =>
                 `\\frac{${f0(t)}}{${f0(prevColumns[j] ?? 0)}} = ${formatNumber(t / (prevColumns[j] || 1), 3)}`,
             )
-            .join(',\\ ')}`
-        : `w_{ij}^{(0)} = n_{ij}\\,\\frac{N}{n}\\quad\\text{(muestra escalada al total de la población)}`;
+            .join(',\\ ')} \\end{gathered}`
+        : `\\begin{gathered} w_{ij}^{(0)} = n_{ij}\\,\\frac{N}{n} \\\\ \\text{muestra escalada al total de la población} \\end{gathered}`;
   const caption =
     step?.adjusted === 'filas'
       ? `Iteración ${step.iteration}: se ajustan las filas para que sumen sus totales conocidos`
@@ -182,31 +183,32 @@ export function RakingView({ config, title }: { config: RakingConfig; title: str
                 >
                   {f0(value)}
                 </text>
-                <text
+                <FitText
                   x={x + cellW / 2}
                   y={y + cellH / 2 + 10}
-                  textAnchor="middle"
-                  dominantBaseline="middle"
+                  text={`meta ${f0(target)}`}
+                  maxWidth={cellW - 8}
+                  fontSize={11}
+                  minFontSize={8}
+                  maxLines={1}
                   className={styles.target}
-                >
-                  {`meta ${f0(target)}`}
-                </text>
+                />
               </g>
             );
           };
           return (
             <g>
               {config.columnas.categorias.map((name, j) => (
-                <text
+                <FitText
                   key={j}
                   x={left + cellW * (j + 0.5)}
                   y={box.inner.top + cellH / 2}
-                  textAnchor="middle"
-                  dominantBaseline="middle"
+                  text={name}
+                  maxWidth={cellW - 6}
+                  fontSize={12}
+                  minFontSize={9}
                   className={styles.label}
-                >
-                  {name}
-                </text>
+                />
               ))}
               <text
                 x={left + cellW * (C + 0.5)}
@@ -219,15 +221,16 @@ export function RakingView({ config, title }: { config: RakingConfig; title: str
               </text>
               {table.map((row, i) => (
                 <g key={i}>
-                  <text
+                  <FitText
                     x={left - 8}
                     y={top + cellH * (i + 0.5)}
+                    text={config.filas.categorias[i] ?? ''}
+                    maxWidth={labelWidth - 10}
+                    fontSize={12}
+                    minFontSize={9}
                     textAnchor="end"
-                    dominantBaseline="middle"
                     className={styles.label}
-                  >
-                    {config.filas.categorias[i]}
-                  </text>
+                  />
                   {row.map((value, j) => (
                     <g key={j}>
                       <rect

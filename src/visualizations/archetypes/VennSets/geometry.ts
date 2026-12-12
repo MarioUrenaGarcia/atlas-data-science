@@ -13,25 +13,41 @@ export interface VennLayout {
 }
 
 /**
- * Circles for two or three sets inside the universe rectangle. With two sets,
- * `nested` names the set contained in the other: it is drawn inside, so the
- * picture has no region for elements that cannot exist.
+ * Circles for two or three sets inside the universe rectangle. `chain` lists
+ * the sets from the innermost to the outermost when each one is contained in
+ * the next: they are drawn one inside the other, so the picture has no region
+ * for elements that cannot exist.
  */
 export function vennLayout(
   width: number,
   height: number,
   sets: number,
-  nested: 0 | 1 | null = null,
+  chain: readonly number[] | null = null,
 ): VennLayout {
   const pad = 10;
   const frame = { x: pad, y: pad, width: width - 2 * pad, height: height - 2 * pad };
   const cx = width / 2;
   const cy = height / 2;
-  if (sets === 2 && nested !== null) {
+  if (chain && chain.length === sets && sets >= 2) {
     const outerRadius = Math.min(frame.width * 0.3, frame.height * 0.44);
-    const outer = { cx: cx + outerRadius * 0.1, cy, r: outerRadius };
-    const inner = { cx: cx - outerRadius * 0.25, cy, r: outerRadius * 0.45 };
-    return { width, height, frame, circles: nested === 0 ? [inner, outer] : [outer, inner] };
+    // Each inner circle is shifted left so the band between it and the next one
+    // stays wide enough on the right to hold that band's elements.
+    const rings =
+      sets === 2
+        ? [
+            { cx: cx - outerRadius * 0.25, cy, r: outerRadius * 0.45 },
+            { cx: cx + outerRadius * 0.1, cy, r: outerRadius },
+          ]
+        : [
+            { cx: cx - outerRadius * 0.4, cy, r: outerRadius * 0.34 },
+            { cx: cx - outerRadius * 0.16, cy, r: outerRadius * 0.66 },
+            { cx: cx + outerRadius * 0.12, cy, r: outerRadius },
+          ];
+    const circles: Circle[] = new Array<Circle>(sets);
+    chain.forEach((set, depth) => {
+      circles[set] = rings[depth] as Circle;
+    });
+    return { width, height, frame, circles };
   }
   if (sets === 2) {
     const r = Math.min(frame.width * 0.24, frame.height * 0.4);
@@ -80,6 +96,7 @@ export function placeElements(
   layout: VennLayout,
   masks: readonly number[],
   spacing: number,
+  reserved: readonly { x: number; y: number }[] = [],
 ): { x: number; y: number }[] {
   const margin = spacing * 0.6;
   const candidates = new Map<number, { x: number; y: number }[]>();
@@ -91,6 +108,8 @@ export function placeElements(
         (circle) => Math.abs(Math.hypot(x - circle.cx, y - circle.cy) - circle.r) < spacing * 0.45,
       );
       if (nearBorder) continue;
+      // Spots taken by region labels stay free so a label never covers an element.
+      if (reserved.some((spot) => Math.hypot(x - spot.x, y - spot.y) < spacing * 0.9)) continue;
       const mask = regionOf(layout, x, y);
       const list = candidates.get(mask) ?? [];
       list.push({ x, y });
@@ -154,13 +173,23 @@ export function regionAnchors(layout: VennLayout): Map<number, { x: number; y: n
 }
 
 /**
- * For two sets, the index of the one strictly contained in the other
- * according to the members' masks, or null when neither contains the other.
+ * The sets ordered from the innermost to the outermost when every set is
+ * strictly contained in the next one, according to the members' masks, or
+ * null when the sets do not form such a chain. Every set must have elements,
+ * otherwise its circle could be drawn anywhere.
  */
-export function containedSet(masks: readonly number[]): 0 | 1 | null {
-  const present = new Set(masks);
-  if (!present.has(3)) return null;
-  if (!present.has(1) && present.has(2)) return 0;
-  if (!present.has(2) && present.has(1)) return 1;
-  return null;
+export function containmentChain(masks: readonly number[], sets: number): number[] | null {
+  if (sets < 2) return null;
+  const sizes = Array.from(
+    { length: sets },
+    (_, set) => masks.filter((mask) => mask & (1 << set)).length,
+  );
+  if (sizes.some((size) => size === 0)) return null;
+  const ranked = sizes.map((size, set) => ({ set, size })).sort((a, b) => a.size - b.size);
+  const nestedPairs = ranked.slice(1).every((outer, index) => {
+    const inner = ranked[index];
+    if (!inner || inner.size === outer.size) return false;
+    return masks.every((mask) => !(mask & (1 << inner.set)) || Boolean(mask & (1 << outer.set)));
+  });
+  return nestedPairs ? ranked.map(({ set }) => set) : null;
 }

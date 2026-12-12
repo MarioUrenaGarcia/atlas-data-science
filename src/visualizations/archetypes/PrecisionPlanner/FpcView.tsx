@@ -12,8 +12,10 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import { LABEL_HALO } from '../../shared/labelHalo.ts';
 import styles from './PrecisionPlanner.module.css';
 import type { FpcConfig } from './schema.ts';
+import { axisTicks } from '../../shared/axisTicks.ts';
 
 const SWEEP_STEPS = 50;
 const STEPS_PER_SECOND = 10;
@@ -157,7 +159,7 @@ export function FpcView({ config, title }: { config: FpcConfig; title: string })
                 scale={x}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
-                ticks={6}
+                ticks={axisTicks(box.inner.width, 6)}
                 label="Tamaño de muestra n"
               />
               <CurvePath
@@ -199,8 +201,10 @@ export function FpcView({ config, title }: { config: FpcConfig; title: string })
               />
               <text
                 x={Math.min(x(n) + 10, box.inner.left + box.inner.width - 80)}
-                y={y(seFinite) + 18}
+                // Above the point, so the note never reaches the tick labels of the x axis.
+                y={Math.max(box.inner.top + 12, y(seFinite) - 12)}
                 className={styles.label}
+                style={LABEL_HALO}
               >
                 {`n/N = ${formatNumber(n / N, 2)}`}
               </text>

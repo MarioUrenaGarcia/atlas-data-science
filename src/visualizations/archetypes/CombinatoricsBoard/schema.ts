@@ -37,7 +37,13 @@ export const parametersSchema = z.discriminatedUnion('modo', [
     })
     .strict(),
   z
-    .object({ modo: z.literal('crecimiento'), nMax: z.number().int().min(5).max(40).optional() })
+    .object({
+      modo: z.literal('crecimiento'),
+      nMax: z.number().int().min(5).max(40).optional(),
+      // Which count the marked value follows: n! with Stirling, or the 2^n subsets.
+      enfoque: z.enum(['factorial', 'subconjuntos']).optional(),
+      marcado: z.number().int().min(1).max(40).optional(),
+    })
     .strict(),
   z
     .object({
@@ -47,7 +53,14 @@ export const parametersSchema = z.discriminatedUnion('modo', [
         .regex(/^[A-ZÑ]{2,6}$/, 'la palabra debe tener entre 2 y 6 letras mayúsculas'),
     })
     .strict(),
-  z.object({ modo: z.literal('circular'), personas: labels(6).min(3) }).strict(),
+  z
+    .object({
+      modo: z.literal('circular'),
+      personas: labels(6).min(3),
+      // People seated at the start; by default four, so the listing stays short.
+      n: z.number().int().min(3).max(6).optional(),
+    })
+    .strict(),
   z
     .object({
       modo: z.literal('combinaciones'),
