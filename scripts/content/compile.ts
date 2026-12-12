@@ -105,15 +105,22 @@ function formatZodIssues(error: z.ZodError): string[] {
   });
 }
 
-export function submoduleSortKey(key: string): [number, number] {
-  const [major, minor] = key.split('.').map(Number);
-  return [major ?? 0, minor ?? 0];
+/** Module, submodule and nested level; `13.7` sorts before `13.7.1`, which sorts before `13.8`. */
+export function submoduleSortKey(key: string): [number, number, number] {
+  const [major, minor, nested] = key.split('.').map(Number);
+  return [major ?? 0, minor ?? 0, nested ?? 0];
 }
 
 export function compareConcepts(a: ConceptFrontmatter, b: ConceptFrontmatter): number {
-  const [aMajor, aMinor] = submoduleSortKey(a.submodulo);
-  const [bMajor, bMinor] = submoduleSortKey(b.submodulo);
-  return aMajor - bMajor || aMinor - bMinor || a.orden - b.orden || a.id.localeCompare(b.id);
+  const [aMajor, aMinor, aNested] = submoduleSortKey(a.submodulo);
+  const [bMajor, bMinor, bNested] = submoduleSortKey(b.submodulo);
+  return (
+    aMajor - bMajor ||
+    aMinor - bMinor ||
+    aNested - bNested ||
+    a.orden - b.orden ||
+    a.id.localeCompare(b.id)
+  );
 }
 
 /** Folder names are `NN-slug/N.M-slug`, which keeps the tree sorted in syllabus order. */

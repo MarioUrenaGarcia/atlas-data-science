@@ -682,6 +682,13 @@ modulos:
           - intermedio
         descripcion: Combinar muchos modelos para obtener uno mejor. Bagging, bosques aleatorios, boosting y
           apilamiento, con sus implementaciones más usadas.
+      - clave: "13.7.1"
+        titulo: Bosque aleatorio
+        nivel:
+          - intermedio
+        descripcion: El bosque aleatorio como algoritmo completo. Por qué promediar árboles reduce la
+          varianza, cómo se construye cada árbol, qué controlan sus hiperparámetros, el error fuera de
+          bolsa, la importancia de variables y sus ventajas y limitaciones frente a otros modelos.
       - clave: "13.8"
         titulo: Procesos gaussianos y modelos gráficos probabilísticos
         nivel:
