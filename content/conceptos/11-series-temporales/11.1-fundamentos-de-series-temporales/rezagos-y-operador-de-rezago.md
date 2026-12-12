@@ -26,10 +26,11 @@ visualizacion:
   componente: TimeSeriesDecomposer
   parametros:
     modo: rezagos
+    k: 3
 referencias:
   - clave: shumway-stoffer
   - clave: hyndman-fpp
-publicado: false
+publicado: true
 ---
 
 ## Intuición

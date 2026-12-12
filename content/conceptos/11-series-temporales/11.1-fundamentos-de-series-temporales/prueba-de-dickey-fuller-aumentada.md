@@ -29,7 +29,7 @@ visualizacion:
 referencias:
   - clave: hyndman-fpp
   - clave: shumway-stoffer
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -60,9 +60,9 @@ donde los términos $\alpha$ y $\beta t$ se incluyen o no según el caso (sin t�
 
 ## Cómo usar la visualización
 
-El control fija el coeficiente $\phi$ de un AR(1) entre 0.5 y 1. Al reproducir, se simulan muchas series, se calcula $\tau$ en cada una y se acumula su histograma, junto con la distribución $t$ de Student y el valor crítico de Dickey-Fuller al 5 %. Las lecturas dan la proporción de rechazos.
+El control fija el coeficiente $\phi$ de un AR(1) entre 0.5 y 1 y la longitud $T$ de cada serie. Al reproducir se simulan 400 series, de 20 en 20; en cada una se calcula $\tau$ de la regresión con constante y se acumula su histograma, junto con la densidad normal estándar, el valor crítico de Dickey-Fuller al 5 % (línea continua) y el normal $-1.645$ (línea punteada). Las lecturas dan la proporción de series en que se rechaza la raíz unitaria con cada valor crítico.
 
-Experimentos sugeridos: con $\phi = 1$, ver que el histograma queda corrido a la izquierda de la $t$ de Student y que con su valor crítico se rechaza cerca del 5 %; con $\phi = 0.95$ y 100 datos, notar que la prueba rechaza pocas veces: tiene baja potencia.
+Experimentos sugeridos: con $\phi = 1$, ver que el histograma queda corrido a la izquierda de la normal y que con el valor de Dickey-Fuller se rechaza cerca del 5 %; con $\phi = 0.95$ y 100 datos, notar que la prueba rechaza pocas veces: tiene baja potencia.
 
 ## Ejemplo
 
@@ -73,11 +73,35 @@ Se ajusta la regresión con constante a 200 datos mensuales del tipo de cambio y
 3. Como $-1.75 > -2.876$, no se rechaza la raíz unitaria: se diferencia la serie.
 4. Con la distribución $t$ de Student se habría usado $-1.65$ y se habría rechazado por error.
 
+:::figura[Con φ = 1 y T = 200, la distribución de τ está corrida a la izquierda de la normal: el valor de Dickey-Fuller, cerca de -2.88, rechaza alrededor del 5 % de las veces y el normal -1.645 rechaza con mucha más frecuencia.]{componente="ARMAGenerator"}
+```yaml
+modo: raiz-unitaria
+phi: 1
+n: 200
+```
+:::
+
 ## Propiedades
 
 - **Distribución no estándar.** Bajo $H_0$, $\tau$ converge a una funcional del movimiento browniano; sus valores críticos asintóticos al 5 % son $-1.94$ (sin términos), $-2.86$ (constante) y $-3.41$ (constante y tendencia).
 - **Elección de $p$.** Pocos rezagos dejan autocorrelación en los errores y distorsionan el tamaño; muchos reducen la potencia. Se eligen con un criterio de información.
 - **Baja potencia.** Con raíces cercanas a 1 y pocas observaciones, la prueba rara vez rechaza.
+
+:::figura[Con φ = 0.95 y T = 100, la serie es estacionaria, pero la prueba rechaza la raíz unitaria en una minoría de las simulaciones.]{componente="ARMAGenerator"}
+```yaml
+modo: raiz-unitaria
+phi: 0.95
+n: 100
+```
+:::
+
+:::figura[Con φ = 0.8 y T = 100, la potencia sube: el histograma se corre a la izquierda y la prueba rechaza en la mayoría de las simulaciones.]{componente="ARMAGenerator"}
+```yaml
+modo: raiz-unitaria
+phi: 0.8
+n: 100
+```
+:::
 
 ## Errores comunes
 

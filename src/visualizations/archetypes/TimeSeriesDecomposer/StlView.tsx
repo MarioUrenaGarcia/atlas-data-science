@@ -88,13 +88,15 @@ export function StlView({
   const residualClassical = (k: number) => classical.remainder[k * PERIOD + JULY] ?? Number.NaN;
   const g = (v: number) => formatNumber(v, 1);
   const last = YEARS - 1;
+  // The classical trend does not reach the last six months, so residuals are compared one year earlier.
+  const compared = YEARS - 2;
   const tex =
     index === 1
       ? `\\hat{S}_{\\text{jul, año 1}} = ${g(julyStl[0] ?? 0)},\\quad \\hat{S}_{\\text{jul, año ${YEARS}}} = ${g(julyStl[last] ?? 0)}`
       : index === 2
         ? `\\hat{T}_t = \\text{loess}(y_t - \\hat{S}_t),\\quad n_s = ${ns}`
         : index >= 3
-          ? `\\hat{R}_{\\text{jul, año ${YEARS}}}:\\ \\text{STL } ${g(residualStl(last))},\\ \\text{clásica } ${g(residualClassical(last))}`
+          ? `\\hat{R}_{\\text{jul, año ${YEARS - 1}}}:\\ \\text{STL } ${g(residualStl(compared))},\\ \\text{clásica } ${g(residualClassical(compared))}`
           : 'y_t = \\hat{T}_t + \\hat{S}_t + \\hat{R}_t';
   const description =
     `STL con ventana estacional ${ns}${robust ? ' y robustez' : ''}. Efecto de julio estimado: ` +
@@ -125,8 +127,8 @@ export function StlView({
           value: g(julyClassical),
           color: DATA_COLORS.tertiary,
         },
-        { label: `Residuo de julio año ${YEARS}, STL`, value: g(residualStl(last)) },
-        { label: `Residuo de julio año ${YEARS}, clásica`, value: g(residualClassical(last)) },
+        { label: `Residuo de julio año ${YEARS - 1}, STL`, value: g(residualStl(compared)) },
+        { label: `Residuo de julio año ${YEARS - 1}, clásica`, value: g(residualClassical(compared)) },
       ]}
       legend={[
         { label: 'Serie', color: DATA_COLORS.primary, shape: 'line' },

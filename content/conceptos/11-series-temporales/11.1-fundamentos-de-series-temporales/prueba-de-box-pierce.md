@@ -29,7 +29,7 @@ visualizacion:
 referencias:
   - clave: shumway-stoffer
   - clave: brockwell-davis
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -71,11 +71,45 @@ Con los residuos del ejemplo de Ljung-Box ($n = 100$, $r_1 = 0.15$, $r_2 = -0.10
 2. Ljung-Box daba $4.87$: la corrección aumenta el estadístico.
 3. Ambos quedan por debajo de $7.81$, el cuantil 0.95 de $\chi^2_3$.
 
+:::figura[Box-Pierce con las autocorrelaciones del ejemplo: Q = 4.69, junto al 4.87 de Ljung-Box; ambos por debajo de 7.81.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: portmanteau
+variante: box-pierce
+n: 100
+autocorrelaciones: [0.15, -0.10, 0.12]
+comparar: true
+```
+:::
+
 ## Propiedades
 
 - **Relación con Ljung-Box.** $Q_{LB} = n\sum_{k=1}^{h} \frac{n + 2}{n - k}\,r_k^2$: cada término de Box-Pierce se multiplica por $(n + 2)/(n - k) > 1$, así que $Q_{LB} > Q_{BP}$ siempre que alguna $r_k$ sea distinta de cero.
 - **Asintóticamente equivalentes.** Cuando $n$ crece con $h$ fijo, el cociente de los dos estadísticos tiende a 1.
 - **Conservadora en muestras pequeñas.** Rechaza menos de lo que su nivel nominal indica.
+
+:::figura[Con 30 datos y h = 10, el estadístico de Box-Pierce queda claramente por debajo del de Ljung-Box.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: portmanteau
+variante: box-pierce
+serie: ar1
+phi: 0.3
+n: 30
+h: 10
+comparar: true
+```
+:::
+
+:::figura[Con 1000 datos y h = 10, los dos estadísticos casi coinciden.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: portmanteau
+variante: box-pierce
+serie: ar1
+phi: 0.3
+n: 1000
+h: 10
+comparar: true
+```
+:::
 
 ## Errores comunes
 

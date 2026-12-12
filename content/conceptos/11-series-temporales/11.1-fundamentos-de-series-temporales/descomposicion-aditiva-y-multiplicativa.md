@@ -25,10 +25,10 @@ visualizacion:
   componente: TimeSeriesDecomposer
   parametros:
     modo: clasica
-    tipo: aditiva
+    tipo: multiplicativa
 referencias:
   - clave: hyndman-fpp
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -107,13 +107,6 @@ creciente: true
 ```
 :::
 
-:::figura[La misma serie con la versión multiplicativa: los índices son cocientes alrededor de 1 y el residuo queda pequeño y sin patrón en todos los años.]{componente="TimeSeriesDecomposer"}
-```yaml
-modo: clasica
-tipo: multiplicativa
-creciente: true
-```
-:::
 
 ## Conexiones
 

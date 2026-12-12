@@ -28,7 +28,7 @@ visualizacion:
 referencias:
   - clave: hyndman-fpp
   - clave: shumway-stoffer
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -93,11 +93,6 @@ ordinaria: true
 - **El orden no importa.** $(1 - B)(1 - B^m) = (1 - B^m)(1 - B)$.
 - **Suma de diferencias ordinarias.** $\nabla_m y_t = \nabla y_t + \nabla y_{t-1} + \cdots + \nabla y_{t-m+1}$.
 
-:::figura[La diferencia estacional de las ventas mensuales elimina el patrón de doce meses y pierde el primer año completo: empieza en el mes 13.]{componente="TimeSeriesDecomposer"}
-```yaml
-modo: diferenciacion-estacional
-```
-:::
 
 ## Errores comunes
 

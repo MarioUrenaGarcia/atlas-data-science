@@ -28,7 +28,7 @@ visualizacion:
     modo: x13
 referencias:
   - clave: hyndman-fpp
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -72,6 +72,7 @@ Las ventas de un comercio en marzo son 110 y el factor estacional de marzo es 1.
 modo: x13
 pascua: true
 atipico: true
+semilla: 7
 ```
 :::
 

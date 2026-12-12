@@ -25,9 +25,10 @@ visualizacion:
   componente: TimeSeriesDecomposer
   parametros:
     modo: graficas-estacionales
+    vista: linea
 referencias:
   - clave: hyndman-fpp
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -54,9 +55,9 @@ El **periodo estacional** $m$ es el número de observaciones de un ciclo estacio
 
 ## Cómo usar la visualización
 
-Con una serie mensual de varios años, el selector cambia entre la gráfica de línea, la estacional y la de subseries. Al reproducir en la estacional, cada año se dibuja encima del anterior con un tono más intenso. En la de subseries, las líneas horizontales marcan la media de cada mes.
+Con seis años de lluvia mensual, el selector cambia entre la gráfica de línea, la estacional y la de subseries. Al reproducir, la de línea y la estacional agregan un año a la vez; en la estacional cada año se dibuja encima del anterior con un tono más intenso. La de subseries agrega un mes a la vez, con sus valores de los seis años en orden y una línea horizontal en su media, que el encabezado calcula. Las lecturas comparan la media y el rango de julio y de enero.
 
-Experimentos sugeridos: buscar en la gráfica estacional el año en que el pico se movió de mes; en la de subseries, identificar el mes cuya tendencia dentro de los años es distinta a la de los demás.
+Experimentos sugeridos: en la gráfica estacional, buscar el año en que la temporada de lluvias fue más intensa; en la de subseries, comparar cuánto varían entre años los meses de lluvia y los de secas.
 
 ## Ejemplo
 
@@ -67,17 +68,32 @@ Datos de lluvia mensual de cuatro años, en milímetros, para julio: 180, 210, 1
 3. Subserie de enero: media $(10 + 5 + 15 + 8)/4 = 9.5$ mm.
 4. La gráfica de subseries muestra la diferencia entre la temporada de lluvias y la de secas, y que julio varía mucho más entre años que enero.
 
+:::figura[Gráfica de subseries de seis años de lluvia: los meses de junio a septiembre tienen medias altas y varían decenas de milímetros entre años; los de secas, medias bajas y variaciones de pocos milímetros.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: graficas-estacionales
+vista: subseries
+```
+:::
+
 ## Propiedades
 
 - **Varios periodos a la vez.** Datos horarios pueden tener periodos de 24 (diario) y 168 (semanal).
 - **Periodos no enteros.** Datos semanales tienen un periodo anual de unas 52.18 semanas.
 - **Relación con el espectro.** Un patrón de periodo $m$ produce picos en el periodograma en la frecuencia $1/m$ y sus múltiplos.
 
+
 ## Errores comunes
 
 - **Confundir frecuencia de muestreo con frecuencia estacional.** Datos mensuales se muestrean 12 veces al año; su frecuencia estacional es $1/12$ ciclos por observación.
 - **Elegir un periodo que no corresponde al fenómeno.** Ventas diarias pueden tener patrón semanal aunque se analicen por año.
 - **Usar la gráfica estacional con pocos ciclos.** Con dos años no se distingue patrón de casualidad.
+
+:::figura[Gráfica estacional: los seis años se superponen sobre los doce meses y todos comparten la temporada de lluvias de junio a septiembre, con diferencias de intensidad entre años.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: graficas-estacionales
+vista: estacional
+```
+:::
 
 ## Conexiones
 

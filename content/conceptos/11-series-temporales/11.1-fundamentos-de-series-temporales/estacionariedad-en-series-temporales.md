@@ -25,10 +25,11 @@ visualizacion:
   componente: TimeSeriesDecomposer
   parametros:
     modo: estacionariedad
+    proceso: ruido
 referencias:
   - clave: brockwell-davis
   - clave: hyndman-fpp
-publicado: false
+publicado: true
 ---
 
 ## Intuición

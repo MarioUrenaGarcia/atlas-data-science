@@ -29,7 +29,7 @@ visualizacion:
 referencias:
   - clave: hyndman-fpp
   - clave: shumway-stoffer
-publicado: false
+publicado: true
 ---
 
 ## Intuición

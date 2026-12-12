@@ -24,10 +24,11 @@ visualizacion:
   componente: TimeSeriesDecomposer
   parametros:
     modo: correlograma
+    serie: tendencia
 referencias:
   - clave: hyndman-fpp
   - clave: brockwell-davis
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -77,7 +78,7 @@ rezagos: 30
 - **Falsas alarmas.** Con $H$ rezagos y banda al 95 %, se esperan unas $0.05\,H$ barras fuera por azar.
 - **Rezagos grandes poco confiables.** Con $h$ cerca de $n$ hay pocos pares.
 
-:::figura[Ruido blanco con 40 rezagos: cerca de dos barras salen de la banda por azar, como se espera con 5 % de 40.]{componente="TimeSeriesDecomposer"}
+:::figura[Ruido blanco con 40 rezagos: por azar se esperan unas dos barras fuera de la banda, el 5 % de 40; en esta simulación sale una.]{componente="TimeSeriesDecomposer"}
 ```yaml
 modo: correlograma
 serie: ruido

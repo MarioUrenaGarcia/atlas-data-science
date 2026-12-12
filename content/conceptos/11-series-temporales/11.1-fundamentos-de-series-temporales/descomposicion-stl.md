@@ -27,7 +27,7 @@ visualizacion:
     modo: stl
 referencias:
   - clave: hyndman-fpp
-publicado: false
+publicado: true
 ---
 
 ## Intuición

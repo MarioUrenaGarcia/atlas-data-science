@@ -80,7 +80,7 @@ export function SeriesView({
   const unit = data
     ? 'valor'
     : isWeekly
-      ? 'venta diaria promedio de la semana (miles de pesos)'
+      ? 'media semanal (miles de pesos)'
       : 'ventas (miles de pesos)';
   const timeLabel = data ? 'periodo t' : isWeekly ? 'semana' : 'día t';
   const description =

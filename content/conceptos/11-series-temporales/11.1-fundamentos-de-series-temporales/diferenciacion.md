@@ -28,7 +28,7 @@ visualizacion:
 referencias:
   - clave: hyndman-fpp
   - clave: shumway-stoffer
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -85,13 +85,6 @@ orden: 2
 - **Sobrediferenciación.** Si $\varepsilon_t$ es ruido blanco, $\nabla \varepsilon_t$ tiene autocorrelación $-0.5$ en el rezago 1 y varianza duplicada.
 - **Es invertible con un valor inicial.** Sumar las diferencias desde $y_1$ reconstruye la serie.
 
-:::figura[Una caminata aleatoria y su primera diferencia: la serie vaga sin nivel fijo y su correlograma decae despacio; la diferencia es ruido blanco con el correlograma dentro de la banda.]{componente="TimeSeriesDecomposer"}
-```yaml
-modo: diferenciacion
-serie: caminata
-orden: 1
-```
-:::
 
 ## Errores comunes
 

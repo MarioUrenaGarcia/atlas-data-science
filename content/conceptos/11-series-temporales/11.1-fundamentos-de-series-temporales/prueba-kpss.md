@@ -24,9 +24,11 @@ visualizacion:
   componente: ARMAGenerator
   parametros:
     modo: kpss
+    proceso: ar1
+    phi: 0.5
 referencias:
   - clave: hyndman-fpp
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -63,9 +65,9 @@ Se rechaza la estacionariedad si $\eta$ supera el valor crítico: 0.463 al 5 % e
 
 ## Cómo usar la visualización
 
-Se elige un proceso y se dibujan la serie, sus residuos y la suma acumulada $S_t$. Las lecturas dan $\eta$, el valor crítico y el resultado de la prueba ADF sobre la misma serie, con la tabla de las cuatro combinaciones resaltando la que corresponde.
+Se elige un proceso y se dibuja la serie con su media; al reproducir, aparecen los residuos alrededor de la media y sus sumas parciales $S_t$, que se acumulan por tramos mientras el encabezado actualiza $\eta$ con los números del tramo. Al final, las lecturas dan $\eta$, su valor crítico al 5 % y el resultado de la prueba ADF sobre la misma serie, y la tabla de las cuatro combinaciones resalta la que corresponde. Los controles cambian el proceso, el coeficiente del AR(1) y la longitud.
 
-Experimentos sugeridos: con ruido blanco, ver que $S_t$ oscila cerca de cero; con una caminata aleatoria, que se aleja; con un AR(1) de coeficiente 0.95, encontrar casos en que ninguna de las dos pruebas rechaza.
+Experimentos sugeridos: con ruido blanco, ver que $S_t$ oscila cerca de cero; con una caminata aleatoria, que se aleja; con un AR(1) de coeficiente 0.95, buscar semillas en que ninguna de las dos pruebas rechaza.
 
 ## Ejemplo
 
@@ -75,17 +77,42 @@ Para una serie de 100 observaciones se obtiene $\sum_t S_t^2 = 2500$ y $\hat{\si
 2. Caso nivel: $0.208 < 0.463$, no se rechaza la estacionariedad.
 3. Si la prueba ADF tampoco rechazó la raíz unitaria, los datos no permiten decidir; si la rechazó, ambas apuntan a estacionariedad.
 
+:::figura[Ruido blanco: las sumas parciales oscilan cerca de cero, η queda por debajo de 0.463 y la ADF rechaza la raíz unitaria; ambas pruebas apuntan a estacionariedad.]{componente="ARMAGenerator"}
+```yaml
+modo: kpss
+proceso: ruido
+n: 150
+```
+:::
+
 ## Propiedades
 
 - **Cuatro combinaciones.** ADF rechaza y KPSS no: estacionaria. ADF no rechaza y KPSS sí: raíz unitaria. Ambas rechazan o ninguna: evidencia ambigua.
 - **Sensible a $\ell$.** Pocos rezagos inflan $\eta$ ante autocorrelación fuerte y llevan a rechazar de más.
 - **Detecta también cambios de nivel.** Un salto de nivel en la serie produce sumas acumuladas grandes.
 
+:::figura[Una caminata aleatoria: las sumas parciales se alejan de cero y η = 1.18 supera el valor crítico; en esta simulación la ADF también rechaza por poco, y la tabla marca el resultado contradictorio.]{componente="ARMAGenerator"}
+```yaml
+modo: kpss
+proceso: caminata
+n: 150
+```
+:::
+
 ## Errores comunes
 
 - **Interpretar sus hipótesis como las de la ADF.** En KPSS, rechazar significa evidencia contra la estacionariedad.
 - **Usar el caso nivel en una serie con tendencia.** La tendencia hace que se rechace aunque la serie sea estacionaria alrededor de ella.
 - **Fijar $\ell$ en cero.** Con series autocorrelacionadas la prueba rechaza casi siempre.
+
+:::figura[Un AR(1) con φ = 0.95: estacionario, pero tan persistente que las sumas parciales se alejan de cero; η = 0.45 queda apenas debajo de 0.463, así que la conclusión depende mucho de la muestra.]{componente="ARMAGenerator"}
+```yaml
+modo: kpss
+proceso: ar1
+phi: 0.95
+n: 150
+```
+:::
 
 ## Conexiones
 

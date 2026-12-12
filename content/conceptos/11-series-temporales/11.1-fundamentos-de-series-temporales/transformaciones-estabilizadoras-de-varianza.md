@@ -26,10 +26,11 @@ visualizacion:
   componente: TimeSeriesDecomposer
   parametros:
     modo: varianza
+    lambda: 0.3
 referencias:
   - clave: hyndman-fpp
   - clave: shumway-stoffer
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -83,7 +84,7 @@ lambda: 0
 - **Requiere valores positivos** para el logaritmo y para $\lambda \le 0$.
 - **Sesgo al regresar.** $\exp$ de la media del logaritmo es la mediana, no la media, de la escala original; la corrección aproximada multiplica por $1 + \sigma_w^2/2$.
 
-:::figura[Con λ = 0.5, la raíz cuadrada, la dispersión de los años se acerca a la del primero, pero los últimos años todavía oscilan más: la transformación se queda corta para esta serie.]{componente="TimeSeriesDecomposer"}
+:::figura[Con λ = 0.5, la raíz cuadrada, las desviaciones todavía crecen con los años, de 0.48 a 1.72 veces el promedio: la transformación se queda corta para esta serie.]{componente="TimeSeriesDecomposer"}
 ```yaml
 modo: varianza
 lambda: 0.5

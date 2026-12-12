@@ -133,7 +133,7 @@ export function VarianceView({
             xDomain={[1, series.length]}
             yDomain={range(transformed)}
             xLabel="mes t"
-            yLabel="valor transformado"
+            yLabel="transformada"
             aspect={0.55}
           />
         </div>

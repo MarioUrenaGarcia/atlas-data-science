@@ -28,7 +28,7 @@ visualizacion:
 referencias:
   - clave: brockwell-davis
   - clave: shumway-stoffer
-publicado: false
+publicado: true
 ---
 
 ## Intuición

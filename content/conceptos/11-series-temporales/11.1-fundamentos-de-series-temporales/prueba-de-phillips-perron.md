@@ -27,7 +27,7 @@ visualizacion:
     prueba: phillips-perron
 referencias:
   - clave: hyndman-fpp
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -57,9 +57,9 @@ que se compara con los mismos valores críticos de la prueba de Dickey-Fuller.
 
 ## Cómo usar la visualización
 
-Es la visualización de las pruebas de raíz unitaria con la prueba de Phillips-Perron seleccionada. Se simulan series con errores MA(1) cuyo coeficiente se controla, y se comparan los histogramas de $\tau$ sin corregir y de $Z_\tau$ con la distribución de Dickey-Fuller.
+Es la visualización de las pruebas de raíz unitaria con la prueba de Phillips-Perron seleccionada. Se simulan 400 series de una caminata aleatoria con errores MA(1) cuyo coeficiente $\theta$ se controla, y se comparan dos histogramas: el de $\tau$ de la regresión de Dickey-Fuller sin rezagos ni corrección y el de $Z_\tau$ corregido, ambos con el valor crítico de Dickey-Fuller al 5 %. Las lecturas dan la proporción de rechazos de cada estadístico.
 
-Experimentos sugeridos: con coeficiente MA cero, ver que la corrección casi no cambia nada; con coeficiente 0.6, observar cómo $Z_\tau$ recupera la forma correcta; con $-0.8$, notar que rechaza de más.
+Experimentos sugeridos: con $\theta = 0$, ver que la corrección casi no cambia nada; con $\theta = 0.6$, observar que la corrección acerca los rechazos al 5 %; con $\theta = -0.8$, notar que las dos versiones rechazan de más.
 
 ## Ejemplo
 
@@ -70,11 +70,41 @@ Una regresión con constante sobre $T = 150$ datos da $\tau = -2.40$, $\operator
 3. $Z_\tau = -1.99 - 0.56 = -2.55$.
 4. El valor crítico al 5 % con constante es cerca de $-2.88$; no se rechaza la raíz unitaria.
 
+:::figura[Errores MA con θ = 0.6: τ sin corregir rechaza en solo 2 % de las series y Z_τ en 3.25 %, más cerca del 5 % nominal.]{componente="ARMAGenerator"}
+```yaml
+modo: raiz-unitaria
+prueba: phillips-perron
+phi: 1
+theta: 0.6
+n: 150
+```
+:::
+
 ## Propiedades
 
 - **Misma distribución límite que Dickey-Fuller.** Por eso comparte valores críticos.
 - **Robusta a heterocedasticidad** y a formas generales de autocorrelación débil.
 - **Distorsión con MA negativo.** Con errores MA de coeficiente cercano a $-1$, el tamaño real puede ser mucho mayor que el nominal.
+
+:::figura[Errores MA con θ = -0.8: los dos estadísticos rechazan la raíz unitaria en una proporción muy superior al 5 %, aunque la serie sí tiene raíz unitaria.]{componente="ARMAGenerator"}
+```yaml
+modo: raiz-unitaria
+prueba: phillips-perron
+phi: 1
+theta: -0.8
+n: 150
+```
+:::
+
+:::figura[Errores sin autocorrelación, θ = 0: τ y Z_τ dan histogramas casi iguales y rechazan cerca del 5 %.]{componente="ARMAGenerator"}
+```yaml
+modo: raiz-unitaria
+prueba: phillips-perron
+phi: 1
+theta: 0
+n: 150
+```
+:::
 
 ## Errores comunes
 
