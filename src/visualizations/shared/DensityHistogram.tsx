@@ -25,6 +25,8 @@ interface DensityHistogramProps {
   domain: [number, number];
   label: string;
   axisLabel: string;
+  /** Name of the vertical axis; omitted, the axis shows only its numbers. */
+  valueLabel?: string;
   aspect?: number;
   /** Smallest vertical range, so an empty histogram still has a sensible axis. */
   minTop?: number;
@@ -53,6 +55,7 @@ export function DensityHistogram({
   domain,
   label,
   axisLabel,
+  valueLabel,
   aspect = 0.45,
   minTop = 0.45,
   color = DATA_COLORS.secondary,
@@ -108,6 +111,7 @@ export function DensityHistogram({
               position={box.inner.left}
               gridLength={box.inner.width}
               ticks={4}
+              label={valueLabel}
             />
             <Axis
               scale={x}

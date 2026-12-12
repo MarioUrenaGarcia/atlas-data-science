@@ -72,12 +72,18 @@ export function RiskView({ title, p: p0, seed }: RiskViewProps) {
       const norm = (NORM_MAX * g) / GRID;
       // Risk depends only on the length of the mean vector, so it can point along the first axis.
       const truth = Array.from({ length: p }, (_, i) => (i === 0 ? norm : 0));
-      let positive = 0;
+      // Only the gain of the positive part over plain James-Stein is simulated, with the same
+      // noise for both, and it is subtracted from the exact plain risk. The difference has far
+      // less Monte Carlo error than either risk alone, so the curves do not cross by noise.
+      let gain = 0;
       for (const z of noise) {
         const x = truth.map((t, i) => t + (z[i] ?? 0));
-        positive += squaredError(jamesStein(x, 1, 0, true).estimate, truth);
+        gain +=
+          squaredError(jamesStein(x, 1, 0, false).estimate, truth) -
+          squaredError(jamesStein(x, 1, 0, true).estimate, truth);
       }
-      return { norm, plain: jamesSteinRisk(p, norm), positive: positive / REPLICATIONS };
+      const plain = jamesSteinRisk(p, norm);
+      return { norm, plain, positive: plain - gain / REPLICATIONS };
     });
   }, [seed.seed, p]);
   const reducedMotion = useReducedMotion();
@@ -97,7 +103,7 @@ export function RiskView({ title, p: p0, seed }: RiskViewProps) {
   // At the origin the James-Stein risk is exactly 2 for any p of at least 3.
   const header = `\\|\\boldsymbol{\\theta}\\| = ${formatNumber(norm, 2)}:\\quad R(\\boldsymbol{\\theta}, \\mathbf{X}) = p = ${p},\\quad R(\\boldsymbol{\\theta}, \\hat{\\boldsymbol{\\theta}}^{\\text{JS}}) = p - (p - 2)^2\\,\\mathbb{E}\\big[1/\\chi^2_p(\\|\\boldsymbol{\\theta}\\|^2)\\big] = ${formatNumber(current?.plain ?? 0, 2)},\\quad R(\\boldsymbol{\\theta}, \\hat{\\boldsymbol{\\theta}}^{\\text{JS+}}) \\approx ${formatNumber(current?.positive ?? 0, 2)}`;
   const description =
-    `Riesgo para ${p} medias en función de la distancia de las medias verdaderas al origen; el de James-Stein se calcula con su fórmula exacta y el de la parte positiva por simulación. ` +
+    `Riesgo para ${p} medias en función de la distancia de las medias verdaderas al origen; el de James-Stein se calcula con su fórmula exacta y el de la parte positiva le resta la ganancia simulada de recortar el factor en 0. ` +
     `En distancia ${formatNumber(norm, 2)}, el riesgo de X es ${p}, el de James-Stein ${formatNumber(current?.plain ?? 0, 2)} y el de su parte positiva ${formatNumber(current?.positive ?? 0, 2)}.`;
   const visible = points.slice(0, shown);
 

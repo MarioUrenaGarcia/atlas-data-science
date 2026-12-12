@@ -126,7 +126,7 @@ $$
 P\big(L(x) \le F(x) \le U(x)\ \forall x\big) \ge 1 - \alpha
 $$
 
-- $L$, $U$: bordes; $F$: función de distribución verdadera.
+- $L$, $U$: bordes; $F$: función de distribución verdadera; $x$: cualquier punto; $1 - \alpha$: nivel de confianza simultáneo.
 :::
 
 :::formula[Desigualdad DKW]
@@ -134,7 +134,7 @@ $$
 P\Big(\sup_x \big|\hat{F}_n(x) - F(x)\big| > \varepsilon\Big) \le 2e^{-2n\varepsilon^2}
 $$
 
-- $\hat{F}_n$: distribución empírica; $n$: tamaño; $\varepsilon$: tolerancia.
+- $F$: función de distribución verdadera; $\hat{F}_n$: distribución empírica; $n$: tamaño; $\varepsilon$: tolerancia.
 :::
 
 :::formula[Semiancho de la banda DKW]
@@ -142,7 +142,7 @@ $$
 \varepsilon = \sqrt{\frac{\log(2/\alpha)}{2n}}
 $$
 
-- $\alpha$: probabilidad de que la curva salga de la banda.
+- $\varepsilon$: semiancho; $\alpha$: probabilidad de que la curva salga de la banda; $n$: tamaño.
 :::
 
 :::formula[Banda puntual de Wilson]
@@ -150,5 +150,5 @@ $$
 \frac{\hat{F}_n(x) + \frac{z^2}{2n} \pm z\sqrt{\frac{\hat{F}_n(x)(1 - \hat{F}_n(x))}{n} + \frac{z^2}{4n^2}}}{1 + \frac{z^2}{n}}
 $$
 
-- $z$: cuantil normal $z_{1-\alpha/2}$; válida en cada $x$ por separado, no para toda la curva.
+- $\hat{F}_n(x)$: distribución empírica en $x$; $n$: tamaño; $z$: cuantil normal $z_{1-\alpha/2}$; $\alpha$: probabilidad de error en cada punto; válida en cada $x$ por separado, no para toda la curva.
 :::

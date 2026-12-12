@@ -78,7 +78,7 @@ Bolsas: $\bar{x} = 497.8$, $\sigma = 6$, $n = 25$.
 3. $\mu_0 = 500.5$ está fuera: $z = (497.8 - 500.5)/1.2 = -2.25$ y $p = 0.024$, se rechaza.
 4. El intervalo resume las infinitas pruebas: rechaza todo valor menor que 495.45 o mayor que 500.15.
 
-:::figura[Muestra de 25 bolsas con media cercana a 498: el valor 500 queda apenas dentro del intervalo.]{componente="HypothesisTestViz"}
+:::figura[Veinticinco bolsas simuladas con media real 498: esta muestra da 497.5 y el intervalo, de 495.2 a 499.9, deja fuera al 500, así que la prueba de 500 rechaza; con la media 497.8 del ejemplo, el 500 quedaba apenas dentro.]{componente="HypothesisTestViz"}
 ```yaml
 modo: dualidad
 n: 25
