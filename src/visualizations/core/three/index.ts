@@ -9,7 +9,15 @@ export type {
   StorySpec,
   Tone,
 } from './builders/story.ts';
-export type { SurfaceSlice, SurfaceSpec } from './builders/surface.ts';
+export type {
+  SecondarySurface,
+  SurfaceArrow,
+  SurfacePoint,
+  SurfaceSlice,
+  SurfaceSliceSpec,
+  SurfaceSpec,
+  SurfaceTone,
+} from './builders/surface.ts';
 export type {
   LinearArrow,
   LinearCurve,

@@ -67,6 +67,29 @@ const PLANAR_ARROWS = [
   { to: [1, 0, 0] as const, label: 'A e₁', tone: 0, transformed: true },
   { to: [0, 1, 0] as const, label: 'A e₂', tone: 1, transformed: true },
 ];
+/** f(x, y) = x³ - 3x + y²: a minimum at (1, 0) and a saddle at (-1, 0). */
+const CRITICAL_F = (x: number, y: number) => (x ** 3 - 3 * x + y * y) / 8 + 0.5;
+const CRITICAL_X: AxisDef = { name: 'x', min: -2, max: 2 };
+const CRITICAL_Y: AxisDef = { name: 'y', min: -2, max: 2 };
+const CRITICAL_Z: AxisDef = { name: 'f(x, y)', min: 0, max: 1.3 };
+const CRITICAL_LEVELS = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8];
+const CRITICAL_POINTS = [
+  { x: 1, y: 0, label: 'mínimo', tone: 2 },
+  { x: -1, y: 0, label: 'silla', tone: 1 },
+];
+const PARTIAL_SLICES = [
+  { axis: 'x' as const, value: 0.5, tone: 0 },
+  { axis: 'y' as const, value: 1, tone: 3 },
+];
+/** Tangent plane at (0.5, 1): f + f_x (x - 0.5) + f_y (y - 1), with f_x = (3x² - 3)/8 and f_y = 2y/8. */
+const TANGENT = {
+  f: (x: number, y: number) =>
+    CRITICAL_F(0.5, 1) + ((3 * 0.25 - 3) / 8) * (x - 0.5) + (2 / 8) * (y - 1),
+  tone: 5,
+};
+const GRADIENT_ARROWS = [
+  { from: [0.5, 1] as const, to: [0.5 + 0.281 * 3, 1 - 0.25 * 3] as const, label: '-∇f', tone: 2 },
+];
 const LINEAR_PLANES = [{ normal: [1, 1, 1] as const, tone: 3, label: 'x + y + z = 0' }];
 
 const SCENERY: StoryProp[] = [
@@ -137,6 +160,21 @@ export function EngineGallery() {
           slice={{ axis: 'x', value: cut }}
           point={{ x: cut, y: rho * cut, label: `f = ${f(cut, rho * cut).toFixed(3)}` }}
           onSelect={({ x }) => setCut(Number(x.toFixed(2)))}
+        />
+      </section>
+      <section>
+        <h2>SurfacePlot3D con críticos, cortes, plano tangente y gradiente</h2>
+        <SurfacePlot3D
+          label="Superficie con un mínimo, una silla, dos cortes, el plano tangente y el gradiente"
+          f={CRITICAL_F}
+          x={CRITICAL_X}
+          y={CRITICAL_Y}
+          z={CRITICAL_Z}
+          levels={CRITICAL_LEVELS}
+          points={CRITICAL_POINTS}
+          slices={PARTIAL_SLICES}
+          secondary={TANGENT}
+          arrows={GRADIENT_ARROWS}
         />
       </section>
       <section>
