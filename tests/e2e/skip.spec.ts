@@ -22,7 +22,8 @@ for (const [module, ids] of byModule) {
       const frame = page.locator('[aria-label^="Visualización interactiva"]').first();
       await expect(frame).toBeVisible();
       const skip = frame.getByRole('button', { name: 'Saltar al final' });
-      if ((await skip.count()) === 0) continue;
+      // Views that open on their final state have nothing to skip until they are restarted.
+      if ((await skip.count()) === 0 || (await skip.isDisabled())) continue;
       await skip.click();
       await expect(frame.getByText('Simulación terminada')).toBeVisible({
         timeout: FINISH_TIMEOUT_MS,
