@@ -5,8 +5,10 @@ import { editDistance, normalizeText } from '../../lib/format/text.ts';
 import { INDEX_OPTIONS, type SearchDocument } from '../../lib/search/config.ts';
 import { expandQuery } from '../../lib/search/synonyms.ts';
 import {
+  centrality,
   rankScore,
   titleCoverage,
+  titleTerms,
   titleWeights,
   type TitleWeights,
 } from '../../lib/search/titleCoverage.ts';
@@ -22,15 +24,23 @@ export interface SearchHit {
 }
 
 let enginePromise: Promise<SearchEngine> | null = null;
-const weightsByAtlas = new WeakMap<AtlasData, TitleWeights>();
+interface RankingData {
+  weights: TitleWeights;
+  maxDescendants: number;
+}
 
-function weightsFor(atlas: AtlasData): TitleWeights {
-  let weights = weightsByAtlas.get(atlas);
-  if (!weights) {
-    weights = titleWeights(atlas.nodes.map((node) => node.titulo));
-    weightsByAtlas.set(atlas, weights);
+const rankingByAtlas = new WeakMap<AtlasData, RankingData>();
+
+function rankingFor(atlas: AtlasData): RankingData {
+  let ranking = rankingByAtlas.get(atlas);
+  if (!ranking) {
+    ranking = {
+      weights: titleWeights(atlas.nodes.map((node) => node.titulo)),
+      maxDescendants: Math.max(0, ...atlas.nodes.map((node) => node.descendientes)),
+    };
+    rankingByAtlas.set(atlas, ranking);
   }
-  return weights;
+  return ranking;
 }
 
 export function loadSearchEngine(): Promise<SearchEngine> {
@@ -48,21 +58,28 @@ export function loadSearchEngine(): Promise<SearchEngine> {
 
 /**
  * Searches every synonym variant of the query and keeps the best score per
- * concept, corrected by how much of the concept title the matched terms cover.
+ * concept, corrected by how well the query covers the concept title and by
+ * how central the concept is in the Atlas.
  * When requiring all terms finds nothing, it retries accepting any term so
  * that long or partially wrong queries still return something useful.
  */
 export function runSearch(engine: SearchEngine, atlas: AtlasData, query: string): SearchHit[] {
   const variants = expandQuery(query, engine.synonyms);
   if (variants.length === 0) return [];
-  const weights = weightsFor(atlas);
+  const { weights, maxDescendants } = rankingFor(atlas);
   const collect = (combineWith: 'AND' | 'OR') => {
     const scores = new Map<string, number>();
     for (const variant of variants) {
+      const queryTerms = titleTerms(variant);
       for (const result of engine.index.search(variant, { combineWith })) {
         const id = String(result.id);
-        const title = atlas.byId.get(id)?.titulo ?? '';
-        const score = rankScore(result.score, titleCoverage(title, result.terms, weights));
+        const node = atlas.byId.get(id);
+        const coverage = titleCoverage(node?.titulo ?? '', result.terms, weights, queryTerms);
+        const score = rankScore(
+          result.score,
+          coverage,
+          centrality(node?.descendientes ?? 0, maxDescendants),
+        );
         scores.set(id, Math.max(scores.get(id) ?? 0, score));
       }
     }
