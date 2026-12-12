@@ -3,7 +3,11 @@ import { formatNumber, formatProbability } from '../../../lib/format/number.ts';
 import { mean, variance } from '../../../lib/stats/index.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { defaultSeed } from '../../core/defaultSeed.ts';
-import type { ParameterDefinition } from '../../core/parameters.ts';
+import {
+  normalizeNumber,
+  type NumberParameter,
+  type ParameterDefinition,
+} from '../../core/parameters.ts';
 import { useParameters } from '../../core/useParameters.ts';
 import { usePlayback } from '../../core/usePlayback.ts';
 import { useRandomSource, useResettableState, useSeed } from '../../core/useSeededRandom.ts';
@@ -18,6 +22,8 @@ import { plotWindow } from '../../shared/plotWindow.ts';
 import type { VisualizationProps } from '../../types.ts';
 import { Button } from '../../../components/ui/Button.tsx';
 import { DistributionChart, type ChartView } from './DistributionChart.tsx';
+import { FamilyBars } from './FamilyBars.tsx';
+import { SWEEP_PARAMETER, sweepValues } from './familySweep.ts';
 import styles from './DistributionExplorer.module.css';
 import { fitStep } from './fitStep.ts';
 import { linkedValues } from './linkedValues.ts';
@@ -42,6 +48,11 @@ const VIEWS = [
   { value: 'densidad', label: 'Densidad o masa' },
   { value: 'acumulada', label: 'Función de distribución' },
 ] as const;
+const FAMILY_VIEW = { value: 'familia', label: 'Familia en 3D' } as const;
+/** Widest family drawn in 3D; beyond it the bars become too thin to read. */
+const MAX_FAMILY_COLUMNS = 40;
+
+type ExplorerView = ChartView | 'familia';
 
 export default function DistributionExplorer({ params, conceptId, title }: VisualizationProps) {
   const config = params as unknown as DistributionExplorerConfig;
@@ -204,7 +215,36 @@ export default function DistributionExplorer({ params, conceptId, title }: Visua
     [config.dominio, initialDistribution, distribution, limits, spec.discrete],
   );
 
-  const [view, setView] = useState<ChartView>(config.vista ?? 'densidad');
+  // The 3D family view sweeps the shaping parameter of a discrete distribution.
+  const family = useMemo(() => {
+    const key = config.barrido ?? SWEEP_PARAMETER[config.distribucion];
+    const definition = definitions.find(
+      (candidate): candidate is NumberParameter =>
+        candidate.type === 'number' && candidate.key === key,
+    );
+    const current = key === undefined ? undefined : distributionValues[key];
+    if (!spec.discrete || !key || !definition || current === undefined) return null;
+    // K cannot exceed the population N, and b cannot fall below a.
+    const max =
+      key === 'K'
+        ? Math.min(definition.max, distributionValues.N ?? definition.max)
+        : definition.max;
+    const min =
+      key === 'b'
+        ? Math.max(definition.min, distributionValues.a ?? definition.min)
+        : definition.min;
+    const rows = sweepValues(key, current, {
+      min,
+      max,
+      snap: (value) => normalizeNumber(definition, value),
+    });
+    const first = Math.ceil(domain[0]);
+    const last = Math.min(Math.floor(domain[1]), first + MAX_FAMILY_COLUMNS - 1);
+    const columns = Array.from({ length: Math.max(0, last - first + 1) }, (_, i) => first + i);
+    return { key, rows, columns };
+  }, [config.barrido, config.distribucion, definitions, distributionValues, spec.discrete, domain]);
+
+  const [view, setView] = useState<ExplorerView>(config.vista ?? 'densidad');
   const seed = useSeed(defaultSeed(conceptId, config.semilla));
   const [run, setRun] = useState(0);
   // New distribution parameters, a new seed or a restart begin a fresh simulation.
@@ -349,11 +389,13 @@ export default function DistributionExplorer({ params, conceptId, title }: Visua
     config.eje ??
     (opensOnExample ? config.ejemplo?.eje : undefined);
   const axisNote =
-    view === 'acumulada'
-      ? 'Eje vertical: probabilidad acumulada P(X ≤ x), que sube de 0 a 1.'
-      : spec.discrete
-        ? 'Eje vertical: probabilidad de cada valor; las alturas de todas las barras suman 1.'
-        : 'Eje vertical: densidad, probabilidad por unidad del eje horizontal; el área bajo la curva vale 1.';
+    view === 'familia'
+      ? 'Eje vertical: probabilidad de cada valor; cada fila es una distribución completa y sus barras suman 1.'
+      : view === 'acumulada'
+        ? 'Eje vertical: probabilidad acumulada P(X ≤ x), que sube de 0 a 1.'
+        : spec.discrete
+          ? 'Eje vertical: probabilidad de cada valor; las alturas de todas las barras suman 1.'
+          : 'Eje vertical: densidad, probabilidad por unidad del eje horizontal; el área bajo la curva vale 1.';
 
   return (
     <VizFrame
@@ -377,7 +419,11 @@ export default function DistributionExplorer({ params, conceptId, title }: Visua
           {`Simular ${QUICK_SAMPLES} muestras`}
         </Button>
       }
-      views={{ options: VIEWS, value: view, onChange: (next) => setView(next as ChartView) }}
+      views={{
+        options: family ? [...VIEWS, FAMILY_VIEW] : VIEWS,
+        value: view,
+        onChange: (next) => setView(next as ExplorerView),
+      }}
       readouts={readouts}
       legend={legend}
       description={description}
@@ -402,25 +448,37 @@ export default function DistributionExplorer({ params, conceptId, title }: Visua
           }}
         />
       )}
-      <DistributionChart
-        distribution={distribution}
-        reference={showReference ? reference : null}
-        domain={domain}
-        view={view}
-        from={from}
-        to={usesSecondBound(region) ? to : from}
-        region={region}
-        probability={probability}
-        samples={currentSamples}
-        showSamples={showSamples}
-        regionAnnotation={`${regionText} = ${formatProbability(intervalProbability)}`}
-        xTitle={axisName}
-        label={description}
-        onIntervalChange={(nextFrom, nextTo) => {
-          parameters.set('desde', nextFrom);
-          if (usesSecondBound(region)) parameters.set('hasta', nextTo);
-        }}
-      />
+      {view === 'familia' && family ? (
+        <FamilyBars
+          spec={spec}
+          values={distributionValues}
+          sweepKey={family.key}
+          rows={family.rows}
+          columns={family.columns}
+          xName={axisName ?? 'valor k de X'}
+          onPick={(value) => parameters.set(family.key, value)}
+        />
+      ) : (
+        <DistributionChart
+          distribution={distribution}
+          reference={showReference ? reference : null}
+          domain={domain}
+          view={view === 'familia' ? 'densidad' : view}
+          from={from}
+          to={usesSecondBound(region) ? to : from}
+          region={region}
+          probability={probability}
+          samples={currentSamples}
+          showSamples={showSamples}
+          regionAnnotation={`${regionText} = ${formatProbability(intervalProbability)}`}
+          xTitle={axisName}
+          label={description}
+          onIntervalChange={(nextFrom, nextTo) => {
+            parameters.set('desde', nextFrom);
+            if (usesSecondBound(region)) parameters.set('hasta', nextTo);
+          }}
+        />
+      )}
       <p className={styles.axisNote}>{axisNote}</p>
     </VizFrame>
   );
