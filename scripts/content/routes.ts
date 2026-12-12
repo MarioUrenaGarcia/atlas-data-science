@@ -7,9 +7,12 @@ import type {
 import type { ConceptNode, RoutesData } from '../../src/content/types.ts';
 import { ancestors, topologicalOrder, type PrerequisiteGraph } from '../../src/lib/graph/index.ts';
 
+/** Sortable value of `N.M` or `N.M.K`; a nested submodule sorts right after its parent. */
+const NESTED_SPAN = 99;
+
 function submoduleValue(key: string): number {
-  const [major, minor] = key.split('.').map(Number);
-  return (major ?? 0) * 100 + (minor ?? 0);
+  const [major, minor, nested] = key.split('.').map(Number);
+  return (major ?? 0) * 10000 + (minor ?? 0) * 100 + (nested ?? 0);
 }
 
 export function conceptOrder(nodes: readonly ConceptNode[]): (a: string, b: string) => number {
@@ -59,7 +62,9 @@ export function expandRoutes(
       }
       const selected = selectRoute(nested, [...stack, selector.ruta]);
       if (!selector.hasta_submodulo) return selected;
-      const limit = submoduleValue(selector.hasta_submodulo);
+      // Nested submodules (`N.M.K`) belong to their parent, so "up to N.M" keeps them.
+      const cut = selector.hasta_submodulo;
+      const limit = submoduleValue(cut) + (cut.split('.').length === 2 ? NESTED_SPAN : 0);
       return new Set(
         [...selected].filter((id) => submoduleValue(byId.get(id)?.submodulo ?? '99.99') <= limit),
       );
