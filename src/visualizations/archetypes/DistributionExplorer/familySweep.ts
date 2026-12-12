@@ -16,11 +16,14 @@ export const SWEEP_PARAMETER: Partial<Record<DistributionId, string>> = {
   'uniforme-discreta': 'b',
 };
 
-/** Probability-like parameters cover the useful part of (0, 1) in tenths. */
-const PROBABILITY_ROWS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+/**
+ * Five rows plus the current value: more rows crowd their labels together
+ * on a phone. Probability-like parameters span the useful part of (0, 1).
+ */
+const PROBABILITY_ROWS = [0.1, 0.3, 0.5, 0.7, 0.9];
 /** Rates and counts are swept as multiples of the current value. */
-const MULTIPLES = [0.25, 0.5, 0.75, 1, 1.5, 2, 3];
-const ZIPF_ROWS = [0, 0.5, 1, 1.5, 2, 2.5, 3];
+const MULTIPLES = [0.25, 0.5, 1, 2, 3];
+const ZIPF_ROWS = [0, 0.75, 1.5, 2.25, 3];
 
 interface Bounds {
   min: number;

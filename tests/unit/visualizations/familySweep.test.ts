@@ -12,19 +12,17 @@ describe('sweepValues', () => {
     const rows = sweepValues('p', 0.7, grid(0.01));
     expect(rows).toContain(0.7);
     expect(rows).toEqual([...rows].sort((a, b) => a - b));
-    expect(rows).toHaveLength(9);
+    expect(rows).toHaveLength(5);
   });
 
-  it('replaces the nearest tenth with an off-grid current value', () => {
+  it('replaces the nearest candidate with an off-grid current value', () => {
     const rows = sweepValues('p', 0.12, grid(0.01));
     expect(rows).toContain(0.12);
     expect(rows).not.toContain(0.1);
   });
 
   it('sweeps a rate as multiples of the current value within its bounds', () => {
-    expect(sweepValues('lambda', 2.5, grid(0.1, 0.1, 25))).toEqual([
-      0.6, 1.3, 1.9, 2.5, 3.8, 5, 7.5,
-    ]);
+    expect(sweepValues('lambda', 2.5, grid(0.1, 0.1, 25))).toEqual([0.6, 1.3, 2.5, 5, 7.5]);
   });
 
   it('drops repeated rows of an integer parameter', () => {

@@ -51,6 +51,8 @@ const VIEWS = [
 const FAMILY_VIEW = { value: 'familia', label: 'Familia en 3D' } as const;
 /** Widest family drawn in 3D; beyond it the bars become too thin to read. */
 const MAX_FAMILY_COLUMNS = 40;
+/** Probability left out at each end of the family columns. */
+const FAMILY_TAIL = 0.001;
 
 type ExplorerView = ChartView | 'familia';
 
@@ -238,11 +240,26 @@ export default function DistributionExplorer({ params, conceptId, title }: Visua
       max,
       snap: (value) => normalizeNumber(definition, value),
     });
-    const first = Math.ceil(domain[0]);
-    const last = Math.min(Math.floor(domain[1]), first + MAX_FAMILY_COLUMNS - 1);
+    // Columns cover every row of the family, not only the current one: a
+    // small p puts its mass near 0, outside the window of p = 0.7.
+    const rowDistributions = rows.map((value) =>
+      spec.create({ ...distributionValues, [key]: value }),
+    );
+    const first = Math.ceil(
+      Math.max(spec.domain[0], Math.min(...rowDistributions.map((d) => d.quantile(FAMILY_TAIL)))),
+    );
+    const last = Math.min(
+      Math.floor(
+        Math.min(
+          spec.domain[1],
+          Math.max(...rowDistributions.map((d) => d.quantile(1 - FAMILY_TAIL))),
+        ),
+      ),
+      first + MAX_FAMILY_COLUMNS - 1,
+    );
     const columns = Array.from({ length: Math.max(0, last - first + 1) }, (_, i) => first + i);
     return { key, rows, columns };
-  }, [config.barrido, config.distribucion, definitions, distributionValues, spec.discrete, domain]);
+  }, [config.barrido, config.distribucion, definitions, distributionValues, spec]);
 
   const [view, setView] = useState<ExplorerView>(config.vista ?? 'densidad');
   const seed = useSeed(defaultSeed(conceptId, config.semilla));
@@ -308,18 +325,32 @@ export default function DistributionExplorer({ params, conceptId, title }: Visua
       : []),
   ];
 
-  const legend = [
-    {
-      label: `${spec.label} ${spec.discrete ? '(función de masa)' : '(densidad)'}`,
-      color: DATA_COLORS.primary,
-      shape: 'line' as const,
-    },
-    { label: 'Región de probabilidad y cuantil', color: DATA_COLORS.secondary },
-    ...(showSamples ? [{ label: 'Muestras simuladas', color: DATA_COLORS.light }] : []),
-    ...(reference && showReference
-      ? [{ label: reference.label, color: DATA_COLORS.muted, shape: 'dashed' as const }]
-      : []),
-  ];
+  const familySymbol =
+    family && spec.parameters.find((parameter) => parameter.key === family.key)?.symbol;
+  const legend =
+    view === 'familia' && family
+      ? [
+          {
+            label: `${spec.label}: una fila de barras por cada valor de ${familySymbol ?? family.key}`,
+            color: DATA_COLORS.primary,
+          },
+          {
+            label: 'Fila del valor actual, la misma de la vista plana',
+            color: DATA_COLORS.highlight,
+          },
+        ]
+      : [
+          {
+            label: `${spec.label} ${spec.discrete ? '(función de masa)' : '(densidad)'}`,
+            color: DATA_COLORS.primary,
+            shape: 'line' as const,
+          },
+          { label: 'Región de probabilidad y cuantil', color: DATA_COLORS.secondary },
+          ...(showSamples ? [{ label: 'Muestras simuladas', color: DATA_COLORS.light }] : []),
+          ...(reference && showReference
+            ? [{ label: reference.label, color: DATA_COLORS.muted, shape: 'dashed' as const }]
+            : []),
+        ];
 
   const description =
     `Distribución ${spec.label} con ${spec.parameters.map((parameter) => `${parameter.label.toLowerCase()} ${formatNumber(distributionValues[parameter.key] ?? 0, 2)}`).join(', ')}. ` +
