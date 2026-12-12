@@ -108,7 +108,8 @@ export function loessAt(
     sxx += w * xi * xi;
     sxy += w * xi * yi;
   }
-  if (sw === 0) return NaN;
+  // When robustness weights zero out the whole neighborhood, fall back to the plain fit.
+  if (sw === 0) return weights ? loessAt(xs, ys, x, q) : NaN;
   const mx = sx / sw;
   const my = sy / sw;
   const vxx = sxx / sw - mx * mx;
