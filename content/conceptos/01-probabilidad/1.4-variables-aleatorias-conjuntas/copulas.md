@@ -83,7 +83,7 @@ familia: independiente
 
 ## Cómo usar la visualización
 
-La animación simula pares $(U, V)$ de la cópula elegida. Los histogramas de los bordes se mantienen planos, porque cada coordenada es uniforme; toda la dependencia está en la forma de la nube. El encabezado estima $C(1/2, 1/2)$, la fracción de puntos en el cuadrante sombreado, y la compara con 0.25, el valor de independencia.
+La animación simula pares $(U, V)$ de la cópula elegida. Los histogramas de los bordes oscilan alrededor de la línea punteada, la altura de un histograma plano, porque cada coordenada es uniforme; toda la dependencia está en la forma de la nube. El encabezado estima $C(1/2, 1/2)$, la fracción de puntos en el cuadrante sombreado, y la compara con 0.25, el valor de independencia.
 
 El selector cambia la familia y la deslizadera la fuerza de la dependencia, medida con la tau de Kendall para que todas las familias sean comparables. Con la misma tau, la gaussiana es simétrica, Clayton concentra los puntos en la esquina de abajo a la izquierda y Gumbel en la de arriba a la derecha.
 
