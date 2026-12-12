@@ -66,7 +66,7 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Los 12 tiempos de espera de la prueba de Shapiro-Wilk: 2.1, 3.4, 1.2, 2.8, 0.5, 2.2, 2.9, 5.8, 1.9, 2.4, 3.1 y 7.2 minutos.
+Las distancias de 12 viajes en bicicleta compartida: 2.1, 3.4, 1.2, 2.8, 0.5, 2.2, 2.9, 5.8, 1.9, 2.4, 3.1 y 7.2 kilómetros.
 
 1. Con los momentos centrales de divisor $n$: asimetría $S = 1.125$, alta por los dos valores grandes, y exceso de curtosis $K = 0.598$.
 2. $JB = \tfrac{12}{6}\big(1.125^2 + 0.598^2/4\big) = 2.71$.

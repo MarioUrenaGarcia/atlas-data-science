@@ -69,14 +69,14 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Bolsas con $\sigma = 6$ g; se quiere detectar una media real de 497 g ($\delta = -0.5$).
+Probetas de concreto con resistencia nominal de 500 kg/cm² y $\sigma = 6$ kg/cm²; se quiere detectar una resistencia media real de 497 kg/cm² ($\delta = -0.5$).
 
 1. Con $n = 25$: $\delta\sqrt{n} = -2.5$ y la potencia es $0.705$.
 2. Con $n = 10$: $\delta\sqrt{n} = -1.58$ y la potencia baja a $0.35$.
-3. Para 80 % de potencia: $n = \big((1.96 + 0.842)/0.5\big)^2 = 31.4$, es decir, 32 bolsas.
-4. Para detectar 499 g ($\delta = -0.17$) con 80 % harían falta unas 283 bolsas.
+3. Para 80 % de potencia: $n = \big((1.96 + 0.842)/0.5\big)^2 = 31.4$, es decir, 32 probetas.
+4. Para detectar 499 kg/cm² ($\delta = -0.17$) con 80 % harían falta unas 283 probetas.
 
-:::figura[Bolsas con media real 497 g y 32 observaciones: la potencia alcanza el 80 %.]{componente="HypothesisTestViz"}
+:::figura[Probetas con resistencia media real de 497 kg/cm² y 32 observaciones: la potencia alcanza el 80 %.]{componente="HypothesisTestViz"}
 ```yaml
 modo: potencia
 efecto: -0.5

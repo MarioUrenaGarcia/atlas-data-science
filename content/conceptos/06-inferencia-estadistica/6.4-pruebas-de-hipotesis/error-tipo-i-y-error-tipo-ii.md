@@ -73,14 +73,14 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Bolsas con $\sigma = 6$ g, $n = 25$, prueba bilateral al 5 % de $H_0: \mu = 500$. Supongamos que en realidad $\mu = 497$.
+Paneles solares de potencia nominal 500 W, con $\sigma = 6$ W, $n = 25$, prueba bilateral al 5 % de $H_0: \mu = 500$. Supongamos que en realidad $\mu = 497$.
 
 1. Efecto estandarizado: $\delta = -3/6 = -0.5$, de modo que $\delta\sqrt{n} = -2.5$.
 2. Error tipo II: con $\delta\sqrt{n} = -2.5$, $\beta = \Phi(1.96 + 2.5) - \Phi(-1.96 + 2.5) = \Phi(4.46) - \Phi(0.54) = 0.295$.
 3. Potencia: $1 - \beta = 0.705$.
 4. Si $\mu$ fuera realmente 500, el error tipo I sería $\alpha = 0.05$.
 
-:::figura[El caso de las bolsas: efecto de 0.5 desviaciones con 25 observaciones, beta cercana a 0.3.]{componente="HypothesisTestViz"}
+:::figura[El caso de los paneles: efecto de 0.5 desviaciones con 25 observaciones, beta cercana a 0.3.]{componente="HypothesisTestViz"}
 ```yaml
 modo: potencia
 efecto: -0.5

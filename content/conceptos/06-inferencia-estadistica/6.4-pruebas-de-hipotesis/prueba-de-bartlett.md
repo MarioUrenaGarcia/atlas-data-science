@@ -69,14 +69,14 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Trigo: $s_1^2 = 0.358$ ($n_1 = 6$), $s_2^2 = 0.194$ ($n_2 = 8$).
+Pureza, en porcentaje, de un reactivo de dos proveedores: $s_1^2 = 0.358$ ($n_1 = 6$ lotes), $s_2^2 = 0.194$ ($n_2 = 8$ lotes).
 
 1. $s_p^2 = 0.262$; numerador: $12\log 0.262 - (5\log 0.358 + 7\log 0.194) = 0.56$.
 2. Corrección: $1 + \frac{1}{3}(1/5 + 1/7 - 1/12) = 1.087$.
 3. $B = 0.56/1.087 = 0.51$ con 1 grado de libertad.
 4. $p = 0.47$: no hay evidencia de varianzas distintas.
 
-:::figura[Dos grupos normales de 6 y razón 1.4, como el trigo: con tan pocos datos Bartlett rara vez rechaza.]{componente="HypothesisTestViz"}
+:::figura[Dos grupos normales de 6 y razón 1.4, como los proveedores del ejemplo: con tan pocos datos Bartlett rara vez rechaza.]{componente="HypothesisTestViz"}
 ```yaml
 modo: varianzas
 grupos: 2

@@ -66,7 +66,7 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Los 12 tiempos de espera (2.1, 3.4, 1.2, 2.8, 0.5, 2.2, 2.9, 5.8, 1.9, 2.4, 3.1 y 7.2 minutos) ($\bar{x} = 2.96$, $s = 1.86$).
+Los tiempos de reparación de 12 equipos (2.1, 3.4, 1.2, 2.8, 0.5, 2.2, 2.9, 5.8, 1.9, 2.4, 3.1 y 7.2 horas) ($\bar{x} = 2.96$, $s = 1.86$).
 
 1. Distancia a la normal ajustada: $D = 0.240$.
 2. Valor crítico de Lilliefors al 5 % con $n = 12$: aproximadamente 0.24; el de Kolmogorov sería cerca de 0.375.

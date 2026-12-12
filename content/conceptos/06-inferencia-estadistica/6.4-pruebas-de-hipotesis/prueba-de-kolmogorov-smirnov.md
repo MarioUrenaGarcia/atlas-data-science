@@ -70,7 +70,7 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Los 12 tiempos de espera (2.1, 3.4, 1.2, 2.8, 0.5, 2.2, 2.9, 5.8, 1.9, 2.4, 3.1 y 7.2 minutos) (media 2.96) se prueban contra una normal con media 2.5 y desviación 1, fijadas de antemano.
+Las duraciones de 12 llamadas a un centro de atención (2.1, 3.4, 1.2, 2.8, 0.5, 2.2, 2.9, 5.8, 1.9, 2.4, 3.1 y 7.2 minutos, con media 2.96) se prueban contra una normal con media 2.5 y desviación 1, fijadas de antemano.
 
 1. Se ordenan los datos y en cada uno se compara $F_0(x_{(i)})$ con $i/12$ y con $(i - 1)/12$.
 2. La mayor diferencia es $D_{12} = 0.166$.

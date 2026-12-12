@@ -66,14 +66,14 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Bolsas con $z = -1.83$, prueba bilateral.
+Tiempos de respuesta de un servidor con meta de 500 ms y $\sigma = 6$ ms: 25 mediciones dan $z = -1.83$, prueba bilateral.
 
 1. Con $\alpha = 0.10$: valor crítico 1.645; $|z| > 1.645$, se rechaza $H_0$.
 2. Con $\alpha = 0.05$: valor crítico 1.96; no se rechaza.
 3. Con $\alpha = 0.01$: valor crítico 2.576; no se rechaza.
 4. La misma evidencia lleva a decisiones distintas según el nivel: por eso el nivel se fija antes de ver los datos y conviene reportar el valor p, 0.067.
 
-:::figura[El caso de las bolsas al nivel 0.10, con datos generados bajo la nula: cerca de una de cada diez muestras rechaza (8.8 % en estas 400).]{componente="HypothesisTestViz"}
+:::figura[El caso del servidor al nivel 0.10, con datos generados bajo la nula: cerca de una de cada diez muestras rechaza (8.8 % en estas 400).]{componente="HypothesisTestViz"}
 ```yaml
 modo: potencia
 efecto: -0.35

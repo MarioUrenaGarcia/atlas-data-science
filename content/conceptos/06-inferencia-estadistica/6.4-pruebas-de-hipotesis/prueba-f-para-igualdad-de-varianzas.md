@@ -71,14 +71,14 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Trigo: $s_1^2 = 0.358$ con $n_1 = 6$; $s_2^2 = 0.194$ con $n_2 = 8$.
+Dos balanzas de laboratorio pesan repetidamente la misma pieza: la primera da varianza $s_1^2 = 0.358$ mg² con $n_1 = 6$ lecturas y la segunda $s_2^2 = 0.194$ mg² con $n_2 = 8$.
 
 1. $f = 0.358/0.194 = 1.85$.
 2. Distribución de referencia: $F_{5,7}$; cuantiles $F_{0.025} = 0.146$ y $F_{0.975} = 5.29$.
 3. $f$ cae entre ambos: no se rechaza.
 4. Valor p bilateral: 0.44.
 
-:::figura[Grupos pequeños, de 6, con razón de desviaciones 1.4 como en el trigo: la prueba F casi nunca detecta la diferencia.]{componente="HypothesisTestViz"}
+:::figura[Grupos pequeños, de 6, con razón de desviaciones 1.4 como en las balanzas: la prueba F casi nunca detecta la diferencia.]{componente="HypothesisTestViz"}
 ```yaml
 modo: varianzas
 grupos: 2

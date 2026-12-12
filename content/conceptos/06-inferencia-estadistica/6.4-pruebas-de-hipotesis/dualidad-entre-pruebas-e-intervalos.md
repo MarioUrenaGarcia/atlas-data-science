@@ -71,14 +71,14 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Bolsas: $\bar{x} = 497.8$, $\sigma = 6$, $n = 25$.
+Cajas de cereal de 500 g: $\bar{x} = 497.8$ g, $\sigma = 6$ g, $n = 25$.
 
 1. Intervalo al 95 %: $497.8 \pm 1.96 \times 1.2 = (495.45,\ 500.15)$.
 2. $\mu_0 = 500$ está dentro, así que la prueba bilateral al 5 % no rechaza ($p = 0.067$).
 3. $\mu_0 = 500.5$ está fuera: $z = (497.8 - 500.5)/1.2 = -2.25$ y $p = 0.024$, se rechaza.
 4. El intervalo resume las infinitas pruebas: rechaza todo valor menor que 495.45 o mayor que 500.15.
 
-:::figura[Veinticinco bolsas simuladas con media real 498: esta muestra da 497.5 y el intervalo, de 495.2 a 499.9, deja fuera al 500, así que la prueba de 500 rechaza; con la media 497.8 del ejemplo, el 500 quedaba apenas dentro.]{componente="HypothesisTestViz"}
+:::figura[Veinticinco cajas simuladas con media real 498: esta muestra da 497.5 y el intervalo, de 495.2 a 499.9, deja fuera al 500, así que la prueba de 500 rechaza; con la media 497.8 del ejemplo, el 500 quedaba apenas dentro.]{componente="HypothesisTestViz"}
 ```yaml
 modo: dualidad
 n: 25

@@ -72,14 +72,14 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Seis éxitos en 20 ensayos; $H_0: p = 0.5$.
+De 20 semillas sembradas germinan 6; $H_0: p = 0.5$.
 
 1. $\hat{p} = 0.3$; $\operatorname{ee}(\hat{p}) = \sqrt{0.3 \times 0.7/20} = 0.1025$.
 2. $Z_W = (0.3 - 0.5)/0.1025 = -1.95$; $W = 3.81$.
 3. $p = 0.051$: en el límite del 5 %.
 4. La razón de verosimilitudes da $p = 0.070$ y la score $p = 0.074$.
 
-:::figura[Los 6 éxitos en 20 del ejemplo: en p = 0.5 Wald es la más extrema de las tres pruebas.]{componente="HypothesisTestViz"}
+:::figura[Las 6 semillas germinadas de 20 del ejemplo: en p = 0.5 Wald es la más extrema de las tres pruebas.]{componente="HypothesisTestViz"}
 ```yaml
 modo: trinidad
 n: 20

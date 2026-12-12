@@ -70,7 +70,7 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Los 12 tiempos de espera (2.1, 3.4, 1.2, 2.8, 0.5, 2.2, 2.9, 5.8, 1.9, 2.4, 3.1 y 7.2 minutos), probando normalidad con media y desviación estimadas.
+La lluvia de 12 días húmedos (2.1, 3.4, 1.2, 2.8, 0.5, 2.2, 2.9, 5.8, 1.9, 2.4, 3.1 y 7.2 milímetros), probando normalidad con media y desviación estimadas.
 
 1. Se estandarizan los datos con $\bar{x} = 2.96$ y $s = 1.86$ y se evalúa $\Phi$ en cada uno.
 2. $A^2$ corregido: $A^{*2} = 0.75$.

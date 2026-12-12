@@ -71,7 +71,7 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Seis éxitos en 20; $H_0: p = 0.5$.
+Un jugador encesta 6 de 20 tiros libres; $H_0: p = 0.5$.
 
 1. Score: $U(0.5) = 20(0.3 - 0.5)/0.25 = -16$.
 2. Información: $n\,I(0.5) = 20/0.25 = 80$.

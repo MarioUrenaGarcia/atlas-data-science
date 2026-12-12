@@ -71,14 +71,14 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Bolsas: $z = -1.83$ con $n = 25$.
+Varillas de acero de longitud nominal 500 mm, con $\sigma = 6$ mm: $z = -1.83$ con $n = 25$.
 
 1. Dos colas al 5 %: $R = \{|z| > 1.96\}$; $|-1.83| < 1.96$, no se rechaza.
 2. Cola izquierda al 5 %: $R = \{z < -1.645\}$; $-1.83 < -1.645$, se rechaza.
 3. En términos de la media: dos colas rechaza si $\bar{x} < 500 - 1.96 \times 1.2 = 497.65$ o $\bar{x} > 502.35$.
 4. La media observada, 497.8, queda justo fuera de esa región.
 
-:::figura[Prueba de cola izquierda para las bolsas: el valor crítico está en -1.645.]{componente="HypothesisTestViz"}
+:::figura[Prueba de cola izquierda para las varillas, que interesa si salen cortas: el valor crítico está en -1.645.]{componente="HypothesisTestViz"}
 ```yaml
 modo: potencia
 efecto: -0.35
