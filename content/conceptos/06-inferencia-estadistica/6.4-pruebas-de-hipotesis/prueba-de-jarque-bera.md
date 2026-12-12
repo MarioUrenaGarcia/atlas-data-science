@@ -73,7 +73,7 @@ Los 12 tiempos de espera de la prueba de Shapiro-Wilk: 2.1, 3.4, 1.2, 2.8, 0.5, 
 3. $p = P(\chi^2_2 > 2.71) = 0.26$.
 4. Con 12 datos la aproximación ji cuadrada es dudosa; aquí coincide en no rechazar con Shapiro-Wilk.
 
-:::figura[Quince datos con colas pesadas: todas las pruebas tienen poca potencia; Jarque-Bera rechaza en alrededor de un tercio de las muestras.]{componente="HypothesisTestViz"}
+:::figura[Quince datos con colas pesadas: todas las pruebas tienen poca potencia; Jarque-Bera rechaza en poco más de una de cada cinco muestras (22 %), cerca de Shapiro-Wilk y Anderson-Darling.]{componente="HypothesisTestViz"}
 ```yaml
 modo: normalidad
 poblacion: colas-pesadas
