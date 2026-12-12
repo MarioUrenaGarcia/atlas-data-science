@@ -9,6 +9,7 @@ import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './DataStrip.module.css';
 import { DeviationPanel } from './DeviationPanel.tsx';
+import { SquaresStrip } from './SquaresStrip.tsx';
 import { SPREAD_NAMES, spreadFormula } from './spreadFormulas.ts';
 
 const DEVIATIONS_PER_SECOND = 1.5;
@@ -109,6 +110,12 @@ export function DispersionView(props: DispersionViewProps) {
         ...(band
           ? [{ label: 'Media más y menos una desviación estándar', color: DATA_COLORS.primary }]
           : []),
+        ...(squares && measure !== 'varianza-n'
+          ? [{ label: 'Cuadrado promedio: área s², lado s', color: DATA_COLORS.highlight }]
+          : []),
+        ...(squares && measure === 'varianza-n'
+          ? [{ label: 'Cuadrado promedio con denominador n', color: DATA_COLORS.highlight }]
+          : []),
       ]}
       description={description}
       dataTable={{
@@ -137,7 +144,6 @@ export function DispersionView(props: DispersionViewProps) {
             values={dataset.values}
             measure={measure}
             revealed={state.revealed}
-            squares={squares}
             band={band}
             domain={domainOf(props[dataset.key === 'main' ? 'main' : 'other'] ?? props.main)}
             variable={dataset.variable}
@@ -153,6 +159,16 @@ export function DispersionView(props: DispersionViewProps) {
               }));
             }}
           />
+          {squares && (
+            <SquaresStrip
+              values={dataset.values}
+              measure={measure}
+              revealed={state.revealed}
+              unit={dataset.unit}
+              decimals={decimals}
+              label={description}
+            />
+          )}
         </div>
       ))}
     </VizFrame>

@@ -32,23 +32,25 @@ formula: 'f(\mathbf{x}) = \frac{1}{(2\pi)^{d/2}\,|\boldsymbol{\Sigma}|^{1/2}} \e
 visualizacion:
   componente: MultivariateExplorer
   parametros:
-    modo: normal
+    modo: superficie
+    variables: ['estatura (z)', 'peso (z)']
     valores:
       mu1: 0
       mu2: 0
       sigma1: 1
       sigma2: 1
       rho: 0.6
+      corte: 1
     casos:
       - nombre: 'Estatura y peso'
-        descripcion: 'En unidades estándar, ρ = 0.6: las personas más altas tienden a pesar más y la nube se inclina hacia arriba a la derecha.'
-        valores: {mu1: 0, mu2: 0, sigma1: 1, sigma2: 1, rho: 0.6}
+        descripcion: 'En unidades estándar, ρ = 0.6: las personas más altas tienden a pesar más y la cresta de la superficie sube en diagonal.'
+        valores: {mu1: 0, mu2: 0, sigma1: 1, sigma2: 1, rho: 0.6, corte: 1}
       - nombre: 'Errores independientes'
-        descripcion: 'ρ = 0: los errores de dos instrumentos distintos no se relacionan y los contornos son círculos.'
-        valores: {mu1: 0, mu2: 0, sigma1: 1, sigma2: 1, rho: 0}
+        descripcion: 'ρ = 0: los errores de dos instrumentos distintos no se relacionan; el pico del corte queda en 0 para cualquier valor de X₁.'
+        valores: {mu1: 0, mu2: 0, sigma1: 1, sigma2: 1, rho: 0, corte: 1}
       - nombre: 'Temperatura y calefacción'
-        descripcion: 'ρ = -0.8 y desviaciones distintas: a más temperatura exterior, menos consumo de gas; la elipse es angosta y baja hacia la derecha.'
-        valores: {mu1: 0, mu2: 0, sigma1: 1.5, sigma2: 1, rho: -0.8}
+        descripcion: 'ρ = -0.8 y desviaciones distintas: a más temperatura exterior, menos consumo de gas; la cresta baja hacia la derecha y el corte es angosto.'
+        valores: {mu1: 0, mu2: 0, sigma1: 1.5, sigma2: 1, rho: -0.8, corte: 1.5}
 referencias:
   - clave: blitzstein-hwang
   - clave: bishop
@@ -103,9 +105,9 @@ $\mathbf{X}$ = un vector de $d$ mediciones tomadas juntas sobre la misma unidad,
 
 ## Cómo usar la visualización
 
-La gráfica muestra las elipses que encierran el 50, el 90 y el 99 % de la probabilidad, los ejes principales y el centro, que se puede arrastrar. Los controles fijan medias, desviaciones y correlación; el panel da la matriz de covarianza, su determinante y sus valores propios. Los casos cargan estatura y peso, errores independientes y temperatura con calefacción. El botón de simulación agrega 500 puntos y el panel cuenta cuántos caen dentro de cada elipse.
+La superficie es la densidad conjunta $f(x_1, x_2)$ de estatura y peso en unidades estándar ($z$), en tres dimensiones: la altura es probabilidad por unidad de área y las curvas de nivel, dibujadas sobre la superficie y en el piso, encierran el 25, 50, 75 y 90 % de la probabilidad. El plano ámbar corta la superficie en $X_1 = a$; la curva que deja es, salvo una constante, la densidad condicional de $X_2$, y la gráfica de abajo la muestra normalizada junto a la marginal. La línea naranja sobre la superficie es la recta de regresión $\mathbb{E}[X_2 \mid X_1 = x_1]$. Arrastrar gira la superficie, un clic mueve el corte y reproducir lo hace recorrer $X_1$.
 
-Sube $\rho$ hacia 0.95 y observa que la elipse se vuelve una aguja y el determinante se acerca a cero. Con $\rho = 0$ cambia $\sigma_1$ y observa que los ejes siguen alineados con las coordenadas. Simula y comprueba que cerca de la mitad de los puntos cae en la elipse del 50 %.
+Al subir $\rho$ a 0.95 la superficie se vuelve una cresta angosta y la curva del corte se afila: la desviación condicional $\sigma_2\sqrt{1 - \rho^2}$ baja a 0.31. Con $\rho = 0$ el pico del corte queda en $x_2 = 0$ para cualquier $a$. Al recorrer el corte, su pico sigue la recta de regresión.
 
 ## Ejemplo
 

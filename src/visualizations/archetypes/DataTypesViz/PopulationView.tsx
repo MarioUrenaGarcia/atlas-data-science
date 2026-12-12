@@ -243,7 +243,18 @@ export function PopulationView(props: PopulationViewProps) {
           : []),
       ]}
       legend={[
-        { label: `${unit} de la población`, color: DATA_COLORS.neutral, shape: 'circle' },
+        {
+          label: isBinary
+            ? `${unit} de la población (relleno: tiene el atributo)`
+            : `${unit} de la población (tono más oscuro: valor más alto)`,
+          color: DATA_COLORS.primary,
+          shape: 'circle',
+        },
+        {
+          label: `${variable} de cada unidad de la población`,
+          color: DATA_COLORS.neutral,
+          shape: 'line',
+        },
         { label: `${unit} en la muestra`, color: DATA_COLORS.highlight, shape: 'circle' },
         { label: 'Parámetro', color: DATA_COLORS.primary, shape: 'line' },
         { label: 'Estadístico', color: DATA_COLORS.highlight, shape: 'dashed' },
@@ -321,7 +332,7 @@ export function PopulationView(props: PopulationViewProps) {
                 );
               })}
               <text x={box.inner.left} y={stripTop - 12} className={styles.chartLabel}>
-                {`${variable} de cada unidad (marcas grises: población; puntos: muestra)`}
+                {variable}
               </text>
               {population.map((value, index) => (
                 <line
