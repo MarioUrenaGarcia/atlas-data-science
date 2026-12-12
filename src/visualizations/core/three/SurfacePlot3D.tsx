@@ -35,7 +35,9 @@ function hasClippedPeaks(spec: SurfaceSpec): boolean {
 
 /**
  * Surface z = f(x, y) in real 3D with numbered axes, level curves on the
- * surface and the floor, and an optional highlighted point, slice or path.
+ * surface and the floor, highlighted points, slices and a path, a second
+ * translucent surface (such as a tangent plane) and arrows on the floor or
+ * on the surface.
  * f, the axis objects and levels must keep their identity between renders
  * (useMemo or module constants): a new identity rebuilds the whole mesh.
  * Without WebGL the same function is shown as a contour map.
@@ -58,7 +60,11 @@ export function SurfacePlot3D({
     levels,
     highlightLevel,
     point,
+    points,
     slice,
+    slices,
+    secondary,
+    arrows,
     path,
     describe,
     selectable,
@@ -75,7 +81,11 @@ export function SurfacePlot3D({
       levels,
       highlightLevel,
       point,
+      points,
       slice,
+      slices,
+      secondary,
+      arrows,
       path,
       describe,
       selectable: selectable ?? hasHandler,
@@ -89,7 +99,11 @@ export function SurfacePlot3D({
       levels,
       highlightLevel,
       point,
+      points,
       slice,
+      slices,
+      secondary,
+      arrows,
       path,
       describe,
       selectable,
