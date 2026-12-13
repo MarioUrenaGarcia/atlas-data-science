@@ -98,3 +98,8 @@
   background: color-mix(in srgb, var(--data-5) 24%, transparent);
   font-weight: 600;
 }
+
+.matrixBest {
+  background: color-mix(in srgb, var(--data-2) 22%, transparent);
+  font-weight: 600;
+}

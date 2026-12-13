@@ -118,7 +118,7 @@ orden: 1
 
 ## Conexiones
 
-Usa el [[rezagos-y-operador-de-rezago|operador de rezago]] y busca la [[estacionariedad-en-series-temporales]]. Convierte la [[caminata-aleatoria-como-serie-temporal]] en [[ruido-blanco]], se complementa con la [[diferenciacion-estacional]] y su orden es la $d$ del modelo ARIMA. Las [[prueba-de-dickey-fuller-aumentada|pruebas de raíz unitaria]] ayudan a decidir cuántas veces diferenciar.
+Usa el [[rezagos-y-operador-de-rezago|operador de rezago]] y busca la [[estacionariedad-en-series-temporales]]. Convierte la [[caminata-aleatoria-como-serie-temporal]] en [[ruido-blanco]], se complementa con la [[diferenciacion-estacional]] y su orden es la $d$ del [[modelo-arima]]. Las [[prueba-de-dickey-fuller-aumentada|pruebas de raíz unitaria]] ayudan a decidir cuántas veces diferenciar.
 
 ## Formulario
 

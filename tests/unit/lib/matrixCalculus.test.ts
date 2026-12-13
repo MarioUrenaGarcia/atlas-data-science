@@ -16,8 +16,12 @@ describe('quadratic cases', () => {
       if (!q) throw new Error(id);
       const p: [number, number] = [0.7, -0.4];
       const [gx, gy] = quadraticGradient(q, p);
-      expect((quadraticValue(q, [p[0] + H, p[1]]) - quadraticValue(q, [p[0] - H, p[1]])) / (2 * H)).toBeCloseTo(gx, 5);
-      expect((quadraticValue(q, [p[0], p[1] + H]) - quadraticValue(q, [p[0], p[1] - H])) / (2 * H)).toBeCloseTo(gy, 5);
+      expect(
+        (quadraticValue(q, [p[0] + H, p[1]]) - quadraticValue(q, [p[0] - H, p[1]])) / (2 * H),
+      ).toBeCloseTo(gx, 5);
+      expect(
+        (quadraticValue(q, [p[0], p[1] + H]) - quadraticValue(q, [p[0], p[1] - H])) / (2 * H),
+      ).toBeCloseTo(gy, 5);
     }
   });
 

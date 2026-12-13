@@ -45,7 +45,7 @@ describe('simple regression', () => {
     expect(fit.sigma2).toBeCloseTo(0.8, 12);
     expect(fit.standardErrors[1]).toBeCloseTo(Math.sqrt(0.08), 12);
     expect(fit.tStatistics[1]).toBeCloseTo(2.12132, 4);
-    expect(fit.pValues[1]).toBeCloseTo(0.1240, 3);
+    expect(fit.pValues[1]).toBeCloseTo(0.124, 3);
     expect(fit.fStatistic).toBeCloseTo(4.5, 10);
     expect(fit.fPValue).toBeCloseTo(fit.pValues[1] ?? 0, 6);
   });
@@ -73,7 +73,9 @@ describe('simple regression', () => {
 describe('multiple regression', () => {
   const x1 = [1, 2, 3, 4, 5, 6, 7, 8];
   const x2 = [2, 1, 4, 3, 6, 5, 8, 9];
-  const yy = x1.map((v, i) => 1 + 2 * v - 0.5 * (x2[i] ?? 0) + [0.1, -0.2, 0.15, 0, -0.1, 0.05, 0.2, -0.2][i]!);
+  const yy = x1.map(
+    (v, i) => 1 + 2 * v - 0.5 * (x2[i] ?? 0) + [0.1, -0.2, 0.15, 0, -0.1, 0.05, 0.2, -0.2][i]!,
+  );
   const X = designMatrix([x1, x2]);
   const full = ols(X, yy);
   const reduced = ols(designMatrix([x1]), yy);
@@ -83,7 +85,10 @@ describe('multiple regression', () => {
     expect(full.coefficients[1]).toBeCloseTo(2, 0);
     expect(full.coefficients[2]).toBeCloseTo(-0.5, 0);
     for (let j = 0; j < 3; j += 1) {
-      expect(X.reduce((s, row, i) => s + (row[j] ?? 0) * (full.residuals[i] ?? 0), 0)).toBeCloseTo(0, 9);
+      expect(X.reduce((s, row, i) => s + (row[j] ?? 0) * (full.residuals[i] ?? 0), 0)).toBeCloseTo(
+        0,
+        9,
+      );
     }
   });
 
@@ -92,7 +97,9 @@ describe('multiple regression', () => {
     const lev = leverages(X, full.xtxInverse);
     expect(lev.reduce((s, v) => s + v, 0)).toBeCloseTo(3, 10);
     lev.forEach((v, i) => expect(v).toBeCloseTo(h[i]?.[i] ?? 0, 12));
-    const hh = h.map((row) => h[0]!.map((_, j) => row.reduce((s, v, k) => s + v * (h[k]?.[j] ?? 0), 0)));
+    const hh = h.map((row) =>
+      h[0]!.map((_, j) => row.reduce((s, v, k) => s + v * (h[k]?.[j] ?? 0), 0)),
+    );
     expect(hh[2]?.[5]).toBeCloseTo(h[2]?.[5] ?? 0, 10);
   });
 
@@ -127,7 +134,10 @@ describe('influence diagnostics', () => {
   it('matches deleting each case and refitting', () => {
     xs.forEach((_, i) => {
       const keep = xs.map((_, k) => k).filter((k) => k !== i);
-      const deleted = ols(designMatrix([keep.map((k) => xs[k] ?? 0)]), keep.map((k) => ys[k] ?? 0));
+      const deleted = ols(
+        designMatrix([keep.map((k) => xs[k] ?? 0)]),
+        keep.map((k) => ys[k] ?? 0),
+      );
       if (!deleted) throw new Error('refit failed');
       const shiftSum = X.reduce((s, row) => {
         const a = row.reduce((t, v, j) => t + v * (fit.coefficients[j] ?? 0), 0);
@@ -135,10 +145,17 @@ describe('influence diagnostics', () => {
         return s + (a - b) ** 2;
       }, 0);
       expect(measures.cooksDistance[i]).toBeCloseTo(shiftSum / (fit.p * fit.sigma2), 9);
-      const residual = (ys[i] ?? 0) - ((deleted.coefficients[0] ?? 0) + (deleted.coefficients[1] ?? 0) * (xs[i] ?? 0));
+      const residual =
+        (ys[i] ?? 0) -
+        ((deleted.coefficients[0] ?? 0) + (deleted.coefficients[1] ?? 0) * (xs[i] ?? 0));
       const h = measures.leverage[i] ?? 0;
-      expect(measures.studentized[i]).toBeCloseTo(residual * Math.sqrt(1 - h) / Math.sqrt(deleted.sigma2), 9);
-      const slopeShift = ((fit.coefficients[1] ?? 0) - (deleted.coefficients[1] ?? 0)) / Math.sqrt(deleted.sigma2 * (fit.xtxInverse[1]?.[1] ?? 0));
+      expect(measures.studentized[i]).toBeCloseTo(
+        (residual * Math.sqrt(1 - h)) / Math.sqrt(deleted.sigma2),
+        9,
+      );
+      const slopeShift =
+        ((fit.coefficients[1] ?? 0) - (deleted.coefficients[1] ?? 0)) /
+        Math.sqrt(deleted.sigma2 * (fit.xtxInverse[1]?.[1] ?? 0));
       expect(measures.dfbetas[i]?.[1]).toBeCloseTo(slopeShift, 9);
     });
   });
@@ -179,7 +196,8 @@ describe('assumption tests', () => {
     if (!fit) throw new Error('fit failed');
     const X = designMatrix([x]);
     const hc0 = robustStandardErrors(X, fit, 'HC0');
-    const expected = Math.sqrt(x.reduce((s, v, i) => s + (v - 3) ** 2 * (fit.residuals[i] ?? 0) ** 2, 0)) / 10;
+    const expected =
+      Math.sqrt(x.reduce((s, v, i) => s + (v - 3) ** 2 * (fit.residuals[i] ?? 0) ** 2, 0)) / 10;
     expect(hc0[1]).toBeCloseTo(expected, 12);
     expect(robustStandardErrors(X, fit, 'HC1')[1]).toBeCloseTo(expected * Math.sqrt(5 / 3), 12);
   });
@@ -189,7 +207,13 @@ describe('assumption tests', () => {
     const base = ols(X, y);
     expect(wls(X, y, [1, 1, 1, 1, 1])?.coefficients[1]).toBeCloseTo(base?.coefficients[1] ?? 0, 12);
     expect(wls(X, y, [1, 1, 1, 1, 1])?.r2).toBeCloseTo(base?.r2 ?? 0, 12);
-    expect(gls(X, y, ar1Covariance(5, 0))?.coefficients[0]).toBeCloseTo(base?.coefficients[0] ?? 0, 12);
-    expect(gls(X, y, ar1Covariance(5, 0.6))?.coefficients[1]).not.toBeCloseTo(base?.coefficients[1] ?? 0, 6);
+    expect(gls(X, y, ar1Covariance(5, 0))?.coefficients[0]).toBeCloseTo(
+      base?.coefficients[0] ?? 0,
+      12,
+    );
+    expect(gls(X, y, ar1Covariance(5, 0.6))?.coefficients[1]).not.toBeCloseTo(
+      base?.coefficients[1] ?? 0,
+      6,
+    );
   });
 });

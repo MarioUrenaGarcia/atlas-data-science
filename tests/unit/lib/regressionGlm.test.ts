@@ -42,10 +42,13 @@ describe('IRLS', () => {
     const fit = fitGlm(X, y, 'binomial');
     expect(fit.converged).toBe(true);
     for (let j = 0; j < 2; j += 1) {
-      expect(X.reduce((s, row, i) => s + (row[j] ?? 0) * ((y[i] ?? 0) - (fit.mu[i] ?? 0)), 0)).toBeCloseTo(0, 6);
+      expect(
+        X.reduce((s, row, i) => s + (row[j] ?? 0) * ((y[i] ?? 0) - (fit.mu[i] ?? 0)), 0),
+      ).toBeCloseTo(0, 6);
     }
     expect(fit.coefficients[1]).toBeGreaterThan(0.8);
-    for (let k = 1; k < fit.history.length; k += 1) expect(fit.history[k]).toBeLessThanOrEqual((fit.history[k - 1] ?? 0) + 1e-9);
+    for (let k = 1; k < fit.history.length; k += 1)
+      expect(fit.history[k]).toBeLessThanOrEqual((fit.history[k - 1] ?? 0) + 1e-9);
     expect(devianceR2(fit)).toBeGreaterThan(0);
   });
 
@@ -54,18 +57,30 @@ describe('IRLS', () => {
     const fit = fitGlm(X, y, 'binomial', { link: 'probit' });
     const loglik = (b: number[]) =>
       xs.reduce((s, v, i) => {
-        const p = Math.min(1 - 1e-12, Math.max(1e-12, LINKS.probit.inverse((b[0] ?? 0) + (b[1] ?? 0) * v)));
+        const p = Math.min(
+          1 - 1e-12,
+          Math.max(1e-12, LINKS.probit.inverse((b[0] ?? 0) + (b[1] ?? 0) * v)),
+        );
         return s + ((y[i] ?? 0) === 1 ? Math.log(p) : Math.log(1 - p));
       }, 0);
     const best = loglik(fit.coefficients);
-    expect(loglik([(fit.coefficients[0] ?? 0) + 0.01, fit.coefficients[1] ?? 0])).toBeLessThan(best);
-    expect(loglik([fit.coefficients[0] ?? 0, (fit.coefficients[1] ?? 0) - 0.01])).toBeLessThan(best);
+    expect(loglik([(fit.coefficients[0] ?? 0) + 0.01, fit.coefficients[1] ?? 0])).toBeLessThan(
+      best,
+    );
+    expect(loglik([fit.coefficients[0] ?? 0, (fit.coefficients[1] ?? 0) - 0.01])).toBeLessThan(
+      best,
+    );
   });
 
   it('turns an intercept only Poisson model with exposure into a rate', () => {
     const exposure = [1, 2, 3, 4];
     const counts = [2, 3, 7, 8];
-    const fit = fitGlm(exposure.map(() => [1]), counts, 'poisson', { offset: exposure.map(Math.log) });
+    const fit = fitGlm(
+      exposure.map(() => [1]),
+      counts,
+      'poisson',
+      { offset: exposure.map(Math.log) },
+    );
     expect(Math.exp(fit.coefficients[0] ?? 0)).toBeCloseTo(20 / 10, 8);
   });
 
@@ -116,7 +131,11 @@ describe('multinomial and ordinal', () => {
     const probs = multinomialProbabilities(w, [1, 1.8]);
     expect(probs.reduce((s, p) => s + p, 0)).toBeCloseTo(1, 12);
     expect(probs.indexOf(Math.max(...probs))).toBe(2);
-    expect(multinomialProbabilities(w, [1, -1.8]).indexOf(Math.max(...multinomialProbabilities(w, [1, -1.8])))).toBe(0);
+    expect(
+      multinomialProbabilities(w, [1, -1.8]).indexOf(
+        Math.max(...multinomialProbabilities(w, [1, -1.8])),
+      ),
+    ).toBe(0);
   });
 
   it('keeps the cut points increasing and the slope positive for increasing categories', () => {

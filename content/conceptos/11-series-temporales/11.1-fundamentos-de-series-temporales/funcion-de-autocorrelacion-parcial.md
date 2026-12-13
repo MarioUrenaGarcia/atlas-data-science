@@ -121,7 +121,7 @@ n: 300
 
 ## Conexiones
 
-Complementa la [[funcion-de-autocorrelacion]] y aplica la [[correlacion-parcial]] a rezagos. Se lee en el [[correlograma]] y sirve para la identificación de órdenes con ACF y PACF del modelo autorregresivo AR(p).
+Complementa la [[funcion-de-autocorrelacion]] y aplica la [[correlacion-parcial]] a rezagos. Se lee en el [[correlograma]] y sirve para la [[identificacion-de-ordenes-con-acf-y-pacf]] del [[modelo-autorregresivo-ar-p]].
 
 ## Formulario
 

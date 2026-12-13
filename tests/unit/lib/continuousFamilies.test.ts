@@ -25,7 +25,12 @@ import {
 } from '../../../src/lib/distributions/index.ts';
 import { Random } from '../../../src/lib/random/index.ts';
 
-function integral(d: ContinuousDistribution, a: number, b: number, g: (x: number) => number = () => 1) {
+function integral(
+  d: ContinuousDistribution,
+  a: number,
+  b: number,
+  g: (x: number) => number = () => 1,
+) {
   return simpsonIntegral((x) => g(x) * d.pdf(x), a, b, 4000);
 }
 

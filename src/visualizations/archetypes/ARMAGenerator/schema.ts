@@ -31,6 +31,96 @@ export const parametersSchema = z.discriminatedUnion('modo', [
     .strict(),
   z
     .object({
+      modo: z.enum(['ar', 'ma', 'arma']),
+      ar: coefficients,
+      ma: coefficients,
+      constante: z.number().min(-20).max(20).optional(),
+      n: z.number().int().min(50).max(1000).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('raices'),
+      ar: coefficients,
+      ma: coefficients,
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('arima'),
+      d: z.number().int().min(0).max(2).optional(),
+      phi: z.number().min(-0.9).max(0.9).optional(),
+      theta: z.number().min(-0.9).max(0.9).optional(),
+      constante: z.number().min(-0.5).max(0.5).optional(),
+      /** Observed series to forecast instead of a simulated one. */
+      datos: z.array(z.number()).min(3).max(300).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('sarima'),
+      theta: z.number().min(-0.9).max(0.9).optional(),
+      thetaEstacional: z.number().min(-0.9).max(0.9).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('identificacion'),
+      /** Index of the hidden model; by default it follows the seed. */
+      modelo: z.number().int().min(0).max(4).optional(),
+      n: z.number().int().min(50).max(1000).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.enum(['criterios', 'auto-arima']),
+      modelo: z.number().int().min(0).max(4).optional(),
+      n: z.number().int().min(50).max(1000).optional(),
+      criterio: z.enum(['aic', 'aicc', 'bic']).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('residuos'),
+      modelo: z.number().int().min(0).max(4).optional(),
+      p: z.number().int().min(0).max(3).optional(),
+      q: z.number().int().min(0).max(3).optional(),
+      n: z.number().int().min(50).max(1000).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('estimacion'),
+      phi: z.number().min(-0.9).max(0.9).optional(),
+      theta: z.number().min(-0.9).max(0.9).optional(),
+      n: z.number().int().min(50).max(2000).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('box-jenkins'),
+      phi: z.number().min(-0.9).max(0.9).optional(),
+      n: z.number().int().min(60).max(600).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.enum(['arfima', 'hurst']),
+      d: z.number().min(-0.4).max(0.45).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
       modo: z.literal('kpss'),
       proceso: z.enum(['ruido', 'ar1', 'caminata']).optional(),
       phi: z.number().min(-0.95).max(0.99).optional(),
