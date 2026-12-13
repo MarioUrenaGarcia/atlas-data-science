@@ -99,6 +99,7 @@ El valle del hiperparámetro importante, la zona donde el error es menor que 0.3
 :::figura[Dieciséis evaluaciones al azar: dieciséis valores distintos del hiperparámetro importante; con esta semilla uno cae en el valle y el mejor error es cercano a 0.21.]{componente="HyperparameterSearch"}
 ```yaml
 modo: aleatoria
+semilla: 501865
 valores:
   lado: 4
 ```
@@ -115,6 +116,7 @@ valores:
 :::figura[Cuatro evaluaciones: con esta semilla ningún punto cae en el valle y el mejor error es cercano a 0.79; cambia la semilla para ver resultados muy distintos.]{componente="HyperparameterSearch"}
 ```yaml
 modo: aleatoria
+semilla: 501865
 valores:
   lado: 2
 ```

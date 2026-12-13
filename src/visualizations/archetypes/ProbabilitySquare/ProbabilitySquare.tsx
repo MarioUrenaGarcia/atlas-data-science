@@ -22,6 +22,8 @@ import type { ProbabilitySquareConfig } from './schema.ts';
 const STAGES_PER_SECOND = 0.55;
 const RESCALE_MS = 1100;
 const GAP = 28;
+/** Average width of a label character, to decide when names need two rows. */
+const CHAR_WIDTH = 6.6;
 const MAX_SIDE = 340;
 const LABEL_MIN_AREA = 900;
 const DIGITS = 3;
@@ -197,7 +199,7 @@ export default function ProbabilitySquare({ params, title }: VisualizationProps)
         aspect={config.modo === 'bayes' ? 0.5 : 0.62}
         minHeight={240}
         maxHeight={MAX_SIDE + 70}
-        margins={{ top: 28, right: 12, bottom: 30, left: 12 }}
+        margins={{ top: 42, right: 12, bottom: 44, left: 12 }}
       >
         {(box) => {
           const panels = config.modo === 'bayes' ? 2 : 1;
@@ -219,6 +221,16 @@ export default function ProbabilitySquare({ params, title }: VisualizationProps)
             return { x, width: priors[index] ?? 0, px, pwidth: post[index] ?? 0 };
           });
           const lerp = (a: number, b: number) => a + (b - a) * rescale;
+          const newSpace = `Nuevo espacio: solo ${eventName}`;
+          // Below the right square, in two lines when the square is narrower than the sentence.
+          const newSpaceLines =
+            newSpace.length * CHAR_WIDTH > side
+              ? ['Nuevo espacio:', `solo ${eventName}`]
+              : [newSpace];
+          // Column names alternate between two rows when any of them is wider than its column.
+          const crowded = columns.some(
+            (column, index) => (labels[index] ?? '').length * CHAR_WIDTH > column.width * side - 2,
+          );
           return (
             <g aria-hidden="true">
               <rect
@@ -242,11 +254,15 @@ export default function ProbabilitySquare({ params, title }: VisualizationProps)
                   />
                   <text
                     x={right + side / 2}
-                    y={top - 10}
+                    y={top + side + 18}
                     textAnchor="middle"
                     className={svgStyles.label}
                   >
-                    Nuevo espacio: solo {eventName}
+                    {newSpaceLines.map((line, k) => (
+                      <tspan key={k} x={right + side / 2} dy={k === 0 ? 0 : 14}>
+                        {line}
+                      </tspan>
+                    ))}
                   </text>
                 </>
               )}
@@ -311,8 +327,14 @@ export default function ProbabilitySquare({ params, title }: VisualizationProps)
                       />
                     )}
                     <text
-                      x={x + width / 2}
-                      y={top - 10}
+                      x={Math.min(
+                        left + side - ((labels[index] ?? '').length * CHAR_WIDTH) / 2,
+                        Math.max(
+                          left + ((labels[index] ?? '').length * CHAR_WIDTH) / 2,
+                          x + width / 2,
+                        ),
+                      )}
+                      y={crowded && index % 2 === 1 ? top - 24 : top - 8}
                       textAnchor="middle"
                       className={svgStyles.label}
                     >

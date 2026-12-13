@@ -1,7 +1,7 @@
 import { scaleLinear } from 'd3-scale';
 import { useMemo, useState } from 'react';
 import { normal } from '../../../lib/distributions/index.ts';
-import { formatNumber } from '../../../lib/format/number.ts';
+import { formatNumber, texExponents } from '../../../lib/format/number.ts';
 import { Random } from '../../../lib/random/index.ts';
 import { mean } from '../../../lib/stats/index.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
@@ -136,7 +136,7 @@ export function DualityView({ title, n: n0, mu, sigma, level: l0, seed }: Dualit
       ]}
       description={description}
     >
-      <FormulaLine tex={header} />
+      <FormulaLine tex={texExponents(header)} />
       <ChartSvg
         label={description}
         aspect={0.55}

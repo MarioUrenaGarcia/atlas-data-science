@@ -2,6 +2,8 @@ import MiniSearch from 'minisearch';
 import { describe, expect, it } from 'vitest';
 import { INDEX_OPTIONS, type SearchDocument } from '../../../src/lib/search/config.ts';
 import {
+  centrality,
+  matchQuality,
   rankScore,
   titleCoverage,
   titleTerms,
@@ -107,5 +109,42 @@ describe('titleCoverage', () => {
     const short = titleCoverage('Distribución de Poisson', ['poisson'], weights);
     const long = titleCoverage('Distribución de Poisson inflada en ceros', ['poisson'], weights);
     expect(short).toBeGreaterThan(long);
+  });
+});
+
+describe('matchQuality', () => {
+  it('ranks an exact word above a prefix and a prefix above a fuzzy match', () => {
+    expect(matchQuality('normal', 'normal')).toBe(1);
+    expect(matchQuality('normal', 'normalizacion')).toBeCloseTo(6 / 13);
+    expect(matchQuality('poison', 'poisson')).toBeCloseTo(1 - 1 / 7);
+  });
+
+  it('keeps a prefix match from covering a long title as fully as the exact word', () => {
+    // As in the Atlas, many titles start with "distribución", so that word weighs little.
+    const weights = titleWeights([
+      'Distribución normal',
+      'Normalización por norma',
+      ...OTHER_DISTRIBUTIONS.map((name) => `Distribución ${name}`),
+    ]);
+    const exact = titleCoverage('Distribución normal', ['normal'], weights, ['normal']);
+    const prefix = titleCoverage('Normalización por norma', ['normalizacion', 'norma'], weights, [
+      'normal',
+    ]);
+    expect(exact).toBeGreaterThan(prefix);
+  });
+});
+
+describe('centrality', () => {
+  it('grows with the concepts that depend on one and stays between 0 and 1', () => {
+    expect(centrality(0, 100)).toBe(0);
+    expect(centrality(100, 100)).toBe(1);
+    expect(centrality(10, 100)).toBeLessThan(centrality(50, 100));
+    expect(centrality(5, 0)).toBe(0);
+  });
+
+  it('breaks a tie between equally covered titles in favor of the more central one', () => {
+    expect(rankScore(10, 0.5, centrality(90, 140))).toBeGreaterThan(
+      rankScore(10, 0.5, centrality(18, 140)),
+    );
   });
 });

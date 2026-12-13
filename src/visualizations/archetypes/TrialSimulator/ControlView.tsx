@@ -12,10 +12,16 @@ import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 import { useParameters } from '../../core/useParameters.ts';
 import { useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import { FitText } from '../../shared/FitText.tsx';
+import { separate } from '../../shared/textFit.ts';
 import { EstimateHistogram } from '../../shared/EstimateHistogram.tsx';
 import type { ControlConfig } from './schema.ts';
 import styles from './TrialSimulator.module.css';
 import { averageOf, pilotDomain, sdOf, useRepeatedTrials } from './useRepeatedTrials.ts';
+
+// Each moment label may use 60 % of the width between the two columns of points.
+const MOMENT_LABEL_SHARE = 0.6;
+const END_LABEL_GAP = 15;
 
 const DEFAULT_REPETITIONS = 300;
 
@@ -148,6 +154,9 @@ export function ControlView({
             { rows: d.treated, color: DATA_COLORS.secondary, name: 'tratado' },
             { rows: d.control, color: DATA_COLORS.tertiary, name: 'control' },
           ];
+          // The two group names at the end of the lines are pushed apart when the lines end close together.
+          const ends = groups.map((g) => y(average(g.rows.map((r) => r[1]))));
+          const endLabelY = separate(ends, END_LABEL_GAP);
           return (
             <g>
               <Axis
@@ -158,22 +167,26 @@ export function ControlView({
                 ticks={5}
                 label={`${config.variable}${unit ? ` (${config.unidad})` : ''}`}
               />
-              <text
+              <FitText
                 x={x(0)}
-                y={box.inner.top + box.inner.height + 20}
-                textAnchor="middle"
+                y={box.inner.top + box.inner.height + 14}
+                text={m0}
+                maxWidth={box.inner.width * MOMENT_LABEL_SHARE}
+                fontSize={12}
+                minFontSize={9}
+                verticalAlign="top"
                 className={styles.label}
-              >
-                {m0}
-              </text>
-              <text
+              />
+              <FitText
                 x={x(1)}
-                y={box.inner.top + box.inner.height + 20}
-                textAnchor="middle"
+                y={box.inner.top + box.inner.height + 14}
+                text={m1}
+                maxWidth={box.inner.width * MOMENT_LABEL_SHARE}
+                fontSize={12}
+                minFontSize={9}
+                verticalAlign="top"
                 className={styles.label}
-              >
-                {m1}
-              </text>
+              />
               {groups.map((g, gi) => (
                 <g key={g.name}>
                   <g aria-hidden="true">
@@ -199,7 +212,7 @@ export function ControlView({
                   />
                   <text
                     x={x(1) + 10}
-                    y={y(average(g.rows.map((r) => r[1])))}
+                    y={endLabelY[gi]}
                     dominantBaseline="middle"
                     className={styles.label}
                   >{`grupo ${g.name}`}</text>

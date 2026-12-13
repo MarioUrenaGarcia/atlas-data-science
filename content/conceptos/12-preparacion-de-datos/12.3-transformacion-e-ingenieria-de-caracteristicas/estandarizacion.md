@@ -130,7 +130,7 @@ eje:
 
 ## Conexiones
 
-Cada valor estandarizado es una [[puntuaciones-z-muestrales|puntuación z]], calculada con la [[media-aritmetica]] y la [[desviacion-estandar-muestral]]. Es la alternativa al [[escalamiento-min-max]] cuando no hay un rango natural, y el [[escalamiento-robusto]] la sustituye cuando hay extremos. La correlación de Pearson es la [[covarianza-muestral]] de dos variables estandarizadas, y la normal estándar de [[normal-estandar-y-puntuacion-z]] es la versión poblacional de la misma operación.
+Cada valor estandarizado es una [[puntuaciones-z-muestrales|puntuación z]], calculada con la [[media-aritmetica]] y la [[desviacion-estandar-muestral]]. Es la alternativa al [[escalamiento-min-max]] cuando no hay un rango natural, y el [[escalamiento-robusto]] la sustituye cuando hay extremos. La correlación de Pearson es la [[covarianza-muestral]] de dos variables estandarizadas, y la normal estándar de [[normal-estandar-y-puntuacion-z]] es la versión poblacional de la misma operación. La media y la desviación se calculan solo con el entrenamiento, como exige la [[particion-en-entrenamiento-validacion-y-prueba]].
 
 ## Formulario
 

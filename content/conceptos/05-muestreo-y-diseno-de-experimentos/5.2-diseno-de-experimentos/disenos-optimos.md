@@ -145,6 +145,21 @@ comparar:
 - **Confiar en el primer resultado del algoritmo:** los algoritmos de intercambio pueden quedar en óptimos locales; se repiten desde varios puntos de partida.
 - **Comparar determinantes de modelos distintos**, que no son comparables; se compara la eficiencia para el mismo modelo.
 
+:::figura[Error de suponer un modelo de primer orden: el diseño D-óptimo para ese modelo pone las seis corridas en las esquinas y ninguna en el centro, así que no hay forma de ver si la respuesta se curva.]{componente="ResponseSurface"}
+```yaml
+modo: optimo-d
+modelo: lineal
+puntos:
+  - [0, 0]
+  - [0.5, 0]
+  - [0, 0.5]
+  - [-0.5, 0]
+  - [0, -0.5]
+  - [0.5, 0.5]
+factores: [Dosis de fertilizante codificada, Densidad de siembra codificada]
+```
+:::
+
 ## Conexiones
 
 Los diseños óptimos generalizan al [[diseno-compuesto-central]] cuando la región o el número de corridas no se ajustan a los diseños clásicos. Su criterio se basa en el [[determinante-como-factor-de-volumen|determinante]] de la matriz de información, y su búsqueda es un [[problema-de-optimizacion]] combinatorio que se resuelve con métodos de intercambio parecidos al [[descenso-por-coordenadas]].
@@ -156,7 +171,9 @@ $$
 \max_{\mathbf{x}_1, \dots, \mathbf{x}_n \in \mathcal{R}} \left|\mathbf{X}^\top \mathbf{X}\right|
 $$
 
-- $\mathbf{X}$: matriz del modelo con filas $\mathbf{f}(\mathbf{x}_i)^\top$.
+- $\mathbf{x}_1, \dots, \mathbf{x}_n$: puntos de las $n$ corridas; $\mathcal{R}$: región experimental permitida.
+- $\mathbf{X}$: matriz del modelo con filas $\mathbf{f}(\mathbf{x}_i)^\top$; $\mathbf{f}$: vector de términos del modelo; $\top$: transpuesta.
+- $\left|\cdot\right|$: determinante; el diseño D-óptimo lo hace máximo.
 :::
 
 :::formula[Covarianza de los coeficientes]
@@ -164,7 +181,8 @@ $$
 \operatorname{Var}(\hat{\boldsymbol{\beta}}) = \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}
 $$
 
-- $\sigma^2$: varianza del error.
+- $\hat{\boldsymbol{\beta}}$: vector de coeficientes estimados por mínimos cuadrados.
+- $\sigma^2$: varianza del error; $\mathbf{X}$: matriz del modelo; $^{-1}$: inversa.
 :::
 
 :::formula[Eficiencia por corrida]
@@ -172,6 +190,7 @@ $$
 \frac{\left|\mathbf{X}^\top\mathbf{X}\right|^{1/p}}{n}
 $$
 
+- $\left|\mathbf{X}^\top\mathbf{X}\right|$: determinante de la matriz de información; $\mathbf{X}$: matriz del modelo.
 - $p$: número de parámetros; $n$: número de corridas.
 :::
 
@@ -180,5 +199,7 @@ $$
 d(\mathbf{x}) = n\,\mathbf{f}(\mathbf{x})^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{f}(\mathbf{x})
 $$
 
-- En un diseño D-óptimo continuo, $\max_{\mathbf{x} \in \mathcal{R}} d(\mathbf{x}) = p$.
+- $d(\mathbf{x})$: varianza de la predicción en $\mathbf{x}$, multiplicada por $n/\sigma^2$.
+- $n$: corridas; $\mathbf{f}(\mathbf{x})$: términos del modelo en $\mathbf{x}$; $\mathbf{X}$: matriz del modelo.
+- En un diseño D-óptimo continuo, $\max_{\mathbf{x} \in \mathcal{R}} d(\mathbf{x}) = p$, con $p$ parámetros y $\mathcal{R}$ la región experimental.
 :::

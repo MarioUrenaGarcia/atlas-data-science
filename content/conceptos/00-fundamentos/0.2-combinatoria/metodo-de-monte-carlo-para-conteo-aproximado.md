@@ -111,10 +111,11 @@ limite: 100
 - **Muestrear de forma no uniforme.** Si las muestras no son uniformes en $U$, la fracción observada no estima $|A|/|U|$.
 - **Confiar en pocas muestras cuando $p$ es pequeño.** Con 100 muestras y $p = 0.002$, lo más probable es no ver ningún acierto y estimar 0.
 
-:::figura[Con suma máxima 15 solo 137 de los $2^{20}$ subconjuntos cumplen, $p = 0.00013$: durante cientos de muestras no hay ningún acierto y la estimación vale 0; el primer acierto, hacia las 1000 muestras, la lleva a cerca de 1000, siete veces el valor real.]{componente="MonteCarloCounting"}
+:::figura[Con suma máxima 15 solo 137 de los $2^{20}$ subconjuntos cumplen, $p = 0.00013$: durante cientos de muestras no hay ningún acierto y la estimación vale 0; con la semilla 109 el primer acierto llega en la muestra 970 y la lleva a 1081, casi ocho veces el valor real.]{componente="MonteCarloCounting"}
 ```yaml
 problema: subconjuntos-suma
 limite: 15
+semilla: 109
 ```
 :::
 - **Esperar convergencia rápida.** Pasar de 1000 a 10000 muestras solo reduce el error a cerca de un tercio.

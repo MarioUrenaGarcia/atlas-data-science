@@ -94,7 +94,7 @@ $$
 
 ## Cómo usar la visualización
 
-Cada círculo es un intervalo de probabilidad predicha: su posición horizontal es la probabilidad promedio y la vertical, la fracción observada de positivos; su tamaño crece con el número de casos, y la línea que lo une con la diagonal es su error. El panel da el error de calibración esperado antes y después de recalibrar. Los selectores eligen el modelo y el método; la mitad de los datos ajusta la recalibración y la otra mitad la evalúa.
+Cada círculo es un intervalo de probabilidad predicha: su posición horizontal es la probabilidad promedio y la vertical, la fracción observada de positivos; su tamaño crece con el número de casos, y la línea que lo une con la diagonal es su error. El panel da el error de calibración esperado antes y después de recalibrar. Los selectores eligen el modelo y el método; la mitad de los datos ajusta la recalibración y la otra mitad la evalúa. La vista abre con todos los casos de evaluación; con el botón de reinicio, la reproducción los agrega por lotes y los puntos del diagrama se asientan.
 
 Observa la forma del modelo sobreconfiado y cambia al subconfiado. Reduce los casos a 300 y observa el ruido. Aplica una recalibración y compara el error de calibración.
 

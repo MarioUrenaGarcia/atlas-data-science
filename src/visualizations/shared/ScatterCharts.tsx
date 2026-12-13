@@ -42,7 +42,7 @@ export function StackedHistogram({
       aspect={0.7}
       minHeight={240}
       maxHeight={360}
-      margins={{ top: 12, right: 12, bottom: 46, left: 44 }}
+      margins={{ top: 12, right: 12, bottom: 46, left: 54 }}
     >
       {(box) => {
         const { left, top, width, height } = box.inner;

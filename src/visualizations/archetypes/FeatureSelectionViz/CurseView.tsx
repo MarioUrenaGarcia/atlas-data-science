@@ -138,7 +138,7 @@ export function CurseView({
           aspect={0.7}
           minHeight={240}
           maxHeight={360}
-          margins={{ top: 12, right: 12, bottom: 46, left: 52 }}
+          margins={{ top: 12, right: 20, bottom: 46, left: 52 }}
         >
           {(box) => {
             const { left, top, width, height } = box.inner;

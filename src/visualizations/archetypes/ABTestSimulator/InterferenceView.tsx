@@ -104,7 +104,7 @@ export function InterferenceView({
   const estimates = trials.series[0] ?? [];
   const others = trials.series[1] ?? [];
   const f = (v: number) => formatNumber(v, 2);
-  const header = `y_i = \\tau\\,T_i + \\gamma\\,\\tau\\,\\bar{T}_{\\mathcal{N}(i)} + \\varepsilon_i,\\quad \\text{efecto total} = \\tau(1 + \\gamma) = ${f(totalEffect)},\\quad \\hat{\\tau} = ${f(current.estimate)}`;
+  const header = `y_i = \\tau\\,T_i + \\gamma\\,\\tau\\,e_i + \\varepsilon_i,\\quad \\text{efecto total} = \\tau(1 + \\gamma) = ${f(totalEffect)},\\quad \\hat{\\tau} = ${f(current.estimate)}`;
   const description =
     `${config.usuarios} usuarios en ${config.comunidades} comunidades, aleatorizados ${design === 'individual' ? 'uno por uno' : 'por comunidad'}. ` +
     `Efecto total de lanzar el cambio a todos: ${f(totalEffect)}; estimación de este experimento ${f(current.estimate)}.`;

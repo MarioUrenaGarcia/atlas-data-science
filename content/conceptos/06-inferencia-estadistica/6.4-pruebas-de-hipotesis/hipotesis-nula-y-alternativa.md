@@ -112,7 +112,7 @@ verdad: alternativa
 - **Plantear la hipótesis después de ver los datos.** Elegir la dirección a la vista de los resultados invalida el nivel de significancia.
 - **Poner en $H_1$ lo que se quiere que no ocurra.** La carga de la prueba recae sobre $H_1$; lo que se quiere demostrar va ahí.
 
-:::figura[Datos generados bajo la nula: con 9 observaciones y nivel 0.05, uno de cada veinte estudios rechaza por azar.]{componente="HypothesisTestViz"}
+:::figura[Datos generados bajo la nula: con 9 observaciones y nivel 0.05, en promedio uno de cada veinte estudios rechaza por azar (en estos 400, el 3 %).]{componente="HypothesisTestViz"}
 ```yaml
 modo: potencia
 efecto: 0.5
@@ -132,7 +132,7 @@ $$
 H_0: \theta \in \Theta_0\qquad \text{frente a}\qquad H_1: \theta \in \Theta_1
 $$
 
-- $\theta$: parámetro; $\Theta_0$, $\Theta_1$: conjuntos disjuntos de valores.
+- $H_0$, $H_1$: hipótesis nula y alternativa; $\theta$: parámetro; $\Theta_0$, $\Theta_1$: conjuntos disjuntos de valores del parámetro.
 :::
 
 :::formula[Ejemplo bilateral para una media]

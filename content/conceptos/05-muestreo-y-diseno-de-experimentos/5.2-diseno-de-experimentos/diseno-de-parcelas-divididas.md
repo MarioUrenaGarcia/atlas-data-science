@@ -185,6 +185,37 @@ repeticiones: 300
 - **No darse cuenta de que el experimento es de parcelas divididas.** Ocurre a menudo en la industria, cuando un factor se cambia una vez por día y otro en cada pieza.
 - **Esperar mucha precisión en el factor de parcela grande con pocos bloques:** sus grados de libertad son $(r-1)(a-1)$.
 
+:::figura[Error de esperar precisión en el factor de parcela grande con pocos bloques: con solo 2 bloques, el error estándar del riego es varias veces el de las variedades, que se comparan dentro de cada parcela grande.]{componente="FieldExperiment"}
+```yaml
+diseno: parcelas-divididas
+filas: 2
+columnas: 6
+tratamientos:
+  - nombre: Sin riego
+    efecto: 0
+  - nombre: Riego por goteo
+    efecto: 1
+subtratamientos:
+  - nombre: Variedad temprana
+    efecto: 0
+  - nombre: Variedad intermedia
+    efecto: 0.3
+  - nombre: Variedad tardía
+    efecto: 0.6
+gradiente:
+  filas: 1
+  columnas: 1
+ruido: 0.25
+ruidoParcela: 0.6
+base: 5
+variable: Rendimiento de sorgo
+unidad: t/ha
+nombreUnidad: Subparcela
+nombreBloque: Bloque
+repeticiones: 300
+```
+:::
+
 ## Conexiones
 
 El diseño de parcelas divididas es un [[disenos-factoriales|diseño factorial]] con dos tamaños de [[unidades-experimentales-y-unidades-de-observacion|unidad experimental]], y comparte con los [[disenos-anidados]] la idea de una variación en capas. Las parcelas grandes se organizan con [[bloqueo]], y el análisis completo se hace con modelos mixtos, en los que $\delta_{ij}$ es un efecto aleatorio.
@@ -196,6 +227,8 @@ $$
 y_{ijk} = \mu + \rho_i + \alpha_j + \delta_{ij} + \beta_k + (\alpha\beta)_{jk} + \varepsilon_{ijk}
 $$
 
+- $y_{ijk}$: respuesta de la subparcela con el nivel $k$ del factor de subparcela, en la parcela grande del bloque $i$ con el nivel $j$ del factor de parcela grande.
+- $\mu$: media general; $\rho_i$: efecto del bloque; $\alpha_j$: efecto del factor de parcela grande; $\beta_k$: efecto del factor de subparcela; $(\alpha\beta)_{jk}$: interacción.
 - $\delta_{ij}$: error de parcela grande; $\varepsilon_{ijk}$: error de subparcela.
 :::
 
@@ -204,7 +237,9 @@ $$
 \operatorname{Var}(\bar{y}_{\cdot j' \cdot} - \bar{y}_{\cdot j \cdot}) = \frac{2(\sigma^2 + b\,\sigma_\delta^2)}{rb}
 $$
 
-- $r$: bloques; $b$: subparcelas por parcela grande; $\sigma_\delta^2$: varianza de parcela grande.
+- $\bar{y}_{\cdot j \cdot}$, $\bar{y}_{\cdot j' \cdot}$: medias de dos niveles $j$ y $j'$ del factor de parcela grande, promediadas sobre bloques y subparcelas.
+- $r$: bloques; $b$: subparcelas por parcela grande.
+- $\sigma_\delta^2$: varianza de parcela grande; $\sigma^2$: varianza de subparcela.
 :::
 
 :::formula[Varianza de la comparación del factor de subparcela]
@@ -212,5 +247,6 @@ $$
 \operatorname{Var}(\bar{y}_{\cdot\cdot k'} - \bar{y}_{\cdot\cdot k}) = \frac{2\sigma^2}{ra}
 $$
 
-- $a$: niveles del factor de parcela grande; $\sigma^2$: varianza de subparcela.
+- $\bar{y}_{\cdot\cdot k}$, $\bar{y}_{\cdot\cdot k'}$: medias de dos niveles $k$ y $k'$ del factor de subparcela.
+- $r$: bloques; $a$: niveles del factor de parcela grande; $\sigma^2$: varianza de subparcela.
 :::

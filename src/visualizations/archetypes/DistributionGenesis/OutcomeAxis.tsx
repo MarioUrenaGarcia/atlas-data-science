@@ -1,4 +1,5 @@
 import svgStyles from '../../core/svg/svg.module.css';
+import { AxisTitle } from '../../shared/AxisTitle.tsx';
 
 /** Minimum horizontal room per tick label, in pixels. */
 const TICK_SPACING = 30;
@@ -8,7 +9,8 @@ interface OutcomeAxisProps {
   baseline: number;
   integers: readonly number[];
   labels?: readonly string[];
-  label: string;
+  /** Title lines, already wrapped to the chart width. */
+  label: readonly string[];
 }
 
 /** Integer or categorical horizontal axis centered on each outcome. */
@@ -31,14 +33,7 @@ export function OutcomeAxis({ x, baseline, integers, labels, label }: OutcomeAxi
           </text>
         </g>
       ))}
-      <text
-        x={(left + right) / 2}
-        y={baseline + 32}
-        textAnchor="middle"
-        className={svgStyles.axisLabel}
-      >
-        {label}
-      </text>
+      <AxisTitle x={(left + right) / 2} baseline={baseline} lines={label} />
     </g>
   );
 }

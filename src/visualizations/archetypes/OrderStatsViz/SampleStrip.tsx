@@ -5,6 +5,8 @@ import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 
 const STRIP_HEIGHT = 92;
 const POINT_RADIUS = 7;
+/** Smallest distance in pixels between two rank labels. */
+const RANK_GAP = 14;
 
 interface SampleStripProps {
   /** The current sample, sorted. */
@@ -34,6 +36,25 @@ export function SampleStrip({ values, domain, color, label }: SampleStripProps) 
           .range([box.inner.left, box.inner.left + box.inner.width]);
         const mid = box.inner.top + box.inner.height / 2;
         const showRanks = values.length <= 12;
+        // Rank labels that would touch another are dropped; the extremes and the ranks drawn in a
+        // distinct color (the statistic being followed) are placed first.
+        const counts = new Map<string, number>();
+        values.forEach((_, i) => counts.set(color(i + 1), (counts.get(color(i + 1)) ?? 0) + 1));
+        const common = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+        const order = values.map((_, i) => i).sort((a, b) => priority(b) - priority(a) || a - b);
+        function priority(i: number) {
+          if (color(i + 1) !== common && counts.size > 1) return 2;
+          return i === 0 || i === values.length - 1 ? 1 : 0;
+        }
+        const labeled = new Set<number>();
+        const placed: number[] = [];
+        for (const i of order) {
+          const px = x(values[i] ?? 0);
+          if (placed.every((other) => Math.abs(other - px) >= RANK_GAP)) {
+            labeled.add(i);
+            placed.push(px);
+          }
+        }
         return (
           <>
             <Axis
@@ -61,7 +82,7 @@ export function SampleStrip({ values, domain, color, label }: SampleStripProps) 
                       fill={color(i + 1)}
                       fillOpacity={0.85}
                     />
-                    {showRanks && (
+                    {showRanks && labeled.has(i) && (
                       <text
                         x={x(value)}
                         y={mid - POINT_RADIUS - 4}

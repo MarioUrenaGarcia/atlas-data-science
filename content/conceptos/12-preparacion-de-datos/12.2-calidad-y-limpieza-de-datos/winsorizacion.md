@@ -113,7 +113,7 @@ p: 0.2
 
 ## Conexiones
 
-Los límites son [[cuantiles-cuartiles-deciles-y-percentiles|percentiles]] de la variable, y el promedio de los datos winsorizados es la [[media-winsorizada]]. La winsorización solo tiene sentido para extremos legítimos, que se separan de los errores en [[valores-atipicos-vs-errores-de-captura]]. Reduce la [[varianza-muestral]] y la influencia de los extremos en el [[coeficiente-de-correlacion-de-pearson]], mientras que la [[correlacion-de-spearman]], basada en rangos, casi no cambia.
+Los límites son [[cuantiles-cuartiles-deciles-y-percentiles|percentiles]] de la variable, y el promedio de los datos winsorizados es la [[media-winsorizada]]. La winsorización solo tiene sentido para extremos legítimos, que se separan de los errores en [[valores-atipicos-vs-errores-de-captura]]. Reduce la [[varianza-muestral]] y la influencia de los extremos en el [[coeficiente-de-correlacion-de-pearson]], mientras que la [[correlacion-de-spearman]], basada en rangos, casi no cambia. Los percentiles de corte se calculan con el entrenamiento; fijarlos con todos los datos es una forma de [[fuga-de-datos]].
 
 ## Formulario
 

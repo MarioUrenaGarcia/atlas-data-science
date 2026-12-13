@@ -96,6 +96,7 @@ export default function CalculusViz({ params, title }: VisualizationProps) {
           id={config.funcion}
           from={config.desde}
           to={config.hasta}
+          origin={config.origen ?? config.desde}
           scale={config.escala ?? 1}
           name={config.nombre ?? 'F'}
         />

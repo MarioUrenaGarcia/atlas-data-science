@@ -21,6 +21,9 @@ import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './FeatureTransformViz.module.css';
 import { HistBars } from './marks.tsx';
 
+/** Distance of the log-likelihood axis title from the axis, wide enough for four-digit negative ticks. */
+const LL_LABEL_OFFSET = 54;
+
 const LAMBDA_LO = -2;
 const LAMBDA_HI = 3;
 const LAMBDA_STEP = 0.1;
@@ -171,7 +174,7 @@ export function PowerView({ title, family, values, label, lambda: lambda0 }: Pow
                   orientation="bottom"
                   position={base}
                   ticks={5}
-                  label={`${label} transformada`}
+                  label="Valor transformado"
                 />
                 <HistBars
                   values={transformed}
@@ -199,7 +202,7 @@ export function PowerView({ title, family, values, label, lambda: lambda0 }: Pow
           aspect={0.75}
           minHeight={240}
           maxHeight={360}
-          margins={{ top: 12, right: 16, bottom: 44, left: 56 }}
+          margins={{ top: 12, right: 16, bottom: 44, left: 68 }}
         >
           {(box) => {
             const x = scaleLinear()
@@ -217,8 +220,14 @@ export function PowerView({ title, family, values, label, lambda: lambda0 }: Pow
                   position={box.inner.left}
                   gridLength={box.inner.width}
                   ticks={5}
-                  label="ℓ(λ)"
                 />
+                <text
+                  transform={`translate(${box.inner.left - LL_LABEL_OFFSET},${box.inner.top + box.inner.height / 2}) rotate(-90)`}
+                  textAnchor="middle"
+                  className={styles.axisTitle}
+                >
+                  ℓ(λ)
+                </text>
                 <Axis
                   scale={x}
                   orientation="bottom"

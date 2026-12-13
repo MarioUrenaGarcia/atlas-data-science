@@ -142,7 +142,7 @@ export function PrivacyView(props: PrivacyViewProps) {
             className={`${styles.group} ${members.length === 1 ? styles.groupUnique : ''}`}
           >
             <span className={styles.groupKey}>
-              {key === '' ? 'Todos' : key.replace(/\|/g, ' · ')}
+              {key === '' ? 'Todos' : key.replace(/\|/g, ' / ')}
             </span>
             {members.map((i) => (
               <span

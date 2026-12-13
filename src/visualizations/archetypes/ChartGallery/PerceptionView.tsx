@@ -12,6 +12,7 @@ import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './ChartGallery.module.css';
+import { wrapLabel } from './labels.ts';
 
 const ENCODINGS = [
   'Posición sobre una escala común',
@@ -132,13 +133,16 @@ export function PerceptionView({ title, a: a0, b: b0 }: PerceptionViewProps) {
           const cw = box.inner.width / COLUMNS;
           const ch = box.inner.height / rows;
           const pad = 14;
+          // Panel titles wrap on narrow screens; every panel reserves room for the longest one.
+          const titles = ENCODINGS.map((name, k) => wrapLabel(`${k + 1}. ${name}`, cw - 2 * pad));
+          const titleBand = 8 + 14 * Math.max(...titles.map((t) => t.length));
           return (
             <g>
               {ENCODINGS.slice(0, shown).map((name, k) => {
                 const left = box.inner.left + (k % COLUMNS) * cw + pad;
-                const top = box.inner.top + Math.floor(k / COLUMNS) * ch + 22;
+                const top = box.inner.top + Math.floor(k / COLUMNS) * ch + titleBand;
                 const w = cw - 2 * pad;
-                const h = ch - 22 - pad - 16;
+                const h = ch - titleBand - pad - 16;
                 const bottom = top + h;
                 const unit = (v: number) => (h * v) / MAX;
                 let body: ReactNode;
@@ -282,7 +286,15 @@ export function PerceptionView({ title, a: a0, b: b0 }: PerceptionViewProps) {
                 return (
                   <g key={name}>
                     <text x={left} y={top - 8} className={styles.chartLabel}>
-                      {k + 1}. {name}
+                      {(titles[k] ?? []).map((line, j, lines) => (
+                        <tspan
+                          key={j}
+                          x={left}
+                          dy={j === 0 ? `${-(lines.length - 1) * 1.15}em` : '1.15em'}
+                        >
+                          {line}
+                        </tspan>
+                      ))}
                     </text>
                     <g aria-hidden="true">{body}</g>
                     <text

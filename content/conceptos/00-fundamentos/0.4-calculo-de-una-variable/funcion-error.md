@@ -102,6 +102,7 @@ modo: acumulada
 funcion: gauss
 desde: -3
 hasta: 3
+origen: 0
 escala: 1.1284
 nombre: erf
 ```

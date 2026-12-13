@@ -35,6 +35,8 @@ import { classHistogram, scoredData } from './scores.ts';
 const BINS = 40;
 const THRESHOLD_STEP = 0.05;
 const STEPS_PER_SECOND = 8;
+/** Width in pixels the "se predice positivo" label needs to the right of the threshold. */
+const THRESHOLD_LABEL_ROOM = 130;
 const f3 = (x: number) => formatNumber(x, 3);
 
 const METRIC_LABELS: Record<MetricId, string> = {
@@ -215,8 +217,15 @@ export function ThresholdView({ config, conceptId, title }: ThresholdViewProps) 
           {({ x, box }) => (
             <g aria-hidden="true">
               <line x1={x(threshold)} x2={x(threshold)} y1={box.inner.top} y2={box.inner.top + box.inner.height} stroke={DATA_COLORS.text} strokeWidth={2} strokeDasharray="6 4" />
-              <text x={x(threshold) + 6} y={box.inner.top + 14} fontSize={12} fill="var(--color-text-muted)">
-                se predice positivo
+              {/* Near the right edge the label goes to the left of the line so it stays inside the chart. */}
+              <text
+                x={x(threshold) + (x(threshold) > box.inner.left + box.inner.width - THRESHOLD_LABEL_ROOM ? -6 : 6)}
+                y={box.inner.top + 14}
+                fontSize={12}
+                textAnchor={x(threshold) > box.inner.left + box.inner.width - THRESHOLD_LABEL_ROOM ? 'end' : 'start'}
+                fill="var(--color-text-muted)"
+              >
+                {x(threshold) > box.inner.left + box.inner.width - THRESHOLD_LABEL_ROOM ? 'positivo a la derecha' : 'se predice positivo'}
               </text>
             </g>
           )}
@@ -257,7 +266,8 @@ export function ThresholdView({ config, conceptId, title }: ThresholdViewProps) 
           {({ x, y }) => (
             <g aria-hidden="true">
               <circle cx={x(tpr)} cy={y(values.precision)} r={7} fill={DATA_COLORS.text} stroke="var(--color-surface)" strokeWidth={2} />
-              <text x={x(0.05)} y={y(0.08)} fontSize={13} fill="var(--color-text)">{`AP = ${f3(ap)}`}</text>
+              {/* The label sits clear of the dashed prevalence line, above it when the line is low and below it otherwise. */}
+              <text x={x(0.05)} y={y(prevalence < 0.5 ? Math.min(0.95, prevalence + 0.1) : prevalence - 0.08)} fontSize={13} fill="var(--color-text)">{`AP = ${f3(ap)}`}</text>
             </g>
           )}
         </FunctionPlot>

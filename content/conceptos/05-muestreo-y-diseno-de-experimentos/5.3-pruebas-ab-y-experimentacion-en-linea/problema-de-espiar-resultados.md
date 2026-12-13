@@ -28,7 +28,7 @@ visualizacion:
   componente: ABTestSimulator
   parametros:
     modo: espiar
-    experimentos: 100
+    experimentos: 400
     revisiones: 20
     usuariosPorRevision: 500
     tasa: 0.1
@@ -71,7 +71,7 @@ Experimentos sugeridos:
 
 - Al terminar, compara los dos conteos: espiando, la proporción de falsos positivos es varias veces 5 %.
 - Reduce las revisiones a 1: los dos conteos coinciden y rondan el 5 %.
-- Pon una mejora real de 10 %: espiar también aumenta las detecciones, pero ya no se distinguen de las falsas.
+- Pon una mejora real de 10 %: espiando, las diferencias reales se detectan antes, pero el mismo procedimiento habría declarado ganador a uno de cada cuatro cambios sin efecto.
 
 ## Ejemplo
 
@@ -115,6 +115,16 @@ tasa: 0.1
 - **Creer que con muchos usuarios el problema desaparece:** depende del número de revisiones, no del tamaño de la muestra.
 - **Corregir solo bajando el umbral a ojo** (por ejemplo 0.01): reduce el problema sin controlarlo; las fronteras secuenciales lo hacen de forma exacta.
 
+:::figura[Error de creer que con muchos usuarios el problema desaparece: con 5000 usuarios por revisión, diez veces más, la proporción de falsos positivos al espiar en 20 revisiones sigue siendo varias veces 5 %.]{componente="ABTestSimulator"}
+```yaml
+modo: espiar
+experimentos: 400
+revisiones: 20
+usuariosPorRevision: 5000
+tasa: 0.1
+```
+:::
+
 ## Conexiones
 
 Espiar resultados rompe la [[duracion-de-un-experimento|duración planeada]] de una prueba y es la razón de ser de las pruebas secuenciales. Que una caminata aleatoria termine cruzando cualquier franja fija es la idea detrás de la [[ley-del-logaritmo-iterado]]. Es un caso particular del problema de las comparaciones múltiples: cada revisión es una prueba más.
@@ -126,7 +136,8 @@ $$
 P\Big(\min_{k \le K} p_k < \alpha \;\Big|\; H_0\Big) > \alpha \quad \text{si } K > 1
 $$
 
-- $p_k$: valor p en la revisión $k$; $K$: número de revisiones.
+- $P(\cdot \mid H_0)$: probabilidad cuando no hay efecto real; $H_0$: hipótesis nula.
+- $p_k$: valor p en la revisión $k$; $K$: número de revisiones; $\alpha$: nivel de significancia.
 :::
 
 :::formula[Estadístico acumulado]
@@ -134,6 +145,7 @@ $$
 Z_k = \frac{\hat{p}_{B,k} - \hat{p}_{A,k}}{\operatorname{EE}_k}
 $$
 
+- $Z_k$: estadístico en la revisión $k$.
 - $\hat{p}_{A,k}$, $\hat{p}_{B,k}$: tasas con los datos hasta la revisión $k$; $\operatorname{EE}_k$: su error estándar.
 :::
 
@@ -142,5 +154,6 @@ $$
 \mathbb{E}[\text{falsos positivos}] = m \cdot P\Big(\min_{k \le K} p_k < \alpha \;\Big|\; H_0\Big)
 $$
 
-- $m$: número de pruebas sin efecto real.
+- $\mathbb{E}[\cdot]$: esperanza; $m$: número de pruebas sin efecto real.
+- $P(\cdot \mid H_0)$: probabilidad de declarar diferencia en alguna de las $K$ revisiones, con $p_k$ el valor p de la revisión $k$ y $\alpha$ el nivel.
 :::

@@ -98,7 +98,7 @@ tendencia: -4
 ruido: 5
 base: 18
 momentos: [Antes de la campaña, Después de la campaña]
-variable: Consumo diario de agua
+variable: Consumo de agua
 unidad: m³ por semana
 repeticiones: 300
 ```
@@ -149,6 +149,26 @@ repeticiones: 300
 - **Usar como control a quienes rechazaron el tratamiento.** Los que rechazan suelen ser distintos de los que aceptan; el grupo deja de ser comparable.
 - **Tratar al control de forma distinta** en algo más que el tratamiento, por ejemplo midiéndolo en otro momento o con otro evaluador.
 
+:::figura[Error de usar como control a quienes rechazaron el tratamiento: en un programa de tutorías, aceptan sobre todo los estudiantes más motivados. La comparación con quienes lo rechazaron mezcla el efecto del programa con la motivación y lo exagera; con sorteo, la estimación se centra en el efecto real.]{componente="TrialSimulator"}
+```yaml
+modo: observacional
+diseno: observacional
+n: 300
+efecto: 3
+confusor:
+  nombre: Motivación previa
+  efectoRespuesta: 4
+  efectoTratamiento: 1.5
+ruido: 5
+base: 70
+tratamiento: Aceptaron
+control: Rechazaron
+variable: Calificación final
+unidad: puntos
+repeticiones: 300
+```
+:::
+
 ## Conexiones
 
 El grupo de control es la herramienta que convierte una comparación en un [[estudios-observacionales-vs-experimentales|experimento]]. Se forma por aleatorización entre [[unidades-experimentales-y-unidades-de-observacion|unidades experimentales]] y, en ensayos clínicos, suele recibir un placebo con cegamiento. La resta de cambios entre grupos reaparece en la experimentación en línea y en el método de diferencias en diferencias.
@@ -160,7 +180,9 @@ $$
 \hat{\tau} = (\bar{y}_{T,\text{después}} - \bar{y}_{T,\text{antes}}) - (\bar{y}_{C,\text{después}} - \bar{y}_{C,\text{antes}})
 $$
 
-- $\bar{y}_{T,\cdot}$: medias del grupo tratado; $\bar{y}_{C,\cdot}$: medias del control.
+- $\hat{\tau}$: efecto estimado del tratamiento.
+- $\bar{y}_{T,\text{antes}}$, $\bar{y}_{T,\text{después}}$: medias del grupo tratado antes y después.
+- $\bar{y}_{C,\text{antes}}$, $\bar{y}_{C,\text{después}}$: medias del control antes y después.
 :::
 
 :::formula[Lo que estima el cambio sin control]
@@ -168,6 +190,7 @@ $$
 \mathbb{E}[\bar{y}_{T,\text{después}} - \bar{y}_{T,\text{antes}}] = \gamma + \tau
 $$
 
+- $\mathbb{E}[\cdot]$: esperanza; $\bar{y}_{T,\text{antes}}$, $\bar{y}_{T,\text{después}}$: medias del grupo tratado antes y después.
 - $\gamma$: cambio común a todas las unidades; $\tau$: efecto del tratamiento.
 :::
 
@@ -176,5 +199,6 @@ $$
 \hat{\tau} = \bar{y}_{T} - \bar{y}_{C}
 $$
 
+- $\hat{\tau}$: efecto estimado; $\bar{y}_{T}$, $\bar{y}_{C}$: medias finales del grupo tratado y del control.
 - Válido cuando los grupos se forman al azar y se miden al mismo tiempo.
 :::

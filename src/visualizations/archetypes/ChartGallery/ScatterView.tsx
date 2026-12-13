@@ -213,8 +213,12 @@ export function ScatterView({
                   textAnchor="end"
                   className={styles.chartLabel}
                 >
-                  {bins.length} hexágonos ocupados, máximo{' '}
-                  {maxCount === 1 && bins.length === 0 ? 0 : maxCount} por hexágono
+                  <tspan x={box.inner.left + box.inner.width - 4}>
+                    {bins.length} hexágonos ocupados
+                  </tspan>
+                  <tspan x={box.inner.left + box.inner.width - 4} dy="1.15em">
+                    máximo {maxCount === 1 && bins.length === 0 ? 0 : maxCount} por hexágono
+                  </tspan>
                 </text>
               )}
             </g>

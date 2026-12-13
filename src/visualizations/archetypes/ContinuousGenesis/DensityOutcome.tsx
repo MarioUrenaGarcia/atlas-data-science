@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import type { ContinuousDistribution } from '../../../lib/distributions/index.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { Axis } from '../../core/svg/Axis.tsx';
+import { AxisTitle, titleExtra, wrapTitle } from '../../shared/AxisTitle.tsx';
 import { Bars, type Bar } from '../../core/svg/Bars.tsx';
 import { CurvePath, type XY } from '../../core/svg/CurvePath.tsx';
 import type { ReferenceCurve } from './processes.ts';
@@ -45,11 +46,12 @@ export function DensityOutcome({
 }: DensityOutcomeProps) {
   const [lo, hi] = domain;
   const width = (hi - lo) / BINS;
+  const titleLines = wrapTitle(axisLabel, box.width - MARGIN.left - MARGIN.right);
   const inner = {
     left: box.x + MARGIN.left,
     top: box.y + MARGIN.top,
     width: Math.max(10, box.width - MARGIN.left - MARGIN.right),
-    height: Math.max(10, box.height - MARGIN.top - MARGIN.bottom),
+    height: Math.max(10, box.height - MARGIN.top - MARGIN.bottom - titleExtra(titleLines)),
   };
   const baseline = inner.top + inner.height;
   const total = values.length;
@@ -107,7 +109,8 @@ export function DensityOutcome({
           gridLength={inner.width}
           ticks={5}
         />
-        <Axis scale={x} orientation="bottom" position={baseline} ticks={8} label={axisLabel} />
+        <Axis scale={x} orientation="bottom" position={baseline} ticks={8} />
+        <AxisTitle x={inner.left + inner.width / 2} baseline={baseline} lines={titleLines} />
         <CurvePath
           points={curve}
           xScale={x}
@@ -164,7 +167,8 @@ export function DensityOutcome({
   return (
     <g>
       <Axis scale={y} orientation="left" position={inner.left} gridLength={inner.width} ticks={5} />
-      <Axis scale={x} orientation="bottom" position={baseline} ticks={8} label={axisLabel} />
+      <Axis scale={x} orientation="bottom" position={baseline} ticks={8} />
+      <AxisTitle x={inner.left + inner.width / 2} baseline={baseline} lines={titleLines} />
       <Bars
         bars={bars}
         xScale={x}

@@ -17,6 +17,8 @@ import { eventLabel, eventOptions } from './labels.ts';
 import styles from './SampleSpaceLab.module.css';
 import type { SampleSpaceLabConfig } from './schema.ts';
 
+/** Average width of a label character, to decide when bar labels turn vertical. */
+const CHAR_WIDTH = 6.6;
 const ATOMS_PER_SECOND = 1.2;
 const TOLERANCE = 5e-4;
 const DIGITS = 3;
@@ -156,7 +158,7 @@ export function MeasureView({ title, config }: MeasureViewProps) {
         minHeight={260}
         maxHeight={380}
         interactive
-        margins={{ top: 20, right: 12, bottom: 44, left: 48 }}
+        margins={{ top: 20, right: 12, bottom: 44, left: 54 }}
       >
         {(box) => {
           const slots = size + 2 * STACK_SLOTS + 1;
@@ -168,6 +170,12 @@ export function MeasureView({ title, config }: MeasureViewProps) {
             .range([box.inner.top + box.inner.height, box.inner.top]);
           const barX = (index: number) => box.inner.left + index * slot + slot * 0.15;
           const barWidth = slot * 0.7;
+          // With many outcomes the names and values turn vertical instead of running into each other.
+          const widest = Math.max(
+            4,
+            ...weights.map((_, index) => String(outcomeName(index)).length),
+          );
+          const crowded = widest * CHAR_WIDTH > slot - 2;
           const stackLeft = box.inner.left + (size + 1) * slot;
           const stackWidth = STACK_SLOTS * slot * 0.8;
           const stack = (indices: number[], left: number, color: string) => {
@@ -225,8 +233,14 @@ export function MeasureView({ title, config }: MeasureViewProps) {
                       />
                       <text
                         x={barX(index) + barWidth / 2}
-                        y={y(0) + 16}
-                        textAnchor="middle"
+                        y={y(0) + (crowded ? 8 : 16)}
+                        textAnchor={crowded ? 'end' : 'middle'}
+                        dy={crowded ? '0.35em' : undefined}
+                        transform={
+                          crowded
+                            ? `rotate(-90 ${barX(index) + barWidth / 2} ${y(0) + 8})`
+                            : undefined
+                        }
                         className={svgStyles.label}
                       >
                         {outcomeName(index)}
@@ -234,7 +248,13 @@ export function MeasureView({ title, config }: MeasureViewProps) {
                       <text
                         x={barX(index) + barWidth / 2}
                         y={y(value) - 12}
-                        textAnchor="middle"
+                        textAnchor={crowded ? 'start' : 'middle'}
+                        dy={crowded ? '0.35em' : undefined}
+                        transform={
+                          crowded
+                            ? `rotate(-90 ${barX(index) + barWidth / 2} ${y(value) - 12})`
+                            : undefined
+                        }
                         className={svgStyles.label}
                         style={{ fontSize: 10 }}
                       >
@@ -247,16 +267,26 @@ export function MeasureView({ title, config }: MeasureViewProps) {
                 {stack(stackedNotA, stackLeft + STACK_SLOTS * slot, DATA_COLORS.secondary)}
                 <text
                   x={stackLeft + stackWidth / 2}
-                  y={y(0) + 16}
-                  textAnchor="middle"
+                  y={y(0) + (crowded ? 8 : 16)}
+                  textAnchor={crowded ? 'end' : 'middle'}
+                  dy={crowded ? '0.35em' : undefined}
+                  transform={
+                    crowded ? `rotate(-90 ${stackLeft + stackWidth / 2} ${y(0) + 8})` : undefined
+                  }
                   className={svgStyles.label}
                 >
                   P(A)
                 </text>
                 <text
                   x={stackLeft + STACK_SLOTS * slot + stackWidth / 2}
-                  y={y(0) + 16}
-                  textAnchor="middle"
+                  y={y(0) + (crowded ? 8 : 16)}
+                  textAnchor={crowded ? 'end' : 'middle'}
+                  dy={crowded ? '0.35em' : undefined}
+                  transform={
+                    crowded
+                      ? `rotate(-90 ${stackLeft + STACK_SLOTS * slot + stackWidth / 2} ${y(0) + 8})`
+                      : undefined
+                  }
                   className={svgStyles.label}
                 >
                   P(Aᶜ)

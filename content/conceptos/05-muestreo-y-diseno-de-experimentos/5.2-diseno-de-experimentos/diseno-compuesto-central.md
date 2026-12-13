@@ -117,6 +117,15 @@ factores: [Temperatura codificada, Presión codificada]
 - **Correr el diseño en el orden de construcción** (primero esquinas, luego ejes): si el proceso deriva con el tiempo, la deriva se confunde con la curvatura; las corridas se aleatorizan o se separan en bloques.
 - **Omitir las réplicas del centro**, quedándose sin estimación del error puro ni de la falta de ajuste.
 
+:::figura[Error de los puntos axiales fuera de la región factible: con α = 2, los puntos axiales quedan al doble de distancia del centro que los lados del cuadrado. Si el rango del factorial ya era el máximo seguro del proceso, esas corridas no se pueden hacer.]{componente="ResponseSurface"}
+```yaml
+modo: compuesto-central
+alfa: 2
+centros: 5
+factores: [Temperatura codificada, Presión codificada]
+```
+:::
+
 ## Conexiones
 
 El diseño compuesto central es la herramienta habitual de la [[metodologia-de-superficie-de-respuesta]] para la fase de segundo orden, y su parte factorial es un [[disenos-factoriales|diseño factorial]] $2^k$. Cuando la región o el modelo no se ajustan a su forma, se recurre a diseños óptimos. Su análisis es una regresión por mínimos cuadrados del modelo cuadrático.
@@ -128,7 +137,8 @@ $$
 N = 2^k + 2k + n_c
 $$
 
-- $k$: factores; $n_c$: réplicas del centro.
+- $N$: número total de corridas.
+- $k$: factores; $2^k$: esquinas del factorial; $2k$: puntos axiales; $n_c$: réplicas del centro.
 :::
 
 :::formula[Distancia axial rotable]
@@ -136,7 +146,8 @@ $$
 \alpha_{\text{rotable}} = (2^k)^{1/4}
 $$
 
-- Para $k = 2$ vale $\sqrt{2}$; para $k = 3$, $1.682$.
+- $\alpha_{\text{rotable}}$: distancia de los puntos axiales al centro, en unidades codificadas, que hace el diseño rotable.
+- $k$: número de factores. Para $k = 2$ vale $\sqrt{2}$; para $k = 3$, $1.682$.
 :::
 
 :::formula[Coeficientes del modelo de segundo orden]
@@ -144,7 +155,8 @@ $$
 p = 1 + 2k + \frac{k(k-1)}{2}
 $$
 
-- Ordenada, $k$ pendientes, $k$ curvaturas y $k(k-1)/2$ interacciones.
+- $p$: número de coeficientes; $k$: número de factores.
+- Los sumandos son la ordenada, $k$ pendientes, $k$ curvaturas y $k(k-1)/2$ interacciones.
 :::
 
 :::formula[Varianza escalada de predicción]
@@ -152,6 +164,8 @@ $$
 \frac{N \operatorname{Var}(\hat{y}(\mathbf{x}))}{\sigma^2} = N\,\mathbf{f}(\mathbf{x})^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{f}(\mathbf{x})
 $$
 
+- $N$: número de corridas; $\hat{y}(\mathbf{x})$: respuesta predicha en el punto $\mathbf{x}$.
+- $\operatorname{Var}$: varianza; $\sigma^2$: varianza del error.
 - $\mathbf{f}(\mathbf{x})$: vector de términos del modelo en el punto $\mathbf{x}$.
-- $\mathbf{X}$: matriz del modelo del diseño; $\sigma^2$: varianza del error.
+- $\mathbf{X}$: matriz del modelo del diseño; $\top$: transpuesta; $^{-1}$: inversa.
 :::

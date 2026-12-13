@@ -55,7 +55,7 @@ export function dCriterion(kind: ModelKind, points: readonly Point2[]): number {
 }
 
 /**
- * Scaled prediction variance n·x'(X'X)⁻¹x as a function of the point. The
+ * Scaled prediction variance n * x'(X'X)^-1 x as a function of the point. The
  * inverse is computed once, so evaluating it over a contour grid stays cheap.
  */
 export function predictionVarianceFunction(
@@ -79,7 +79,7 @@ export function predictionVarianceFunction(
   };
 }
 
-/** Scaled prediction variance n·x'(X'X)⁻¹x at a point; Infinity if X'X is singular. */
+/** Scaled prediction variance n * x'(X'X)^-1 x at a point; Infinity if X'X is singular. */
 export function predictionVariance(kind: ModelKind, points: readonly Point2[], at: Point2): number {
   return predictionVarianceFunction(kind, points)(at);
 }

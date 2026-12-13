@@ -48,6 +48,7 @@ interface PmfChartProps {
   showValues?: boolean;
 }
 
+const MARKER_ROW = 14;
 const DISCRETE_BAR = 0.7;
 const LABEL_LIMIT = 16;
 
@@ -56,6 +57,18 @@ const LABEL_LIMIT = 16;
  * when the source approximates a continuous distribution. Markers draw
  * vertical lines (mean, median, quantiles) and bands shade intervals.
  */
+/** Minimum gap in pixels between two labeled ticks. */
+const TICK_GAP = 26;
+
+/** Keeps the values whose labels do not collide with the previous kept one. */
+function spacedTicks(values: readonly number[], x: (v: number) => number): number[] {
+  const kept: number[] = [];
+  for (const value of values) {
+    const last = kept[kept.length - 1];
+    if (last === undefined || Math.abs(x(value) - x(last)) >= TICK_GAP) kept.push(value);
+  }
+  return kept;
+}
 export function PmfChart({
   source,
   probs,
@@ -77,8 +90,17 @@ export function PmfChart({
   const top = yMax ?? Math.max(0.05, ...heights) * 1.15;
   const [d0, d1] = domain ?? source.domain;
   const editable = Boolean(onEdit) && !source.continuous;
+  const labeled = markers.filter((marker) => marker.label);
   return (
-    <ChartSvg label={label} aspect={aspect} minHeight={200} maxHeight={330} interactive={editable}>
+    <ChartSvg
+      label={label}
+      aspect={aspect}
+      minHeight={200}
+      maxHeight={330}
+      interactive={editable}
+      // Marker names sit above the plotting area, one row each, so they never cover bar values.
+      margins={{ top: 18 + MARKER_ROW * labeled.length }}
+    >
       {(box) => {
         const x = scaleLinear()
           .domain([d0, d1])
@@ -92,6 +114,15 @@ export function PmfChart({
           : Math.min(48, Math.max(3, unit * DISCRETE_BAR));
         const bottom = box.inner.top + box.inner.height;
         const fewValues = source.pmf.values.length <= LABEL_LIMIT && !source.continuous;
+        const right = box.inner.left + box.inner.width;
+        const markerX = (px: number) => Math.min(right, Math.max(box.inner.left, px));
+        // Labels near an edge grow inward so they stay inside the drawing.
+        const markerAnchor = (px: number) =>
+          px < box.inner.left + box.inner.width * 0.2
+            ? 'start'
+            : px > box.inner.left + box.inner.width * 0.8
+              ? 'end'
+              : 'middle';
         return (
           <>
             <Axis
@@ -108,7 +139,9 @@ export function PmfChart({
               position={bottom}
               ticks={fewValues ? Math.min(13, source.pmf.values.length) : 6}
               tickValues={
-                fewValues && source.pmf.values.length <= 13 ? source.pmf.values : undefined
+                fewValues && source.pmf.values.length <= 13
+                  ? spacedTicks(source.pmf.values, x)
+                  : undefined
               }
               label={source.symbol.replace(/[_^{}]/g, '')}
             />
@@ -138,17 +171,6 @@ export function PmfChart({
                       fill={color(index)}
                       fillOpacity={opacity(index)}
                     />
-                    {showValues && fewValues && (
-                      <text
-                        x={x(value)}
-                        y={y(h) - (editable ? 14 : 5)}
-                        textAnchor="middle"
-                        className={svgStyles.label}
-                        style={{ fontSize: 10 }}
-                      >
-                        {formatNumber(p[index] ?? 0, 3)}
-                      </text>
-                    )}
                   </g>
                 );
               })}
@@ -164,8 +186,13 @@ export function PmfChart({
                     strokeDasharray={marker.dashed ? '5 4' : undefined}
                   />
                   <text
-                    x={x(marker.x) + 4}
-                    y={box.inner.top + 12 + index * 14}
+                    x={markerX(x(marker.x))}
+                    y={
+                      box.inner.top -
+                      6 -
+                      MARKER_ROW * (labeled.length - 1 - labeled.indexOf(marker))
+                    }
+                    textAnchor={markerAnchor(x(marker.x))}
                     className={svgStyles.label}
                     style={{ fill: marker.color, fontWeight: 700 }}
                   >
@@ -174,6 +201,30 @@ export function PmfChart({
                 </g>
               ))}
             </g>
+            {showValues && fewValues && (
+              // Drawn after the markers, with a halo, so a marker line never crosses a value.
+              <g aria-hidden="true">
+                {source.pmf.values.map((value, index) =>
+                  value < d0 || value > d1 ? null : (
+                    <text
+                      key={`v${index}`}
+                      x={x(value)}
+                      y={y(heights[index] ?? 0) - (editable ? 14 : 5)}
+                      textAnchor="middle"
+                      className={svgStyles.label}
+                      style={{
+                        fontSize: 10,
+                        paintOrder: 'stroke',
+                        stroke: 'var(--color-surface)',
+                        strokeWidth: 3,
+                      }}
+                    >
+                      {formatNumber(p[index] ?? 0, 3)}
+                    </text>
+                  ),
+                )}
+              </g>
+            )}
             {overlay?.({ x, y, top: box.inner.top, bottom })}
             {editable &&
               source.pmf.values.map((value, index) => (

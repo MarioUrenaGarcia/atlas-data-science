@@ -114,7 +114,7 @@ valores:
 - **Forma de U:** la validación es alta en ambos extremos de complejidad.
 - **Entrenamiento monótono en la complejidad:** en familias anidadas, el error de entrenamiento baja al aumentar la flexibilidad.
 - **Elección del hiperparámetro:** el mínimo de la curva de validación da el valor elegido, aunque es un estimador optimista de su error.
-- **Regla de una desviación:** se suele preferir el modelo más simple cuyo error está a menos de una desviación estándar del mínimo.
+- **Regla de un error estándar:** se suele preferir el modelo más simple cuyo error está a menos de un error estándar del mínimo, es decir, la desviación de los errores entre pliegues dividida entre la raíz cuadrada del número de pliegues.
 - **Depende de los datos:** con más datos el mejor $k$ crece, aunque más despacio que $n$; con más ruido conviene promediar más vecinos, un modelo más simple.
 
 :::figura[Demasiados vecinos: con k = 40, el promedio de media muestra aplana las predicciones y ambos errores son altos.]{componente="CrossValidationViz"}

@@ -6,6 +6,7 @@ import {
   isDone,
   revealed,
   stageTitle,
+  statusPlacement,
   type StageProps,
 } from './stage.ts';
 
@@ -24,14 +25,15 @@ export function SignsStage({ box, settings, experiment, shown, completed, animat
   );
   const number = experimentNumber(experiment, shown, completed);
   const top = box.y + 18;
+  const placement = statusPlacement(box, top);
   const walk = n > 1;
-  const tokensHeight = (box.height - 30) * (walk ? 1 - PATH_HEIGHT_SHARE : 1);
+  const tokensHeight = (box.height - 30 - placement.offset) * (walk ? 1 - PATH_HEIGHT_SHARE : 1);
   const perRow = Math.min(PER_ROW, n);
   const rows = Math.ceil(n / perRow);
   const radius = fitRadius(box.width - 24, tokensHeight, perRow, rows, n === 1 ? 32 : 15);
   const spacing = radius * 2.5;
   const left = box.x + (box.width - (perRow - 1) * spacing) / 2;
-  const tokensTop = top + 12;
+  const tokensTop = top + 12 + placement.offset;
 
   const pathTop = tokensTop + rows * spacing + 10;
   const pathHeight = box.y + box.height - pathTop - 8;
@@ -54,7 +56,12 @@ export function SignsStage({ box, settings, experiment, shown, completed, animat
         )}
       </text>
       {walk && (
-        <text x={box.x + box.width - 8} y={top} textAnchor="end" className={styles.caption}>
+        <text
+          x={placement.x}
+          y={placement.y}
+          textAnchor={placement.anchor}
+          className={styles.caption}
+        >
           {`suma parcial: ${partial[partial.length - 1] ?? 0}`}
         </text>
       )}

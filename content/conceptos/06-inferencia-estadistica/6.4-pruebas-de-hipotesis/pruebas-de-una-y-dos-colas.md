@@ -130,7 +130,7 @@ $$
 z_{1-\alpha}\ \text{(una cola)},\qquad z_{1-\alpha/2}\ \text{(dos colas)}
 $$
 
-- Con $\alpha = 0.05$: 1.645 y 1.960.
+- $z_{1-\alpha}$, $z_{1-\alpha/2}$: cuantiles normales; $\alpha$: nivel. Con $\alpha = 0.05$ valen 1.645 y 1.960.
 :::
 
 :::formula[Valores p]
@@ -138,5 +138,5 @@ $$
 p_{\text{una}} = 1 - \Phi(z),\qquad p_{\text{dos}} = 2\big(1 - \Phi(|z|)\big)
 $$
 
-- $z$: estadístico observado; $\Phi$: normal estándar.
+- $p_{\text{una}}$, $p_{\text{dos}}$: valores p de cola derecha y bilateral; $z$: estadístico observado; $\Phi$: normal estándar.
 :::

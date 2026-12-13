@@ -35,16 +35,20 @@ visualizacion:
         n: 5
       casos:
         - nombre: 'Lote de medicamentos'
+          eje: 'frascos caducados entre los 5 revisados'
           descripcion: 'N = 20, K = 4 y n = 5: casi siempre aparecen 0, 1 o 2 caducados.'
           valores: {N: 20, K: 4, n: 5}
         - nombre: 'Peces marcados'
+          eje: 'peces marcados entre los 12 capturados'
           descripcion: 'N = 50, K = 10 y n = 12: media 2.4, menos dispersa que una binomial con p = 0.2.'
           valores: {N: 50, K: 10, n: 12}
         - nombre: 'Muestra casi completa'
+          eje: 'marcadas entre las 10 extraídas'
           descripcion: 'N = 12, K = 6 y n = 10: con la muestra cerca del total, el conteo queda casi fijo alrededor de 5.'
           valores: {N: 12, K: 6, n: 10}
       ejemplo:
         titulo: 'Detectar caducados'
+        eje: 'frascos caducados entre los 5 revisados'
         contexto: 'Un lote de 20 frascos tiene 4 caducados y un inspector revisa 5 sin reemplazo.'
         pregunta: '¿Qué probabilidad hay de que la inspección detecte al menos un caducado?'
         valores: {N: 20, K: 4, n: 5}
@@ -150,6 +154,7 @@ valores:
   n: 5
 ejemplo:
   titulo: 'Detectar caducados'
+  eje: 'frascos caducados entre los 5 revisados'
   contexto: 'Un lote de 20 frascos tiene 4 caducados y un inspector revisa 5 sin reemplazo.'
   pregunta: '¿Qué probabilidad hay de que la inspección detecte al menos un caducado?'
   valores: {N: 20, K: 4, n: 5}
@@ -183,12 +188,15 @@ valores:
   n: 5
 casos:
   - nombre: 'Lote de medicamentos'
+    eje: 'frascos caducados entre los 5 revisados'
     descripcion: 'N = 20, K = 4 y n = 5: casi siempre aparecen 0, 1 o 2 caducados.'
     valores: {N: 20, K: 4, n: 5}
   - nombre: 'Peces marcados'
+    eje: 'peces marcados entre los 12 capturados'
     descripcion: 'N = 50, K = 10 y n = 12: media 2.4, menos dispersa que una binomial con p = 0.2.'
     valores: {N: 50, K: 10, n: 12}
   - nombre: 'Muestra casi completa'
+    eje: 'marcadas entre las 10 extraídas'
     descripcion: 'N = 12, K = 6 y n = 10: con la muestra cerca del total, el conteo queda casi fijo alrededor de 5.'
     valores: {N: 12, K: 6, n: 10}
 referencia:

@@ -20,6 +20,7 @@ import {
   useRepeatedTrials,
 } from '../TrialSimulator/useRepeatedTrials.ts';
 import type { CupedConfig } from './schema.ts';
+import { axisTicks } from '../../shared/axisTicks.ts';
 
 const DEFAULT_REPETITIONS = 400;
 const MAX_DOTS = 400;
@@ -188,7 +189,7 @@ export function CupedView({
                 scale={x}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
-                ticks={6}
+                ticks={axisTicks(box.inner.width, 6)}
                 label={`${config.metrica} antes del experimento`}
               />
               <g aria-hidden="true">

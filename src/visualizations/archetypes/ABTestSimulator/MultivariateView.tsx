@@ -10,6 +10,7 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import { FitText } from '../../shared/FitText.tsx';
 import styles from './ABTestSimulator.module.css';
 import { pct } from './format.ts';
 import type { MultivariateConfig } from './schema.ts';
@@ -129,23 +130,30 @@ export function MultivariateView({
           return (
             <g>
               {fb.niveles.map((name, j) => (
-                <text
+                <FitText
                   key={j}
                   x={box.inner.left + (j + 0.5) * cw}
                   y={box.inner.top - 10}
-                  textAnchor="middle"
+                  text={`${fb.nombre}: ${name}`}
+                  maxWidth={cw - 6}
+                  fontSize={12}
+                  minFontSize={9}
+                  maxLines={1}
                   className={styles.label}
-                >{`${fb.nombre}: ${name}`}</text>
+                />
               ))}
               {fa.niveles.map((name, i) => (
-                <text
+                <FitText
                   key={i}
                   x={box.inner.left - 8}
                   y={box.inner.top + (i + 0.5) * ch}
+                  text={`${fa.nombre}: ${name}`}
+                  maxWidth={box.inner.left - 14}
+                  fontSize={12}
+                  minFontSize={9}
                   textAnchor="end"
-                  dominantBaseline="middle"
                   className={styles.label}
-                >{`${fa.nombre}: ${name}`}</text>
+                />
               ))}
               {[0, 1].map((i) =>
                 [0, 1].map((j) => {

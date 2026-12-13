@@ -60,7 +60,7 @@ Los **nodos de Chebyshev** en $[-1, 1]$ son $x_i = \cos\dfrac{(2i - 1)\pi}{2n}$,
 
 ## Cómo usar la visualización
 
-La curva azul es la función de Runge y la naranja el polinomio por los nodos marcados. La reproducción agrega un nodo por cuadro hasta 20 y el encabezado escribe el grado y el error máximo. El control cambia entre nodos igualmente espaciados y de Chebyshev.
+La curva azul es la función de Runge y la naranja el polinomio por los nodos marcados. La reproducción agrega un nodo por cuadro desde 2 hasta 20 y al terminar vuelve al número de nodos del control; el encabezado escribe el grado y el error máximo. Los controles eligen entre nodos igualmente espaciados y de Chebyshev, y cuántos nodos usar.
 
 Con nodos igualmente espaciados, a partir de unos 9 nodos el polinomio forma picos cerca de los extremos y el error pasa de 1 a más de 14 con 17 nodos. Al cambiar a nodos de Chebyshev con la misma reproducción, los picos desaparecen y el error baja hasta 0.03.
 

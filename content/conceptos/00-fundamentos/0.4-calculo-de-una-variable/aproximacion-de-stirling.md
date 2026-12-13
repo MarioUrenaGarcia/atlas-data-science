@@ -63,7 +63,7 @@ En logaritmos: $\log n! = n\log n - n + \tfrac{1}{2}\log(2\pi n) + O(1/n)$. La m
 
 ## Cómo usar la visualización
 
-Arriba se grafican $\log n!$ (puntos) y el logaritmo de la aproximación (curva) para $n$ de 1 a 60; abajo, el cociente $n!/\text{Stirling}$ con la línea de referencia en 1. El control fija $n$ y la reproducción lo recorre. El panel muestra ambos valores en notación científica y el error relativo.
+Arriba se grafican $\log n!$ (puntos) y el logaritmo de la aproximación (curva) para $n$ de 1 a 60; abajo, el cociente $n!/\text{Stirling}$ con la línea de referencia en 1. El control fija $n$; la reproducción recorre de 1 a 60 y al terminar vuelve al valor del control. El panel muestra ambos valores en notación científica y el error relativo.
 
 En la escala logarítmica los puntos caen sobre la curva desde el principio. El cociente de abajo empieza en 1.084 para $n = 1$ y baja rápidamente: en $n = 10$ ya es 1.0083 y en $n = 60$ es 1.0014, siempre muy cerca de $1 + \frac{1}{12n}$.
 

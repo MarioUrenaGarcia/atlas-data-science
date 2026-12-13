@@ -60,13 +60,13 @@ Muestras de 40 datos asimétricos. El valor crítico de Lilliefors se simula una
 
 Experimentos sugeridos:
 
-1. Lilliefors rechaza mucho más que Kolmogorov-Smirnov aplicada con una normal fijada de antemano, porque compara contra la normal correcta en forma.
+1. Lilliefors rechaza mucho más que Kolmogorov-Smirnov aplicada con una normal fijada de antemano, porque usa la distribución nula que corresponde a estimar la media y la desviación con la misma muestra, con valores críticos menores.
 2. Comparar con Shapiro-Wilk: esta suele ser algo más potente.
 3. Cambiar a normal: Lilliefors rechaza cerca del 5 %, como debe.
 
 ## Ejemplo
 
-Los 12 tiempos de espera ($\bar{x} = 2.96$, $s = 1.86$).
+Los tiempos de reparación de 12 equipos (2.1, 3.4, 1.2, 2.8, 0.5, 2.2, 2.9, 5.8, 1.9, 2.4, 3.1 y 7.2 horas) ($\bar{x} = 2.96$, $s = 1.86$).
 
 1. Distancia a la normal ajustada: $D = 0.240$.
 2. Valor crítico de Lilliefors al 5 % con $n = 12$: aproximadamente 0.24; el de Kolmogorov sería cerca de 0.375.
@@ -124,7 +124,7 @@ $$
 D = \sup_x \Big|\hat{F}_n(x) - \Phi\Big(\frac{x - \bar{x}}{s}\Big)\Big|
 $$
 
-- $\bar{x}$, $s$: estimados de la muestra.
+- $D$: estadístico; $\sup_x$: supremo sobre todos los $x$; $\hat{F}_n$: distribución empírica; $\Phi$: normal estándar; $\bar{x}$, $s$: media y desviación estimadas de la muestra.
 :::
 
 :::formula[Valor crítico aproximado al 5 %]
@@ -132,5 +132,5 @@ $$
 d_{0.05} \approx \frac{0.886}{\sqrt{n}}
 $$
 
-- Para $n$ grande; con $n$ pequeño se usan tablas o simulación.
+- $d_{0.05}$: valor crítico; $n$: tamaño. Vale para $n$ grande; con $n$ pequeño se usan tablas o simulación.
 :::

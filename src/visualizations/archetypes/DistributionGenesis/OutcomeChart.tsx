@@ -5,6 +5,9 @@ import { DATA_COLORS } from '../../core/colors.ts';
 import { Axis } from '../../core/svg/Axis.tsx';
 import { Bars, type Bar } from '../../core/svg/Bars.tsx';
 import { CurvePath, type XY } from '../../core/svg/CurvePath.tsx';
+import { formatNumber } from '../../../lib/format/number.ts';
+import local from './OutcomeChart.module.css';
+import { AxisTitle, titleExtra, wrapTitle } from '../../shared/AxisTitle.tsx';
 import { OutcomeAxis } from './OutcomeAxis.tsx';
 import type { ReferenceCurve } from './processes.ts';
 import type { StageBox } from './stage.ts';
@@ -26,13 +29,16 @@ interface OutcomeChartProps {
   axisLabel: string;
 }
 
-const MARGIN = { left: 50, right: 16, top: 10, bottom: 36 };
+/** The left margin leaves room for the vertical axis title beside the tick labels. */
+const MARGIN = { left: 60, right: 16, top: 22, bottom: 36 };
 const BAR_SHARE = 0.7;
 /**
  * Room above the theoretical masses. The axis follows the theory, not the noisy first frequencies,
  * so it stays still while results accumulate; taller early bars are clipped at the top.
  */
 const HEADROOM = 1.3;
+/** Approximate advance of a 12 px semibold character, used to keep the reading inside the chart. */
+const CHAR_WIDTH = 6.8;
 
 function powersOfTen(lo: number, hi: number): number[] {
   const result: number[] = [];
@@ -69,11 +75,15 @@ export function OutcomeChart({
   const total = values.length;
   const frequency = (k: number) => (total > 0 ? (counts.get(k) ?? 0) / total : 0);
 
+  const titleLines = wrapTitle(
+    view === 'loglog' ? `${axisLabel} (escala logarítmica)` : axisLabel,
+    box.width - MARGIN.left - MARGIN.right,
+  );
   const inner = {
     left: box.x + MARGIN.left,
     top: box.y + MARGIN.top,
     width: Math.max(10, box.width - MARGIN.left - MARGIN.right),
-    height: Math.max(10, box.height - MARGIN.top - MARGIN.bottom),
+    height: Math.max(10, box.height - MARGIN.top - MARGIN.bottom - titleExtra(titleLines)),
   };
   const baseline = inner.top + inner.height;
 
@@ -98,6 +108,7 @@ export function OutcomeChart({
           gridLength={inner.width}
           tickValues={powersOfTen(minMass / 2, 1)}
           format={(value) => (value >= 0.01 ? String(value) : `1e${Math.round(Math.log10(value))}`)}
+          label="Frecuencia (log)"
         />
         <Axis
           scale={x}
@@ -105,8 +116,8 @@ export function OutcomeChart({
           position={baseline}
           tickValues={powersOfTen(Math.max(1, lo), Math.max(2, hi))}
           format={(value) => String(value)}
-          label={`${axisLabel} (escala logarítmica)`}
         />
+        <AxisTitle x={inner.left + inner.width / 2} baseline={baseline} lines={titleLines} />
         <CurvePath
           points={theoryLine}
           xScale={(value) => x(10 ** value)}
@@ -155,13 +166,14 @@ export function OutcomeChart({
           position={inner.left}
           gridLength={inner.width}
           ticks={5}
+          label="P(X ≤ k)"
         />
         <OutcomeAxis
           x={x}
           baseline={baseline}
           integers={integers}
           labels={labels}
-          label={axisLabel}
+          label={titleLines}
         />
         <CurvePath
           points={theoryCdf}
@@ -196,6 +208,16 @@ export function OutcomeChart({
     .nice()
     .range([baseline, inner.top]);
   const structuralShare = total > 0 ? structural / total : 0;
+  const latestReading = (() => {
+    if (latest === null || latest < lo || latest > hi || total === 0) return null;
+    const name = labels ? (labels[latest] ?? String(latest)) : `k = ${latest}`;
+    const observed = formatNumber(frequency(latest), 3);
+    const expected = formatNumber(theory.pmf(latest), 3);
+    const full = `Último resultado ${name}: ${counts.get(latest) ?? 0} de ${total} (${observed}); teórica ${expected}`;
+    const short = `${name}: ${observed}; teórica ${expected}`;
+    const text = full.length * CHAR_WIDTH <= inner.width ? full : short;
+    return { at: latest, text, width: Math.min(inner.width, text.length * CHAR_WIDTH) };
+  })();
   const bars: Bar[] = integers.map((k) => ({
     x0: k - barHalf / slot,
     x1: k + barHalf / slot,
@@ -205,13 +227,20 @@ export function OutcomeChart({
 
   return (
     <g>
-      <Axis scale={y} orientation="left" position={inner.left} gridLength={inner.width} ticks={5} />
+      <Axis
+        scale={y}
+        orientation="left"
+        position={inner.left}
+        gridLength={inner.width}
+        ticks={5}
+        label="Frecuencia y P(X = k)"
+      />
       <OutcomeAxis
         x={x}
         baseline={baseline}
         integers={integers}
         labels={labels}
-        label={axisLabel}
+        label={titleLines}
       />
       <Bars
         bars={bars}
@@ -276,6 +305,21 @@ export function OutcomeChart({
           );
         })}
       </g>
+      {latestReading && (
+        <text
+          x={Math.min(
+            Math.max(x(latestReading.at), inner.left + latestReading.width / 2),
+            inner.left + inner.width - latestReading.width / 2,
+          )}
+          y={inner.top - 8}
+          textAnchor="middle"
+          className={local.latest}
+          fill={DATA_COLORS.highlight}
+          aria-hidden="true"
+        >
+          {latestReading.text}
+        </text>
+      )}
     </g>
   );
 }

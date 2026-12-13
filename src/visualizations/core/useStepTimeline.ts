@@ -12,11 +12,39 @@ interface StepTimelineOptions {
   /** When it changes (parameters, seed, restart), the timeline returns to step 0. */
   resetKey: string;
   autoplay?: boolean;
+  /**
+   * Opens on the final state instead of step 0, for figures whose caption
+   * describes where the process ends; restarting still goes back to step 0.
+   */
+  startAtEnd?: boolean;
 }
 
 export function clampStep(index: number, count: number): number {
   if (!Number.isFinite(index)) return 0;
   return Math.min(Math.max(0, Math.round(index)), Math.max(0, count));
+}
+
+export type StepAction =
+  | { type: 'next' }
+  | { type: 'back' }
+  | { type: 'first' }
+  | { type: 'last' }
+  | { type: 'goTo'; index: number };
+
+/** Index reached from `index` by an action, always within the states 0 to count. */
+export function stepAction(index: number, action: StepAction, count: number): number {
+  switch (action.type) {
+    case 'next':
+      return clampStep(index + 1, count);
+    case 'back':
+      return clampStep(index - 1, count);
+    case 'first':
+      return 0;
+    case 'last':
+      return clampStep(count, count);
+    case 'goTo':
+      return clampStep(action.index, count);
+  }
 }
 
 /**
@@ -31,18 +59,21 @@ export function useStepTimeline({
   rate,
   resetKey,
   autoplay = true,
+  startAtEnd = false,
 }: StepTimelineOptions): { index: number; playback: Playback } {
   const last = Math.max(0, count);
-  const [stored, setIndex] = useResettableState(resetKey, () => 0);
+  const [stored, setIndex] = useResettableState(resetKey, () => (startAtEnd ? last : 0));
   // The count can shrink when a parameter changes while the key stays the same.
   const index = clampStep(stored, last);
   const done = index >= last;
 
   const base = usePlayback({
-    step: () => setIndex((value) => clampStep(value + 1, last)),
+    step: () => setIndex((value) => stepAction(value, { type: 'next' }, last)),
     reset: () => setIndex(() => 0),
     rate,
     done,
+    // The length is known, so the generic step bar needs no search.
+    steps: last,
     autoplay,
   });
   const { pause } = base;

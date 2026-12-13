@@ -11,7 +11,8 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
-import styles from './FeatureEngineeringViz.module.css';
+import { placeLabels } from '../../shared/labelPlacement.ts';
+import { PointLabel } from '../../shared/PointLabel.tsx';
 
 const PRODUCTS = [
   { name: 'Café', group: 0 },
@@ -132,6 +133,13 @@ export function EmbeddingView({
           const y = scaleLinear()
             .domain([-extent, extent])
             .range([top + side, top]);
+          const points = frame.map((p) => [x(p[0]), y(p[1])] as [number, number]);
+          const placed = placeLabels(
+            points,
+            PRODUCTS.map((p) => p.name),
+            { left, right: left + side, top, bottom: top + side },
+            6,
+          );
           return (
             <g>
               <Axis
@@ -166,9 +174,11 @@ export function EmbeddingView({
                       r={6}
                       fill={seriesColor(PRODUCTS[i]?.group ?? 0)}
                     />
-                    <text x={x(p[0]) + 8} y={y(p[1]) - 6} className={styles.chartLabel}>
-                      {PRODUCTS[i]?.name}
-                    </text>
+                    <PointLabel
+                      point={points[i] ?? [0, 0]}
+                      label={placed[i]}
+                      text={PRODUCTS[i]?.name ?? ''}
+                    />
                   </g>
                 ))}
               </g>

@@ -85,7 +85,7 @@ La **habilidad de Brier** respecto a un pronóstico de referencia es $\text{BSS}
 
 ## Cómo usar la visualización
 
-El diagrama de confiabilidad agrupa los casos por probabilidad predicha y marca, para cada grupo, la frecuencia observada; los puntos sobre la diagonal indican buena calibración. El panel da la puntuación de Brier, la pérdida logarítmica y el error de calibración, medidos en la mitad de los datos que no se usa para recalibrar. Los selectores eligen el modelo y la recalibración.
+El diagrama de confiabilidad agrupa los casos por probabilidad predicha y marca, para cada grupo, la frecuencia observada; los puntos sobre la diagonal indican buena calibración. El panel da la puntuación de Brier, la pérdida logarítmica y el error de calibración, medidos en la mitad de los datos que no se usa para recalibrar. Los selectores eligen el modelo y la recalibración. La vista abre con todos los casos de evaluación; con el botón de reinicio, la reproducción los agrega por lotes y la puntuación se estabiliza.
 
 Con el modelo subconfiado, observa que los puntos se alejan de la diagonal y anota la puntuación de Brier. Aplica Platt y observa cuánto baja. Compara la reducción con la de la pérdida logarítmica.
 

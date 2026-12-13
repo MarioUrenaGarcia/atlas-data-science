@@ -17,6 +17,13 @@
   padding: var(--space-3) var(--space-4) 0;
 }
 
+/* While the final step is found the drawing is not mounted; when the search
+   spills into a later frame the stage keeps a typical height meanwhile. */
+.preparing {
+  min-height: 320px;
+  visibility: hidden;
+}
+
 .body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;

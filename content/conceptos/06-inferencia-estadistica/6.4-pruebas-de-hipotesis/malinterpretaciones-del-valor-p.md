@@ -111,7 +111,7 @@ relevante: 0.2
 - **"p > 0.05 demuestra que no hay efecto".** Solo indica que los datos son compatibles con la nula, y quizá con muchos efectos.
 - **"p = 0.001 indica un efecto más importante que p = 0.04".** La diferencia puede venir solo del tamaño de muestra.
 
-:::figura[El mismo efecto de 0.5 con 40 observaciones: casi todas las réplicas son significativas y los valores p cambian menos.]{componente="HypothesisTestViz"}
+:::figura[El mismo efecto de 0.5 con 40 observaciones: cerca del 88 % de las réplicas son significativas y los valores p cambian menos.]{componente="HypothesisTestViz"}
 ```yaml
 modo: valor-p
 efecto: 0.5
@@ -130,7 +130,7 @@ $$
 p = P_{H_0}(T \text{ al menos tan extremo como } t_{\text{obs}})
 $$
 
-- Probabilidad bajo la nula; no es $P(H_0 \mid \text{datos})$.
+- $p$: valor p; $P_{H_0}$: probabilidad bajo la nula; $T$: estadístico; $t_{\text{obs}}$: su valor observado. No es $P(H_0 \mid \text{datos})$.
 :::
 
 :::formula[Valor predictivo positivo]
@@ -138,5 +138,5 @@ $$
 \text{VPP} = \frac{\pi(1 - \beta)}{\pi(1 - \beta) + (1 - \pi)\alpha}
 $$
 
-- $\pi$: proporción previa de efectos reales; $1 - \beta$: potencia; $\alpha$: nivel.
+- $\text{VPP}$: proporción de hallazgos significativos que son reales; $\pi$: proporción previa de efectos reales; $1 - \beta$: potencia; $\alpha$: nivel.
 :::

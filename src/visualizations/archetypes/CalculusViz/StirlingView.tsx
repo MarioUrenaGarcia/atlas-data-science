@@ -62,7 +62,9 @@ export function StirlingView({ title, n: initial }: StirlingViewProps) {
     rate: STEPS_PER_SECOND,
     done: sweep !== null && sweep >= N_MAX,
   });
-  const n = sweep ?? slider;
+  // The sweep is a tour of every n; once it ends the marked value goes back to
+  // the slider, so the example of the text stays on screen and the slider works.
+  const n = sweep !== null && sweep < N_MAX ? sweep : slider;
   const exact = logFactorial(n);
   const approx = logStirling(n);
   const ratio = Math.exp(exact - approx);

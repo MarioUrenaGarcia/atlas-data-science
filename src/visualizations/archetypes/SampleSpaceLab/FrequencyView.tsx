@@ -60,6 +60,13 @@ interface FrequencyViewProps {
  * outcome appears, and the chart follows the relative frequency of the event
  * as the number of trials grows, next to the probability it approaches.
  */
+
+/** Powers of ten inside the domain: a log axis labeled at every integer would overlap. */
+function decadeTicks(lo: number, hi: number): number[] {
+  const out: number[] = [];
+  for (let v = 10 ** Math.ceil(Math.log10(lo)); v <= hi; v *= 10) out.push(v);
+  return out;
+}
 export function FrequencyView({ title, conceptId, config }: FrequencyViewProps) {
   const experimentId: ExperimentId = config.experimento ?? 'dos-dados';
   const space = experiment(experimentId);
@@ -293,6 +300,7 @@ export function FrequencyView({ title, conceptId, config }: FrequencyViewProps) 
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
                 ticks={6}
+                tickValues={logScale ? decadeTicks(1, xMax) : undefined}
                 label="número de ensayos n"
                 format={(value) => formatNumber(value, 0)}
               />

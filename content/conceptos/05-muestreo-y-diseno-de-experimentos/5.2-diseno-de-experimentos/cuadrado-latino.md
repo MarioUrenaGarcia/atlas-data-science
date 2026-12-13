@@ -143,7 +143,7 @@ repeticiones: 1
 - **Tiene pocos grados de libertad para el error** con $t$ pequeño: $(t-1)(t-2)$.
 - **Requiere el mismo número de niveles** en los dos factores de bloqueo y en los tratamientos.
 
-:::figura[Propiedad del doble bloqueo: si solo hay variación entre conductores, el cuadrado latino no mejora a los bloques por conductor (incluso pierde un poco, porque gasta grados de libertad en los autos); la ventaja aparece cuando también varían los autos.]{componente="FieldExperiment"}
+:::figura[Propiedad del doble bloqueo: si solo hay variación entre conductores, el cuadrado latino rinde lo mismo que los bloques por conductor: la pequeña diferencia entre sus errores estándar es ruido de la simulación. Su costo está en los t - 1 grados de libertad del error que gasta en los autos, que no cambian la dispersión del estimador pero sí el valor crítico de la prueba; la ventaja aparece cuando también varían los autos.]{componente="FieldExperiment"}
 ```yaml
 diseno: cuadrado-latino
 comparar: bloques
@@ -178,6 +178,35 @@ repeticiones: 300
 - **Aplicarlo cuando hay interacción** entre un factor de bloqueo y los tratamientos.
 - **Confundirlo con un factorial:** el cuadrado latino no permite estimar interacciones entre los tres factores; solo efectos principales.
 
+:::figura[Error de no sortear: un arreglo fijo que da cada aditivo siempre al mismo auto. El efecto del auto se suma al del aditivo, y la estimación es la misma en cada repetición y está lejos del efecto real de 0.8 km/l; el cuadrado latino sorteado se centra en él.]{componente="FieldExperiment"}
+```yaml
+diseno: sistematico
+comparar: cuadrado-latino
+filas: 4
+columnas: 4
+tratamientos:
+  - nombre: Sin aditivo
+    efecto: 0
+  - nombre: Aditivo 1
+    efecto: 0.3
+  - nombre: Aditivo 2
+    efecto: 0.5
+  - nombre: Aditivo 3
+    efecto: 0.8
+gradiente:
+  filas: 2
+  columnas: 2.5
+ruido: 0.2
+base: 14
+variable: Rendimiento de combustible
+unidad: km/l
+nombreUnidad: Prueba
+nombreBloque: Conductor
+nombreColumna: Auto
+repeticiones: 300
+```
+:::
+
 ## Conexiones
 
 El cuadrado latino extiende el [[diseno-de-bloques-completos-aleatorizados]] a dos factores de bloqueo. Combinatoriamente es un arreglo de [[permutaciones]] en el que cada fila y cada columna es una permutación de los símbolos, y se relaciona con los diseños factoriales fraccionados, que también estudian muchos factores con pocas corridas a costa de suponer que ciertas interacciones no existen.
@@ -189,7 +218,8 @@ $$
 y_{ijk} = \mu + \rho_i + \gamma_j + \tau_k + \varepsilon_{ijk}
 $$
 
-- $\rho_i$: efecto de la fila; $\gamma_j$: efecto de la columna; $\tau_k$: efecto del tratamiento.
+- $y_{ijk}$: respuesta en la fila $i$ y la columna $j$, que recibió el tratamiento $k$.
+- $\mu$: media general; $\rho_i$: efecto de la fila; $\gamma_j$: efecto de la columna; $\tau_k$: efecto del tratamiento.
 - $\varepsilon_{ijk}$: error experimental.
 :::
 
@@ -198,7 +228,8 @@ $$
 t^2 - 1 = (t-1) + (t-1) + (t-1) + (t-1)(t-2)
 $$
 
-- Filas, columnas, tratamientos y error, en ese orden.
+- $t$: número de tratamientos, igual al de filas y columnas; $t^2$: número de casillas.
+- Los sumandos son, en orden, los grados de libertad de filas, columnas, tratamientos y error.
 :::
 
 :::formula[Cuadrado cíclico de partida]
@@ -206,5 +237,7 @@ $$
 k(i, j) = (i + j) \bmod t
 $$
 
-- Asigna a la casilla $(i, j)$ el símbolo $k$; se aleatoriza permutando filas, columnas y símbolos.
+- $i$, $j$: fila y columna, numeradas desde 0; $t$: número de tratamientos.
+- $k(i, j)$: símbolo asignado a la casilla; $\bmod$: residuo de la división entre $t$.
+- Se aleatoriza permutando al azar filas, columnas y símbolos.
 :::

@@ -67,7 +67,7 @@ export function LocationScaleView({ config, title }: LocationScaleViewProps) {
           color: DATA_COLORS.secondary,
         },
         {
-          label: 'Rango intercuartílico σ · RIC₀',
+          label: 'Rango intercuartílico σ × RIC₀',
           value: formatNumber(sigma * ((quartiles[2] ?? 0) - (quartiles[0] ?? 0))),
         },
         {
@@ -75,7 +75,7 @@ export function LocationScaleView({ config, title }: LocationScaleViewProps) {
           value: hasMean ? formatNumber(mu + sigma * z.mean) : 'no existe',
         },
         {
-          label: 'Desviación σ · sd(Z)',
+          label: 'Desviación σ × sd(Z)',
           value: Number.isFinite(z.variance)
             ? formatNumber(sigma * Math.sqrt(z.variance))
             : 'no existe',

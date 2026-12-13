@@ -14,6 +14,8 @@ import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './PowerAnalysis.module.css';
 import { metricSd, type DurationConfig } from './schema.ts';
+import { axisTicks } from '../../shared/axisTicks.ts';
+import { AxisTitles } from '../../shared/AxisTitles.tsx';
 
 const DAYS_PER_SECOND = 4;
 const DAY_NAMES = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
@@ -108,7 +110,7 @@ export function DurationView({ config, title }: { config: DurationConfig; title:
         aspect={0.45}
         minHeight={220}
         maxHeight={330}
-        margins={{ left: 64, bottom: 44, top: 12, right: 16 }}
+        margins={{ left: 74, bottom: 54, top: 12, right: 28 }}
       >
         {(box) => {
           const x = scaleLinear()
@@ -141,15 +143,14 @@ export function DurationView({ config, title }: { config: DurationConfig; title:
                 gridLength={box.inner.width}
                 ticks={5}
                 format={(v) => formatNumber(v, 0)}
-                label="Usuarios por variante"
               />
               <Axis
                 scale={x}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
-                ticks={Math.min(8, weeks + 1)}
-                label="Días desde el inicio"
+                ticks={axisTicks(box.inner.width, Math.min(8, weeks + 1))}
               />
+              <AxisTitles box={box} y="Usuarios por variante" x="Días desde el inicio" />
               {Array.from({ length: day }, (_, d) => (
                 <rect
                   key={d}

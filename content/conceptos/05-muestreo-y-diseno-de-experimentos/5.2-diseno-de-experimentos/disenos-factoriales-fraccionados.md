@@ -154,6 +154,26 @@ unidad: '%'
 - **Elegir generadores sin pensar en qué interacciones pueden existir.** Conviene mezclar los efectos importantes con interacciones de orden alto.
 - **No aleatorizar el orden de las corridas**, igual que en un factorial completo.
 
+:::figura[Error de olvidar los alias: en una soldadura, la fracción con D = AB hace que la columna del gas protector estime D + AB. El gas casi no influye (0.4 MPa), pero la interacción de corriente y velocidad sí (3 MPa), y se termina ajustando el factor equivocado.]{componente="FactorialLab"}
+```yaml
+modo: fraccionado
+k: 4
+generadores:
+  - ['D=AB']
+nombresFactores: [Corriente, Velocidad, Precalentamiento, Gas protector]
+modelo:
+  A: 4
+  B: -2
+  C: 1
+  D: 0.2
+  AB: 1.5
+media: 420
+ruido: 0.3
+variable: Resistencia de la unión
+unidad: MPa
+```
+:::
+
 ## Conexiones
 
 Los diseños fraccionados son subconjuntos de los [[disenos-factoriales|diseños factoriales]] completos y se interpretan con [[efectos-principales-e-interacciones]]. La calidad de una fracción se mide con su resolución y la estructura de alias que generan sus generadores. Se usan sobre todo para cribar muchos factores antes de estudiarlos a fondo con la metodología de superficie de respuesta.
@@ -165,7 +185,7 @@ $$
 2^{k-p}
 $$
 
-- $k$: factores; $p$: generadores.
+- $k$: factores; $p$: generadores; $2^{k-p}$: corridas de la fracción, una de cada $2^p$ del factorial completo.
 :::
 
 :::formula[Relación definitoria a partir de un generador]
@@ -173,7 +193,8 @@ $$
 D = ABC \;\Rightarrow\; I = ABCD
 $$
 
-- $I$: columna de signos constantes $+1$; se usa $D^2 = I$.
+- $A$, $B$, $C$, $D$: columnas de signos de los factores.
+- $I$: columna de signos constantes $+1$; multiplicando el generador por $D$ y usando $D^2 = I$ se obtiene $I = ABCD$.
 :::
 
 :::formula[Alias de un efecto]
@@ -181,5 +202,6 @@ $$
 \text{alias}(w) = w \cdot \text{palabra de } I
 $$
 
-- $w$: un efecto; las letras repetidas se cancelan, por ejemplo $A \cdot ABCD = BCD$.
+- $w$: un efecto; $I$: identidad de la relación definitoria, cuyas palabras se multiplican por $w$.
+- Las letras repetidas se cancelan, por ejemplo $A \cdot ABCD = BCD$.
 :::

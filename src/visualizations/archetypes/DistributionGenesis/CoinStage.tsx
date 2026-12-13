@@ -8,6 +8,7 @@ import {
   isDone,
   revealed,
   stageTitle,
+  statusPlacement,
   type StageProps,
 } from './stage.ts';
 
@@ -41,8 +42,9 @@ export function CoinStage({ box, settings, experiment, shown, completed, animate
   const number = experimentNumber(experiment, shown, completed);
 
   const top = box.y + 18;
-  const gaugeTop = top + 12;
-  const coinsTop = hasGauge ? gaugeTop + GAUGE_HEIGHT + 22 : top + 14;
+  const placement = statusPlacement(box, top);
+  const gaugeTop = top + 12 + placement.offset;
+  const coinsTop = hasGauge ? gaugeTop + GAUGE_HEIGHT + 22 : top + 14 + placement.offset;
   const coinsHeight = box.y + box.height - coinsTop - 6;
 
   const visible = trials.slice(Math.max(0, trials.length - MAX_VISIBLE));
@@ -106,7 +108,12 @@ export function CoinStage({ box, settings, experiment, shown, completed, animate
         )}
       </text>
       {status && (
-        <text x={box.x + box.width - 8} y={top} textAnchor="end" className={styles.caption}>
+        <text
+          x={placement.x}
+          y={placement.y}
+          textAnchor={placement.anchor}
+          className={styles.caption}
+        >
           {status}
         </text>
       )}

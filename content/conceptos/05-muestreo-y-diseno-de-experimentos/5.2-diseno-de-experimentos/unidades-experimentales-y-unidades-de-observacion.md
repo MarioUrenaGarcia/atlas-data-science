@@ -76,7 +76,7 @@ El análisis correcto compara las medias de las unidades experimentales: hay $2u
 
 ## Cómo usar la visualización
 
-Cada rectángulo es un estanque y cada punto un pez; los cuatro estanques de la izquierda recibieron el alimento nuevo. En esta simulación el alimento no tiene efecto. El histograma acumula el estadístico $z$ (efecto estimado entre su error estándar) de 400 experimentos con dos análisis: con los estanques como unidad (barras) y con los peces como si fueran independientes (línea negra). La franja marca los valores que no son significativos al 5 %.
+Cada rectángulo es un estanque y cada punto un pez; los cuatro estanques de la izquierda recibieron el alimento nuevo. En esta simulación el alimento no tiene efecto. El histograma acumula el estadístico de prueba (efecto estimado entre su error estándar) de 400 experimentos con dos análisis: con los estanques como unidad (barras) y con los peces como si fueran independientes (línea negra). Como el análisis por estanques usa la $t$ de Student con $2u - 2$ grados de libertad, cada estadístico se traduce al valor normal con la misma probabilidad de cola, de modo que una sola franja, entre $-1.96$ y $1.96$, marca los valores que no son significativos al 5 % en ambos análisis.
 
 Experimentos sugeridos:
 
@@ -91,7 +91,7 @@ Una escuela prueba un método de lectura en 3 salones y deja otros 3 con el mét
 1. Unidades experimentales: 6 salones. Unidades de observación: 150 alumnos.
 2. Varianza correcta de la diferencia: $\frac{2}{3}\left(4^2 + \frac{8^2}{25}\right) = \frac{2}{3}(16 + 2.56) = 12.37$; error estándar $3.52$ puntos.
 3. Varianza calculada como si los 150 alumnos fueran independientes: $\frac{2}{75}(16 + 64) = 2.13$; error estándar $1.46$.
-4. Con el análisis incorrecto, una diferencia de 3 puntos parece significativa ($3/1.46 = 2.05$); con el correcto, no se distingue del azar ($3/3.52 = 0.85$).
+4. Con el análisis incorrecto, una diferencia de 3 puntos parece significativa: $3/1.46 = 2.05$ supera el valor crítico de 1.98 de la $t$ con $150 - 2 = 148$ grados de libertad. Con el correcto no se distingue del azar: $3/3.52 = 0.85$, muy por debajo de 2.78, el valor crítico de la $t$ con $2 \cdot 3 - 2 = 4$ grados de libertad.
 
 :::figura[Los salones del ejemplo con un efecto real del método de 3 puntos: con solo 3 salones por grupo, el análisis correcto detecta el efecto pocas veces, mientras que el análisis por alumnos lo declara significativo con mucha más frecuencia de la que justifican los datos.]{componente="TrialSimulator"}
 ```yaml
@@ -157,6 +157,16 @@ repeticiones: 400
 - **Aumentar las observaciones por unidad para "ganar potencia".** Si la variación entre unidades es grande, eso casi no reduce la incertidumbre.
 - **Confundir la unidad de observación con la de aleatorización en experimentos en línea**, por ejemplo analizar visitas cuando se aleatorizó a usuarios.
 
+:::figura[Error de analizar visitas cuando se aleatorizó a usuarios: en 500 pruebas A/A, la conversión se calcula por visita y los usuarios hacen en promedio dos visitas adicionales. Los valores p se amontonan cerca de cero y muchas más pruebas que el 5 % salen significativas.]{componente="ABTestSimulator"}
+```yaml
+modo: aa
+experimentos: 500
+usuariosPorVariante: 2000
+tasa: 0.1
+duplicados: 2
+```
+:::
+
 ## Conexiones
 
 La distinción entre unidades experimentales y de observación es la versión experimental de la diferencia entre conglomerados y unidades en el [[muestreo-por-conglomerados]], con el mismo [[efecto-de-diseno]]. Generaliza la noción de [[unidad-de-observacion-y-datos-ordenados|unidad de observación]] de la estadística descriptiva y se descompone con la [[varianza]] entre y dentro de grupos. Los diseños anidados y de parcelas divididas formalizan experimentos con varias capas de unidades, y la [[estudios-observacionales-vs-experimentales|asignación del tratamiento]] determina cuál es la unidad experimental.
@@ -168,6 +178,7 @@ $$
 \operatorname{Var}(\bar{y}_{T} - \bar{y}_{C}) = \frac{2}{u}\left(\sigma_u^2 + \frac{\sigma_e^2}{m}\right)
 $$
 
+- $\bar{y}_{T}$, $\bar{y}_{C}$: medias de la respuesta con tratamiento y con control.
 - $u$: unidades experimentales por tratamiento; $m$: observaciones por unidad.
 - $\sigma_u^2$: varianza entre unidades; $\sigma_e^2$: varianza dentro de cada unidad.
 :::
@@ -177,14 +188,18 @@ $$
 \frac{2}{u\,m}\left(\sigma_u^2 + \sigma_e^2\right)
 $$
 
-- Trata las $u\,m$ observaciones de cada grupo como independientes.
+- $u$: unidades por tratamiento; $m$: observaciones por unidad; $u\,m$: observaciones de cada grupo, tratadas como independientes.
+- $\sigma_u^2$: varianza entre unidades; $\sigma_e^2$: varianza dentro de cada unidad.
 :::
 
-:::formula[Estadístico de comparación]
+:::formula[Estadístico de comparación con las unidades experimentales]
 $$
-z = \frac{\bar{y}_{T} - \bar{y}_{C}}{\operatorname{EE}(\bar{y}_{T} - \bar{y}_{C})}
+t = \frac{\bar{y}_{T} - \bar{y}_{C}}{\operatorname{EE}(\bar{y}_{T} - \bar{y}_{C})} \sim t_{2u - 2} \ \text{bajo } H_0
 $$
 
-- $\operatorname{EE}$: error estándar, la raíz de la varianza de la diferencia.
-- Con $|z| > 1.96$ la diferencia se declara significativa al 5 %.
+- $\bar{y}_{T}$, $\bar{y}_{C}$: medias de las unidades experimentales con tratamiento y con control.
+- $\operatorname{EE}$: error estándar, la raíz de la varianza de la diferencia estimada con las medias de las $2u$ unidades.
+- $t_{2u-2}$: distribución $t$ de Student con $2u - 2$ grados de libertad; $u$: unidades por tratamiento.
+- $H_0$: hipótesis de que el tratamiento no tiene efecto.
+- La diferencia se declara significativa al 5 % si $|t|$ supera el cuantil $0.975$ de $t_{2u-2}$.
 :::

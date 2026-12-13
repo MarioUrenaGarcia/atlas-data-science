@@ -17,6 +17,8 @@ import { useParameters } from '../../core/useParameters.ts';
 import { usePlayback } from '../../core/usePlayback.ts';
 import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import { axisTicks } from '../../shared/axisTicks.ts';
+import { AxisTitles } from '../../shared/AxisTitles.tsx';
 import styles from './PrecisionPlanner.module.css';
 import { CONFIDENCE_OPTIONS, type MarginConfig } from './schema.ts';
 
@@ -165,10 +167,10 @@ export function MarginView({
                 scale={x}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
-                ticks={6}
+                ticks={axisTicks(box.inner.width, 6)}
                 format={(v) => `${Math.round(v * 1000) / 10} %`}
-                label={config.variable}
               />
+              <AxisTitles box={box} x={config.variable} />
               <line
                 x1={x(p)}
                 x2={x(p)}

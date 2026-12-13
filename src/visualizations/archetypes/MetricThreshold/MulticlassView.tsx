@@ -6,6 +6,8 @@ import { FormulaLine } from '../../core/FormulaLine.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 import { useParameters } from '../../core/useParameters.ts';
+import { usePlayback } from '../../core/usePlayback.ts';
+import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { CasePanel } from '../MultivariateExplorer/CasePanel.tsx';
 import { loadPreset, num } from '../MultivariateExplorer/shared.ts';
@@ -15,6 +17,9 @@ import type { MetricThresholdConfig } from './schema.ts';
 const TOTAL = 1000;
 const DEFAULT_CLASSES = ['Común', 'Intermedia', 'Rara'];
 const f3 = (x: number) => formatNumber(x, 3);
+/** Fraction of the rare class sensitivity added per playback step, and steps per second. */
+const SWEEP_STEP = 0.05;
+const SWEEP_STEPS_PER_SECOND = 5;
 
 /**
  * Confusion matrix of three classes built from the share of the rare class
@@ -61,7 +66,18 @@ export function MulticlassView({ config, title }: MulticlassViewProps) {
   );
   const parameters = useParameters(definitions);
   const v = parameters.values as Record<string, number>;
-  const matrix = fixed ?? buildMatrix(Number(v.rara), [Number(v.recall1), 0.8, Number(v.recall3)]);
+  // Opens at the chosen sensitivity of the rare class; a restart raises it from 0 so the
+  // macro average can be seen climbing while the micro average barely moves.
+  const targetRecall = Number(v.recall3);
+  const [progress, setProgress] = useResettableState(`${v.rara}|${v.recall1}|${targetRecall}`, () => 1);
+  const playback = usePlayback({
+    step: () => setProgress((p) => Math.min(1, p + SWEEP_STEP)),
+    reset: () => setProgress(() => 0),
+    rate: SWEEP_STEPS_PER_SECOND,
+    done: Boolean(fixed) || progress >= 1 || targetRecall === 0,
+    autoplay: false,
+  });
+  const matrix = fixed ?? buildMatrix(Number(v.rara), [Number(v.recall1), 0.8, targetRecall * progress]);
   const avg = multiclassAverages(matrix);
   const k = matrix.length;
   const rowSums = matrix.map((row) => row.reduce((s, x) => s + x, 0));
@@ -77,6 +93,7 @@ export function MulticlassView({ config, title }: MulticlassViewProps) {
   return (
     <VizFrame
       title={title}
+      playback={fixed ? undefined : playback}
       parameters={fixed ? undefined : { ...parameters, values: v }}
       readouts={[
         ...avg.f1.map((f, i) => ({ label: `F1 de ${names[i] ?? i + 1}`, value: f3(f), color: seriesColor(i + 3) })),
@@ -113,8 +130,10 @@ export function MulticlassView({ config, title }: MulticlassViewProps) {
                 return (
                   <g key={i}>
                     <rect x={x} y={y(f)} width={barWidth} height={box.inner.top + box.inner.height - y(f)} fill={seriesColor(i + 3)} fillOpacity={0.8} />
-                    <text x={x + barWidth / 2} y={box.inner.top + box.inner.height + 14} fontSize={12} textAnchor="middle" fill="var(--color-text)">
-                      {`${names[i] ?? i + 1} (n = ${rowSums[i] ?? 0})`}
+                    {/* Name and size on two lines, so neighboring labels do not overlap on narrow screens. */}
+                    <text x={x + barWidth / 2} y={box.inner.top + box.inner.height + 14} fontSize={11} textAnchor="middle" fill="var(--color-text)">
+                      <tspan x={x + barWidth / 2}>{names[i] ?? i + 1}</tspan>
+                      <tspan x={x + barWidth / 2} dy={13}>{`n = ${rowSums[i] ?? 0}`}</tspan>
                     </text>
                   </g>
                 );

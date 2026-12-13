@@ -9,6 +9,9 @@ import {
   type ContinuousStageProps,
 } from './stage.ts';
 
+/** Stages narrower than this put the rate caption on its own line. */
+const NARROW_STAGE = 520;
+
 const LANE_HEIGHT = 30;
 /** The time axis covers this quantile of the waiting time, so long waits run off the edge only rarely. */
 const AXIS_QUANTILE = 0.99;
@@ -30,6 +33,8 @@ export function ArrivalStage({
   const right = box.x + box.width - 30;
   const y = box.y + box.height / 2;
   const px = (t: number) => left + (Math.min(horizon, t) / horizon) * (right - left);
+  // On narrow stages the rate caption drops below the title instead of colliding with it.
+  const narrow = box.width < NARROW_STAGE;
   const arrivals = events.flatMap((event) => (event.kind === 'arrival' ? [event.time] : []));
   const last = arrivals.at(-1) ?? 0;
 
@@ -38,7 +43,12 @@ export function ArrivalStage({
       <text x={box.x + 8} y={box.y + 18} className={styles.strong}>
         {continuousTitle('Espera', 'Listo para la primera espera', experiment, shown, completed)}
       </text>
-      <text x={box.x + box.width - 8} y={box.y + 18} textAnchor="end" className={styles.caption}>
+      <text
+        x={narrow ? box.x + 8 : box.x + box.width - 8}
+        y={narrow ? box.y + 34 : box.y + 18}
+        textAnchor={narrow ? 'start' : 'end'}
+        className={styles.caption}
+      >
         {settings.unit ||
           `llegadas a tasa ${tex(value(settings, 'lambda', 1), 2)} por unidad de tiempo`}
       </text>

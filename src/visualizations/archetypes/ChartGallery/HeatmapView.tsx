@@ -8,13 +8,16 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './ChartGallery.module.css';
+import { labelStride } from './labels.ts';
 import { PALETTE_NAMES, paletteColor, toDeuteranopia, toGray, type PaletteId } from './palettes.ts';
 
 const ROWS_PER_SECOND = 3;
 const LEGEND_STEPS = 40;
 const LEGEND_HEIGHT = 14;
 const LABEL_LEFT = 90;
-const LABEL_TOP = 30;
+const LABEL_TOP = 44;
+/** Vertical offset of every other column label when they are staggered on two rows. */
+const STAGGER = 14;
 const LEGEND_SPACE = 46;
 
 interface HeatmapViewProps {
@@ -132,16 +135,19 @@ export function HeatmapView({
       >
         {(box) => {
           const cw = box.inner.width / columns.length;
+          const stride = labelStride(columns, box.inner.width);
+          // Two staggered rows double the room per label; beyond that, labels are thinned.
+          const stagger = stride > 1 && labelStride(columns, box.inner.width * 2) === 1;
           const ch = box.inner.height / rows.length;
           const legendY = box.inner.top + box.inner.height + 14;
           return (
             <g>
               {columns.map((c, j) =>
-                columns.length <= 16 || j % Math.ceil(columns.length / 12) === 0 ? (
+                stagger || j % stride === 0 ? (
                   <text
                     key={c}
                     x={box.inner.left + (j + 0.5) * cw}
-                    y={box.inner.top - 8}
+                    y={box.inner.top - 8 - (stagger && j % 2 === 1 ? STAGGER : 0)}
                     textAnchor="middle"
                     className={styles.chartLabel}
                   >

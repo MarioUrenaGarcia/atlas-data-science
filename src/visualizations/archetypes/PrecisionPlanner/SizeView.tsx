@@ -19,6 +19,7 @@ import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './PrecisionPlanner.module.css';
 import { CONFIDENCE_OPTIONS, type SizeConfig } from './schema.ts';
+import { axisTicks } from '../../shared/axisTicks.ts';
 
 const SWEEP_STEPS = 40;
 
@@ -214,7 +215,7 @@ export function SizeView({ config, title }: { config: SizeConfig; title: string 
                 scale={x}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
-                ticks={6}
+                ticks={axisTicks(box.inner.width, 6)}
                 label={`Margen de error E${unit ? ` (${config.unidad})` : ''}`}
               />
               <CurvePath

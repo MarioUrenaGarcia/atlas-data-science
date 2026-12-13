@@ -132,7 +132,7 @@ export const parametersSchema = z.discriminatedUnion('modo', [
       tipo: z.enum(['novedad', 'primacia']),
       efectoFinal: z.number(),
       efectoInicial: z.number(),
-      /** Days for the transient effect to fall to about a third. */
+      /** e-folding time in days: the transient part falls to 1/e, about 37 %, every vidaMedia days. */
       vidaMedia: z.number().positive(),
       dias: z.number().int().min(5).max(90),
       ruido: z.number().nonnegative(),

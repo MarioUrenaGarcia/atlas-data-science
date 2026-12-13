@@ -55,9 +55,18 @@ export function useResettableState<T>(
   }
   const update = useCallback(
     (updater: (previous: T) => T) => {
-      setState((previous) =>
-        previous.key === key ? { key, value: updater(previous.value) } : previous,
-      );
+      // Updaters often draw from the seeded generator. React may call an updater
+      // more than once for the same state (StrictMode does so in development);
+      // replaying the first result keeps the random sequence identical to a
+      // single call, so development and production show the same numbers.
+      let memo: { input: { key: string; value: T }; output: { key: string; value: T } } | null =
+        null;
+      setState((previous) => {
+        if (memo && memo.input === previous) return memo.output;
+        const output = previous.key === key ? { key, value: updater(previous.value) } : previous;
+        memo = { input: previous, output };
+        return output;
+      });
     },
     [key],
   );

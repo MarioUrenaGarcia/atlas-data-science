@@ -128,7 +128,7 @@ $$
 E_{ij} = \frac{R_i C_j}{N}
 $$
 
-- $R_i$: total de la fila $i$; $C_j$: total de la columna $j$; $N$: total.
+- $E_{ij}$: conteo esperado en la fila $i$ y la columna $j$; $R_i$: total de la fila $i$; $C_j$: total de la columna $j$; $N$: total.
 :::
 
 :::formula[Estadístico]
@@ -136,7 +136,7 @@ $$
 \chi^2 = \sum_{i,j}\frac{(O_{ij} - E_{ij})^2}{E_{ij}} \;\dot\sim\; \chi^2_{(r-1)(c-1)}
 $$
 
-- $O_{ij}$: conteos observados; $r$, $c$: filas y columnas.
+- $\chi^2$: estadístico; $O_{ij}$, $E_{ij}$: conteos observados y esperados; $r$, $c$: número de filas y columnas; $\chi^2_{(r-1)(c-1)}$: distribución de referencia.
 :::
 
 :::formula[Residuo de Pearson]
@@ -144,5 +144,5 @@ $$
 r_{ij} = \frac{O_{ij} - E_{ij}}{\sqrt{E_{ij}}}
 $$
 
-- Valores mayores que 2 en magnitud señalan celdas con desviación notable.
+- $r_{ij}$: residuo de la celda; $O_{ij}$, $E_{ij}$: observado y esperado. Valores mayores que 2 en magnitud señalan celdas con desviación notable.
 :::

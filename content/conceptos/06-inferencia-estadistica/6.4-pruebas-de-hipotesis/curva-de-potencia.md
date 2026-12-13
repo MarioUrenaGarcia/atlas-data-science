@@ -119,7 +119,7 @@ $$
 \pi(\delta) = 1 - \Phi\big(z_{1-\alpha/2} - \delta\sqrt{n}\big) + \Phi\big(-z_{1-\alpha/2} - \delta\sqrt{n}\big)
 $$
 
-- $\delta$: efecto estandarizado; $n$: tamaño; $\alpha$: nivel.
+- $\pi(\delta)$: probabilidad de rechazar cuando el efecto es $\delta$; $\delta$: efecto estandarizado; $n$: tamaño; $\Phi$: distribución normal estándar; $z_{1-\alpha/2}$: cuantil normal que deja $\alpha/2$ en la cola derecha; $\alpha$: nivel.
 :::
 
 :::formula[Efecto mínimo detectable]
@@ -127,5 +127,5 @@ $$
 \delta_{\min} = \frac{z_{1-\alpha/2} + z_{1-\beta}}{\sqrt{n}}
 $$
 
-- $1 - \beta$: potencia deseada; $z$: cuantiles normales.
+- $\delta_{\min}$: menor efecto que se detecta con potencia $1 - \beta$; $n$: tamaño; $z_{1-\alpha/2}$: cuantil normal que deja $\alpha/2$ en la cola derecha; $z_{1-\beta}$: cuantil normal de la potencia deseada.
 :::

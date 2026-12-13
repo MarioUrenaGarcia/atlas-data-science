@@ -81,7 +81,7 @@ Intervalo de Wald para una proporción con $n = 30$ ensayos y proporción verdad
 3. El resultado es $C(0.1) = 0.81$: el intervalo "al 95 %" acierta solo el 81 % de las veces.
 4. Con el método de Wilson, la cobertura en el mismo caso es 0.97.
 
-:::figura[Wald con 30 ensayos y p = 0.1: la cobertura simulada ronda el 81 % y la curva exacta muestra cómo oscila con p.]{componente="IntervalCoverage"}
+:::figura[Wald con 30 ensayos y p = 0.1: la cobertura exacta es 81 % y la simulación da 79.8 %; la curva exacta muestra cómo oscila con p.]{componente="IntervalCoverage"}
 ```yaml
 modo: proporcion
 metodo: wald
@@ -97,7 +97,7 @@ p: 0.1
 - **Compromiso con el ancho:** más cobertura exige intervalos más anchos.
 - **Discreción:** con datos discretos, garantizar cobertura mínima obliga a ser conservador en muchos valores.
 
-:::figura[Intervalo t con datos normales y solo 5 observaciones: la cobertura es exactamente 95 % aun con muestras tan pequeñas (96.2 % en estas 500 muestras simuladas).]{componente="IntervalCoverage"}
+:::figura[Intervalo t con datos normales y solo 5 observaciones: la cobertura es exactamente 95 % aun con muestras tan pequeñas (95.4 % en estas 500 muestras simuladas).]{componente="IntervalCoverage"}
 ```yaml
 modo: media
 metodo: t
@@ -135,7 +135,7 @@ $$
 C(\theta) = P_\theta\big(L(\mathbf{X}) \le \theta \le U(\mathbf{X})\big)
 $$
 
-- $\theta$: parámetro; $L$, $U$: extremos del intervalo.
+- $C(\theta)$: probabilidad de cobertura; $\theta$: parámetro; $P_\theta$: probabilidad cuando el parámetro vale $\theta$; $\mathbf{X}$: muestra aleatoria; $L$, $U$: extremos del intervalo.
 :::
 
 :::formula[Nivel de confianza]
@@ -143,7 +143,7 @@ $$
 \inf_\theta C(\theta)
 $$
 
-- Mínimo de la cobertura sobre todos los valores posibles del parámetro.
+- $C(\theta)$: cobertura; $\theta$: parámetro; el ínfimo es el mínimo de la cobertura sobre todos los valores posibles del parámetro.
 :::
 
 :::formula[Cobertura exacta de un intervalo binomial]
@@ -151,5 +151,5 @@ $$
 C(p) = \sum_{x=0}^{n}\mathbf{1}\{L(x) \le p \le U(x)\}\binom{n}{x}p^x(1 - p)^{n - x}
 $$
 
-- $x$: número de éxitos; $n$: ensayos; $\mathbf{1}\{\cdot\}$: indicadora.
+- $C(p)$: cobertura en $p$; $p$: probabilidad de éxito verdadera; $x$: número de éxitos; $n$: ensayos; $L(x)$, $U(x)$: extremos del intervalo cuando se observan $x$ éxitos; $\mathbf{1}\{\cdot\}$: indicadora.
 :::

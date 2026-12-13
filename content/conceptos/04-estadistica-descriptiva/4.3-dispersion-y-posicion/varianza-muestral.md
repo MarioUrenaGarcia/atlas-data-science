@@ -84,7 +84,7 @@ dominio: [-1, 5]
 
 ## Cómo usar la visualización
 
-Cada fila es una plántula. La línea vertical marca la media de 14 cm; cada desviación aparece como un segmento y como un cuadrado, en azul si está por encima de la media y en naranja si está por debajo. El encabezado va sumando los cuadrados conforme aparecen y, al final, divide entre $n - 1 = 4$.
+Cada fila es una plántula. La línea vertical marca la media de 14 cm; cada desviación aparece como un segmento, en azul si está por encima de la media y en naranja si está por debajo. Debajo, cada desviación se convierte en un cuadrado con ese lado, todos a la misma escala y con su área escrita. El encabezado va sumando los cuadrados conforme aparecen y, al final, divide entre $n - 1 = 4$: el último cuadrado, en ámbar, tiene el área promedio de 7.5 cm², y su lado es la desviación estándar, 2.74 cm.
 
 Al arrastrar la plántula de 18 cm hasta 20 cm, su cuadrado crece mucho más que su segmento: la varianza pasa de 7.5 a más de 11. Al acercar todas las plántulas a la media, los cuadrados se encogen y la varianza tiende a cero. El panel también muestra la varianza con denominador $n$, siempre menor.
 

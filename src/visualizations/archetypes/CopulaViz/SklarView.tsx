@@ -95,6 +95,9 @@ export function SklarView({ title, conceptId, config }: SklarViewProps) {
       legend={[
         { label: 'Pares simulados', color: DATA_COLORS.primary, shape: 'circle' },
         { label: 'Último par en ambos paneles', color: DATA_COLORS.highlight, shape: 'circle' },
+        { label: 'Histograma de la coordenada horizontal (arriba)', color: DATA_COLORS.primary },
+        { label: 'Histograma de la coordenada vertical (derecha)', color: DATA_COLORS.secondary },
+        { label: 'Altura de un histograma uniforme', color: 'var(--color-text)', shape: 'dashed' },
       ]}
       description={description}
     >
@@ -111,6 +114,7 @@ export function SklarView({ title, conceptId, config }: SklarViewProps) {
             label={`Cópula. ${description}`}
             color={lastColor(pairs.length)}
             maxHeight={340}
+            uniformReference
             overlay={({ x, y }) =>
               last ? (
                 <circle

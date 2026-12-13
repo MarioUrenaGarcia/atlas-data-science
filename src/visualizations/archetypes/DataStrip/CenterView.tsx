@@ -44,6 +44,28 @@ const MEASURE_COLORS: Record<CenterMeasure, string> = {
   'rango-medio': DATA_COLORS.neutral,
 };
 
+/** Approximate width of one character of an 11 px point label. */
+const LABEL_CHAR_WIDTH = 6.4;
+
+/**
+ * Rows by which each point label is lifted so that neighbours with close
+ * values do not print on top of each other on narrow screens.
+ */
+function liftOverlappingLabels(centers: readonly number[], texts: readonly string[]): number[] {
+  const order = centers.map((_, i) => i).sort((a, b) => (centers[a] ?? 0) - (centers[b] ?? 0));
+  const rowEnds: number[] = [];
+  const lift: number[] = centers.map(() => 0);
+  for (const i of order) {
+    const half = ((texts[i]?.length ?? 0) * LABEL_CHAR_WIDTH) / 2;
+    const left = (centers[i] ?? 0) - half;
+    let row = rowEnds.findIndex((end) => end + 4 <= left);
+    if (row === -1) row = rowEnds.length;
+    rowEnds[row] = (centers[i] ?? 0) + half;
+    lift[i] = row;
+  }
+  return lift;
+}
+
 interface CenterViewProps {
   title: string;
   data: readonly number[];
@@ -269,6 +291,14 @@ export function CenterView(props: CenterViewProps) {
             const r = radius(i);
             return { cx: x(value), cy: axisY - r - 4 - level * (2 * r + STACK_GAP), r };
           });
+          const pointLabels = visible.map(
+            (_, i) => labels?.[i] ?? `w=${formatNumber(weights?.[i] ?? 1, 2)}`,
+          );
+          const labelLift = liftOverlappingLabels(
+            positions.map((position) => position.cx),
+            pointLabels,
+          );
+          const plotMiddle = box.inner.left + box.inner.width / 2;
           return (
             <g>
               {computed.map(({ measure, value }, k) =>
@@ -284,8 +314,9 @@ export function CenterView(props: CenterViewProps) {
                       strokeDasharray={k === 0 ? undefined : '6 4'}
                     />
                     <text
-                      x={x(value) + 5}
+                      x={x(value) > plotMiddle ? x(value) - 5 : x(value) + 5}
                       y={box.inner.top - LABEL_ROW * (measures.length - k) + 2}
+                      textAnchor={x(value) > plotMiddle ? 'end' : 'start'}
                       className={styles.markerLabel}
                       fill={MEASURE_COLORS[measure]}
                     >
@@ -347,11 +378,11 @@ export function CenterView(props: CenterViewProps) {
                     {(labels || weights) && (
                       <text
                         x={position.cx}
-                        y={position.cy - position.r - 4}
+                        y={position.cy - position.r - 4 - (labelLift[i] ?? 0) * LABEL_ROW}
                         textAnchor="middle"
                         className={styles.pointLabel}
                       >
-                        {labels?.[i] ?? `w=${formatNumber(weights?.[i] ?? 1, 2)}`}
+                        {pointLabels[i]}
                       </text>
                     )}
                     <DraggablePoint

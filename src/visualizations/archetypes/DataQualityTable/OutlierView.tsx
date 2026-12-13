@@ -157,7 +157,7 @@ export function OutlierView({
         aspect={0.5}
         minHeight={260}
         maxHeight={380}
-        margins={{ top: 12, right: 16, bottom: 44, left: 64 }}
+        margins={{ top: 12, right: 16, bottom: 44, left: 74 }}
       >
         {(box) => {
           const { left, top, width, height } = box.inner;
@@ -181,7 +181,7 @@ export function OutlierView({
                 position={left}
                 gridLength={width}
                 tickValues={ticks}
-                label={`Valor (${item.unit}, escala logarítmica simétrica)`}
+                label={`${item.unit}, escala log`}
               />
               <Axis
                 scale={x}

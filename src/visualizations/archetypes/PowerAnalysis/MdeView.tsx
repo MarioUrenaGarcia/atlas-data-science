@@ -15,6 +15,8 @@ import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './PowerAnalysis.module.css';
 import { metricSd, type MdeConfig } from './schema.ts';
+import { AxisTitles } from '../../shared/AxisTitles.tsx';
+import { thinTicks } from '../../shared/axisTicks.ts';
 
 const SWEEP_STEPS = 40;
 const STEPS_PER_SECOND = 10;
@@ -136,7 +138,7 @@ export function MdeView({ config, title }: { config: MdeConfig; title: string })
         aspect={0.5}
         minHeight={240}
         maxHeight={360}
-        margins={{ left: 64, bottom: 44, top: 12, right: 16 }}
+        margins={{ left: 74, bottom: 54, top: 12, right: 28 }}
       >
         {(box) => {
           const x = scaleLog()
@@ -156,15 +158,21 @@ export function MdeView({ config, title }: { config: MdeConfig; title: string })
                 gridLength={box.inner.width}
                 ticks={5}
                 format={(v) => formatNumber(v, proportion ? 3 : 1)}
-                label={`Efecto mínimo detectable${unit ? ` (${config.unidad})` : ''}`}
               />
               <Axis
                 scale={x}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
-                tickValues={[10, 100, 1000, 10000, 100000, 1000000].filter((v) => v <= nMax)}
+                tickValues={thinTicks(
+                  [10, 100, 1000, 10000, 100000, 1000000].filter((v) => v <= nMax),
+                  box.inner.width,
+                )}
                 format={(v) => formatNumber(v, 0)}
-                label="Unidades por grupo (escala logarítmica)"
+              />
+              <AxisTitles
+                box={box}
+                y={`Efecto mínimo detectable${unit ? ` (${config.unidad})` : ''}`}
+                x="Unidades por grupo (escala logarítmica)"
               />
               <path
                 d={

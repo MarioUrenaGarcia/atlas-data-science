@@ -41,6 +41,13 @@ interface Simulation {
  * simulated payouts grows only like log2(n)/2. A bank with limited money
  * caps the payout and makes the expectation small and finite.
  */
+
+/** Powers of ten inside the domain: a log axis labeled at every integer would overlap. */
+function decadeTicks(lo: number, hi: number): number[] {
+  const out: number[] = [];
+  for (let v = 10 ** Math.ceil(Math.log10(lo)); v <= hi; v *= 10) out.push(v);
+  return out;
+}
 export default function StPetersburg({ params, conceptId, title }: VisualizationProps) {
   const config = params as unknown as StPetersburgConfig;
   const definitions = useMemo(
@@ -246,7 +253,7 @@ export default function StPetersburg({ params, conceptId, title }: Visualization
                   scale={x}
                   orientation="bottom"
                   position={box.inner.top + box.inner.height}
-                  ticks={4}
+                  tickValues={decadeTicks(x.domain()[0] ?? 1, x.domain()[1] ?? 10)}
                   label="juegos (escala logarítmica)"
                   format={(v) => formatNumber(v, 0)}
                 />

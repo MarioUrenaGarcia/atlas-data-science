@@ -18,9 +18,12 @@ import { useParameters } from '../../core/useParameters.ts';
 import { usePlayback } from '../../core/usePlayback.ts';
 import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import { FitText } from '../../shared/FitText.tsx';
+import { estimateWidth } from '../../shared/textFit.ts';
 import { EstimateHistogram } from '../../shared/EstimateHistogram.tsx';
 import type { HtConfig } from './schema.ts';
 import styles from './SamplingWeights.module.css';
+import { axisTicks } from '../../shared/axisTicks.ts';
 
 type Design = 'pps' | 'poisson' | 'mas';
 
@@ -308,7 +311,7 @@ export function HorvitzThompsonView({
                 scale={x}
                 orientation="bottom"
                 position={barY + barH + 6}
-                ticks={Math.min(10, Math.ceil(total))}
+                ticks={axisTicks(box.inner.width, Math.min(10, Math.ceil(total)))}
                 label="Probabilidades de inclusión acumuladas"
               />
               {pi.map((p, i) => {
@@ -329,15 +332,21 @@ export function HorvitzThompsonView({
                       strokeOpacity={0.4}
                     />
                     {w > 22 && (
-                      <text
+                      <FitText
                         x={x(left) + w / 2}
                         y={barY + barH / 2}
-                        textAnchor="middle"
-                        dominantBaseline="middle"
+                        // Narrow segments show only the unit number so neighbors never touch.
+                        text={
+                          estimateWidth(units[i]?.nombre ?? '', 11) <= w - 4
+                            ? (units[i]?.nombre ?? String(i + 1))
+                            : String(i + 1)
+                        }
+                        maxWidth={w - 4}
+                        fontSize={11}
+                        minFontSize={8}
+                        maxLines={1}
                         className={styles.labelMuted}
-                      >
-                        {units[i]?.nombre ?? i + 1}
-                      </text>
+                      />
                     )}
                   </g>
                 );

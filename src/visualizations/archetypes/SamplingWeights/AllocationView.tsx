@@ -17,10 +17,23 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import { FitText } from '../../shared/FitText.tsx';
+import { estimateWidth } from '../../shared/textFit.ts';
 import type { AllocationConfig } from './schema.ts';
 import styles from './SamplingWeights.module.css';
+import { axisTicks } from '../../shared/axisTicks.ts';
 
 type Rule = 'proporcional' | 'neyman' | 'igual' | 'optima';
+
+// Room for the rule names; long names wrap to two lines instead of widening the margin.
+const RULE_LABEL_WIDTH = 110;
+const MIN_BLOCK = 28;
+// Strata names are drawn above their block only when they fit; otherwise the legend names them.
+const LABEL_FONT = 12;
+
+function fitsLabel(text: string, width: number): boolean {
+  return estimateWidth(text, LABEL_FONT) <= width;
+}
 
 const RULE_LABELS: Record<Rule, string> = {
   proporcional: 'Proporcional',
@@ -186,18 +199,23 @@ export function AllocationView({ config, title }: { config: AllocationConfig; ti
         aspect={0.5}
         minHeight={240}
         maxHeight={360}
-        margins={{ top: 34, bottom: 28, left: 12, right: 12 }}
+        margins={{ top: 34, bottom: 8, left: 12, right: 12 }}
       >
         {(box) => {
           const gap = 10;
           const usable = box.inner.width - gap * (strata.length - 1);
           const maxS = Math.max(...sds);
+          // Small strata keep a minimum width; the others shrink so the blocks still fit the drawing.
+          const raw = strata.map((s) => Math.max(MIN_BLOCK, (usable * s.N) / N));
+          const shrink = Math.min(1, usable / raw.reduce((a, b) => a + b, 0));
+          const widths = raw.map((w) => (w === MIN_BLOCK ? w : w * shrink));
+          const scale = usable / widths.reduce((a, b) => a + b, 0);
           let x = box.inner.left;
           const height = box.inner.height;
           return (
             <g>
               {strata.map((s, h) => {
-                const width = Math.max(28, (usable * s.N) / N);
+                const width = (widths[h] ?? MIN_BLOCK) * Math.min(1, scale);
                 const left = x;
                 x += width + gap;
                 const spread = (height * 0.85 * s.S) / maxS;
@@ -215,22 +233,27 @@ export function AllocationView({ config, title }: { config: AllocationConfig; ti
                       fillOpacity={h === lastStratum && !complete && given > 0 ? 0.32 : 0.16}
                       stroke={seriesColor(h)}
                     />
-                    <text
+                    {fitsLabel(s.nombre, width + gap - 2) && (
+                      <text
+                        x={left + width / 2}
+                        y={box.inner.top - 20}
+                        textAnchor="middle"
+                        className={styles.label}
+                      >
+                        {s.nombre}
+                      </text>
+                    )}
+                    <FitText
                       x={left + width / 2}
-                      y={box.inner.top - 18}
-                      textAnchor="middle"
-                      className={styles.label}
-                    >
-                      {s.nombre}
-                    </text>
-                    <text
-                      x={left + width / 2}
-                      y={box.inner.top - 5}
-                      textAnchor="middle"
+                      y={box.inner.top - 7}
+                      text={
+                        fitsLabel(`n = ${count}`, width + gap - 2) ? `n = ${count}` : String(count)
+                      }
+                      maxWidth={width + gap - 2}
+                      fontSize={11}
+                      maxLines={1}
                       className={styles.labelMuted}
-                    >
-                      {`n = ${count}`}
-                    </text>
+                    />
                     {Array.from({ length: shown }, (_, i) => (
                       <circle
                         key={i}
@@ -255,24 +278,20 @@ export function AllocationView({ config, title }: { config: AllocationConfig; ti
                   </g>
                 );
               })}
-              <text
-                x={box.inner.left}
-                y={box.inner.top + height + 18}
-                className={styles.labelMuted}
-              >
-                Ancho de cada bloque: tamaño del estrato. Altura: desviación estándar dentro del
-                estrato.
-              </text>
             </g>
           );
         }}
       </ChartSvg>
+      <p className={styles.caption}>
+        Ancho de cada bloque: tamaño del estrato. Altura: desviación estándar dentro del estrato.
+        Los nombres que no caben sobre su bloque aparecen en la leyenda, con el mismo color.
+      </p>
       <ChartSvg
         label="Varianza de la media estratificada con cada regla"
         aspect={0.22}
         minHeight={130}
         maxHeight={170}
-        margins={{ left: 150, top: 8, bottom: 30 }}
+        margins={{ left: RULE_LABEL_WIDTH, top: 8, bottom: 30 }}
       >
         {(box) => {
           const values = rules.map(varianceOf);
@@ -286,20 +305,20 @@ export function AllocationView({ config, title }: { config: AllocationConfig; ti
                 scale={xs}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
-                ticks={4}
+                ticks={axisTicks(box.inner.width, 4)}
                 label="Varianza de la media estratificada"
               />
               {rules.map((r, i) => (
                 <g key={r}>
-                  <text
+                  <FitText
                     x={box.inner.left - 6}
                     y={box.inner.top + band * (i + 0.5)}
+                    text={RULE_LABELS[r]}
+                    maxWidth={RULE_LABEL_WIDTH - 10}
+                    fontSize={12}
                     textAnchor="end"
-                    dominantBaseline="middle"
                     className={styles.label}
-                  >
-                    {RULE_LABELS[r]}
-                  </text>
+                  />
                   <rect
                     x={box.inner.left}
                     y={box.inner.top + band * i + 3}

@@ -14,6 +14,8 @@ import type { FramingCaseId } from './schema.ts';
 const FIELDS_PER_SECOND = 0.8;
 /** Smallest share of the timeline given to a window so short ones stay readable. */
 const MIN_SHARE = 0.18;
+/** Approximate width of one character of the 11 px labels. */
+const CHAR_WIDTH = 6.4;
 
 function WindowsTimeline({ windows, label }: { windows: FramingWindows; label: string }) {
   const parts = [windows.observation, windows.gap, windows.outcome];
@@ -29,14 +31,32 @@ function WindowsTimeline({ windows, label }: { windows: FramingWindows; label: s
     >
       {(box) => {
         const { left, width, top } = box.inner;
+        // Every window gets at least the width of its "N días" text; the others share the rest.
+        const need = parts.map((d) => (d > 0 ? `${d} días`.length * CHAR_WIDTH + 10 : 0));
+        let widths = raw.map((r) => (r / totalRaw) * width);
+        for (let pass = 0; pass < 3; pass += 1) {
+          const fixed = widths.map((w, i) => (w < (need[i] ?? 0) ? (need[i] ?? 0) : 0));
+          const fixedTotal = fixed.reduce((a, b) => a + b, 0);
+          const freeRaw = raw.reduce((a, r, i) => a + ((fixed[i] ?? 0) > 0 ? 0 : r), 0) || 1;
+          widths = raw.map((r, i) =>
+            (fixed[i] ?? 0) > 0 ? (fixed[i] ?? 0) : (r / freeRaw) * Math.max(0, width - fixedTotal),
+          );
+        }
         let x = left;
-        const segments = raw.map((r, i) => {
-          const w = (r / totalRaw) * width;
+        const segments = widths.map((w, i) => {
           const segment = { x, w, i };
           x += w;
           return segment;
         });
-        const cut = left + ((raw[0] ?? 0) / totalRaw) * width;
+        const cut = left + (widths[0] ?? 0);
+        const right = left + width;
+        /** Keeps a centered label inside the timeline by anchoring it to the nearest edge. */
+        const place = (center: number, text: string) => {
+          const half = (text.length * CHAR_WIDTH) / 2;
+          if (center - half < left) return { x: left, anchor: 'start' as const };
+          if (center + half > right) return { x: right, anchor: 'end' as const };
+          return { x: center, anchor: 'middle' as const };
+        };
         const colors = [DATA_COLORS.primary, DATA_COLORS.neutral, DATA_COLORS.secondary];
         return (
           <g aria-hidden="true">
@@ -63,9 +83,9 @@ function WindowsTimeline({ windows, label }: { windows: FramingWindows; label: s
                   </text>
                   {s.i !== 1 && (
                     <text
-                      x={s.x + s.w / 2}
+                      x={place(s.x + s.w / 2, windows.labels[s.i] ?? '').x}
                       y={top + 58}
-                      textAnchor="middle"
+                      textAnchor={place(s.x + s.w / 2, windows.labels[s.i] ?? '').anchor}
                       className={styles.chartLabel}
                     >
                       {windows.labels[s.i]}
@@ -82,7 +102,12 @@ function WindowsTimeline({ windows, label }: { windows: FramingWindows; label: s
               stroke={DATA_COLORS.highlight}
               strokeWidth={3}
             />
-            <text x={cut} y={top + 4} textAnchor="middle" className={styles.chartLabel}>
+            <text
+              x={place(cut, windows.labels[1] ?? '').x}
+              y={top + 4}
+              textAnchor={place(cut, windows.labels[1] ?? '').anchor}
+              className={styles.chartLabel}
+            >
               {windows.labels[1]}
             </text>
           </g>

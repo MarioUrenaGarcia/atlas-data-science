@@ -64,16 +64,16 @@ Experimentos sugeridos:
 
 1. Levene se mantiene cerca del 5 %, mientras F y Bartlett lo superan con creces.
 2. Subir la razón de desviaciones a 2: Levene detecta la diferencia con frecuencia.
-3. Cambiar a población normal: las tres pruebas tienen nivel correcto y Bartlett es la más potente.
+3. Cambiar a población normal: las tres pruebas rechazan cerca del 5 %; si además se sube la razón, Bartlett y F resultan más potentes que Levene.
 
 ## Ejemplo
 
-Trigo: variedad A con 6 parcelas y B con 8.
+Duración en horas de dos modelos de batería: A con 6 unidades (12.1, 13.2, 12.4, 13.5, 11.9 y 12.6) y B con 8 (11.2, 11.6, 11.0, 11.9, 11.4, 10.9, 11.8 y 11.5).
 
-1. Medianas: A 12.7, B 11.4.
-2. Desviaciones absolutas respecto a la mediana en cada grupo.
-3. ANOVA sobre esas desviaciones: $W = 0.90$ con $(1, 12)$ grados de libertad.
-4. $p = 0.36$: no hay evidencia de varianzas distintas.
+1. Medianas: A 12.5, B 11.45.
+2. Desviaciones absolutas respecto a la mediana: en A, 0.4, 0.7, 0.1, 1.0, 0.6 y 0.1; en B, 0.25, 0.15, 0.45, 0.45, 0.05, 0.55, 0.35 y 0.05.
+3. ANOVA de un factor sobre esas desviaciones: $W = 1.78$ con $(1, 12)$ grados de libertad.
+4. $p = 0.21$: no hay evidencia de varianzas distintas, aunque la varianza muestral de A (0.39) triplica la de B (0.13); con tan pocos datos la prueba tiene poca potencia.
 
 :::figura[Dos grupos de 8 con datos normales y razón de desviaciones 1.4: Levene tiene poca potencia con tan pocos datos.]{componente="HypothesisTestViz"}
 ```yaml
@@ -93,7 +93,7 @@ resaltar: levene
 - **Menos potente** que Bartlett cuando los datos sí son normales.
 - **Es un ANOVA:** hereda su interpretación y sus grados de libertad.
 
-:::figura[Cuatro grupos asimétricos con razón 2 en el último: Levene detecta la diferencia sin inflar los falsos positivos.]{componente="HypothesisTestViz"}
+:::figura[Cuatro grupos asimétricos con razón 2 en el último: Levene detecta la diferencia en más de la mitad de los estudios; con razón 1 y la misma población, su tasa de rechazo se queda cerca del 5 %.]{componente="HypothesisTestViz"}
 ```yaml
 modo: varianzas
 grupos: 4
@@ -132,7 +132,7 @@ $$
 Z_{ij} = |X_{ij} - \tilde{X}_i|
 $$
 
-- $\tilde{X}_i$: mediana del grupo $i$.
+- $Z_{ij}$: desviación absoluta del dato $j$ del grupo $i$; $X_{ij}$: el dato; $\tilde{X}_i$: mediana del grupo $i$.
 :::
 
 :::formula[Estadístico de Levene]
@@ -140,5 +140,5 @@ $$
 W = \frac{(N - k)\sum_i n_i(\bar{Z}_i - \bar{Z})^2}{(k - 1)\sum_i\sum_j(Z_{ij} - \bar{Z}_i)^2}
 $$
 
-- $N$: total; $k$: grupos; $n_i$: tamaños.
+- $W$: estadístico, comparado con $F_{k-1,\,N-k}$; $N$: total; $k$: grupos; $n_i$: tamaño del grupo $i$; $Z_{ij}$: desviaciones absolutas; $\bar{Z}_i$: su media en el grupo $i$; $\bar{Z}$: su media global.
 :::

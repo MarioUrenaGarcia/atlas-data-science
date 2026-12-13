@@ -104,7 +104,7 @@ diferencia: 1.2
 - **Grados de libertad de Welch** entre $\min(n_1, n_2) - 1$ y $n_1 + n_2 - 2$.
 - **Datos pareados:** si las observaciones vienen en pares, se usa el intervalo $t$ de una muestra sobre las diferencias, no este.
 
-:::figura[Varianzas iguales y grupos de 10: la cobertura del intervalo combinado es exactamente 95 % (93.4 % en estas 500 muestras simuladas).]{componente="IntervalCoverage"}
+:::figura[Varianzas iguales y grupos de 10: la cobertura del intervalo combinado es exactamente 95 % (95 % también en estas 500 muestras simuladas).]{componente="IntervalCoverage"}
 ```yaml
 modo: diferencia
 combinada: true
@@ -145,7 +145,7 @@ $$
 S_p^2 = \frac{(n_1 - 1)S_1^2 + (n_2 - 1)S_2^2}{n_1 + n_2 - 2}
 $$
 
-- $S_1^2$, $S_2^2$: varianzas muestrales; $n_1$, $n_2$: tamaños.
+- $S_p^2$: varianza combinada; $S_1^2$, $S_2^2$: varianzas muestrales; $n_1$, $n_2$: tamaños.
 :::
 
 :::formula[Intervalo combinado]
@@ -153,7 +153,7 @@ $$
 (\bar{X}_1 - \bar{X}_2) \pm t_{n_1 + n_2 - 2,\,1-\alpha/2}\,S_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}
 $$
 
-- $S_p$: desviación combinada.
+- $\bar{X}_1$, $\bar{X}_2$: medias muestrales; $n_1$, $n_2$: tamaños; $S_p$: desviación combinada; $t_{n_1+n_2-2,\,1-\alpha/2}$: cuantil de Student; $1 - \alpha$: nivel de confianza.
 :::
 
 :::formula[Intervalo de Welch]
@@ -161,7 +161,7 @@ $$
 (\bar{X}_1 - \bar{X}_2) \pm t_{\nu,\,1-\alpha/2}\sqrt{\frac{S_1^2}{n_1} + \frac{S_2^2}{n_2}}
 $$
 
-- $\nu$: grados de libertad de Welch-Satterthwaite.
+- $\bar{X}_1$, $\bar{X}_2$: medias muestrales; $S_1^2$, $S_2^2$: varianzas muestrales; $n_1$, $n_2$: tamaños; $t_{\nu,\,1-\alpha/2}$: cuantil de Student; $\nu$: grados de libertad de Welch-Satterthwaite; $1 - \alpha$: nivel de confianza.
 :::
 
 :::formula[Grados de libertad de Welch]
@@ -169,5 +169,5 @@ $$
 \nu = \frac{(S_1^2/n_1 + S_2^2/n_2)^2}{\frac{(S_1^2/n_1)^2}{n_1 - 1} + \frac{(S_2^2/n_2)^2}{n_2 - 1}}
 $$
 
-- Valor no entero; se usa tal cual en el cuantil de Student.
+- $S_1^2$, $S_2^2$: varianzas muestrales; $n_1$, $n_2$: tamaños; $\nu$ no es entero y se usa tal cual en el cuantil de Student.
 :::

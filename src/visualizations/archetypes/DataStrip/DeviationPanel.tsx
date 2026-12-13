@@ -10,20 +10,15 @@ import { spreadCenter } from './spreadFormulas.ts';
 import styles from './DataStrip.module.css';
 
 const ROW_HEIGHT = 26;
-/** Taller rows leave room for the squares; their sides are scaled so every square fits its row. */
-const SQUARE_ROW_HEIGHT = 58;
-const SQUARE_MARGIN = 8;
 const DOT_RADIUS = 7;
 const TOP = 26;
 const BOTTOM = 52;
-const SQUARE_OPACITY = 0.18;
 const BAND_OPACITY = 0.12;
 
 interface DeviationPanelProps {
   values: readonly number[];
   measure: SpreadMeasure;
   revealed: number;
-  squares: boolean;
   band: boolean;
   domain: [number, number];
   variable: string;
@@ -36,11 +31,10 @@ interface DeviationPanelProps {
 
 /**
  * One row per observation with its deviation from the center drawn as a
- * segment, and optionally as a square whose area is the squared deviation.
+ * segment; the squares of the deviations are drawn apart, at one scale, by SquaresStrip.
  */
 export function DeviationPanel(props: DeviationPanelProps) {
-  const { values, measure, revealed, squares, band, domain, variable, unit, decimals, labels } =
-    props;
+  const { values, measure, revealed, band, domain, variable, unit, decimals, labels } = props;
   const n = values.length;
   const center = spreadCenter(measure, values);
   const done = revealed >= n;
@@ -48,9 +42,8 @@ export function DeviationPanel(props: DeviationPanelProps) {
   const q1 = quantile(values, 0.25);
   const q3 = quantile(values, 0.75);
   const step = 10 ** -decimals;
-  const rowHeight = squares ? SQUARE_ROW_HEIGHT : ROW_HEIGHT;
+  const rowHeight = ROW_HEIGHT;
   const height = TOP + n * rowHeight + BOTTOM;
-  const maxDeviation = Math.max(1e-9, ...values.map((value) => Math.abs(value - center)));
   return (
     <ChartSvg
       label={props.label}
@@ -65,8 +58,6 @@ export function DeviationPanel(props: DeviationPanelProps) {
           .domain(domain)
           .range([box.inner.left, box.inner.left + box.inner.width]);
         const rowY = (i: number) => box.inner.top + (i + 0.5) * rowHeight;
-        const unitPx = Math.abs(x(domain[0] + 1) - x(domain[0]));
-        const squareScale = Math.min(unitPx, (rowHeight - SQUARE_MARGIN) / maxDeviation);
         const axisY = box.inner.top + n * rowHeight + 6;
         return (
           <g>
@@ -134,22 +125,9 @@ export function DeviationPanel(props: DeviationPanelProps) {
               if (i >= revealed || measure === 'rango' || measure === 'riq') return null;
               const deviation = value - center;
               const y = rowY(i);
-              const side = Math.abs(deviation) * squareScale;
               const color = deviation >= 0 ? DATA_COLORS.positive : DATA_COLORS.negative;
               return (
                 <g key={`d${i}`} aria-hidden="true">
-                  {squares && (
-                    <rect
-                      x={deviation >= 0 ? x(center) : x(center) - side}
-                      y={y - side / 2}
-                      width={side}
-                      height={side}
-                      fill={color}
-                      fillOpacity={SQUARE_OPACITY}
-                      stroke={color}
-                      strokeOpacity={0.5}
-                    />
-                  )}
                   <line x1={x(center)} x2={x(value)} y1={y} y2={y} stroke={color} strokeWidth={3} />
                 </g>
               );

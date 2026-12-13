@@ -15,6 +15,7 @@ import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './PrecisionPlanner.module.css';
 import type { DeffConfig } from './schema.ts';
+import { axisTicks } from '../../shared/axisTicks.ts';
 
 const STAGES = 30;
 const STAGES_PER_SECOND = 10;
@@ -160,7 +161,7 @@ export function DeffView({ config, title }: { config: DeffConfig; title: string 
         aspect={0.42}
         minHeight={200}
         maxHeight={300}
-        margins={{ left: 50, bottom: 44, top: 14 }}
+        margins={{ left: 58, bottom: 44, top: 14 }}
       >
         {(box) => {
           const x = scaleLinear()
@@ -185,7 +186,7 @@ export function DeffView({ config, title }: { config: DeffConfig; title: string 
                 scale={x}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
-                ticks={6}
+                ticks={axisTicks(box.inner.width, 6)}
                 label={`${pluralize(config.nombreUnidad)} por ${config.nombreConglomerado.toLowerCase()} (M)`}
               />
               {rhos.map((r, i) => {

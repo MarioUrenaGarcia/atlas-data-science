@@ -12,6 +12,7 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './ChartGallery.module.css';
+import { wrapLabel } from './labels.ts';
 
 const ROW_HEIGHT = 74;
 const BOX_HALF = 14;
@@ -147,11 +148,18 @@ export function BoxGroupsView({ title, groups, label, violin, points }: BoxGroup
                     <text
                       x={box.inner.left - 8}
                       y={cy}
-                      dy="0.32em"
                       textAnchor="end"
                       className={styles.chartLabel}
                     >
-                      {g.name}
+                      {wrapLabel(g.name, LABEL_WIDTH - 12).map((line, k, lines) => (
+                        <tspan
+                          key={k}
+                          x={box.inner.left - 8}
+                          dy={k === 0 ? `${0.32 - ((lines.length - 1) * 1.15) / 2}em` : '1.15em'}
+                        >
+                          {line}
+                        </tspan>
+                      ))}
                     </text>
                     {violin && stage >= 2 && (
                       <polygon

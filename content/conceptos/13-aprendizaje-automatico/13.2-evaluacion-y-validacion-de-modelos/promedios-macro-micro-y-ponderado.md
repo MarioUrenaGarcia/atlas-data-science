@@ -91,7 +91,7 @@ $$
 
 ## Cómo usar la visualización
 
-Las barras son el F1 de cada clase, con el número de casos debajo; las líneas punteadas son los tres promedios. La tabla de abajo es la matriz de confusión de tres clases, con las filas como clase real. Los controles fijan la proporción de la clase rara y la sensibilidad en las clases rara y común; los fallos se reparten entre las otras clases.
+Las barras son el F1 de cada clase, con el número de casos debajo; las líneas punteadas son los tres promedios. La tabla de abajo es la matriz de confusión de tres clases, con las filas como clase real. Los controles fijan la proporción de la clase rara y la sensibilidad en las clases rara y común; los fallos se reparten entre las otras clases. El botón de reinicio lleva a 0 la sensibilidad de la clase rara y la reproducción la sube hasta el valor elegido.
 
 Baja la sensibilidad en fraude y observa que solo la línea macro cae de forma notable. Sube la proporción de fraude y observa que el micro también reacciona. Comprueba en la tabla que el micro es la suma de la diagonal entre el total.
 

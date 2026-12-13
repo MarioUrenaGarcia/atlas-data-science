@@ -30,9 +30,21 @@ const separable: LabeledPoint[] = [
 ];
 
 const threeClasses: LabeledPoint[] = [
-  ...[[-3, 0], [-3.5, 0.5], [-2.5, -0.5]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, label: 0 })),
-  ...[[3, 0], [3.5, -0.5], [2.5, 0.5]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, label: 1 })),
-  ...[[0, 3], [0.5, 3.5], [-0.5, 2.5]].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, label: 2 })),
+  ...[
+    [-3, 0],
+    [-3.5, 0.5],
+    [-2.5, -0.5],
+  ].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, label: 0 })),
+  ...[
+    [3, 0],
+    [3.5, -0.5],
+    [2.5, 0.5],
+  ].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, label: 1 })),
+  ...[
+    [0, 3],
+    [0.5, 3.5],
+    [-0.5, 2.5],
+  ].map(([x, y]) => ({ x: x ?? 0, y: y ?? 0, label: 2 })),
 ];
 
 describe('perceptron', () => {
@@ -74,7 +86,15 @@ describe('perceptron', () => {
   });
 
   it('measures the signed distance to the line', () => {
-    expect(geometricMargin([0, 1, 0], [{ x: 2, y: 5, label: 1 }, { x: -3, y: 0, label: 0 }])).toBeCloseTo(2, 12);
+    expect(
+      geometricMargin(
+        [0, 1, 0],
+        [
+          { x: 2, y: 5, label: 1 },
+          { x: -3, y: 0, label: 0 },
+        ],
+      ),
+    ).toBeCloseTo(2, 12);
     expect(linearScore([1, 2, 3], { x: 1, y: 1 })).toBe(6);
   });
 });
@@ -96,7 +116,10 @@ describe('softmax', () => {
     const model = fitSoftmax(threeClasses, 3, 500, 0.5);
     expect(threeClasses.every((p) => softmaxPredict(model, p) === p.label)).toBe(true);
     expect(softmaxLoss(model, threeClasses)).toBeLessThan(0.1);
-    expect(softmaxLoss(fitSoftmax(threeClasses, 3, 0, 0.5), threeClasses)).toBeCloseTo(Math.log(3), 12);
+    expect(softmaxLoss(fitSoftmax(threeClasses, 3, 0, 0.5), threeClasses)).toBeCloseTo(
+      Math.log(3),
+      12,
+    );
   });
 });
 
@@ -120,7 +143,11 @@ describe('multiclass reductions', () => {
 
   it('one against one trains K(K-1)/2 models and votes', () => {
     const pairs = oneVsOne(threeClasses, 3, fit);
-    expect(pairs.map((p) => [p.a, p.b])).toEqual([[0, 1], [0, 2], [1, 2]]);
+    expect(pairs.map((p) => [p.a, p.b])).toEqual([
+      [0, 1],
+      [0, 2],
+      [1, 2],
+    ]);
     const result = oneVsOneVotes(pairs, 3, { x: 0, y: 3 });
     expect(result.winner).toBe(2);
     expect(result.votes).toEqual([0, 1, 2]);

@@ -141,6 +141,23 @@ unidad: clics
 - **Confundir interacción con correlación entre factores.** En un diseño factorial los factores son independientes por construcción; la interacción es una propiedad de la respuesta, no de los factores.
 - **Leer la interacción en escalas no aditivas sin cuidado:** efectos multiplicativos aparecen como interacción en la escala original y desaparecen en escala logarítmica.
 
+:::figura[Error de descartar un factor por su efecto principal: en un vivero, el fertilizante A sube la altura de las plantas en suelo arcilloso y la baja en suelo arenoso. Su efecto principal es cero, pero en cada tipo de suelo el cambio es de 6 cm.]{componente="FactorialLab"}
+```yaml
+modo: interaccion
+factorA:
+  nombre: Fertilizante
+  niveles: [B, A]
+factorB:
+  nombre: Suelo
+  niveles: [Arcilloso, Arenoso]
+medias:
+  - [30, 36]
+  - [36, 30]
+variable: Altura de la planta
+unidad: cm
+```
+:::
+
 ## Conexiones
 
 Los efectos principales e interacciones son la forma de interpretar un [[disenos-factoriales|diseño factorial]]. Las interacciones cruzadas están emparentadas con la [[paradoja-de-simpson]], en la que una asociación cambia de signo al condicionar en otra variable. En los diseños fraccionados, algunas interacciones se confunden con efectos principales, y en la regresión aparecen como términos de producto entre variables.
@@ -152,7 +169,8 @@ $$
 A = \tfrac{1}{2}\left[(\mu_{21} - \mu_{11}) + (\mu_{22} - \mu_{12})\right]
 $$
 
-- $\mu_{ij}$: media con $A$ en el nivel $i$ y $B$ en el nivel $j$.
+- $A$: efecto principal del factor $A$.
+- $\mu_{ij}$: media con $A$ en el nivel $i$ y $B$ en el nivel $j$, con niveles 1 (bajo) y 2 (alto).
 :::
 
 :::formula[Interacción en un 2 por 2]
@@ -160,7 +178,8 @@ $$
 AB = \tfrac{1}{2}\left[(\mu_{22} - \mu_{12}) - (\mu_{21} - \mu_{11})\right]
 $$
 
-- Mitad de la diferencia entre los efectos simples de $A$.
+- $AB$: interacción de $A$ y $B$; $\mu_{ij}$: media de la celda $(i, j)$.
+- Es la mitad de la diferencia entre el efecto simple de $B$ con $A$ alto y con $A$ bajo, que es igual a la mitad de la diferencia entre los efectos simples de $A$.
 :::
 
 :::formula[Término de interacción de una celda]
@@ -168,6 +187,7 @@ $$
 \gamma_{ij} = \mu_{ij} - \bar{\mu}_{i\cdot} - \bar{\mu}_{\cdot j} + \bar{\mu}_{\cdot\cdot}
 $$
 
-- $\bar{\mu}_{i\cdot}$, $\bar{\mu}_{\cdot j}$: medias marginales; $\bar{\mu}_{\cdot\cdot}$: media general.
+- $\gamma_{ij}$: parte de la media de la celda que no explican los efectos principales.
+- $\mu_{ij}$: media de la celda; $\bar{\mu}_{i\cdot}$, $\bar{\mu}_{\cdot j}$: medias marginales; $\bar{\mu}_{\cdot\cdot}$: media general.
 - El modelo es aditivo si $\gamma_{ij} = 0$ en todas las celdas.
 :::

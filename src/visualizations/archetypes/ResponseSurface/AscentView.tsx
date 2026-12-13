@@ -13,8 +13,16 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import { LABEL_HALO } from '../../shared/labelHalo.ts';
+import type { ScaleLinear } from 'd3-scale';
 import styles from './ResponseSurface.module.css';
 import type { AscentConfig } from './schema.ts';
+
+/** Labels of points in the right part of the map go to their left, so they stay inside it. */
+function labelOnLeft(x: ScaleLinear<number, number>, value: number): boolean {
+  const [r0 = 0, r1 = 1] = x.range();
+  return x(value) > r0 + (r1 - r0) * 0.6;
+}
 
 const STAGES_PER_SECOND = 1.2;
 
@@ -176,7 +184,13 @@ export function AscentView({
             stroke={KIND_COLORS.optimo}
             strokeWidth={3}
           />
-          <text x={x(final.optimum.x1) + 12} y={y(final.optimum.x2) - 8} className={styles.label}>
+          <text
+            x={x(final.optimum.x1) + (labelOnLeft(x, final.optimum.x1) ? -12 : 12)}
+            y={y(final.optimum.x2) - 8}
+            textAnchor={labelOnLeft(x, final.optimum.x1) ? 'end' : 'start'}
+            className={styles.label}
+            style={LABEL_HALO}
+          >
             óptimo estimado
           </text>
         </g>

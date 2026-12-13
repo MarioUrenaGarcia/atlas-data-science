@@ -14,7 +14,8 @@ import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { CATEGORY_CASES, categoryRows } from './categoryData.ts';
-import { CategoryLabel, TILT_ABOVE } from './CategoryLabel.tsx';
+import { CategoryLabel } from './CategoryLabel.tsx';
+import { useCategoryLayout } from './categoryLayout.ts';
 import type { TargetCaseId } from './schema.ts';
 
 const MORPH_STEPS = 20;
@@ -84,8 +85,13 @@ export function TargetView({
   });
   const t = stepIndex / MORPH_STEPS;
   const names = item.categories.map((c) => c.name);
-  const tilt = names.length > TILT_ABOVE;
   const sizes = names.map((n) => data.categories.filter((c) => c === n).length);
+  const [layoutRef, layout] = useCategoryLayout(
+    names,
+    names.map((n, i) => `${n} (n = ${sizes[i] ?? 0})`),
+    72,
+    60,
+  );
   const rawValues = names.map((n) => raw.byCategory.get(n) ?? raw.globalMean);
   const smoothValues = names.map((n) => smooth.byCategory.get(n) ?? smooth.globalMean);
   const shownValues = rawValues.map((v, i) => v + ((smoothValues[i] ?? v) - v) * t);
@@ -141,78 +147,81 @@ export function TargetView({
       }}
     >
       <FormulaLine tex={header} />
-      <ChartSvg
-        label={description}
-        aspect={0.55}
-        minHeight={260}
-        maxHeight={380}
-        margins={{ top: 12, right: 16, bottom: tilt ? 96 : 60, left: 56 }}
-      >
-        {(box) => {
-          const { left, top, width, height } = box.inner;
-          const x = scaleBand<number>()
-            .domain(names.map((_, i) => i))
-            .range([left, left + width])
-            .padding(0.2);
-          const y = scaleLinear()
-            .domain(domain as [number, number])
-            .nice()
-            .range([top + height, top]);
-          return (
-            <g>
-              <Axis
-                scale={y}
-                orientation="left"
-                position={left}
-                gridLength={width}
-                ticks={5}
-                label={`${item.target} (${item.unit})`}
-              />
-              <g aria-hidden="true">
-                <line
-                  x1={left}
-                  x2={left + width}
-                  y1={y(raw.globalMean)}
-                  y2={y(raw.globalMean)}
-                  stroke={DATA_COLORS.highlight}
-                  strokeWidth={2}
-                  strokeDasharray="6 4"
+      <div ref={layoutRef}>
+        <ChartSvg
+          label={description}
+          aspect={0.55}
+          minHeight={Math.max(260, 200 + layout.bottom)}
+          maxHeight={Math.max(380, 200 + layout.bottom)}
+          margins={{ top: 12, right: 16, bottom: layout.bottom, left: 56 }}
+        >
+          {(box) => {
+            const { left, top, width, height } = box.inner;
+            const x = scaleBand<number>()
+              .domain(names.map((_, i) => i))
+              .range([left, left + width])
+              .padding(0.2);
+            const y = scaleLinear()
+              .domain(domain as [number, number])
+              .nice()
+              .range([top + height, top]);
+            return (
+              <g>
+                <Axis
+                  scale={y}
+                  orientation="left"
+                  position={left}
+                  gridLength={width}
+                  ticks={5}
+                  label={`${item.target} (${item.unit})`}
                 />
-                {names.map((n, i) => {
-                  const xx = x(i) ?? 0;
-                  return (
-                    <g key={n}>
-                      <rect
-                        x={xx}
-                        y={y(shownValues[i] ?? 0)}
-                        width={x.bandwidth()}
-                        height={top + height - y(shownValues[i] ?? 0)}
-                        fill={DATA_COLORS.primary}
-                        fillOpacity={0.55}
-                      />
-                      <line
-                        x1={xx - 2}
-                        x2={xx + x.bandwidth() + 2}
-                        y1={y(rawValues[i] ?? 0)}
-                        y2={y(rawValues[i] ?? 0)}
-                        stroke={DATA_COLORS.muted}
-                        strokeWidth={2.5}
-                      />
-                      <CategoryLabel
-                        x={xx + x.bandwidth() / 2}
-                        y={top + height + 14}
-                        tilt={tilt}
-                        text={n}
-                        detail={`n = ${sizes[i] ?? 0}`}
-                      />
-                    </g>
-                  );
-                })}
+                <g aria-hidden="true">
+                  <line
+                    x1={left}
+                    x2={left + width}
+                    y1={y(raw.globalMean)}
+                    y2={y(raw.globalMean)}
+                    stroke={DATA_COLORS.highlight}
+                    strokeWidth={2}
+                    strokeDasharray="6 4"
+                  />
+                  {names.map((n, i) => {
+                    const xx = x(i) ?? 0;
+                    return (
+                      <g key={n}>
+                        <rect
+                          x={xx}
+                          y={y(shownValues[i] ?? 0)}
+                          width={x.bandwidth()}
+                          height={top + height - y(shownValues[i] ?? 0)}
+                          fill={DATA_COLORS.primary}
+                          fillOpacity={0.55}
+                        />
+                        <line
+                          x1={xx - 2}
+                          x2={xx + x.bandwidth() + 2}
+                          y1={y(rawValues[i] ?? 0)}
+                          y2={y(rawValues[i] ?? 0)}
+                          stroke={DATA_COLORS.muted}
+                          strokeWidth={2.5}
+                        />
+                        <CategoryLabel
+                          x={xx + x.bandwidth() / 2}
+                          y={top + height + 14}
+                          tilt={layout.tilt}
+                          angle={layout.angle}
+                          text={n}
+                          detail={`n = ${sizes[i] ?? 0}`}
+                        />
+                      </g>
+                    );
+                  })}
+                </g>
               </g>
-            </g>
-          );
-        }}
-      </ChartSvg>
+            );
+          }}
+        </ChartSvg>
+      </div>
     </VizFrame>
   );
 }

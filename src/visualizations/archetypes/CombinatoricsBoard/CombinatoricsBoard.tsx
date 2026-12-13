@@ -29,11 +29,18 @@ export default function CombinatoricsBoard({ params, title }: VisualizationProps
         />
       );
     case 'crecimiento':
-      return <GrowthView title={title} nMax={config.nMax ?? 25} />;
+      return (
+        <GrowthView
+          title={title}
+          nMax={config.nMax ?? 25}
+          focus={config.enfoque ?? 'factorial'}
+          marked={config.marcado}
+        />
+      );
     case 'anagramas':
       return <AnagramView title={title} word={config.palabra} />;
     case 'circular':
-      return <CircularView title={title} people={config.personas} />;
+      return <CircularView title={title} people={config.personas} initial={config.n} />;
     case 'combinaciones':
       return <CombinationsView title={title} objects={config.objetos} k={config.k} />;
     case 'estrellas-y-barras':

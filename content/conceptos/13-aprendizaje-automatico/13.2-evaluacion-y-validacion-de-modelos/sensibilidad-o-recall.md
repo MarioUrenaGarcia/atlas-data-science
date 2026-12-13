@@ -103,7 +103,7 @@ Una prueba se aplica a 1000 personas; 50 están enfermas.
 2. Sensibilidad: $45/(45 + 5) = 0.9$. Se escapa uno de cada diez enfermos.
 3. Además da 95 positivos entre las 950 sanas: $FP = 95$; esto no cambia la sensibilidad.
 4. Al bajar el umbral, la prueba detecta a 49 enfermos y da 200 falsos positivos: la sensibilidad sube a $49/50 = 0.98$.
-5. El costo del enfermo extra detectado son 105 falsas alarmas más. Si cada una lleva a un estudio de confirmación barato, el cambio vale la pena; si lleva a una cirugía, no.
+5. Los 4 enfermos extra detectados cuestan 105 falsas alarmas más, unas 26 por cada uno. Si cada una lleva a un estudio de confirmación barato, el cambio vale la pena; si lleva a una cirugía, no.
 
 :::figura[Umbral bajo para no perder casos: la mayor parte del histograma naranja queda a la derecha del umbral y la sensibilidad se acerca a 1, mientras muchos sanos también dan positivo.]{componente="MetricThreshold"}
 ```yaml

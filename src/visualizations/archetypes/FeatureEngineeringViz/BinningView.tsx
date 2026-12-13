@@ -17,7 +17,8 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
-import styles from './FeatureEngineeringViz.module.css';
+import { CategoryLabel } from './CategoryLabel.tsx';
+import { useCategoryLayout } from './categoryLayout.ts';
 import type { BinMethod } from './schema.ts';
 
 const N = 120;
@@ -102,6 +103,7 @@ export function BinningView({
       (e, i) =>
         `[${formatNumber(e, 1)}, ${formatNumber(edges[i + 1] ?? e, 1)}${i === k - 1 ? ']' : ')'}`,
     );
+  const [layoutRef, layout] = useCategoryLayout(labels, labels, 60, 44);
   const description =
     `${N} tiempos de entrega discretizados en ${k} intervalos de ${current === 'anchura' ? 'igual anchura' : 'igual frecuencia'}. ` +
     labels.map((l, i) => `${l}: ${finalCounts[i]}`).join('; ') +
@@ -178,52 +180,53 @@ export function BinningView({
           );
         }}
       </ChartSvg>
-      <ChartSvg
-        label={`Frecuencia por intervalo. ${description}`}
-        aspect={0.3}
-        minHeight={160}
-        maxHeight={220}
-        margins={{ top: 10, right: 16, bottom: 44, left: 44 }}
-      >
-        {(box) => {
-          const { left, top, width, height } = box.inner;
-          const x = scaleBand<number>()
-            .domain(counts.map((_, i) => i))
-            .range([left, left + width])
-            .padding(0.15);
-          const y = scaleLinear()
-            .domain([0, Math.max(1, ...finalCounts)])
-            .nice()
-            .range([top + height, top]);
-          return (
-            <g>
-              <Axis scale={y} orientation="left" position={left} gridLength={width} ticks={4} />
-              <g aria-hidden="true">
-                {counts.map((c, i) => (
-                  <g key={i}>
-                    <rect
-                      x={x(i)}
-                      y={y(c)}
-                      width={x.bandwidth()}
-                      height={top + height - y(c)}
-                      fill={seriesColor(i)}
-                      fillOpacity={0.8}
-                    />
-                    <text
-                      x={(x(i) ?? 0) + x.bandwidth() / 2}
-                      y={top + height + 14}
-                      textAnchor="middle"
-                      className={styles.chartLabel}
-                    >
-                      {labels[i]}
-                    </text>
-                  </g>
-                ))}
+      <div ref={layoutRef}>
+        <ChartSvg
+          label={`Frecuencia por intervalo. ${description}`}
+          aspect={0.3}
+          minHeight={Math.max(160, 120 + layout.bottom)}
+          maxHeight={Math.max(220, 120 + layout.bottom)}
+          margins={{ top: 10, right: 16, bottom: layout.bottom, left: 44 }}
+        >
+          {(box) => {
+            const { left, top, width, height } = box.inner;
+            const x = scaleBand<number>()
+              .domain(counts.map((_, i) => i))
+              .range([left, left + width])
+              .padding(0.15);
+            const y = scaleLinear()
+              .domain([0, Math.max(1, ...finalCounts)])
+              .nice()
+              .range([top + height, top]);
+            return (
+              <g>
+                <Axis scale={y} orientation="left" position={left} gridLength={width} ticks={4} />
+                <g aria-hidden="true">
+                  {counts.map((c, i) => (
+                    <g key={i}>
+                      <rect
+                        x={x(i)}
+                        y={y(c)}
+                        width={x.bandwidth()}
+                        height={top + height - y(c)}
+                        fill={seriesColor(i)}
+                        fillOpacity={0.8}
+                      />
+                      <CategoryLabel
+                        x={(x(i) ?? 0) + x.bandwidth() / 2}
+                        y={top + height + 14}
+                        tilt={layout.tilt}
+                        angle={layout.angle}
+                        text={labels[i] ?? ''}
+                      />
+                    </g>
+                  ))}
+                </g>
               </g>
-            </g>
-          );
-        }}
-      </ChartSvg>
+            );
+          }}
+        </ChartSvg>
+      </div>
     </VizFrame>
   );
 }

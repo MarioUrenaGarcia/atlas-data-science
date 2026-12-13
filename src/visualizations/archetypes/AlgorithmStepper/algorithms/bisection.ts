@@ -22,7 +22,7 @@ export interface BisectionState {
 const PSEUDOCODE = [
   'mientras (b - a) / 2 > tolerancia:',
   '    m := (a + b) / 2',
-  '    si f(a) · f(m) ≤ 0:',
+  '    si f(a) × f(m) ≤ 0:',
   '        b := m',
   '    si no:',
   '        a := m',

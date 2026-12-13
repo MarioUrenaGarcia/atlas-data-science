@@ -4,6 +4,7 @@ import { Random } from '../../../lib/random/index.ts';
 import { distanceCorrelation, maximalInformation } from '../../../lib/stats/association.ts';
 import { pearson, quantile } from '../../../lib/stats/index.ts';
 import { generatePairs } from '../../../lib/stats/pairs.ts';
+import { pairSpec } from './pairSpec.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { Latex } from '../../core/Latex.tsx';
 import { usePlayback } from '../../core/usePlayback.ts';
@@ -45,15 +46,7 @@ export function MicView({ title, points, generator, names, seed: seed0 }: MicVie
       points
         ? points.map(([x, y]) => [x, y] as [number, number])
         : generator
-          ? generatePairs(
-              {
-                shape: generator.tipo,
-                n: generator.n,
-                ...(generator.ruido === undefined ? {} : { noise: generator.ruido }),
-                ...(generator.pendiente === undefined ? {} : { slope: generator.pendiente }),
-              },
-              new Random(seed.seed),
-            )
+          ? generatePairs(pairSpec(generator), new Random(seed.seed))
           : [],
   );
   const xs = data.map((p) => p[0]);

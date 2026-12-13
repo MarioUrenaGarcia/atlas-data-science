@@ -13,6 +13,8 @@ import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 import { useParameters } from '../../core/useParameters.ts';
 import { useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import { FitText } from '../../shared/FitText.tsx';
+import { estimateWidth } from '../../shared/textFit.ts';
 import { EstimateHistogram } from '../../shared/EstimateHistogram.tsx';
 import type { NestedConfig } from './schema.ts';
 import styles from './TrialSimulator.module.css';
@@ -223,12 +225,21 @@ export function NestedView({
                         </g>
                       );
                     })}
-                    <text
+                    <FitText
                       x={left + groupWidth / 2}
                       y={box.inner.top + box.inner.height + 16}
-                      textAnchor="middle"
+                      // Narrow groups keep only their number, so neighboring labels never overlap.
+                      text={
+                        estimateWidth(`${gName} ${g + 1}`, 11) <= groupWidth - 4
+                          ? `${gName} ${g + 1}`
+                          : String(g + 1)
+                      }
+                      maxWidth={groupWidth - 4}
+                      fontSize={11}
+                      minFontSize={9}
+                      maxLines={1}
                       className={styles.labelMuted}
-                    >{`${gName} ${g + 1}`}</text>
+                    />
                   </g>
                 );
               })}

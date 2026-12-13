@@ -12,6 +12,7 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './ChartGallery.module.css';
+import { wrapLabel } from './labels.ts';
 
 const POINTS = 120;
 const ROW_HEIGHT = 38;
@@ -136,7 +137,15 @@ export function RidgelineView({ title, groups, label, overlap: overlap0 }: Ridge
                       textAnchor="end"
                       className={styles.chartLabel}
                     >
-                      {g.name}
+                      {wrapLabel(g.name, LABEL_WIDTH - 12).map((line, k, lines) => (
+                        <tspan
+                          key={k}
+                          x={box.inner.left - 8}
+                          dy={k === 0 ? `${-(lines.length - 1) * 1.15}em` : '1.15em'}
+                        >
+                          {line}
+                        </tspan>
+                      ))}
                     </text>
                   </g>
                 );

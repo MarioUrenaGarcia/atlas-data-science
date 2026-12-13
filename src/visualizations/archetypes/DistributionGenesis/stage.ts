@@ -60,3 +60,20 @@ export function stageTitle(
     ? `${noun} ${number}: resultado registrado`
     : `${noun} ${number} en curso`;
 }
+
+/** Stages narrower than this move the status caption below the title instead of beside it. */
+const NARROW_STAGE = 520;
+/** Height of the extra caption line on narrow stages. */
+const STATUS_LINE = 16;
+
+/**
+ * Position of the status caption that accompanies the stage title. On wide
+ * stages it sits at the right end of the title line; on narrow ones both
+ * texts would collide, so it drops to its own line and the scene below moves
+ * down by `offset`.
+ */
+export function statusPlacement(box: StageBox, top: number) {
+  if (box.width >= NARROW_STAGE)
+    return { x: box.x + box.width - 8, y: top, anchor: 'end' as const, offset: 0 };
+  return { x: box.x + 8, y: top + STATUS_LINE, anchor: 'start' as const, offset: STATUS_LINE };
+}

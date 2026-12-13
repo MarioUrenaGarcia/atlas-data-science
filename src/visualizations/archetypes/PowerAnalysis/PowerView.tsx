@@ -15,6 +15,8 @@ import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './PowerAnalysis.module.css';
 import { metricSd, type PowerConfig } from './schema.ts';
+import { axisTicks, thinTicks } from '../../shared/axisTicks.ts';
+import { AxisTitles } from '../../shared/AxisTitles.tsx';
 
 const SWEEP_STEPS = 40;
 const STEPS_PER_SECOND = 10;
@@ -151,7 +153,7 @@ export function PowerView({ config, title }: { config: PowerConfig; title: strin
         aspect={0.42}
         minHeight={220}
         maxHeight={320}
-        margins={{ left: 20, right: 20, bottom: 40, top: 12 }}
+        margins={{ left: 20, right: 20, bottom: 54, top: 12 }}
       >
         {(box) => {
           const x = scaleLinear()
@@ -180,8 +182,11 @@ export function PowerView({ config, title }: { config: PowerConfig; title: strin
                 scale={x}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
-                ticks={6}
-                label={`Diferencia estimada entre grupos${unit ? ` (${config.unidad})` : ''}`}
+                ticks={axisTicks(box.inner.width, 6)}
+              />
+              <AxisTitles
+                box={box}
+                x={`Diferencia estimada entre grupos${unit ? ` (${config.unidad})` : ''}`}
               />
               <path d={area(delta, crit, hi)} fill={DATA_COLORS.primary} fillOpacity={0.3} />
               {sides === 2 && (
@@ -221,7 +226,7 @@ export function PowerView({ config, title }: { config: PowerConfig; title: strin
         aspect={0.3}
         minHeight={150}
         maxHeight={220}
-        margins={{ left: 48, bottom: 40, top: 10, right: 16 }}
+        margins={{ left: 48, bottom: 54, top: 10, right: 28 }}
       >
         {(box) => {
           const x = scaleLog()
@@ -245,10 +250,13 @@ export function PowerView({ config, title }: { config: PowerConfig; title: strin
                 scale={x}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
-                tickValues={[2, 10, 100, 1000, 10000, 100000].filter((v) => v <= nMax)}
+                tickValues={thinTicks(
+                  [2, 10, 100, 1000, 10000, 100000].filter((v) => v <= nMax),
+                  box.inner.width,
+                )}
                 format={(v) => formatNumber(v, 0)}
-                label="Unidades por grupo (escala logarítmica)"
               />
+              <AxisTitles box={box} x="Unidades por grupo (escala logarítmica)" />
               <line
                 x1={box.inner.left}
                 x2={box.inner.left + box.inner.width}

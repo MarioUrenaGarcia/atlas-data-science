@@ -92,7 +92,7 @@ diferencia: 2.3
 - **Diseños balanceados** ($n_1 = n_2$) son más robustos a varianzas distintas.
 - **Potencia máxima** para un total fijo cuando los grupos son del mismo tamaño.
 
-:::figura[Sin diferencia y con varianzas iguales: la prueba rechaza en cerca del 5 % de los estudios.]{componente="HypothesisTestViz"}
+:::figura[Sin diferencia y con varianzas iguales: la prueba rechaza en promedio en el 5 % de los estudios; en estos 500, en el 3.4 %.]{componente="HypothesisTestViz"}
 ```yaml
 modo: t
 prueba: dos-muestras
@@ -131,7 +131,7 @@ $$
 S_p^2 = \frac{(n_1 - 1)S_1^2 + (n_2 - 1)S_2^2}{n_1 + n_2 - 2}
 $$
 
-- $S_i^2$: varianzas muestrales; $n_i$: tamaños.
+- $S_p^2$: varianza combinada; $S_1^2$, $S_2^2$: varianzas muestrales; $n_1$, $n_2$: tamaños.
 :::
 
 :::formula[Estadístico]
@@ -139,5 +139,5 @@ $$
 T = \frac{\bar{X}_1 - \bar{X}_2}{S_p\sqrt{1/n_1 + 1/n_2}}
 $$
 
-- $\bar{X}_i$: medias; $S_p$: desviación combinada.
+- $T$: estadístico, $t$ con $n_1 + n_2 - 2$ grados de libertad bajo $H_0$; $\bar{X}_1$, $\bar{X}_2$: medias; $S_p$: desviación combinada; $n_1$, $n_2$: tamaños.
 :::

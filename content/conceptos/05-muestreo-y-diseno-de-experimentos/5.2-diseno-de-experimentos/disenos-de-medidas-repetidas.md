@@ -145,7 +145,7 @@ repeticiones: 300
 - **Aplicar las condiciones siempre en el mismo orden.** Si todos se miden primero descansados y al final desvelados, el cansancio acumulado del estudio se confunde con el desvelo.
 - **Ignorar la correlación entre mediciones** al calcular errores estándar con métodos que suponen independencia.
 
-:::figura[Error de analizar como grupos independientes: con los mismos datos, el diseño elegido es el de grupos independientes y su histograma (barras) es mucho más ancho que el de las diferencias por persona (línea negra).]{componente="TrialSimulator"}
+:::figura[Error de no aprovechar el emparejamiento: la vista simula el diseño de grupos independientes con el mismo número de mediciones. Su histograma (barras) es mucho más ancho que el de las diferencias por persona (línea negra), porque la variación entre personas ya no se cancela.]{componente="TrialSimulator"}
 ```yaml
 modo: medidas-repetidas
 diseno: independientes
@@ -171,6 +171,7 @@ $$
 y_{ij} = \mu + s_i + \tau_j + \varepsilon_{ij}
 $$
 
+- $y_{ij}$: medición del sujeto $i$ en la condición $j$; $\mu$: media general.
 - $s_i$: nivel propio del sujeto, con varianza $\sigma_s^2$.
 - $\tau_j$: efecto de la condición; $\varepsilon_{ij}$: variación dentro del sujeto, con varianza $\sigma_e^2$.
 :::
@@ -180,7 +181,9 @@ $$
 \bar{d} = \frac{1}{n}\sum_{i=1}^{n}(y_{i2} - y_{i1}), \qquad \operatorname{Var}(\bar{d}) = \frac{2\sigma_e^2}{n}
 $$
 
-- $n$: número de sujetos; $y_{i1}$, $y_{i2}$: mediciones en las dos condiciones.
+- $\bar{d}$: media de las diferencias por sujeto; $n$: número de sujetos.
+- $y_{i1}$, $y_{i2}$: mediciones del sujeto $i$ en las dos condiciones.
+- $\sigma_e^2$: varianza dentro del sujeto; el nivel propio $s_i$ se cancela en cada diferencia.
 :::
 
 :::formula[Comparación con grupos independientes]
@@ -188,7 +191,8 @@ $$
 \operatorname{Var}(\bar{y}_2 - \bar{y}_1) = \frac{2(\sigma_s^2 + \sigma_e^2)}{n}
 $$
 
-- Cada grupo tiene $n$ sujetos distintos.
+- $\bar{y}_1$, $\bar{y}_2$: medias de dos grupos de $n$ sujetos distintos, uno por condición.
+- $\sigma_s^2$: varianza entre sujetos; $\sigma_e^2$: varianza dentro del sujeto.
 :::
 
 :::formula[Correlación intrasujeto]
@@ -196,5 +200,7 @@ $$
 \rho = \frac{\sigma_s^2}{\sigma_s^2 + \sigma_e^2}
 $$
 
+- $\rho$: correlación entre dos mediciones del mismo sujeto.
+- $\sigma_s^2$: varianza entre sujetos; $\sigma_e^2$: varianza dentro del sujeto.
 - La varianza de la comparación con medidas repetidas es $1 - \rho$ veces la de grupos independientes.
 :::

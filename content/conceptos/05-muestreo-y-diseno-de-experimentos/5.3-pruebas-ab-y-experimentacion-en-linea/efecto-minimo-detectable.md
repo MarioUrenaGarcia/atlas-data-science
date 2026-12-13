@@ -125,6 +125,18 @@ variable: Conversión a suscripción anual
 - **Interpretar un resultado no significativo como "el efecto es menor que el EMD".** Solo indica que no se detectó; el intervalo de confianza dice qué efectos siguen siendo compatibles con los datos.
 - **Confundir efecto absoluto con relativo** al planear: 1 punto porcentual sobre 5 % es 20 % relativo.
 
+:::figura[Error de confundir efecto absoluto con relativo: con una conversión base de 5 % y 5000 usuarios por grupo, el efecto mínimo detectable es de 1.2 puntos porcentuales, que es casi 25 % relativo, no 1.2 %.]{componente="PowerAnalysis"}
+```yaml
+modo: efecto-minimo
+n: 5000
+nMaximo: 200000
+tasaBase: 0.05
+alfa: 0.05
+potencia: 0.8
+variable: Conversión a compra
+```
+:::
+
 ## Conexiones
 
 El efecto mínimo detectable es el [[poder-estadistico-en-la-planeacion-de-experimentos|análisis de poder]] despejado para el efecto en una [[prueba-a-b]]. Es el análogo, para comparaciones, del margen de error en el [[calculo-del-tamano-de-muestra]] de encuestas. Junto con el tráfico disponible determina la duración de un experimento, y las técnicas de reducción de varianza lo disminuyen sin más usuarios.
@@ -136,8 +148,9 @@ $$
 \text{EMD} = (z_{1-\alpha/2} + z_{1-\beta})\,\sigma\sqrt{\frac{2}{n}}
 $$
 
+- $\text{EMD}$: efecto mínimo detectable, en las unidades de la métrica.
 - $n$: unidades por grupo; $\sigma$: desviación estándar de la métrica.
-- $z_{1-\alpha/2}$, $z_{1-\beta}$: cuantiles de la normal estándar.
+- $z_{1-\alpha/2}$, $z_{1-\beta}$: cuantiles de la normal estándar para el nivel de significancia $\alpha$ y el poder $1 - \beta$.
 :::
 
 :::formula[Desviación estándar de una conversión]
@@ -145,6 +158,7 @@ $$
 \sigma = \sqrt{p(1-p)}
 $$
 
+- $\sigma$: desviación estándar de una variable de Bernoulli.
 - $p$: tasa base de conversión.
 :::
 
@@ -153,7 +167,8 @@ $$
 \text{EMD}_{\text{relativo}} = \frac{\text{EMD}}{p}
 $$
 
-- Expresa el efecto como fracción de la tasa base.
+- $\text{EMD}_{\text{relativo}}$: efecto mínimo como fracción de la tasa base.
+- $\text{EMD}$: efecto mínimo absoluto; $p$: tasa base.
 :::
 
 :::formula[Tamaño necesario para un efecto dado]
@@ -161,5 +176,7 @@ $$
 n = \frac{2\,(z_{1-\alpha/2} + z_{1-\beta})^2\sigma^2}{\delta^2}
 $$
 
-- $\delta$: efecto que se quiere detectar.
+- $n$: unidades por grupo.
+- $z_{1-\alpha/2}$, $z_{1-\beta}$: cuantiles de la normal estándar para el nivel de significancia $\alpha$ y el poder $1 - \beta$.
+- $\sigma$: desviación estándar de la métrica; $\delta$: efecto que se quiere detectar.
 :::

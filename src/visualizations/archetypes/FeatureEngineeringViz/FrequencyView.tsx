@@ -11,7 +11,8 @@ import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { useResettableState, useSeed } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import { CATEGORY_CASES, categoryRows } from './categoryData.ts';
-import { CategoryLabel, TILT_ABOVE } from './CategoryLabel.tsx';
+import { CategoryLabel } from './CategoryLabel.tsx';
+import { useCategoryLayout } from './categoryLayout.ts';
 import styles from './FeatureEngineeringViz.module.css';
 import type { TargetCaseId } from './schema.ts';
 
@@ -48,7 +49,7 @@ export function FrequencyView({
     done: shown >= n,
   });
   const names = item.categories.map((c) => c.name);
-  const tilt = names.length > TILT_ABOVE;
+  const [layoutRef, layout] = useCategoryLayout(names, names, 72, 46);
   const counted = data.categories.slice(0, shown);
   const counts = names.map((c) => counted.filter((v) => v === c).length);
   const finalFreq = frequencyEncode(data.categories);
@@ -94,69 +95,72 @@ export function FrequencyView({
       }}
     >
       <FormulaLine tex={header} />
-      <ChartSvg
-        label={description}
-        aspect={0.5}
-        minHeight={240}
-        maxHeight={340}
-        margins={{ top: 12, right: 16, bottom: tilt ? 86 : 46, left: 56 }}
-      >
-        {(box) => {
-          const { left, top, width, height } = box.inner;
-          const x = scaleBand<number>()
-            .domain(names.map((_, i) => i))
-            .range([left, left + width])
-            .padding(0.2);
-          const y = scaleLinear()
-            .domain([0, Math.max(...finalCounts) / n])
-            .nice()
-            .range([top + height, top]);
-          return (
-            <g>
-              <Axis
-                scale={y}
-                orientation="left"
-                position={left}
-                gridLength={width}
-                ticks={5}
-                label="Código (proporción de filas)"
-              />
-              <g aria-hidden="true">
-                {names.map((c, i) => {
-                  const share = (counts[i] ?? 0) / n;
-                  const tied = ties.includes(c) && shown >= n;
-                  return (
-                    <g key={c}>
-                      <rect
-                        x={x(i)}
-                        y={y(share)}
-                        width={x.bandwidth()}
-                        height={top + height - y(share)}
-                        fill={tied ? DATA_COLORS.highlight : DATA_COLORS.primary}
-                        fillOpacity={i === ci ? 0.95 : 0.6}
-                      />
-                      <CategoryLabel
-                        x={(x(i) ?? 0) + x.bandwidth() / 2}
-                        y={top + height + 14}
-                        tilt={tilt}
-                        text={c}
-                      />
-                      <text
-                        x={(x(i) ?? 0) + x.bandwidth() / 2}
-                        y={y(share) - 4}
-                        textAnchor="middle"
-                        className={styles.chartLabel}
-                      >
-                        {counts[i]}
-                      </text>
-                    </g>
-                  );
-                })}
+      <div ref={layoutRef}>
+        <ChartSvg
+          label={description}
+          aspect={0.5}
+          minHeight={Math.max(240, 180 + layout.bottom)}
+          maxHeight={Math.max(340, 180 + layout.bottom)}
+          margins={{ top: 12, right: 16, bottom: layout.bottom, left: 56 }}
+        >
+          {(box) => {
+            const { left, top, width, height } = box.inner;
+            const x = scaleBand<number>()
+              .domain(names.map((_, i) => i))
+              .range([left, left + width])
+              .padding(0.2);
+            const y = scaleLinear()
+              .domain([0, Math.max(...finalCounts) / n])
+              .nice()
+              .range([top + height, top]);
+            return (
+              <g>
+                <Axis
+                  scale={y}
+                  orientation="left"
+                  position={left}
+                  gridLength={width}
+                  ticks={5}
+                  label="Código (proporción de filas)"
+                />
+                <g aria-hidden="true">
+                  {names.map((c, i) => {
+                    const share = (counts[i] ?? 0) / n;
+                    const tied = ties.includes(c) && shown >= n;
+                    return (
+                      <g key={c}>
+                        <rect
+                          x={x(i)}
+                          y={y(share)}
+                          width={x.bandwidth()}
+                          height={top + height - y(share)}
+                          fill={tied ? DATA_COLORS.highlight : DATA_COLORS.primary}
+                          fillOpacity={i === ci ? 0.95 : 0.6}
+                        />
+                        <CategoryLabel
+                          x={(x(i) ?? 0) + x.bandwidth() / 2}
+                          y={top + height + 14}
+                          tilt={layout.tilt}
+                          angle={layout.angle}
+                          text={c}
+                        />
+                        <text
+                          x={(x(i) ?? 0) + x.bandwidth() / 2}
+                          y={y(share) - 4}
+                          textAnchor="middle"
+                          className={styles.chartLabel}
+                        >
+                          {counts[i]}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </g>
               </g>
-            </g>
-          );
-        }}
-      </ChartSvg>
+            );
+          }}
+        </ChartSvg>
+      </div>
     </VizFrame>
   );
 }

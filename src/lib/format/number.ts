@@ -54,3 +54,12 @@ export function fractionLatex(value: number, maxDenominator = 60, digits = 3): s
   const match = /^(-?)(\d+)\/(\d+)$/.exec(text);
   return match ? `${match[1]}\tfrac{${match[2]}}{${match[3]}}` : text;
 }
+
+/**
+ * Rewrites the scientific notation produced by formatNumber for use inside
+ * LaTeX: "1.00 × 10^-12" becomes "1.00 \times 10^{-12}", so the whole exponent
+ * is raised and not only its sign.
+ */
+export function texExponents(text: string): string {
+  return text.replace(/ × 10\^(-?\d+)/g, ' \\times 10^{$1}');
+}

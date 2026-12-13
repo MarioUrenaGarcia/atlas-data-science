@@ -12,7 +12,8 @@ import { usePlayback } from '../../core/usePlayback.ts';
 import { useReducedMotion } from '../../core/useReducedMotion.ts';
 import { useResettableState } from '../../core/useSeededRandom.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
-import styles from './FeatureEngineeringViz.module.css';
+import { placeLabels } from '../../shared/labelPlacement.ts';
+import { PointLabel } from '../../shared/PointLabel.tsx';
 import type { NormCaseId } from './schema.ts';
 
 const MORPH_STEPS = 24;
@@ -170,6 +171,13 @@ export function NormView({ title, caseId, p }: { title: string; caseId: NormCase
           const y = scaleLinear()
             .domain([0, domainMax])
             .range([top + side, top]);
+          const tips = current.map((c) => [x(c[0]), y(c[1])] as [number, number]);
+          const placed = placeLabels(tips, item.labels, {
+            left,
+            right: box.width - 4,
+            top: 2,
+            bottom: top + side,
+          });
           return (
             <g>
               <defs>
@@ -222,9 +230,11 @@ export function NormView({ title, caseId, p }: { title: string; caseId: NormCase
                       strokeWidth={2.2}
                       markerEnd={`url(#${markerId}-${i})`}
                     />
-                    <text x={x(c[0]) + 6} y={y(c[1]) - 4} className={styles.chartLabel}>
-                      {item.labels[i]}
-                    </text>
+                    <PointLabel
+                      point={tips[i] ?? [0, 0]}
+                      label={placed[i]}
+                      text={item.labels[i] ?? ''}
+                    />
                   </g>
                 ))}
               </g>

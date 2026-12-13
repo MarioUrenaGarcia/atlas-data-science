@@ -130,7 +130,7 @@ $$
 \frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2} \sim F_{n_1 - 1,\ n_2 - 1}
 $$
 
-- $S_i^2$: varianzas muestrales; $\sigma_i^2$: poblacionales; $n_i$: tamaños.
+- $S_i^2$: varianzas muestrales; $\sigma_i^2$: poblacionales; $n_i$: tamaños; $F_{n_1-1,\,n_2-1}$: distribución $F$ con $n_1 - 1$ y $n_2 - 1$ grados de libertad.
 :::
 
 :::formula[Intervalo para la razón]
@@ -138,7 +138,7 @@ $$
 \Big(\frac{S_1^2/S_2^2}{F_{n_1-1,\,n_2-1;\,1-\alpha/2}},\ \frac{S_1^2/S_2^2}{F_{n_1-1,\,n_2-1;\,\alpha/2}}\Big)
 $$
 
-- $F_{a,\,b;\,q}$: cuantil $q$ de la $F$.
+- $S_1^2$, $S_2^2$: varianzas muestrales; $n_1$, $n_2$: tamaños; $F_{a,\,b;\,q}$: cuantil $q$ de la $F$ con $a$ y $b$ grados de libertad; $1 - \alpha$: nivel de confianza.
 :::
 
 :::formula[Relación entre cuantiles]
@@ -146,5 +146,5 @@ $$
 F_{a,\,b;\,q} = \frac{1}{F_{b,\,a;\,1-q}}
 $$
 
-- $a$, $b$: grados de libertad; $q$: probabilidad.
+- $F_{a,\,b;\,q}$: cuantil $q$ de la $F$; $a$, $b$: grados de libertad; $q$: probabilidad.
 :::
