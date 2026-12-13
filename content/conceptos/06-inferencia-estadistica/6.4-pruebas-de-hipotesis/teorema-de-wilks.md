@@ -43,7 +43,7 @@ Eso hace a la prueba universal: no importa si el modelo es Poisson, binomial o u
 ## Definición
 
 :::teorema[Teorema de Wilks]
-Sea $\Lambda_n$ la razón de verosimilitudes para $H_0: \theta \in \Theta_0$ con $n$ observaciones independientes. Si el modelo es regular y el valor verdadero está en el interior de $\Theta_0$, que es una subvariedad de dimensión $\dim\Theta_0$ dentro de $\Theta$, entonces bajo $H_0$
+Sea $\Lambda_n$ la razón de verosimilitudes para $H_0: \theta \in \Theta_0$ con $n$ observaciones independientes. Si el modelo es regular y el valor verdadero está en el interior de $\Theta$, y $\Theta_0$ es una subvariedad de dimensión $\dim\Theta_0$ dentro de $\Theta$, entonces bajo $H_0$
 $$
 -2\log\Lambda_n \xrightarrow{d} \chi^2_r,\qquad r = \dim\Theta - \dim\Theta_0.
 $$
@@ -130,7 +130,7 @@ $$
 -2\log\Lambda_n \xrightarrow{d} \chi^2_r
 $$
 
-- $r = \dim\Theta - \dim\Theta_0$: número de restricciones.
+- $\Lambda_n$: razón de verosimilitudes con $n$ datos; $\xrightarrow{d}$: convergencia en distribución; $\chi^2_r$: ji cuadrada; $r = \dim\Theta - \dim\Theta_0$: número de restricciones; $\Theta$, $\Theta_0$: espacio completo y espacio de la nula.
 :::
 
 :::formula[Caso Poisson]
@@ -138,7 +138,7 @@ $$
 -2\log\Lambda = 2\Big[S\log\frac{\bar{x}}{\lambda_0} - n(\bar{x} - \lambda_0)\Big]
 $$
 
-- $S$: suma de los conteos; $\bar{x}$: media; $\lambda_0$: tasa bajo $H_0$; $n$: tamaño.
+- $\Lambda$: razón de verosimilitudes; $S$: suma de los conteos; $\bar{x}$: media; $\lambda_0$: tasa bajo $H_0$; $n$: tamaño; $\log$: logaritmo natural.
 :::
 
 :::formula[Aproximación cuadrática]
@@ -146,5 +146,5 @@ $$
 -2\log\Lambda \approx J(\hat{\theta})(\hat{\theta} - \theta_0)^2
 $$
 
-- $J$: información observada.
+- $\Lambda$: razón de verosimilitudes; $J(\hat{\theta})$: información observada; $\hat{\theta}$: estimador de máxima verosimilitud; $\theta_0$: valor nulo.
 :::

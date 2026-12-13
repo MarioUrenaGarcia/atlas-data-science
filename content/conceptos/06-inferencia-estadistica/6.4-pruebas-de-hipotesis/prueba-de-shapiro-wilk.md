@@ -127,7 +127,7 @@ $$
 W = \frac{\big(\sum_{i=1}^{n} a_i x_{(i)}\big)^2}{\sum_{i=1}^{n}(x_i - \bar{x})^2}
 $$
 
-- $x_{(i)}$: datos ordenados; $a_i$: coeficientes con $\sum a_i^2 = 1$.
+- $W$: estadístico; $n$: tamaño; $x_{(i)}$: dato ordenado $i$; $x_i$: datos; $\bar{x}$: media; $a_i$: coeficientes con $\sum a_i^2 = 1$.
 :::
 
 :::formula[Cuantiles aproximados de Blom]
@@ -135,5 +135,5 @@ $$
 m_i = \Phi^{-1}\Big(\frac{i - 0.375}{n + 0.25}\Big)
 $$
 
-- $\Phi^{-1}$: cuantil normal; base de los coeficientes $a_i$ en la aproximación de Royston.
+- $m_i$: cuantil normal esperado del dato ordenado $i$; $\Phi^{-1}$: cuantil de la normal estándar; $n$: tamaño. Son la base de los coeficientes $a_i$ en la aproximación de Royston.
 :::

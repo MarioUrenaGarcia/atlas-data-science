@@ -64,7 +64,7 @@ A la izquierda, dos distribuciones normales separadas por $d = 0.5$ con su zona 
 
 Experimentos sugeridos:
 
-1. Mover $d$: el traslape baja de 1 a casi 0 y la probabilidad de superioridad sube de 0.5 a casi 1.
+1. Mover $d$: el traslape baja de 1 hacia 0 (0.13 con $d = 3$) y la probabilidad de superioridad sube de 0.5 a casi 1.
 2. Observar el histograma con $n = 10$: las estimaciones son muy variables y en promedio exageran ligeramente $d$.
 3. Subir $n$ a 100: las estimaciones se concentran y $d$ y $g$ casi coinciden.
 
@@ -77,7 +77,7 @@ Trigo: $\bar{x}_1 - \bar{x}_2 = 1.192$, $s_p = 0.512$, $n_1 = 6$, $n_2 = 8$.
 3. $r = 4.31/\sqrt{4.31^2 + 12} = 0.78$.
 4. Para proporciones (45 de 100 contra 30 de 100): $\text{RM} = (0.45/0.55)/(0.30/0.70) = 1.91$.
 
-:::figura[Diferencia de 2.3 desviaciones con grupos de 6, como en el trigo: distribuciones casi separadas.]{componente="HypothesisTestViz"}
+:::figura[Diferencia de 2.3 desviaciones con grupos de 6, como en el trigo: distribuciones con poco traslape, 25 %.]{componente="HypothesisTestViz"}
 ```yaml
 modo: efecto
 d: 2.3
@@ -125,7 +125,7 @@ $$
 d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}
 $$
 
-- $s_p$: desviación combinada.
+- $d$: efecto estandarizado; $\bar{x}_1$, $\bar{x}_2$: medias de los grupos; $s_p$: desviación combinada.
 :::
 
 :::formula[g de Hedges]
@@ -133,7 +133,7 @@ $$
 g = d\Big(1 - \frac{3}{4(n_1 + n_2) - 9}\Big)
 $$
 
-- Corrección del sesgo con muestras pequeñas.
+- $g$: $d$ corregida por el sesgo con muestras pequeñas; $d$: d de Cohen; $n_1$, $n_2$: tamaños.
 :::
 
 :::formula[Traslape y superioridad]
@@ -141,7 +141,7 @@ $$
 \text{traslape} = 2\Phi(-|d|/2),\qquad P(X_1 > X_2) = \Phi(d/\sqrt{2})
 $$
 
-- Válidos para dos normales con igual varianza.
+- $d$: efecto estandarizado; $\Phi$: normal estándar; $P(X_1 > X_2)$: probabilidad de que un dato del grupo 1 supere a uno del grupo 2. Valen para dos normales con igual varianza.
 :::
 
 :::formula[r y razón de momios]
@@ -149,5 +149,5 @@ $$
 r = \frac{t}{\sqrt{t^2 + \nu}},\qquad \text{RM} = \frac{p_1/(1 - p_1)}{p_2/(1 - p_2)}
 $$
 
-- $t$: estadístico; $\nu$: grados de libertad; $p_i$: proporciones.
+- $r$: correlación equivalente; $t$: estadístico $t$; $\nu$: sus grados de libertad; $\text{RM}$: razón de momios; $p_1$, $p_2$: proporciones de cada grupo.
 :::

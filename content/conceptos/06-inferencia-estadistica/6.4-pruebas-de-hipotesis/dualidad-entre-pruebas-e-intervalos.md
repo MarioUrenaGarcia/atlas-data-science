@@ -71,14 +71,14 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Bolsas: $\bar{x} = 497.8$, $\sigma = 6$, $n = 25$.
+Cajas de cereal de 500 g: $\bar{x} = 497.8$ g, $\sigma = 6$ g, $n = 25$.
 
 1. Intervalo al 95 %: $497.8 \pm 1.96 \times 1.2 = (495.45,\ 500.15)$.
 2. $\mu_0 = 500$ está dentro, así que la prueba bilateral al 5 % no rechaza ($p = 0.067$).
 3. $\mu_0 = 500.5$ está fuera: $z = (497.8 - 500.5)/1.2 = -2.25$ y $p = 0.024$, se rechaza.
 4. El intervalo resume las infinitas pruebas: rechaza todo valor menor que 495.45 o mayor que 500.15.
 
-:::figura[Veinticinco bolsas simuladas con media real 498: esta muestra da 497.5 y el intervalo, de 495.2 a 499.9, deja fuera al 500, así que la prueba de 500 rechaza; con la media 497.8 del ejemplo, el 500 quedaba apenas dentro.]{componente="HypothesisTestViz"}
+:::figura[Veinticinco cajas simuladas con media real 498: esta muestra da 497.5 y el intervalo, de 495.2 a 499.9, deja fuera al 500, así que la prueba de 500 rechaza; con la media 497.8 del ejemplo, el 500 quedaba apenas dentro.]{componente="HypothesisTestViz"}
 ```yaml
 modo: dualidad
 n: 25
@@ -110,7 +110,7 @@ nivel: 0.8
 - **Usar niveles que no corresponden.** Un intervalo al 90 % corresponde a una prueba bilateral al 10 %.
 - **Olvidar que la dualidad vale para el método.** Un intervalo de Wald corresponde a la prueba de Wald, no a la exacta.
 
-:::figura[Intervalos para la diferencia de dos medias con 20 datos por grupo y diferencia real 0.7: su error estándar es menor que la suma de los semianchos de los intervalos de cada grupo, así que la diferencia puede ser significativa aunque esos intervalos se traslapen.]{componente="IntervalCoverage"}
+:::figura[Intervalos para la diferencia de dos medias con 20 datos por grupo y diferencia real 0.7: cada intervalo que excluye el 0 corresponde a una prueba que declara significativa la diferencia al 5 %. Como su error estándar es menor que la suma de los de cada grupo, eso puede ocurrir aunque los intervalos de los grupos se traslapen.]{componente="IntervalCoverage"}
 ```yaml
 modo: diferencia
 combinada: false
@@ -133,7 +133,7 @@ $$
 C(\mathbf{x}) = \{\theta_0 : \mathbf{x} \in A(\theta_0)\}
 $$
 
-- $A(\theta_0)$: región de aceptación de la prueba de nivel $\alpha$.
+- $C(\mathbf{x})$: región de confianza calculada con los datos $\mathbf{x}$; $\theta_0$: valor probado; $A(\theta_0)$: región de aceptación de la prueba de nivel $\alpha$ para $\theta_0$.
 :::
 
 :::formula[Caso de la media normal]
@@ -141,5 +141,5 @@ $$
 \text{no rechazar } \mu_0 \iff |\bar{x} - \mu_0| \le z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}
 $$
 
-- $z_{1-\alpha/2}$: valor crítico; $\sigma/\sqrt{n}$: error estándar.
+- $\mu_0$: media probada; $\bar{x}$: media muestral; $\sigma$: desviación conocida; $n$: tamaño; $z_{1-\alpha/2}$: cuantil normal que deja $\alpha/2$ en la cola derecha; $\sigma/\sqrt{n}$: error estándar.
 :::

@@ -71,7 +71,7 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Seis éxitos en 20; $H_0: p = 0.5$.
+Un jugador encesta 6 de 20 tiros libres; $H_0: p = 0.5$.
 
 1. Score: $U(0.5) = 20(0.3 - 0.5)/0.25 = -16$.
 2. Información: $n\,I(0.5) = 20/0.25 = 80$.
@@ -93,7 +93,7 @@ exitos: 7
 - **Asintóticamente equivalente** a Wald y a la razón de verosimilitudes.
 - **Intervalos score:** invertida da intervalos con buena cobertura, como el de Wilson.
 
-:::figura[Intervalo de Wilson, la inversión de la prueba score, con 20 ensayos y p = 0.05: cobertura de 93 %, muy superior al 65 % del intervalo de Wald en el mismo caso.]{componente="IntervalCoverage"}
+:::figura[Intervalo de Wilson, la inversión de la prueba score, con 20 ensayos y p = 0.05: cobertura de 93 %, muy superior a la cobertura exacta de cerca del 64 % del intervalo de Wald en el mismo caso.]{componente="IntervalCoverage"}
 ```yaml
 modo: proporcion
 metodo: wilson
@@ -127,7 +127,7 @@ $$
 S = \frac{U(\theta_0)^2}{n\,I(\theta_0)}
 $$
 
-- $U$: score; $I$: información por observación; $\theta_0$: valor nulo.
+- $S$: estadístico, comparado con $\chi^2_1$; $U(\theta_0)$: score evaluada en el valor nulo; $I(\theta_0)$: información de Fisher por observación; $n$: tamaño; $\theta_0$: valor nulo.
 :::
 
 :::formula[Proporción]
@@ -135,5 +135,5 @@ $$
 S = \frac{(\hat{p} - p_0)^2}{p_0(1 - p_0)/n}
 $$
 
-- $\hat{p}$: proporción muestral; $p_0$: valor nulo; $n$: ensayos.
+- $S$: estadístico; $\hat{p}$: proporción muestral; $p_0$: valor nulo; $n$: ensayos.
 :::

@@ -75,7 +75,7 @@ Efecto nulo; cada prueba al 5 %.
 
 1. Tres variables independientes analizadas una vez: $1 - 0.95^3 = 0.14$.
 2. Cinco variables: $1 - 0.95^5 = 0.23$.
-3. Una variable con parada opcional, revisando cada 5 datos de 10 a 100: por simulación, cerca de 0.24.
+3. Una variable con parada opcional, revisando cada 5 datos de 10 a 100: por simulación, cerca de 0.23.
 4. Tres variables con parada opcional: cerca de 0.54. Más de la mitad de los estudios sin efecto reportarían un hallazgo.
 
 :::figura[Una sola variable, pero revisando el valor p cada cinco datos: la tasa de falsos positivos se multiplica por más de cuatro.]{componente="HypothesisTestViz"}
@@ -132,7 +132,7 @@ $$
 1 - (1 - \alpha)^k
 $$
 
-- $k$: pruebas independientes; $\alpha$: nivel de cada una.
+- $k$: número de pruebas independientes con la nula cierta; $\alpha$: nivel de cada una.
 :::
 
 :::formula[Corrección de Bonferroni]
@@ -140,5 +140,5 @@ $$
 \alpha_{\text{por prueba}} = \frac{\alpha}{k}
 $$
 
-- Mantiene la probabilidad de algún falso positivo por debajo de $\alpha$.
+- $\alpha_{\text{por prueba}}$: nivel de cada prueba; $\alpha$: probabilidad máxima deseada de algún falso positivo; $k$: número de pruebas.
 :::

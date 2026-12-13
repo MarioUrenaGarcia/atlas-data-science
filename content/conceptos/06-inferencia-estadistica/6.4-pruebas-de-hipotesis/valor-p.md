@@ -37,7 +37,7 @@ publicado: true
 
 ## Intuición
 
-En lugar de responder solo "rechazo" o "no rechazo", el **valor p** mide cuán sorprendentes serían los datos si la hipótesis nula fuera cierta. Si las bolsas pesaran en promedio 500 g, obtener una media de 497.8 g o algo más alejado ocurriría en el 6.7 % de las muestras: el valor p es 0.067. Un valor p de 0.001 indicaría que algo así casi nunca pasaría bajo la nula.
+En lugar de responder solo "rechazo" o "no rechazo", el **valor p** mide cuán sorprendentes serían los datos si la hipótesis nula fuera cierta. Si unos envases de yogur contuvieran en promedio 500 ml, obtener en 25 envases una media de 497.8 ml o algo más alejado ocurriría en el 6.7 % de las muestras: el valor p es 0.067. Un valor p de 0.001 indicaría que algo así casi nunca pasaría bajo la nula.
 
 El valor p permite que cada lector aplique su propio nivel: se rechaza al nivel $\alpha$ exactamente cuando $p < \alpha$. Pero no mide la probabilidad de que la nula sea cierta ni el tamaño del efecto; solo la compatibilidad de los datos con la nula.
 
@@ -55,7 +55,7 @@ Si $H_0$ es simple y $T$ es continuo, el valor p tiene distribución **uniforme*
 
 :::nota[Qué significa cada símbolo]
 - $p$: valor p; $T$: estadístico de prueba; $t_{\text{obs}}$: su valor con los datos.
-- $H_0$: hipótesis nula; $\Theta_0$: sus valores del parámetro; $\sup$: máximo.
+- $H_0$: hipótesis nula; $\Theta_0$: sus valores del parámetro; $\sup$: supremo.
 :::
 
 ## Cómo usar la visualización
@@ -70,14 +70,14 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Bolsas: $z = -1.83$ con $n = 25$.
+Envases con $\sigma = 6$ ml: $z = -1.83$ con $n = 25$.
 
 1. Bilateral: $p = 2\,\Phi(-1.83) = 0.067$.
 2. Cola izquierda ($H_1: \mu < 500$): $p = \Phi(-1.83) = 0.034$.
 3. Al nivel 0.05: no se rechaza con la bilateral; se rechaza con la de cola izquierda, si esa alternativa se fijó de antemano.
-4. Lectura: si el promedio real fuera 500 g, una media tan alejada aparecería en el 6.7 % de las muestras de 25 bolsas.
+4. Lectura: si el promedio real fuera 500 ml, una media tan alejada aparecería en el 6.7 % de las muestras de 25 envases.
 
-:::figura[Valores p con efecto real de 0.35 y n = 25, como podría ocurrir con las bolsas: alrededor del 41 % queda bajo 0.05 y el resto se reparte hasta 1.]{componente="HypothesisTestViz"}
+:::figura[Valores p con efecto real de 0.35 y n = 25, como podría ocurrir con los envases: alrededor del 41 % queda bajo 0.05 y el resto se reparte hasta 1.]{componente="HypothesisTestViz"}
 ```yaml
 modo: valor-p
 efecto: 0.35
@@ -126,7 +126,7 @@ $$
 p = P_{H_0}(T \ge t_{\text{obs}})
 $$
 
-- $T$: estadístico; $t_{\text{obs}}$: valor observado.
+- $p$: valor p; $P_{H_0}$: probabilidad bajo la nula; $T$: estadístico; $t_{\text{obs}}$: valor observado.
 :::
 
 :::formula[Valor p bilateral de la prueba z]
@@ -134,7 +134,7 @@ $$
 p = 2\big(1 - \Phi(|z_{\text{obs}}|)\big)
 $$
 
-- $\Phi$: normal estándar; $z_{\text{obs}}$: estadístico observado.
+- $p$: valor p; $\Phi$: normal estándar; $z_{\text{obs}}$: estadístico observado.
 :::
 
 :::formula[Uniformidad bajo la nula]
@@ -142,5 +142,5 @@ $$
 P_{H_0}(p \le u) = u,\quad 0 \le u \le 1
 $$
 
-- Válida para estadísticos continuos con nula simple.
+- $p$: valor p visto como variable aleatoria; $u$: cualquier número entre 0 y 1; $P_{H_0}$: probabilidad bajo la nula. Vale para estadísticos continuos con nula simple.
 :::

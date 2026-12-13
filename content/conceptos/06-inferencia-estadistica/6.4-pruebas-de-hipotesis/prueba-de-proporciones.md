@@ -126,7 +126,7 @@ $$
 Z = \frac{\hat{p} - p_0}{\sqrt{p_0(1 - p_0)/n}}
 $$
 
-- $\hat{p}$: proporción muestral; $p_0$: valor nulo; $n$: tamaño.
+- $Z$: estadístico; $\hat{p}$: proporción muestral; $p_0$: valor nulo; $n$: tamaño.
 :::
 
 :::formula[Dos proporciones]
@@ -134,5 +134,5 @@ $$
 Z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}(1 - \hat{p})(1/n_1 + 1/n_2)}}
 $$
 
-- $\hat{p} = (x_1 + x_2)/(n_1 + n_2)$: proporción combinada.
+- $Z$: estadístico; $\hat{p}_1$, $\hat{p}_2$: proporciones de cada grupo; $n_1$, $n_2$: tamaños; $x_1$, $x_2$: éxitos; $\hat{p} = (x_1 + x_2)/(n_1 + n_2)$: proporción combinada.
 :::

@@ -34,16 +34,20 @@ visualizacion:
         mu2: 2
       casos:
         - nombre: 'Partido parejo'
+          eje: 'goles del local menos goles del visitante'
           descripcion: 'μ₁ = μ₂ = 2: simétrica alrededor de 0; ganar y perder son igual de probables.'
           valores: {mu1: 2, mu2: 2}
         - nombre: 'Local favorito'
+          eje: 'goles del local menos goles del visitante'
           descripcion: 'μ₁ = 1.6 y μ₂ = 1.1: el centro se mueve a 0.5, pero el local gana menos de la mitad de los partidos.'
           valores: {mu1: 1.6, mu2: 1.1}
         - nombre: 'Ocupación de un piso'
+          eje: 'cambio de ocupación en una hora (pacientes)'
           descripcion: 'μ₁ = 3 y μ₂ = 2: ingresos menos altas; media 1 y varianza 5, la suma de las tasas.'
           valores: {mu1: 3, mu2: 2}
       ejemplo:
         titulo: 'Ocupación que sube'
+        eje: 'cambio de ocupación en una hora (pacientes)'
         contexto: 'En un piso de hospital ingresan en promedio 3 pacientes por hora y salen 2, de forma independiente.'
         pregunta: '¿Qué probabilidad hay de que la ocupación aumente en una hora?'
         valores: {mu1: 3, mu2: 2}
@@ -126,6 +130,7 @@ valores:
   mu2: 2
 ejemplo:
   titulo: 'Ocupación que sube'
+  eje: 'cambio de ocupación en una hora (pacientes)'
   contexto: 'En un piso de hospital ingresan en promedio 3 pacientes por hora y salen 2, de forma independiente.'
   pregunta: '¿Qué probabilidad hay de que la ocupación aumente en una hora?'
   valores: {mu1: 3, mu2: 2}
@@ -164,12 +169,15 @@ valores:
   mu2: 2
 casos:
   - nombre: 'Partido parejo'
+    eje: 'goles del local menos goles del visitante'
     descripcion: 'μ₁ = μ₂ = 2: simétrica alrededor de 0; ganar y perder son igual de probables.'
     valores: {mu1: 2, mu2: 2}
   - nombre: 'Local favorito'
+    eje: 'goles del local menos goles del visitante'
     descripcion: 'μ₁ = 1.6 y μ₂ = 1.1: el centro se mueve a 0.5, pero el local gana menos de la mitad de los partidos.'
     valores: {mu1: 1.6, mu2: 1.1}
   - nombre: 'Ocupación de un piso'
+    eje: 'cambio de ocupación en una hora (pacientes)'
     descripcion: 'μ₁ = 3 y μ₂ = 2: ingresos menos altas; media 1 y varianza 5, la suma de las tasas.'
     valores: {mu1: 3, mu2: 2}
 ```

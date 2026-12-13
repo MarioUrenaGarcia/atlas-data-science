@@ -1,0 +1,50 @@
+.sceneText {
+  fill: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+.blocked {
+  fill: var(--data-negative);
+  font-weight: 600;
+}
+
+.server {
+  fill: var(--color-surface-2);
+  stroke: var(--data-axis);
+  stroke-width: 1;
+}
+
+.station {
+  fill: var(--color-surface-2);
+  stroke: var(--data-axis);
+  stroke-width: 1;
+}
+
+.customerId {
+  fill: var(--color-bg);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+
+.panelTitle {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.caption {
+  margin: 0;
+  font-size: var(--text-sm);
+  text-align: center;
+  color: var(--color-text-muted);
+}

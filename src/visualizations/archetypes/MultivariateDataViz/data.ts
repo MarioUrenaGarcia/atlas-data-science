@@ -24,3 +24,55 @@ export function drawSample(mean: Vector, covariance: Matrix, n: number, seed: nu
 export function formatVector(values: readonly number[], digits = 2): string {
   return `(${values.map((value) => value.toFixed(digits)).join(', ')})`;
 }
+
+/**
+ * Covariance of a factor model with standardized variables: ΛΛᵀ off the
+ * diagonal and 1 on it, the communality plus the unique variance.
+ */
+export function factorCovariance(loadings: Matrix): Matrix {
+  return loadings.map((a, i) =>
+    loadings.map((b, j) =>
+      i === j ? 1 : a.reduce((sum, value, k) => sum + value * (b[k] ?? 0), 0),
+    ),
+  );
+}
+
+/** Default names x₁, x₂, ... for p variables. */
+export function defaultNames(p: number): string[] {
+  const subscripts = ['₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈'];
+  return Array.from({ length: p }, (_, j) => `x${subscripts[j] ?? String(j + 1)}`);
+}
+
+/**
+ * Sample used by the principal component views: the explicit data, or n draws
+ * of a factor model, or n draws of N(μ, Σ) with the three-variable defaults.
+ */
+export function principalSample(
+  config: {
+    datos?: number[][];
+    cargasModelo?: number[][];
+    media?: number[];
+    covarianza?: number[][];
+    n?: number;
+  },
+  seed: number,
+  defaultN: number,
+): Matrix {
+  if (config.datos) return config.datos;
+  const n = config.n ?? defaultN;
+  if (config.cargasModelo) {
+    const sigma = factorCovariance(config.cargasModelo);
+    return drawSample(
+      sigma.map(() => 0),
+      sigma,
+      n,
+      seed,
+    );
+  }
+  return drawSample(
+    config.media ?? DEFAULT_MEAN_3,
+    config.covarianza ?? DEFAULT_COVARIANCE_3,
+    n,
+    seed,
+  );
+}

@@ -1,6 +1,6 @@
 import { chiSquare, normal } from '../distributions/index.ts';
 import type { Random } from '../random/index.ts';
-import { excessKurtosis, mean, skewness, sorted, standardDeviation, sum } from '../stats/index.ts';
+import { mean, sorted, standardDeviation, sum } from '../stats/index.ts';
 import type { TestResult } from './tests.ts';
 
 const standard = normal(0, 1);
@@ -86,11 +86,28 @@ export function andersonDarlingNormal(data: readonly number[]): TestResult {
   return { statistic: corrected, pValue: Math.min(1, Math.max(0, p)) };
 }
 
-/** Jarque-Bera test from skewness and excess kurtosis. */
+/**
+ * Jarque-Bera test. It uses the plain moment ratios g1 = m3 / m2^1.5 and
+ * g2 = m4 / m2^2 - 3, as Jarque and Bera defined it, not the small-sample
+ * adjusted G1 and G2: the adjusted versions inflate the statistic for small n.
+ */
 export function jarqueBera(data: readonly number[]): TestResult {
   const n = data.length;
-  const s = skewness(data);
-  const k = excessKurtosis(data);
+  const m = data.reduce((t, v) => t + v, 0) / n;
+  let m2 = 0;
+  let m3 = 0;
+  let m4 = 0;
+  for (const v of data) {
+    const d = v - m;
+    m2 += d * d;
+    m3 += d * d * d;
+    m4 += d * d * d * d;
+  }
+  m2 /= n;
+  m3 /= n;
+  m4 /= n;
+  const s = m3 / m2 ** 1.5;
+  const k = m4 / (m2 * m2) - 3;
   const statistic = (n / 6) * (s * s + (k * k) / 4);
   return { statistic, pValue: 1 - chiSquare(2).cdf(statistic), degrees: 2 };
 }

@@ -59,7 +59,7 @@ Para una sola media, $n \approx (z_{1-\alpha/2} + z_{1-\beta})^2/d^2$; para prop
 
 ## Cómo usar la visualización
 
-Curvas de potencia para $n = 20$, 40 y 80 en una prueba $z$ bilateral. Las lecturas muestran el $n$ necesario para 80 % de potencia en cada efecto que recorre el punto.
+Curvas de potencia para $n = 20$, 40 y 80 en una prueba $z$ bilateral de una sola muestra. Las lecturas muestran el $n$ necesario para 80 % de potencia en cada efecto que recorre el punto. Es la mitad del tamaño por grupo que pide la comparación de dos medias del ejemplo: con $d = 0.5$ la vista da 32 y el ejemplo, 64 por grupo.
 
 Experimentos sugeridos:
 
@@ -127,7 +127,7 @@ $$
 n \approx \frac{2\,(z_{1-\alpha/2} + z_{1-\beta})^2}{d^2}
 $$
 
-- $d$: efecto estandarizado; $z$: cuantiles normales.
+- $n$: tamaño de cada grupo; $d$: efecto estandarizado, diferencia de medias entre la desviación; $z_{1-\alpha/2}$: cuantil normal que deja $\alpha/2$ en la cola derecha; $z_{1-\beta}$: cuantil normal de la potencia deseada; $\alpha$: nivel; $1 - \beta$: potencia.
 :::
 
 :::formula[Una media]
@@ -135,7 +135,7 @@ $$
 n \approx \frac{(z_{1-\alpha/2} + z_{1-\beta})^2}{d^2}
 $$
 
-- Misma notación, para una sola muestra.
+- $n$: tamaño de la muestra; $d$: efecto estandarizado, distancia entre la media verdadera y la nula en desviaciones; $z_{1-\alpha/2}$: cuantil normal que deja $\alpha/2$ en la cola derecha; $z_{1-\beta}$: cuantil normal de la potencia deseada.
 :::
 
 :::formula[Efecto mínimo detectable con n fijo]
@@ -143,5 +143,5 @@ $$
 d_{\min} = (z_{1-\alpha/2} + z_{1-\beta})\sqrt{\frac{2}{n}}
 $$
 
-- Para dos grupos de tamaño $n$.
+- $d_{\min}$: menor efecto estandarizado que se detecta con potencia $1 - \beta$; $n$: tamaño de cada uno de los dos grupos; $z_{1-\alpha/2}$: cuantil normal que deja $\alpha/2$ en la cola derecha; $z_{1-\beta}$: cuantil normal de la potencia.
 :::

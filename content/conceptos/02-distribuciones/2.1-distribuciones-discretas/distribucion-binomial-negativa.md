@@ -37,25 +37,32 @@ visualizacion:
         p: 0.4
       casos:
         - nombre: 'Un solo éxito'
+          eje: 'fracasos antes del primer éxito'
           descripcion: 'r = 1: la binomial negativa es la geométrica de los fracasos; la barra más alta está en cero.'
           valores: {r: 1, p: 0.4}
         - nombre: 'Tres voluntarios'
+          eje: 'rechazos antes del tercer voluntario'
           descripcion: 'r = 3 y p = 0.4: los rechazos antes del tercer voluntario; media 4.5 y cola a la derecha.'
           valores: {r: 3, p: 0.4}
         - nombre: 'Diez éxitos'
+          eje: 'fracasos antes del décimo éxito'
           descripcion: 'r = 10: la suma de diez esperas geométricas ya parece una campana alrededor de 15.'
           valores: {r: 10, p: 0.4}
         - nombre: 'Contacto con clientes'
+          eje: 'contactos fallidos antes de 3 conversiones'
           descripcion: 'r = 3 y p = 0.6: conteos moderados; intentos de contacto fallidos antes de convertir a tres clientes.'
           valores: {r: 3, p: 0.6}
         - nombre: 'Servicio sobredisperso'
+          eje: 'solicitudes de servicio'
           descripcion: 'r = 5 y p = 0.5: más variabilidad; solicitudes de servicio con varianza mayor que la media.'
           valores: {r: 5, p: 0.5}
         - nombre: 'Reclamos variables'
+          eje: 'reclamos o incidentes'
           descripcion: 'r = 8 y p = 0.3: cola muy pesada; conteos de incidentes o reclamos muy variables.'
           valores: {r: 8, p: 0.3}
       ejemplo:
         titulo: 'Reclutamiento rápido'
+        eje: 'personas que rechazan antes del tercer sí'
         contexto: 'Se necesitan 3 voluntarios y cada persona contactada acepta con probabilidad 0.4.'
         pregunta: '¿Qué probabilidad hay de completar el reclutamiento con a lo más 2 rechazos?'
         valores: {r: 3, p: 0.4}
@@ -149,6 +156,7 @@ valores:
   p: 0.4
 ejemplo:
   titulo: 'Reclutamiento rápido'
+  eje: 'personas que rechazan antes del tercer sí'
   contexto: 'Se necesitan 3 voluntarios y cada persona contactada acepta con probabilidad 0.4.'
   pregunta: '¿Qué probabilidad hay de completar el reclutamiento con a lo más 2 rechazos?'
   valores: {r: 3, p: 0.4}
@@ -191,6 +199,7 @@ valores:
   p: 0.4
 ejemplo:
   titulo: 'Llamadas de venta'
+  eje: 'llamadas sin venta antes de la tercera venta'
   contexto: 'Un equipo de ventas llama a prospectos hasta lograr 3 ventas; cada llamada vende con probabilidad 0.4.'
   pregunta: '¿Qué probabilidad hay de tener 6 o más llamadas fallidas?'
   valores: {r: 3, p: 0.4}
@@ -219,21 +228,27 @@ valores:
   p: 0.4
 casos:
   - nombre: 'Un solo éxito'
+    eje: 'fracasos antes del primer éxito'
     descripcion: 'r = 1: la binomial negativa es la geométrica de los fracasos; la barra más alta está en cero.'
     valores: {r: 1, p: 0.4}
   - nombre: 'Tres voluntarios'
+    eje: 'rechazos antes del tercer voluntario'
     descripcion: 'r = 3 y p = 0.4: los rechazos antes del tercer voluntario; media 4.5 y cola a la derecha.'
     valores: {r: 3, p: 0.4}
   - nombre: 'Diez éxitos'
+    eje: 'fracasos antes del décimo éxito'
     descripcion: 'r = 10: la suma de diez esperas geométricas ya parece una campana alrededor de 15.'
     valores: {r: 10, p: 0.4}
   - nombre: 'Contacto con clientes'
+    eje: 'contactos fallidos antes de 3 conversiones'
     descripcion: 'r = 3 y p = 0.6: conteos moderados; intentos de contacto fallidos antes de convertir a tres clientes.'
     valores: {r: 3, p: 0.6}
   - nombre: 'Servicio sobredisperso'
+    eje: 'solicitudes de servicio'
     descripcion: 'r = 5 y p = 0.5: más variabilidad; solicitudes de servicio con varianza mayor que la media.'
     valores: {r: 5, p: 0.5}
   - nombre: 'Reclamos variables'
+    eje: 'reclamos o incidentes'
     descripcion: 'r = 8 y p = 0.3: cola muy pesada; conteos de incidentes o reclamos muy variables.'
     valores: {r: 8, p: 0.3}
 referencia:

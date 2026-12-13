@@ -94,7 +94,7 @@ diferencia: 0.6
 - **Robustez:** tolera no normalidad moderada; es sensible a atípicos y a asimetría fuerte con $n$ pequeño.
 - **Dualidad:** no rechazar $\mu_0$ equivale a que esté en el intervalo $t$.
 
-:::figura[Sin diferencia real: la prueba rechaza en cerca del 5 % de los estudios.]{componente="HypothesisTestViz"}
+:::figura[Sin diferencia real: la prueba rechaza en promedio en el 5 % de los estudios; en estos 500, en el 2.6 %.]{componente="HypothesisTestViz"}
 ```yaml
 modo: t
 prueba: una-muestra
@@ -131,7 +131,7 @@ $$
 T = \frac{\bar{X} - \mu_0}{S/\sqrt{n}}
 $$
 
-- $S$: desviación muestral; $n - 1$: grados de libertad.
+- $T$: estadístico; $\bar{X}$: media muestral; $\mu_0$: media bajo $H_0$; $S$: desviación muestral; $n$: tamaño; $n - 1$: grados de libertad.
 :::
 
 :::formula[Valor p bilateral]
@@ -139,5 +139,5 @@ $$
 p = 2\,P\big(t_{n-1} > |t_{\text{obs}}|\big)
 $$
 
-- $t_{\text{obs}}$: estadístico observado.
+- $p$: valor p; $t_{n-1}$: variable $t$ de Student con $n - 1$ grados de libertad; $t_{\text{obs}}$: estadístico observado.
 :::

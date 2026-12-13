@@ -127,7 +127,7 @@ $$
 P(a \mid \text{márgenes}) = \frac{\binom{a + b}{a}\binom{c + d}{c}}{\binom{n}{a + c}}
 $$
 
-- $a$, $b$, $c$, $d$: celdas; $n$: total.
+- $a$, $b$, $c$, $d$: celdas de la tabla de 2 por 2, con $a$ y $b$ en la primera fila; $n$: total; $\binom{m}{k}$: coeficiente binomial.
 :::
 
 :::formula[Valor p bilateral]
@@ -135,5 +135,5 @@ $$
 p = \sum_{a' :\ P(a') \le P(a)} P(a' \mid \text{márgenes})
 $$
 
-- Suma sobre las tablas no más probables que la observada.
+- $p$: valor p; $a$: celda observada; $a'$: cada valor posible de esa celda con los márgenes fijos; $P(a')$: su probabilidad hipergeométrica. Se suman las tablas no más probables que la observada.
 :::

@@ -73,14 +73,14 @@ Experimentos sugeridos:
 
 ## Ejemplo
 
-Trigo: $\bar{x}_1 - \bar{x}_2 = 1.192$, $s_1^2 = 0.358$ ($n_1 = 6$), $s_2^2 = 0.194$ ($n_2 = 8$).
+Tiempos de entrega de dos rutas de reparto, en horas: $\bar{x}_1 - \bar{x}_2 = 1.192$, $s_1^2 = 0.358$ ($n_1 = 6$ viajes), $s_2^2 = 0.194$ ($n_2 = 8$ viajes).
 
 1. Error estándar: $\sqrt{0.358/6 + 0.194/8} = 0.290$.
 2. $t = 1.192/0.290 = 4.12$.
 3. $\nu = 8.84$ grados de libertad.
 4. $p = 0.003$: misma conclusión que la combinada ($p = 0.001$), con menos grados de libertad.
 
-:::figura[Dos grupos de 6 y 8 con desviaciones distintas y una diferencia grande, como el trigo.]{componente="HypothesisTestViz"}
+:::figura[Dos grupos de 6 y 8 con desviaciones distintas y una diferencia grande, como las rutas del ejemplo.]{componente="HypothesisTestViz"}
 ```yaml
 modo: t
 prueba: welch
@@ -138,7 +138,7 @@ $$
 T = \frac{\bar{X}_1 - \bar{X}_2}{\sqrt{S_1^2/n_1 + S_2^2/n_2}}
 $$
 
-- $S_i^2$: varianzas de cada grupo; $n_i$: tamaños.
+- $T$: estadístico; $\bar{X}_1$, $\bar{X}_2$: medias; $S_1^2$, $S_2^2$: varianzas de cada grupo; $n_1$, $n_2$: tamaños.
 :::
 
 :::formula[Grados de libertad]
@@ -146,5 +146,5 @@ $$
 \nu = \frac{(S_1^2/n_1 + S_2^2/n_2)^2}{\frac{(S_1^2/n_1)^2}{n_1 - 1} + \frac{(S_2^2/n_2)^2}{n_2 - 1}}
 $$
 
-- Aproximación de Welch-Satterthwaite.
+- $\nu$: grados de libertad de Welch-Satterthwaite, que no tienen que ser enteros; $S_1^2$, $S_2^2$: varianzas; $n_1$, $n_2$: tamaños.
 :::

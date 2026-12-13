@@ -62,6 +62,11 @@ export interface StageHandle<P> {
 const FIELD_OF_VIEW = 26;
 /** World width kept in view when a camera view does not say otherwise: the chart box and its labels. */
 const DEFAULT_FIT_WIDTH = 12.5;
+/** Labels must end inside this fraction of the half width of the canvas. */
+const FIT_MARGIN = 0.96;
+const FIT_PASSES = 4;
+/** The chart never shrinks below this share of its size to make room for labels. */
+const MIN_FIT_ZOOM = 0.75;
 const MAX_PIXEL_RATIO = 2;
 const MAX_FRAME_SECONDS = 0.1;
 const VIEW_TRANSITION_SECONDS = 0.6;
@@ -152,6 +157,7 @@ export function createStage<P>(
 
   let active = true;
   let canvasHeight = 0;
+  let canvasWidth = 0;
   let frameId = 0;
   let last: number | null = null;
   let transition: { from: CameraView3; to: CameraView3; t: number } | null = null;
@@ -189,6 +195,25 @@ export function createStage<P>(
     requestRender();
   });
 
+  /**
+   * Zooms out until every label fits across the canvas at the home view.
+   * Labels grow when the camera zooms out, so a few passes settle both.
+   */
+  function fitLabels() {
+    if (canvasHeight <= 0 || transition) return;
+    camera.updateMatrixWorld();
+    const floor = camera.zoom * MIN_FIT_ZOOM;
+    for (let pass = 0; pass < FIT_PASSES; pass += 1) {
+      labels.fitToScreen(camera, canvasHeight, canvasWidth);
+      const extent = labels.horizontalExtent(camera);
+      if (!extent) return;
+      const reach = Math.max(Math.abs(extent.min), Math.abs(extent.max));
+      if (reach <= FIT_MARGIN || camera.zoom <= floor) return;
+      camera.zoom = Math.max(floor, (camera.zoom * FIT_MARGIN) / reach);
+      camera.updateProjectionMatrix();
+    }
+  }
+
   function applyBackground() {
     renderer.setClearColor(palette.surface, 1);
   }
@@ -208,7 +233,7 @@ export function createStage<P>(
     }
     if (controls.update(seconds)) moving = true;
     if (content.frame?.(seconds)) moving = true;
-    labels.fitToScreen(camera, canvasHeight);
+    labels.fitToScreen(camera, canvasHeight, canvasWidth);
     renderer.render(scene, camera);
     if (moving) requestRender();
     else last = null;
@@ -254,6 +279,7 @@ export function createStage<P>(
         applyBackground();
       }
       content.update(props, palette);
+      fitLabels();
       requestRender();
     },
     setSize(width, height) {
@@ -265,7 +291,9 @@ export function createStage<P>(
         2 * homeDistance * Math.tan((FIELD_OF_VIEW * Math.PI) / 360) * camera.aspect;
       camera.zoom = Math.min(1, visibleWidth / (options.view.fitWidth ?? DEFAULT_FIT_WIDTH));
       canvasHeight = height;
+      canvasWidth = width;
       camera.updateProjectionMatrix();
+      fitLabels();
       requestRender();
     },
     setActive(next) {

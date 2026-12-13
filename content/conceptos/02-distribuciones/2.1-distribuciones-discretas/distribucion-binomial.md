@@ -36,16 +36,20 @@ visualizacion:
         p: 0.7
       casos:
         - nombre: 'Piezas defectuosas'
+          eje: 'piezas defectuosas, de 20'
           descripcion: 'n = 20 y p = 0.2: sesgo a la derecha; lo usual son 2 a 6 defectuosas y casi nunca más de 10.'
           valores: {n: 20, p: 0.2}
         - nombre: 'Caras en 20 volados'
+          eje: 'caras en 20 volados'
           descripcion: 'n = 20 y p = 0.5: simétrica alrededor de 10.'
           valores: {n: 20, p: 0.5}
         - nombre: 'Aprobados'
+          eje: 'estudiantes aprobados, de 20'
           descripcion: 'n = 20 y p = 0.8: sesgo a la izquierda; la masa se acerca al máximo posible.'
           valores: {n: 20, p: 0.8}
       ejemplo:
         titulo: 'Pacientes que mejoran'
+        eje: 'pacientes que mejoran, de 8'
         contexto: 'Un medicamento mejora los síntomas en el 70 % de los pacientes y se prueba en 8 pacientes independientes.'
         pregunta: '¿Qué probabilidad hay de que al menos 6 mejoren?'
         valores: {n: 8, p: 0.7}
@@ -134,6 +138,7 @@ valores:
   p: 0.7
 ejemplo:
   titulo: 'Pacientes que mejoran'
+  eje: 'pacientes que mejoran, de 8'
   contexto: 'Un medicamento mejora los síntomas en el 70 % de los pacientes y se prueba en 8 pacientes independientes.'
   pregunta: '¿Qué probabilidad hay de que al menos 6 mejoren?'
   valores: {n: 8, p: 0.7}
@@ -176,6 +181,7 @@ valores:
   p: 0.2
 ejemplo:
   titulo: 'Piezas defectuosas'
+  eje: 'piezas defectuosas, de 20'
   contexto: 'Un analista de calidad revisa un lote de 20 piezas; cada pieza sale defectuosa con probabilidad 0.2.'
   pregunta: '¿Qué probabilidad hay de encontrar como máximo 5 defectuosas?'
   valores: {n: 20, p: 0.2}
@@ -204,12 +210,15 @@ valores:
   p: 0.7
 casos:
   - nombre: 'Piezas defectuosas'
+    eje: 'piezas defectuosas, de 20'
     descripcion: 'n = 20 y p = 0.2: sesgo a la derecha; lo usual son 2 a 6 defectuosas y casi nunca más de 10.'
     valores: {n: 20, p: 0.2}
   - nombre: 'Caras en 20 volados'
+    eje: 'caras en 20 volados'
     descripcion: 'n = 20 y p = 0.5: simétrica alrededor de 10.'
     valores: {n: 20, p: 0.5}
   - nombre: 'Aprobados'
+    eje: 'estudiantes aprobados, de 20'
     descripcion: 'n = 20 y p = 0.8: sesgo a la izquierda; la masa se acerca al máximo posible.'
     valores: {n: 20, p: 0.8}
 referencia:
