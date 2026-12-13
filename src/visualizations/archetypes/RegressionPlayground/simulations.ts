@@ -133,3 +133,45 @@ export function junkPath(seed: number, n: number, effect: number, junk: number):
   return path;
 }
 
+
+/** Range of the numeric predictor in the group views. */
+export const GROUP_X_RANGE: [number, number] = [0, 10];
+const PER_GROUP = 15;
+const BASE_INTERCEPT = 20;
+
+export interface GroupPoint {
+  x: number;
+  y: number;
+  group: number;
+}
+
+/**
+ * Observations of a numeric predictor in two groups. Group B shifts the
+ * intercept by `shift`; with `interaction` its slope also changes by that
+ * amount, so the two true lines are no longer parallel.
+ */
+export function groupData(seed: number, slope: number, shift: number, interaction: number, sigma: number): GroupPoint[] {
+  const random = new Random(seed);
+  return Array.from({ length: 2 * PER_GROUP }, (_, i) => {
+    const group = i % 2;
+    const x = random.uniform(...GROUP_X_RANGE);
+    const y = BASE_INTERCEPT + shift * group + (slope + interaction * group) * x + random.normal(0, sigma);
+    return { x, y, group };
+  });
+}
+
+
+/** Smooth curve with a bump, a typical nonlinear response such as yield against temperature. */
+export function curvedTruth(x: number): number {
+  return 10 + 6 * Math.sin(x / 1.6) + 0.3 * x;
+}
+
+
+/** Legendre polynomials P_0, ..., P_degree at u in [-1, 1], by the three-term recurrence. */
+export function legendreBasis(u: number, degree: number): number[] {
+  const values = [1, u];
+  for (let k = 1; k < degree; k += 1) {
+    values.push(((2 * k + 1) * u * (values[k] ?? 0) - k * (values[k - 1] ?? 0)) / (k + 1));
+  }
+  return values.slice(0, degree + 1);
+}
