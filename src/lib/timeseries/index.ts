@@ -2,6 +2,7 @@ export * from './arma.ts';
 export * from './calendar.ts';
 export * from './basics.ts';
 export * from './decomposition.ts';
+export * from './ets.ts';
 export * from './forecasting.ts';
 export * from './multivariate.ts';
 export * from './smoothing.ts';

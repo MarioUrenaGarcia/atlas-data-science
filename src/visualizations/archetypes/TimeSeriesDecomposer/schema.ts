@@ -171,6 +171,36 @@ export const parametersSchema = z.discriminatedUnion('modo', [
     .strict(),
   z
     .object({
+      modo: z.literal('promedio-movil'),
+      tipo: z.enum(['simple', 'ponderado', 'centrado']),
+      k: z.number().int().min(2).max(30).optional(),
+      pesos: z.enum(['iguales', 'lineales', 'recientes']).optional(),
+      serie: z.enum(['salto', 'semanal', 'estacional', 'tendencia']).optional(),
+      comparar: z.boolean().optional(),
+      datos: data,
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('hodrick-prescott'),
+      lambda: z.number().min(1).max(1000000).optional(),
+      serie: z.enum(['economia', 'caminata']).optional(),
+      datos: data,
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('savitzky-golay'),
+      k: z.number().int().min(1).max(15).optional(),
+      grado: z.number().int().min(0).max(4).optional(),
+      datos: data,
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
       modo: z.literal('graficas-estacionales'),
       vista: z.enum(SEASONAL_VIEWS).optional(),
       semilla: seed,

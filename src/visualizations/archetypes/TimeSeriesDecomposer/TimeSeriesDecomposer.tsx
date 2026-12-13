@@ -5,9 +5,12 @@ import { ClassicalView } from './ClassicalView.tsx';
 import { ComponentsView } from './ComponentsView.tsx';
 import { CorrelogramView } from './CorrelogramView.tsx';
 import { DifferencingView } from './DifferencingView.tsx';
+import { HodrickPrescottView } from './HodrickPrescottView.tsx';
 import { LagView } from './LagView.tsx';
+import { MovingAverageView } from './MovingAverageView.tsx';
 import { PortmanteauView } from './PortmanteauView.tsx';
 import { RandomWalkView } from './RandomWalkView.tsx';
+import { SavitzkyGolayView } from './SavitzkyGolayView.tsx';
 import type { TimeSeriesDecomposerConfig } from './schema.ts';
 import { SeasonalPlotsView } from './SeasonalPlotsView.tsx';
 import { SeriesView } from './SeriesView.tsx';
@@ -180,6 +183,39 @@ export default function TimeSeriesDecomposer({ params, conceptId, title }: Visua
           lags={config.h ?? 10}
           compare={config.comparar ?? false}
           given={config.autocorrelaciones}
+          seed={seed}
+        />
+      );
+    case 'promedio-movil':
+      return (
+        <MovingAverageView
+          title={title}
+          kind={config.tipo}
+          window={config.k ?? (config.tipo === 'centrado' ? 12 : 7)}
+          scheme={config.pesos ?? 'lineales'}
+          series={config.serie ?? (config.tipo === 'centrado' ? 'estacional' : 'salto')}
+          compare={config.comparar ?? false}
+          data={config.datos}
+          seed={seed}
+        />
+      );
+    case 'hodrick-prescott':
+      return (
+        <HodrickPrescottView
+          title={title}
+          lambda={config.lambda ?? 1600}
+          series={config.serie ?? 'economia'}
+          data={config.datos}
+          seed={seed}
+        />
+      );
+    case 'savitzky-golay':
+      return (
+        <SavitzkyGolayView
+          title={title}
+          half={config.k ?? 4}
+          degree={config.grado ?? 2}
+          data={config.datos}
           seed={seed}
         />
       );

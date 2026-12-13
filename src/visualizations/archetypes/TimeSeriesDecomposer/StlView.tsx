@@ -128,7 +128,10 @@ export function StlView({
           color: DATA_COLORS.tertiary,
         },
         { label: `Residuo de julio año ${YEARS - 1}, STL`, value: g(residualStl(compared)) },
-        { label: `Residuo de julio año ${YEARS - 1}, clásica`, value: g(residualClassical(compared)) },
+        {
+          label: `Residuo de julio año ${YEARS - 1}, clásica`,
+          value: g(residualClassical(compared)),
+        },
       ]}
       legend={[
         { label: 'Serie', color: DATA_COLORS.primary, shape: 'line' },
