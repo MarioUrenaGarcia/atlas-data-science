@@ -422,4 +422,30 @@ export const PROCESS_EXAMPLES: CatalogExample[] = [
     params: { modo: 'estratificado' },
   },
   { component: 'SimulationLab', title: 'Análisis de salida', params: { modo: 'salida' } },
+  { component: 'MartingaleLab', title: 'Juego justo', params: { modo: 'juego-justo' } },
+  {
+    component: 'MartingaleLab',
+    title: 'Juego justo multiplicativo',
+    params: { modo: 'juego-justo', juego: 'multiplicativo' },
+  },
+  { component: 'MartingaleLab', title: 'Submartingala', params: { modo: 'sub-super', p: 0.55 } },
+  {
+    component: 'MartingaleLab',
+    title: 'Martingala de Doob',
+    params: { modo: 'doob', fuente: 'baraja' },
+  },
+  {
+    component: 'MartingaleLab',
+    title: 'Paro opcional con barreras',
+    params: { modo: 'paro-opcional', regla: 'barreras' },
+  },
+  {
+    component: 'MartingaleLab',
+    title: 'Parar al ir ganando uno',
+    params: { modo: 'paro-opcional', regla: 'ganar-uno' },
+  },
+  { component: 'MartingaleLab', title: 'Desigualdad maximal', params: { modo: 'maximal' } },
+  { component: 'MartingaleLab', title: 'Urna de Polya', params: { modo: 'polya' } },
+  { component: 'MartingaleLab', title: 'Azuma-Hoeffding', params: { modo: 'azuma' } },
+  { component: 'MartingaleLab', title: 'Estrategia de doblar', params: { modo: 'doblar' } },
 ];
