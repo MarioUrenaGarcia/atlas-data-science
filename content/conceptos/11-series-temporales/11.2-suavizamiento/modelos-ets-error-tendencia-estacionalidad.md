@@ -27,7 +27,7 @@ visualizacion:
     modo: ets
 referencias:
   - clave: hyndman-fpp
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -57,9 +57,9 @@ Los parámetros se estiman por máxima verosimilitud y los modelos se comparan c
 
 ## Cómo usar la visualización
 
-Se ajustan varios modelos ETS a la misma serie; la tabla muestra su AICc y el mejor se resalta. La gráfica muestra el pronóstico con sus intervalos del 80 % y 95 %. El selector cambia entre error aditivo y multiplicativo con el mismo método.
+Se ajustan tres modelos ETS a la misma serie, uno por paso; el encabezado escribe la log-verosimilitud, el número de parámetros y el AICc del modelo recién ajustado, y la tabla los acumula. Al terminar se resalta el de menor AICc y la gráfica muestra su pronóstico con intervalos del 80 % y 95 %, obtenidos simulando 300 trayectorias futuras. Un selector elige la serie y otro el tipo de error, aditivo o multiplicativo.
 
-Experimentos sugeridos: comparar ETS(A,N,N) y ETS(M,N,N) en una serie de nivel alto y ver que los pronósticos puntuales coinciden pero los intervalos no; con una serie estacional creciente, comprobar que el AICc favorece la estacionalidad multiplicativa.
+Experimentos sugeridos: en la demanda de nivel alto, comparar el error aditivo y el multiplicativo y ver que el pronóstico puntual coincide, mientras el intervalo cambia; con los pasajeros de estacionalidad creciente, comprobar que el AICc favorece la estacionalidad multiplicativa.
 
 ## Ejemplo
 
@@ -70,17 +70,41 @@ Para ETS(A,N,N) con $\alpha = 0.3$, $\sigma = 4$ y nivel final $\ell_n = 50$:
 3. A un paso: $\sqrt{16} = 4$; intervalo del 95 %: $50 \pm 1.96 \times 4 = (42.2, 57.8)$.
 4. A cinco pasos: $\sqrt{16 \times (1 + 4 \times 0.09)} = \sqrt{21.76} = 4.66$; intervalo $(40.9, 59.1)$.
 
+:::figura[La demanda alrededor de un nivel alto con error aditivo: el modelo de menor AICc da un pronóstico casi plano con intervalos que se ensanchan con el horizonte.]{componente="ForecastViz"}
+```yaml
+modo: ets
+serie: nivel
+error: A
+```
+:::
+
 ## Propiedades
 
 - **Mismos pronósticos, distintos intervalos.** El tipo de error no cambia la media en los modelos lineales, pero sí la incertidumbre.
 - **Equivalencias con ARIMA.** Los modelos ETS lineales tienen un ARIMA equivalente; los multiplicativos no.
 - **Selección automática.** Se ajustan todas las combinaciones admisibles y se elige la de menor AICc.
 
+:::figura[La misma demanda con error multiplicativo: el pronóstico puntual del modelo elegido es el mismo método, pero los intervalos se calculan con errores relativos.]{componente="ForecastViz"}
+```yaml
+modo: ets
+serie: nivel
+error: M
+```
+:::
+
 ## Errores comunes
 
 - **Comparar AICc entre series transformadas y sin transformar.** Las verosimilitudes no son comparables.
 - **Combinar error multiplicativo con datos que tocan cero.** Los modelos multiplicativos requieren datos positivos.
 - **Confundir ETS con los métodos.** El método da el pronóstico; el modelo da además la distribución.
+
+:::figura[Usuarios cuyo crecimiento se frena: la tabla compara nivel, tendencia y tendencia amortiguada, y el AICc decide cuál conviene.]{componente="ForecastViz"}
+```yaml
+modo: ets
+serie: tendencia
+error: A
+```
+:::
 
 ## Conexiones
 

@@ -27,7 +27,7 @@ visualizacion:
     modo: hodrick-prescott
 referencias:
   - clave: hyndman-fpp
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -59,9 +59,9 @@ que en forma matricial es $\hat{\boldsymbol\tau} = (\mathbf{I} + \lambda\,\mathb
 
 ## Cómo usar la visualización
 
-Se muestra una serie económica con su tendencia HP y, debajo, el ciclo. El control de $\lambda$ va de 0 a $10^6$ en escala logarítmica. Las lecturas dan la suma de cuadrados del ajuste y la de las segundas diferencias, los dos términos del compromiso.
+Se muestra un índice de actividad trimestral con su tendencia y, debajo, el ciclo que queda. El control fija el exponente de $\lambda = 10^x$ entre 0 y 6; al reproducir, $\lambda$ sube en pasos de un cuarto de exponente desde 1 hasta el valor elegido y la tendencia se endurece. El encabezado muestra los dos términos del compromiso con sus números: la suma de cuadrados del ciclo y la de las segundas diferencias de la tendencia. El selector cambia la serie a una caminata aleatoria con deriva.
 
-Experimentos sugeridos: mover $\lambda$ de 10 a $10^5$ y ver cómo la tendencia pasa de seguir cada vaivén a ser casi recta; observar el comportamiento en los extremos de la serie, donde la tendencia se ajusta más a los últimos datos.
+Experimentos sugeridos: mover $\lambda$ de 10 a $10^5$ y ver cómo la tendencia pasa de seguir cada vaivén a ser casi recta; con la caminata aleatoria, observar que el filtro también produce un ciclo aunque la serie no lo tenga.
 
 ## Ejemplo
 
@@ -76,17 +76,40 @@ $$
 3. Segunda diferencia de la tendencia: $1.43 - 4.29 + 2.43 = -0.43$, siete veces menor.
 4. Ciclo: $(-0.43, 0.86, -0.43)$.
 
+:::figura[Los tres datos 1, 3 y 2 con λ = 1: la tendencia es 1.43, 2.14 y 2.43, y el ciclo -0.43, 0.86 y -0.43.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: hodrick-prescott
+datos: [1, 3, 2]
+lambda: 1
+```
+:::
+
 ## Propiedades
 
 - **Filtro lineal.** La tendencia es una combinación lineal de todos los datos.
 - **Problema en los extremos.** Al final de la serie la tendencia depende mucho de los últimos datos y se revisa al llegar datos nuevos.
 - **Valores de $\lambda$ por frecuencia.** Por convención, 1600 para trimestrales, 129600 o 14400 para mensuales y 100 o 6.25 para anuales.
 
+:::figura[Con λ = 100000 la tendencia es casi una recta y todo lo demás pasa al ciclo.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: hodrick-prescott
+lambda: 100000
+```
+:::
+
 ## Errores comunes
 
 - **Tomar el ciclo como verdad económica.** Depende de $\lambda$ y puede crear ciclos espurios en series que son caminatas aleatorias.
 - **Usar la tendencia del último dato para pronosticar.** Es la parte menos confiable del filtro.
 - **Aplicar el mismo $\lambda$ a cualquier frecuencia.** Lo que es suave para datos anuales no lo es para mensuales.
+
+:::figura[Una caminata aleatoria con deriva filtrada con λ = 1600: el filtro le asigna un ciclo de varios trimestres que no existe en el proceso que generó los datos.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: hodrick-prescott
+serie: caminata
+lambda: 1600
+```
+:::
 
 ## Conexiones
 

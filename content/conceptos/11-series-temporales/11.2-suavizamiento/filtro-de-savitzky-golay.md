@@ -27,7 +27,7 @@ visualizacion:
     modo: savitzky-golay
 referencias:
   - clave: hyndman-fpp
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -58,9 +58,9 @@ donde los coeficientes $c_j$ son la primera fila de $(\mathbf{V}^\top\mathbf{V})
 
 ## Cómo usar la visualización
 
-Una señal con picos y ruido se suaviza con Savitzky-Golay y con un promedio móvil de la misma ventana. Al reproducir, una parábola se ajusta a cada ventana y su centro deja la curva suavizada. Debajo se muestran los pesos $c_j$ como barras. Los controles cambian $k$ y el grado.
+Una señal con tres picos de distinto ancho y ruido se suaviza con Savitzky-Golay y con el promedio móvil centrado de la misma ventana. Al reproducir, el polinomio ajustado a cada ventana se dibuja sobre ella y su centro deja la curva suavizada; el encabezado escribe la suma ponderada del punto actual. Abajo, las barras son los pesos $c_j$ del filtro, con los negativos destacados. Los controles cambian $k$ y el grado. Las lecturas comparan la altura del pico más alto en la señal verdadera, en Savitzky-Golay y en el promedio móvil.
 
-Experimentos sugeridos: con grado 0, comprobar que coincide con el promedio móvil; con grado 2, comparar la altura de los picos entre los dos métodos; aumentar $k$ y ver cómo los pesos negativos de los extremos cambian.
+Experimentos sugeridos: con grado 0, comprobar que coincide con el promedio móvil; con grado 2, comparar la altura del pico entre los dos métodos; aumentar $k$ y ver cómo cambian los pesos de los extremos.
 
 ## Ejemplo
 
@@ -70,17 +70,42 @@ Con $k = 2$ y grado 2, los pesos son $c = \tfrac{1}{35}(-3, 12, 17, 12, -3)$. En
 2. Promedio móvil de 5: $(4 + 8 + 10 + 8 + 4)/5 = 6.8$.
 3. El máximo real es 10: Savitzky-Golay lo conserva casi completo y el promedio lo reduce un tercio.
 
+:::figura[El pico 4, 8, 10, 8, 4 con k = 2 y grado 2: Savitzky-Golay da 9.66 en el centro y el promedio móvil de 5 puntos, 6.8.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: savitzky-golay
+datos: [4, 8, 10, 8, 4]
+k: 2
+grado: 2
+```
+:::
+
 ## Propiedades
 
 - **Exacto para polinomios.** Un polinomio de grado $\le d$ pasa sin cambio por el filtro.
 - **Grado 0 o 1.** Con $d = 0$ o $d = 1$ el filtro es el promedio móvil centrado simple, porque el término lineal no afecta al centro de una ventana simétrica.
 - **Derivadas.** Otras filas de la misma matriz dan estimaciones suaves de las derivadas.
 
+:::figura[Con grado 0 los pesos son todos iguales y la curva de Savitzky-Golay coincide con el promedio móvil de la misma ventana.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: savitzky-golay
+k: 4
+grado: 0
+```
+:::
+
 ## Errores comunes
 
 - **Grado alto con ventana corta.** El polinomio sigue el ruido y casi no suaviza.
 - **Esperar valores en los extremos.** La ventana simétrica no cabe al principio ni al final sin un tratamiento especial.
 - **Usarlo para pronosticar.** Es un filtro centrado, que necesita datos a ambos lados.
+
+:::figura[Grado 4 con solo 5 puntos por ventana: el polinomio pasa por todos los datos y la curva reproduce el ruido sin suavizarlo.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: savitzky-golay
+k: 2
+grado: 4
+```
+:::
 
 ## Conexiones
 

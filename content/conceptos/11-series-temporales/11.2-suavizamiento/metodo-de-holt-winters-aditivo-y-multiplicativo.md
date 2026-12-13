@@ -29,7 +29,7 @@ visualizacion:
     forma: aditiva
 referencias:
   - clave: hyndman-fpp
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -64,9 +64,9 @@ En la versión **multiplicativa**, las restas con $s$ se vuelven divisiones: $\e
 
 ## Cómo usar la visualización
 
-La serie mensual se recorre año por año; tres paneles muestran nivel, pendiente e índices estacionales actualizándose en cada paso, y al final el pronóstico de dos años con su abanico. El selector cambia entre aditivo y multiplicativo, y los controles ajustan $\alpha$, $\beta$ y $\gamma$.
+Se recorren ocho años de noches de hotel mensuales, un año por paso: el encabezado da el nivel, la pendiente y el índice de julio al terminar cada año, el panel izquierdo muestra los doce índices estacionales actuales y el derecho los residuos de los años ya procesados. Al final aparece el pronóstico de dos años, con intervalos en la versión aditiva. El selector cambia entre aditiva y multiplicativa, los controles ajustan $\alpha$, $\beta$ y $\gamma$ y un interruptor hace que el pico de verano crezca con el nivel.
 
-Experimentos sugeridos: con una serie cuyo pico crece con el nivel, comparar los residuos de la versión aditiva y la multiplicativa; subir $\gamma$ y observar que los índices cambian mucho de un año a otro.
+Experimentos sugeridos: con el pico creciente, comparar los residuos de la versión aditiva y la multiplicativa; subir $\gamma$ y observar que los índices cambian mucho de un año a otro.
 
 ## Ejemplo
 
@@ -77,17 +77,42 @@ Hotel con datos trimestrales ($m = 4$), versión aditiva, $\alpha = 0.4$, $\beta
 3. Índice: $s_9 = 0.3 \times (440 - 514) + 0.7 \times (-80) = -22.2 - 56 = -78.2$.
 4. Pronóstico del primer trimestre del año siguiente ($h = 4$): $514 + 4 \times 10.4 + (-78.2) = 477.4$.
 
+:::figura[La versión aditiva con α = 0.4, β = 0.1 y γ = 0.3 sobre la serie con pico creciente: los índices de verano se ajustan año con año, pero los residuos de los últimos años conservan un patrón.]{componente="ForecastViz"}
+```yaml
+modo: holt-winters
+forma: aditiva
+alpha: 0.4
+beta: 0.1
+gamma: 0.3
+```
+:::
+
 ## Propiedades
 
 - **Normalización.** Los índices aditivos deberían sumar cero en un ciclo y los multiplicativos promediar uno; con el tiempo pueden desviarse y algunas implementaciones los renormalizan.
 - **Inicialización.** Los valores iniciales se toman de los primeros ciclos o se estiman junto con los parámetros.
 - **Multiplicativo y logaritmo.** Una alternativa al multiplicativo es el aditivo sobre el logaritmo de la serie.
 
+:::figura[La versión multiplicativa sobre la misma serie: los índices son cocientes alrededor de 1 y los residuos de julio bajan a unos pocos puntos porcentuales, frente a los 2 a 9 % de la versión aditiva.]{componente="ForecastViz"}
+```yaml
+modo: holt-winters
+forma: multiplicativa
+```
+:::
+
 ## Errores comunes
 
 - **Usar la versión multiplicativa con ceros o valores negativos.** Los índices dejan de tener sentido.
 - **Elegir $\gamma$ alto con pocos ciclos.** Los índices persiguen el ruido de cada año.
 - **Olvidar el periodo correcto.** Con datos semanales, un periodo de 52 es una aproximación.
+
+:::figura[Con γ = 0.8, cada año los índices se acercan mucho a lo observado ese año: persiguen el ruido en lugar de estimar el patrón.]{componente="ForecastViz"}
+```yaml
+modo: holt-winters
+forma: multiplicativa
+gamma: 0.8
+```
+:::
 
 ## Conexiones
 

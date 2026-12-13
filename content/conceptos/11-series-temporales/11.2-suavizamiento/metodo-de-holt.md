@@ -26,7 +26,7 @@ visualizacion:
     modo: holt
 referencias:
   - clave: hyndman-fpp
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -59,9 +59,9 @@ Los valores iniciales $\ell_0$, $b_0$ y los parámetros se estiman minimizando l
 
 ## Cómo usar la visualización
 
-La serie se recorre paso a paso: en cada uno se dibuja el pronóstico previo $\ell_{t-1} + b_{t-1}$, el dato y las correcciones del nivel y la pendiente. Al final, la recta de pronóstico se extiende con su abanico de intervalos. Los controles cambian $\alpha$ y $\beta$.
+Se recorren cinco años de suscripciones mensuales, cuyo crecimiento se frena a la mitad. En cada paso, un círculo marca el pronóstico previo $\ell_{t-1} + b_{t-1}$, el encabezado escribe la actualización del nivel con sus números y el panel inferior va dibujando la pendiente estimada. Al final, la recta de pronóstico de dos años se extiende con sus intervalos del 80 % y 95 %. Los controles cambian $\alpha$ y $\beta$.
 
-Experimentos sugeridos: con una serie cuya pendiente cambia a la mitad, comparar $\beta = 0.05$ y $\beta = 0.5$; con $\beta = 0$, ver que la pendiente queda fija en su valor inicial.
+Experimentos sugeridos: comparar $\beta = 0.05$ y $\beta = 0.5$ y ver cuánto tarda la pendiente en bajar tras el cambio; con $\beta = 0$, ver que la pendiente queda fija en su valor inicial.
 
 ## Ejemplo
 
@@ -72,17 +72,42 @@ Suscripciones en miles: $(100, 108, 115)$, con $\alpha = 0.5$, $\beta = 0.4$, $\
 3. $t = 3$: $\ell_3 = 0.5 \times 115 + 0.5 \times 116 = 115.5$; $b_3 = 0.4 \times 7.5 + 0.6 \times 8 = 7.8$.
 4. Pronósticos: $115.5 + 7.8 = 123.3$ a un mes y $115.5 + 3 \times 7.8 = 138.9$ a tres meses.
 
+:::figura[Las suscripciones del ejemplo con α = 0.5, β = 0.4, nivel inicial 92 y pendiente inicial 8: nivel final 115.5, pendiente 7.8 y pronósticos de 123.3 a un mes y 138.9 a tres.]{componente="ForecastViz"}
+```yaml
+modo: holt
+datos: [100, 108, 115]
+alpha: 0.5
+beta: 0.4
+nivelInicial: 92
+pendienteInicial: 8
+```
+:::
+
 ## Propiedades
 
 - **Equivalencia ARIMA.** El pronóstico de Holt coincide con el óptimo de un ARIMA(0,2,2) para ciertas combinaciones de parámetros.
 - **Recta exacta.** Si la serie es una recta y los valores iniciales son correctos, el método la sigue sin error con cualesquiera parámetros.
 - **Abanico creciente.** Los intervalos de pronóstico se ensanchan más rápido que en SES, porque la pendiente también es incierta.
 
+:::figura[Con β = 0 la pendiente queda fija en su valor inicial y el pronóstico sigue la tasa de crecimiento del primer mes, aunque el crecimiento se haya frenado.]{componente="ForecastViz"}
+```yaml
+modo: holt
+beta: 0
+```
+:::
+
 ## Errores comunes
 
 - **Extrapolar la pendiente a horizontes largos.** Una tendencia rara vez dura indefinidamente; la [[tendencia-amortiguada]] lo corrige.
 - **Usar $\beta$ grande con datos ruidosos.** La pendiente oscila y los pronósticos se vuelven erráticos.
 - **Aplicarlo a series estacionales.** El patrón se confunde con cambios de pendiente; para eso está el [[metodo-de-holt-winters-aditivo-y-multiplicativo]].
+
+:::figura[Con β = 0.5 la pendiente oscila con el ruido de cada mes y la recta de pronóstico cambia mucho de un mes a otro.]{componente="ForecastViz"}
+```yaml
+modo: holt
+beta: 0.5
+```
+:::
 
 ## Conexiones
 

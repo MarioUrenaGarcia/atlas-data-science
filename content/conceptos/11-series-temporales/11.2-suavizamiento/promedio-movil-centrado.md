@@ -27,7 +27,7 @@ visualizacion:
     tipo: centrado
 referencias:
   - clave: hyndman-fpp
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -63,9 +63,9 @@ En ambos casos no está definido para las primeras y últimas $\lfloor m/2 \rflo
 
 ## Cómo usar la visualización
 
-La ventana se dibuja centrada en el punto que recorre la serie, con pesos visibles: iguales con ventana impar y con medio peso en los extremos con ventana par. Un interruptor muestra al lado el promedio móvil simple de la misma longitud, que va atrasado.
+La ventana se dibuja centrada en el punto que recorre la serie, con sus pesos visibles arriba: iguales con orden impar y con medio peso en los extremos con orden par. El encabezado escribe el promedio de la ventana actual con sus números, y en los extremos indica que la ventana no cabe. Un interruptor agrega el promedio móvil simple de la misma longitud, que va atrasado.
 
-Experimentos sugeridos: con una serie mensual estacional, usar $m = 12$ y comprobar que la curva no muestra el patrón anual; cambiar a $m = 11$ y ver que el patrón reaparece.
+Experimentos sugeridos: con la serie mensual estacional, usar $m = 12$ y comprobar que la curva no muestra el patrón anual; cambiar a $m = 11$ y ver que el patrón reaparece.
 
 ## Ejemplo
 
@@ -75,17 +75,45 @@ Ventas trimestrales $(20, 40, 60, 30, 24, 44)$, con $m = 4$.
 2. En el cuarto: $\frac{1}{4}\left(\frac{40}{2} + 60 + 30 + 24 + \frac{44}{2}\right) = \frac{1}{4}(20 + 114 + 22) = 39$.
 3. Los dos primeros y los dos últimos trimestres no tienen promedio centrado.
 
+:::figura[Las ventas trimestrales con el promedio 2 × 4: vale 38 en el tercer trimestre y 39 en el cuarto, y no existe en los dos primeros ni en los dos últimos.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: promedio-movil
+tipo: centrado
+datos: [20, 40, 60, 30, 24, 44]
+k: 4
+```
+:::
+
 ## Propiedades
 
 - **Sin retraso con tendencia lineal.** Si $y_t = a + bt$, el promedio centrado es exactamente $a + bt$.
 - **Elimina estacionalidad de periodo $m$.** Cada estación entra con peso total $1/m$.
 - **No sirve para pronosticar.** Necesita valores futuros.
 
+:::figura[Una tendencia lineal con el promedio centrado de orden 9 y el simple de la misma ventana: el centrado sigue la tendencia sin retraso y el simple queda debajo.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: promedio-movil
+tipo: centrado
+serie: tendencia
+k: 9
+comparar: true
+```
+:::
+
 ## Errores comunes
 
 - **Usar un promedio de 12 meses sin centrar.** Queda desplazado medio mes y atrasado respecto a la tendencia.
 - **Pensar que el promedio 2 × m tiene ventana m.** Abarca $m + 1$ observaciones.
 - **Extrapolar la tendencia centrada al final de la serie.** Justo ahí no existe.
+
+:::figura[La serie mensual con orden 11: la ventana no abarca un año completo y el patrón estacional reaparece en el promedio.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: promedio-movil
+tipo: centrado
+serie: estacional
+k: 11
+```
+:::
 
 ## Conexiones
 

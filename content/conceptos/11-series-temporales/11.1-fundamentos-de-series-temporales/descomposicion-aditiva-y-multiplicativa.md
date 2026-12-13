@@ -110,7 +110,7 @@ creciente: true
 
 ## Conexiones
 
-Estima los [[componentes-de-una-serie]] con el promedio móvil centrado. La [[descomposicion-stl]] y el [[metodo-x-13arima-seats]] la mejoran con estacionalidad cambiante y extremos. Las [[transformaciones-estabilizadoras-de-varianza]] convierten un caso multiplicativo en aditivo.
+Estima los [[componentes-de-una-serie]] con el [[promedio-movil-centrado]]. La [[descomposicion-stl]] y el [[metodo-x-13arima-seats]] la mejoran con estacionalidad cambiante y extremos. Las [[transformaciones-estabilizadoras-de-varianza]] convierten un caso multiplicativo en aditivo.
 
 ## Formulario
 

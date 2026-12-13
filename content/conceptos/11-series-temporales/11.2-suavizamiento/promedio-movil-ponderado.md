@@ -28,7 +28,7 @@ visualizacion:
     tipo: ponderado
 referencias:
   - clave: hyndman-fpp
-publicado: false
+publicado: true
 ---
 
 ## Intuición
@@ -58,9 +58,9 @@ donde $w_0$ es el peso del valor más reciente. Con pesos lineales, $w_j = k - j
 
 ## Cómo usar la visualización
 
-La ventana recorre la serie y, encima de ella, barras muestran el peso de cada posición. El selector cambia el esquema de pesos: iguales, lineales o con más peso al último dato. La curva ponderada se compara con la del promedio simple de la misma ventana.
+La ventana recorre la serie y, encima de ella, las barras muestran el peso de cada posición, del dato más antiguo al más reciente; el encabezado escribe el promedio ponderado de la ventana actual con sus números. El selector cambia el esquema de pesos: iguales, lineales o con cada dato valiendo el doble que el anterior. Un interruptor agrega el promedio simple de la misma ventana para comparar, y las lecturas dan el retraso que cada esquema tendría con una tendencia lineal.
 
-Experimentos sugeridos: tras un salto de nivel, comparar cuántos periodos tarda cada curva en alcanzar el nuevo nivel; con ruido alto, comparar la variabilidad de las dos curvas.
+Experimentos sugeridos: tras el salto de nivel, comparar cuántos periodos tarda cada curva en alcanzar el nuevo nivel; comparar la desviación estándar de las curvas con pesos iguales y con pesos que favorecen lo reciente.
 
 ## Ejemplo
 
@@ -70,17 +70,49 @@ Ventas diarias: $(20, 26, 23, 35)$, ventana $k = 3$ con pesos lineales $(3, 2, 1
 2. En el día 4: $(3 \times 35 + 2 \times 23 + 1 \times 26)/6 = 177/6 = 29.5$.
 3. El promedio simple en el día 4 sería $(26 + 23 + 35)/3 = 28$: el ponderado reacciona más al salto a 35.
 
+:::figura[Las ventas diarias con pesos lineales 1, 2 y 3: el promedio vale 23.5 en el día 3 y 29.5 en el día 4.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: promedio-movil
+tipo: ponderado
+pesos: lineales
+datos: [20, 26, 23, 35]
+k: 3
+```
+:::
+
 ## Propiedades
 
 - **Generaliza el simple.** Con pesos iguales se recupera el promedio móvil simple.
 - **Varianza.** Para ruido blanco, la varianza del promedio es $\sigma^2 \sum_j w_j^2 / (\sum_j w_j)^2$, mínima cuando los pesos son iguales.
 - **Retraso menor.** Con una tendencia lineal, el retraso es $b \sum_j j\,w_j / \sum_j w_j$, menor si los pesos favorecen lo reciente.
 
+:::figura[Ventana de 10 días con cada dato valiendo el doble que el anterior, junto al promedio simple: tras el salto, la curva ponderada alcanza el nuevo nivel mucho antes.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: promedio-movil
+tipo: ponderado
+pesos: recientes
+serie: salto
+k: 10
+comparar: true
+```
+:::
+
 ## Errores comunes
 
 - **No normalizar los pesos.** Sin dividir entre su suma, el promedio cambia de escala.
 - **Invertir el orden de los pesos.** El peso mayor debe ir al dato que se quiere favorecer.
 - **Esperar más suavidad.** Para una misma ventana, cualquier esquema desigual suaviza menos que el simple.
+
+:::figura[Con pesos iguales el promedio ponderado coincide con el simple: las dos curvas se enciman y el retraso es (k - 1)/2.]{componente="TimeSeriesDecomposer"}
+```yaml
+modo: promedio-movil
+tipo: ponderado
+pesos: iguales
+serie: salto
+k: 10
+comparar: true
+```
+:::
 
 ## Conexiones
 
