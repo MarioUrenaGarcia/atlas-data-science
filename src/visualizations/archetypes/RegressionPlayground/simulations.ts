@@ -175,3 +175,35 @@ export function legendreBasis(u: number, degree: number): number[] {
   }
   return values.slice(0, degree + 1);
 }
+
+/** Shape of the error spread as a function of x in the heteroscedasticity views. */
+export type SpreadShape = 'constante' | 'creciente' | 'en-u';
+
+/** Range of the predictor in the heteroscedasticity views. */
+export const SPREAD_X_RANGE: [number, number] = [0, 10];
+const SPREAD_INTERCEPT = 5;
+const SPREAD_SLOPE = 2;
+
+/**
+ * Standard deviation of the error at x: constant, growing linearly from the
+ * left edge, or growing toward both edges. `strength` 0 always gives a
+ * constant spread equal to `base`.
+ */
+export function spreadAt(x: number, shape: SpreadShape, strength: number, base: number): number {
+  const [lo, hi] = SPREAD_X_RANGE;
+  const u = (x - lo) / (hi - lo);
+  if (shape === 'creciente') return base * (1 + 4 * strength * u);
+  if (shape === 'en-u') return base * (1 + 8 * strength * (u - 0.5) ** 2);
+  return base;
+}
+
+/** Observations y = 5 + 2 x + e with the error spread given by spreadAt. */
+export function spreadData(random: Random, n: number, shape: SpreadShape, strength: number, base: number): { x: number; y: number }[] {
+  return Array.from({ length: n }, () => {
+    const x = random.uniform(...SPREAD_X_RANGE);
+    return { x, y: SPREAD_INTERCEPT + SPREAD_SLOPE * x + random.normal(0, spreadAt(x, shape, strength, base)) };
+  });
+}
+
+/** True slope of the heteroscedasticity data, the target of the coverage view. */
+export const SPREAD_TRUE_SLOPE = SPREAD_SLOPE;
