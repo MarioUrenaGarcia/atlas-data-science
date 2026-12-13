@@ -34,22 +34,28 @@ visualizacion:
         lambda: 2.5
       casos:
         - nombre: 'Eventos raros'
+          eje: 'eventos por intervalo'
           descripcion: 'λ = 0.7: la barra del cero es la más alta; la mayoría de los intervalos no tiene eventos.'
           valores: {lambda: 0.7}
         - nombre: 'Accidentes al mes'
+          eje: 'accidentes por mes'
           descripcion: 'λ = 2.5: sesgo moderado a la derecha; la media 2.5 no es un valor posible.'
           valores: {lambda: 2.5}
         - nombre: 'Meteoritos'
+          eje: 'meteoritos por año en la región'
           descripcion: 'λ = 1: muy sesgada; eventos raros, como meteoritos que caen en una región en un año. Cero y uno son igual de probables.'
           valores: {lambda: 1}
         - nombre: 'Clientes en cafetería'
+          eje: 'clientes cada 10 minutos'
           descripcion: 'λ = 4: sesgo moderado; clientes que llegan a una cafetería cada 10 minutos.'
           valores: {lambda: 4}
         - nombre: 'Mesa de ayuda'
+          eje: 'solicitudes por hora'
           descripcion: 'λ = 10: casi simétrica; solicitudes por hora en una mesa de ayuda con mucho trabajo.'
           valores: {lambda: 10}
       ejemplo:
         titulo: 'Mes con muchos accidentes'
+        eje: 'accidentes por mes'
         contexto: 'Un tramo de carretera registra en promedio 2.5 accidentes por mes.'
         pregunta: '¿Qué probabilidad hay de que en un mes ocurran al menos 4 accidentes?'
         valores: {lambda: 2.5}
@@ -127,6 +133,7 @@ valores:
   lambda: 2.5
 ejemplo:
   titulo: 'Mes con muchos accidentes'
+  eje: 'accidentes por mes'
   contexto: 'Un tramo de carretera registra en promedio 2.5 accidentes por mes.'
   pregunta: '¿Qué probabilidad hay de que en un mes ocurran al menos 4 accidentes?'
   valores: {lambda: 2.5}
@@ -160,6 +167,7 @@ valores:
   lambda: 4
 ejemplo:
   titulo: 'Hora pico en soporte'
+  eje: 'solicitudes por hora'
   contexto: 'Una mesa de ayuda recibe en promedio 4 solicitudes por hora.'
   pregunta: '¿Qué probabilidad hay de recibir al menos 6 en una hora?'
   valores: {lambda: 4}
@@ -187,18 +195,23 @@ valores:
   lambda: 2.5
 casos:
   - nombre: 'Eventos raros'
+    eje: 'eventos por intervalo'
     descripcion: 'λ = 0.7: la barra del cero es la más alta; la mayoría de los intervalos no tiene eventos.'
     valores: {lambda: 0.7}
   - nombre: 'Accidentes al mes'
+    eje: 'accidentes por mes'
     descripcion: 'λ = 2.5: sesgo moderado a la derecha; la media 2.5 no es un valor posible.'
     valores: {lambda: 2.5}
   - nombre: 'Meteoritos'
+    eje: 'meteoritos por año en la región'
     descripcion: 'λ = 1: muy sesgada; eventos raros, como meteoritos que caen en una región en un año. Cero y uno son igual de probables.'
     valores: {lambda: 1}
   - nombre: 'Clientes en cafetería'
+    eje: 'clientes cada 10 minutos'
     descripcion: 'λ = 4: sesgo moderado; clientes que llegan a una cafetería cada 10 minutos.'
     valores: {lambda: 4}
   - nombre: 'Mesa de ayuda'
+    eje: 'solicitudes por hora'
     descripcion: 'λ = 10: casi simétrica; solicitudes por hora en una mesa de ayuda con mucho trabajo.'
     valores: {lambda: 10}
 ```

@@ -6,8 +6,10 @@ import { axisTicks, tickText, WORLD, type AxisDef, type BoxMaps } from './space.
 const TICK_LENGTH = 0.12;
 const LABEL_GAP = 0.38;
 const NAME_GAP = 0.95;
-/** The x name sits farther out than the y name: seen from above, depth shrinks on screen. */
-const X_NAME_GAP = 1.35;
+/** Space between the first x tick and the end of the x axis name. */
+const X_NAME_GAP = 0.45;
+/** Distance from the front edge to the x name when it has to go under the ticks. */
+const X_NAME_BELOW = 1.05;
 const TICK_SIZE = 0.24;
 const NAME_SIZE = 0.3;
 
@@ -71,6 +73,8 @@ export function buildAxes(spec: AxesSpec, labels: LabelSet, palette: ScenePalett
     labels.add(tickText(spec.x, value), [x, -D - LABEL_GAP, 0], {
       size: TICK_SIZE,
       color: (p) => p.muted,
+      cull: true,
+      push: [0, -0.5, 0],
     });
   }
   for (const value of yValues) {
@@ -79,6 +83,7 @@ export function buildAxes(spec: AxesSpec, labels: LabelSet, palette: ScenePalett
     labels.add(tickText(spec.y, value), [W + LABEL_GAP, y, 0], {
       size: TICK_SIZE,
       color: (p) => p.muted,
+      cull: true,
       anchor: 'left',
     });
   }
@@ -88,24 +93,39 @@ export function buildAxes(spec: AxesSpec, labels: LabelSet, palette: ScenePalett
     labels.add(tickText(spec.z, value), [-W - LABEL_GAP, D, z], {
       size: TICK_SIZE,
       color: (p) => p.muted,
+      cull: true,
       anchor: 'right',
     });
   }
   spec.xCategories?.forEach((name, index, all) => {
     const x = -W + ((index + 0.5) * 2 * W) / all.length;
-    labels.add(name, [x, -D - LABEL_GAP, 0], { size: TICK_SIZE, color: (p) => p.muted });
+    labels.add(name, [x, -D - LABEL_GAP, 0], {
+      size: TICK_SIZE,
+      color: (p) => p.muted,
+      cull: true,
+      push: [0, -0.5, 0],
+    });
   });
   spec.yCategories?.forEach((name, index, all) => {
     const y = -D + ((index + 0.5) * 2 * D) / all.length;
     labels.add(name, [W + LABEL_GAP, y, 0], {
       size: TICK_SIZE,
       color: (p) => p.muted,
+      cull: true,
       anchor: 'left',
     });
   });
   group.add(lineSegments(ticks, palette.axis));
 
-  labels.add(spec.x.name, [0, -D - X_NAME_GAP, 0], { size: NAME_SIZE, weight: 600 });
+  // The tick row runs diagonally on screen, so a centered name under it would cross the
+  // numbers; it starts the row instead, just before its first tick.
+  labels.add(spec.x.name, [-W - X_NAME_GAP, -D - LABEL_GAP, 0], {
+    size: NAME_SIZE,
+    weight: 600,
+    anchor: 'right',
+    // On narrow canvases the name moves under the ticks, which give way where it covers them.
+    fallback: { at: [0, -D - X_NAME_BELOW, 0] },
+  });
   // The y name sits past the far end of its axis so it never collides with the tick numbers.
   labels.add(spec.y.name, [W + LABEL_GAP, D + NAME_GAP * 0.7, 0], {
     size: NAME_SIZE,

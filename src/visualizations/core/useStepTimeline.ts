@@ -12,6 +12,11 @@ interface StepTimelineOptions {
   /** When it changes (parameters, seed, restart), the timeline returns to step 0. */
   resetKey: string;
   autoplay?: boolean;
+  /**
+   * Opens on the final state instead of step 0, for figures whose caption
+   * describes where the process ends; restarting still goes back to step 0.
+   */
+  startAtEnd?: boolean;
 }
 
 export function clampStep(index: number, count: number): number {
@@ -54,9 +59,10 @@ export function useStepTimeline({
   rate,
   resetKey,
   autoplay = true,
+  startAtEnd = false,
 }: StepTimelineOptions): { index: number; playback: Playback } {
   const last = Math.max(0, count);
-  const [stored, setIndex] = useResettableState(resetKey, () => 0);
+  const [stored, setIndex] = useResettableState(resetKey, () => (startAtEnd ? last : 0));
   // The count can shrink when a parameter changes while the key stays the same.
   const index = clampStep(stored, last);
   const done = index >= last;

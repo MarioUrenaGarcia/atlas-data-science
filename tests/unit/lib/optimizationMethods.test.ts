@@ -12,7 +12,12 @@ import {
   weightedOptimum,
   objectives,
 } from '../../../src/lib/optimization/extras.ts';
-import { geneticAlgorithm, nelderMead, particleSwarm, simulatedAnnealing } from '../../../src/lib/optimization/global.ts';
+import {
+  geneticAlgorithm,
+  nelderMead,
+  particleSwarm,
+  simulatedAnnealing,
+} from '../../../src/lib/optimization/global.ts';
 import { TEST_FUNCTIONS, type TestFunction } from '../../../src/lib/optimization/index.ts';
 import { feasibleVertices, projectionDual, simplex } from '../../../src/lib/optimization/linear.ts';
 import { lineSearchTrials, optimizerPath } from '../../../src/lib/optimization/paths.ts';
@@ -22,7 +27,14 @@ const last = <T>(list: T[]) => list[list.length - 1] as T;
 
 describe('optimizer paths', () => {
   it('reach the minimum (1, -1) of the rotated quadratic', () => {
-    for (const method of ['gradiente-armijo', 'gradiente-exacto', 'bfgs', 'lbfgs', 'conjugado', 'coordenadas'] as const) {
+    for (const method of [
+      'gradiente-armijo',
+      'gradiente-exacto',
+      'bfgs',
+      'lbfgs',
+      'conjugado',
+      'coordenadas',
+    ] as const) {
       const end = last(optimizerPath(method, fn('girada'), [-2, 2], 200)).point;
       expect(end[0]).toBeCloseTo(1, 4);
       expect(end[1]).toBeCloseTo(-1, 4);
@@ -70,7 +82,15 @@ describe('derivative-free and population methods', () => {
   const box = { x: [-5, 5] as [number, number], y: [-5, 5] as [number, number] };
 
   it('Nelder-Mead shrinks onto a minimum of Himmelblau', () => {
-    const steps = nelderMead(himmelblau.f, [[0, 0], [1, 0], [0, 1]], 120);
+    const steps = nelderMead(
+      himmelblau.f,
+      [
+        [0, 0],
+        [1, 0],
+        [0, 1],
+      ],
+      120,
+    );
     expect(himmelblau.f(last(steps).simplex[0])).toBeLessThan(1e-6);
   });
 
@@ -91,7 +111,15 @@ describe('derivative-free and population methods', () => {
 
 describe('linear programming and duality', () => {
   // Maximize 3x + 5y with x <= 4, 2y <= 12, 3x + 2y <= 18: optimum (2, 6) with value 36.
-  const lp = { c: [3, 5], a: [[1, 0], [0, 2], [3, 2]], b: [4, 12, 18] };
+  const lp = {
+    c: [3, 5],
+    a: [
+      [1, 0],
+      [0, 2],
+      [3, 2],
+    ],
+    b: [4, 12, 18],
+  };
 
   it('walks along vertices to the optimum and reports the shadow prices', () => {
     const result = simplex(lp);
@@ -104,7 +132,9 @@ describe('linear programming and duality', () => {
     expect(result.duals[0]).toBeCloseTo(0, 10);
     expect(result.duals[1]).toBeCloseTo(1.5, 10);
     expect(result.duals[2]).toBeCloseTo(1, 10);
-    expect(result.steps.every((s, i) => i === 0 || s.value >= (result.steps[i - 1]?.value ?? 0))).toBe(true);
+    expect(
+      result.steps.every((s, i) => i === 0 || s.value >= (result.steps[i - 1]?.value ?? 0)),
+    ).toBe(true);
   });
 
   it('lists the five vertices of the feasible region', () => {
@@ -125,7 +155,14 @@ describe('proximal, stochastic and multiobjective helpers', () => {
   it('soft-thresholds and solves a lasso with an exact zero', () => {
     expect(softThreshold(3, 1)).toBe(2);
     expect(softThreshold(-0.5, 1)).toBe(0);
-    const problem = { a: [[1, 0], [0, 1]] as [[number, number], [number, number]], b: [2, 0.4] as [number, number], lambda: 0.6 };
+    const problem = {
+      a: [
+        [1, 0],
+        [0, 1],
+      ] as [[number, number], [number, number]],
+      b: [2, 0.4] as [number, number],
+      lambda: 0.6,
+    };
     const end = last(proximalGradient(problem, [0, 0], 50)).point;
     // With A = I the solution is the soft threshold of b: (1.4, 0).
     expect(end[0]).toBeCloseTo(1.4, 10);
@@ -142,7 +179,14 @@ describe('proximal, stochastic and multiobjective helpers', () => {
   });
 
   it('keeps only non-dominated points and finds the weighted optimum on the front', () => {
-    expect(paretoFront([[1, 3], [2, 2], [3, 1], [2.5, 2.5]])).toHaveLength(3);
+    expect(
+      paretoFront([
+        [1, 3],
+        [2, 2],
+        [3, 1],
+        [2.5, 2.5],
+      ]),
+    ).toHaveLength(3);
     const [f1, f2] = objectives(weightedOptimum(0.5));
     expect(f1).toBeCloseTo(1.25, 10);
     expect(f2).toBeCloseTo(1.25, 10);

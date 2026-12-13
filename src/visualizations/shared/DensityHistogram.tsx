@@ -30,6 +30,9 @@ interface DensityHistogramProps {
   aspect?: number;
   /** Smallest vertical range, so an empty histogram still has a sensible axis. */
   minTop?: number;
+  /** Fill of the bars. */
+  color?: string;
+  minHeight?: number;
   children?: (scales: {
     x: (v: number) => number;
     y: (v: number) => number;
@@ -55,6 +58,8 @@ export function DensityHistogram({
   valueLabel,
   aspect = 0.45,
   minTop = 0.45,
+  color = DATA_COLORS.secondary,
+  minHeight = 220,
   children,
 }: DensityHistogramProps) {
   const [lo, hi] = domain;
@@ -82,7 +87,7 @@ export function DensityHistogram({
     ) * 1.08;
 
   return (
-    <ChartSvg label={label} aspect={aspect} minHeight={220} maxHeight={400}>
+    <ChartSvg label={label} aspect={aspect} minHeight={minHeight} maxHeight={400}>
       {(box) => {
         const x = scaleLinear()
           .domain(domain)
@@ -126,14 +131,7 @@ export function DensityHistogram({
               </clipPath>
             </defs>
             <g clipPath={`url(#${clip})`}>
-              <Bars
-                bars={bars}
-                xScale={x}
-                yScale={y}
-                color={DATA_COLORS.secondary}
-                opacity={0.6}
-                animate={false}
-              />
+              <Bars bars={bars} xScale={x} yScale={y} color={color} opacity={0.6} animate={false} />
               {outlinePath && (
                 <path
                   aria-hidden="true"

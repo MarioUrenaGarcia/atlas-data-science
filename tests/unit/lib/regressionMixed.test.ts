@@ -10,7 +10,14 @@ import {
   type GroupedData,
 } from '../../../src/lib/regression/mixed.ts';
 
-function simulate(seed: number, groups: number, size: number, tau: number, sigma: number, slopeSd = 0): GroupedData {
+function simulate(
+  seed: number,
+  groups: number,
+  size: number,
+  tau: number,
+  sigma: number,
+  slopeSd = 0,
+): GroupedData {
   const random = new Random(seed);
   const data: GroupedData = { x: [], y: [], group: [] };
   for (let j = 0; j < groups; j += 1) {
@@ -46,8 +53,12 @@ describe('random intercept model', () => {
   it('reaches a likelihood maximum under ML', () => {
     const best = randomInterceptLogLikelihood(data, ml.intercept, ml.slope, ml.tau2, ml.sigma2);
     expect(best).toBeCloseTo(ml.logLikelihood, 10);
-    expect(randomInterceptLogLikelihood(data, ml.intercept, ml.slope, ml.tau2 * 1.2, ml.sigma2)).toBeLessThan(best);
-    expect(randomInterceptLogLikelihood(data, ml.intercept, ml.slope, ml.tau2, ml.sigma2 * 0.9)).toBeLessThan(best);
+    expect(
+      randomInterceptLogLikelihood(data, ml.intercept, ml.slope, ml.tau2 * 1.2, ml.sigma2),
+    ).toBeLessThan(best);
+    expect(
+      randomInterceptLogLikelihood(data, ml.intercept, ml.slope, ml.tau2, ml.sigma2 * 0.9),
+    ).toBeLessThan(best);
   });
 
   it('shrinks group estimates between no pooling and complete pooling', () => {

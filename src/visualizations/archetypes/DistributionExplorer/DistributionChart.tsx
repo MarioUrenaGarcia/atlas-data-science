@@ -29,6 +29,8 @@ interface DistributionChartProps {
   showSamples: boolean;
   /** Region probability written on the chart, such as "P(X ≥ 2) = 0.0916". */
   regionAnnotation: string;
+  /** Name of the horizontal axis in the units of the story; a generic name is used without it. */
+  xTitle?: string;
   label: string;
   onIntervalChange: (from: number, to: number) => void;
 }
@@ -67,6 +69,7 @@ export function DistributionChart({
   samples,
   showSamples,
   regionAnnotation,
+  xTitle,
   label,
   onIntervalChange,
 }: DistributionChartProps) {
@@ -224,7 +227,7 @@ export function DistributionChart({
               orientation="bottom"
               position={baseline}
               ticks={8}
-              label={discrete ? 'Valor k de X' : 'Valor x de X'}
+              label={xTitle ?? (discrete ? 'Valor k de X' : 'Valor x de X')}
             />
 
             {histogram.length > 0 && (

@@ -34,16 +34,20 @@ visualizacion:
         p: 0.3
       casos:
         - nombre: 'Venta por teléfono'
+          eje: 'llamadas hasta la primera venta'
           descripcion: 'p = 0.2: barras que bajan multiplicándose por 0.8; la espera más probable es una llamada, aunque la media es 5.'
           valores: {p: 0.2}
         - nombre: 'Primer día de lluvia'
+          eje: 'días hasta el primer día de lluvia'
           descripcion: 'p = 0.3: la mitad de las veces llueve en los dos primeros días.'
           valores: {p: 0.3}
         - nombre: 'Pieza defectuosa rara'
+          eje: 'piezas revisadas hasta la primera defectuosa'
           descripcion: 'p = 0.05: cola muy larga; en promedio hay que revisar 20 piezas para hallar la primera defectuosa.'
           valores: {p: 0.05}
       ejemplo:
         titulo: 'Lluvia pronto'
+        eje: 'días hasta el primer día de lluvia'
         contexto: 'En temporada de lluvias, cada día llueve con probabilidad 0.3, de forma independiente.'
         pregunta: '¿Qué probabilidad hay de que llueva en alguno de los tres primeros días?'
         valores: {p: 0.3}
@@ -128,6 +132,7 @@ valores:
   p: 0.3
 ejemplo:
   titulo: 'Lluvia pronto'
+  eje: 'días hasta el primer día de lluvia'
   contexto: 'En temporada de lluvias, cada día llueve con probabilidad 0.3, de forma independiente.'
   pregunta: '¿Qué probabilidad hay de que llueva en alguno de los tres primeros días?'
   valores: {p: 0.3}
@@ -165,12 +170,15 @@ valores:
   p: 0.3
 casos:
   - nombre: 'Venta por teléfono'
+    eje: 'llamadas hasta la primera venta'
     descripcion: 'p = 0.2: barras que bajan multiplicándose por 0.8; la espera más probable es una llamada, aunque la media es 5.'
     valores: {p: 0.2}
   - nombre: 'Primer día de lluvia'
+    eje: 'días hasta el primer día de lluvia'
     descripcion: 'p = 0.3: la mitad de las veces llueve en los dos primeros días.'
     valores: {p: 0.3}
   - nombre: 'Pieza defectuosa rara'
+    eje: 'piezas revisadas hasta la primera defectuosa'
     descripcion: 'p = 0.05: cola muy larga; en promedio hay que revisar 20 piezas para hallar la primera defectuosa.'
     valores: {p: 0.05}
 ```

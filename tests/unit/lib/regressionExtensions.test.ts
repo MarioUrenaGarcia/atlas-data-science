@@ -23,7 +23,11 @@ import { designMatrix, ols } from '../../../src/lib/regression/linear.ts';
 describe('quantile regression', () => {
   it('gives the sample median for an intercept only model', () => {
     const y = [1, 2, 3, 10, 50];
-    const beta = quantileRegression(y.map(() => [1]), y, 0.5);
+    const beta = quantileRegression(
+      y.map(() => [1]),
+      y,
+      0.5,
+    );
     expect(beta[0]).toBeCloseTo(3, 3);
     expect(checkLoss(-2, 0.9)).toBeCloseTo(0.2, 12);
     expect(checkLoss(2, 0.9)).toBeCloseTo(1.8, 12);
@@ -37,7 +41,8 @@ describe('quantile regression', () => {
     const low = quantileRegression(X, y, 0.1);
     const high = quantileRegression(X, y, 0.9);
     expect((high[1] ?? 0) - (low[1] ?? 0)).toBeGreaterThan(0.4);
-    const below = y.filter((v, i) => v < (high[0] ?? 0) + (high[1] ?? 0) * (x[i] ?? 0)).length / y.length;
+    const below =
+      y.filter((v, i) => v < (high[0] ?? 0) + (high[1] ?? 0) * (x[i] ?? 0)).length / y.length;
     expect(below).toBeCloseTo(0.9, 1);
   });
 });
@@ -45,7 +50,8 @@ describe('quantile regression', () => {
 describe('nonlinear least squares', () => {
   it('recovers an exponential decay', () => {
     const x = Array.from({ length: 20 }, (_, i) => i / 2);
-    const model = (t: number, theta: readonly number[]) => (theta[0] ?? 0) * Math.exp(-(theta[1] ?? 0) * t);
+    const model = (t: number, theta: readonly number[]) =>
+      (theta[0] ?? 0) * Math.exp(-(theta[1] ?? 0) * t);
     const y = x.map((t) => model(t, [5, 0.7]));
     const fit = levenbergMarquardt(model, x, y, [1, 0.1]);
     expect(fit.theta[0]).toBeCloseTo(5, 6);
@@ -66,7 +72,8 @@ describe('splines', () => {
 
   it('makes natural splines linear beyond the last knot', () => {
     const knots = [0, 1, 2, 3];
-    const f = (x: number) => naturalSplineBasis(x, knots).reduce((s, v, j) => s + v * [1, 2, 3, -4][j]!, 0);
+    const f = (x: number) =>
+      naturalSplineBasis(x, knots).reduce((s, v, j) => s + v * [1, 2, 3, -4][j]!, 0);
     const d1 = f(5) - f(4);
     const d2 = f(6) - f(5);
     expect(d2).toBeCloseTo(d1, 9);
@@ -85,14 +92,19 @@ describe('splines', () => {
     expect(rss(rough.fitted)).toBeLessThan(rss(smooth.fitted));
     const huge = penalizedSpline(x, y, 1e9);
     const line = ols(designMatrix([x]), y);
-    expect(huge.predict(0.5)).toBeCloseTo((line?.coefficients[0] ?? 0) + (line?.coefficients[1] ?? 0) * 0.5, 2);
+    expect(huge.predict(0.5)).toBeCloseTo(
+      (line?.coefficients[0] ?? 0) + (line?.coefficients[1] ?? 0) * 0.5,
+      2,
+    );
   });
 
   it('separates additive components by backfitting', () => {
     const random = new Random(3);
     const x1 = Array.from({ length: 300 }, () => random.uniform(0, 1));
     const x2 = Array.from({ length: 300 }, () => random.uniform(0, 1));
-    const y = x1.map((v, i) => 1 + Math.sin(2 * Math.PI * v) + 2 * (x2[i] ?? 0) ** 2 + random.normal(0, 0.1));
+    const y = x1.map(
+      (v, i) => 1 + Math.sin(2 * Math.PI * v) + 2 * (x2[i] ?? 0) ** 2 + random.normal(0, 0.1),
+    );
     const gam = backfitGam([x1, x2], y, 1);
     const rss = gam.fitted.reduce((s, v, i) => s + (v - (y[i] ?? 0)) ** 2, 0) / y.length;
     expect(rss).toBeLessThan(0.03);
@@ -169,9 +181,21 @@ describe('component based regression', () => {
 
   it('with one component, PLS fits better than PCR when the top component is not the predictive one', () => {
     const rss = (coef: number[], intercept: number) =>
-      y.reduce((s, v, i) => s + (v - intercept - (coef[0] ?? 0) * (a[i] ?? 0) - (coef[1] ?? 0) * (b[i] ?? 0) - (coef[2] ?? 0) * (c[i] ?? 0)) ** 2, 0);
+      y.reduce(
+        (s, v, i) =>
+          s +
+          (v -
+            intercept -
+            (coef[0] ?? 0) * (a[i] ?? 0) -
+            (coef[1] ?? 0) * (b[i] ?? 0) -
+            (coef[2] ?? 0) * (c[i] ?? 0)) **
+            2,
+        0,
+      );
     const pcr = principalComponentsRegression([a, b, c], y, 1);
     const pls = partialLeastSquares([a, b, c], y, 1);
-    expect(rss(pls.coefficients, pls.intercept)).toBeLessThanOrEqual(rss(pcr.coefficients, pcr.intercept) + 1e-9);
+    expect(rss(pls.coefficients, pls.intercept)).toBeLessThanOrEqual(
+      rss(pcr.coefficients, pcr.intercept) + 1e-9,
+    );
   });
 });

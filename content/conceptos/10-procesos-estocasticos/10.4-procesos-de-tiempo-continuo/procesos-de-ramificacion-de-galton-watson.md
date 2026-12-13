@@ -150,7 +150,7 @@ semilla: 3
 
 ## Conexiones
 
-Usa la [[funcion-generadora-de-probabilidad]] para obtener la extinción como punto fijo, y el 0 es uno de los [[estados-absorbentes]] de una cadena de Markov. Sus racimos describen los [[procesos-de-hawkes]], y $Z_n/m^n$ es una martingala. El número medio de hijos juega el papel del número reproductivo en epidemias, y la extinción se calcula iterando $G$ hasta su punto fijo.
+Usa la [[funcion-generadora-de-probabilidad]] para obtener la extinción como punto fijo, y el 0 es uno de los [[estados-absorbentes]] de una cadena de Markov. Sus racimos describen los [[procesos-de-hawkes]], y $Z_n/m^n$ es una [[martingala]] que converge por el [[teorema-de-convergencia-de-martingalas]]. El número medio de hijos juega el papel del número reproductivo en epidemias, y la extinción se calcula iterando $G$ hasta su punto fijo.
 
 ## Formulario
 

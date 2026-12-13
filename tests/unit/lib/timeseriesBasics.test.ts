@@ -128,6 +128,22 @@ describe('decomposition', () => {
     for (let t = 10; t < 110; t += 1)
       expect(Math.abs((d.trend[t] ?? 0) - (50 + 0.2 * t))).toBeLessThan(0.6);
   });
+
+  it('robust STL leaves an outlier in the remainder and stays finite', () => {
+    const pattern = [5, 2, -1, -4, -3, 1];
+    const random = new Random(13);
+    const x = Array.from(
+      { length: 120 },
+      (_, t) => 50 + (pattern[t % 6] ?? 0) + random.normal(0, 0.3) + (t === 62 ? 40 : 0),
+    );
+    const plain = stl(x, 6, { seasonalWindow: 7 });
+    const robust = stl(x, 6, { seasonalWindow: 7, outerIterations: 5 });
+    for (const v of [...robust.trend, ...robust.seasonal]) expect(Number.isFinite(v)).toBe(true);
+    expect(robust.remainder[62] ?? 0).toBeGreaterThan(38);
+    expect(Math.abs((robust.seasonal[62] ?? 0) - (pattern[62 % 6] ?? 0))).toBeLessThan(
+      Math.abs((plain.seasonal[62] ?? 0) - (pattern[62 % 6] ?? 0)),
+    );
+  });
 });
 
 describe('unit root and stationarity tests', () => {

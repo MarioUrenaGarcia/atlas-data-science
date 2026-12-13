@@ -34,10 +34,13 @@ export const LIMITS = {
 } as const;
 
 const KEBAB_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const SUBMODULE_KEY = /^\d{1,2}\.\d{1,2}$/;
+/** `N.M` for a submodule; `N.M.K` for a nested submodule devoted to a single algorithm. */
+const SUBMODULE_KEY = /^\d{1,2}\.\d{1,2}(?:\.\d{1,2})?$/;
 
 export const conceptIdSchema = z.string().regex(KEBAB_ID, 'debe estar en kebab-case sin acentos');
-export const submoduleKeySchema = z.string().regex(SUBMODULE_KEY, 'debe tener la forma N.M');
+export const submoduleKeySchema = z
+  .string()
+  .regex(SUBMODULE_KEY, 'debe tener la forma N.M o N.M.K');
 export const levelSchema = z.enum(LEVELS);
 
 export const conceptFrontmatterSchema = z

@@ -34,7 +34,10 @@ describe('one way ANOVA', () => {
   it('agrees with the F test of a regression on group indicators', () => {
     const y = groups.flat();
     const labels = groups.flatMap((g, i) => g.map(() => i));
-    const fit = ols(designMatrix([labels.map((l) => (l === 1 ? 1 : 0)), labels.map((l) => (l === 2 ? 1 : 0))]), y);
+    const fit = ols(
+      designMatrix([labels.map((l) => (l === 1 ? 1 : 0)), labels.map((l) => (l === 2 ? 1 : 0))]),
+      y,
+    );
     expect(fit?.fStatistic).toBeCloseTo(result.f, 10);
     expect(fit?.fPValue).toBeCloseTo(result.pValue, 10);
   });
@@ -50,15 +53,24 @@ describe('one way ANOVA', () => {
 describe('two way ANOVA', () => {
   it('has additive sums of squares in a balanced design and detects an interaction', () => {
     const cells = [
-      [[10, 11], [12, 13]],
-      [[14, 15], [24, 25]],
+      [
+        [10, 11],
+        [12, 13],
+      ],
+      [
+        [14, 15],
+        [24, 25],
+      ],
     ];
     const result = twoWayAnova(cells);
     const total = cells.flat(2).reduce((s, v) => s + (v - 15.5) ** 2, 0);
     expect(result.table[4]?.sumOfSquares).toBeCloseTo(total, 10);
     expect(result.table[2]?.sumOfSquares).toBeCloseTo(32, 10);
     expect(result.table[2]?.pValue).toBeLessThan(0.01);
-    expect(result.cellMeans).toEqual([[10.5, 12.5], [14.5, 24.5]]);
+    expect(result.cellMeans).toEqual([
+      [10.5, 12.5],
+      [14.5, 24.5],
+    ]);
   });
 });
 
@@ -76,7 +88,8 @@ describe('ANCOVA', () => {
 describe('MANOVA and repeated measures', () => {
   it('gives Wilks near 1 for identical groups and small for separated ones', () => {
     const random = new Random(2);
-    const make = (shift: number) => Array.from({ length: 30 }, () => [random.normal(shift, 1), random.normal(0, 1)]);
+    const make = (shift: number) =>
+      Array.from({ length: 30 }, () => [random.normal(shift, 1), random.normal(0, 1)]);
     const separated = manova([make(0), make(3)]);
     expect(separated.wilks).toBeLessThan(0.3);
     expect(separated.pValue).toBeLessThan(0.001);
@@ -94,7 +107,9 @@ describe('MANOVA and repeated measures', () => {
       [25, 26, 31],
     ];
     const result = repeatedMeasuresAnova(data);
-    const total = data.flat().reduce((s, v, _, all) => s + (v - all.reduce((t, u) => t + u, 0) / all.length) ** 2, 0);
+    const total = data
+      .flat()
+      .reduce((s, v, _, all) => s + (v - all.reduce((t, u) => t + u, 0) / all.length) ** 2, 0);
     expect(result.table.reduce((s, r) => s + r.sumOfSquares, 0)).toBeCloseTo(total, 10);
     expect(result.table[0]?.pValue).toBeLessThan(0.001);
     expect(result.epsilon).toBeGreaterThanOrEqual(0.5);

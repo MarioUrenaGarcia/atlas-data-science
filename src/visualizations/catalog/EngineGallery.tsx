@@ -41,14 +41,17 @@ const Y: AxisDef = { name: 'y', min: -3, max: 3 };
 const Z: AxisDef = { name: 'densidad', min: 0, max: 0.25 };
 const CLOUD_Z: AxisDef = { name: 'z', min: -3, max: 3 };
 const LEVELS = [0.02, 0.06, 0.1, 0.14];
-const BAR_Z: AxisDef = { name: 'probabilidad', min: 0, max: 0.4 };
-const COLUMNS = ['0', '1', '2', '3'];
-const ROWS = ['sin lluvia', 'con lluvia'];
-const VALUES = [
-  [0.32, 0.18, 0.08, 0.02],
-  [0.1, 0.12, 0.11, 0.07],
-];
-const HIGHLIGHT: [number, number][] = [[1, 2]];
+const BAR_Z: AxisDef = { name: 'probabilidad', min: 0, max: 0.5 };
+/** Binomial family with n = 8: one row per p, one column per number of successes. */
+const BINOMIAL_P = [0.1, 0.3, 0.5, 0.7, 0.9];
+const COLUMNS = Array.from({ length: 9 }, (_, k) => String(k));
+const ROWS = BINOMIAL_P.map((p) => `p = ${p.toFixed(2)}`);
+const choose = (n: number, k: number): number =>
+  k === 0 ? 1 : (choose(n, k - 1) * (n - k + 1)) / k;
+const VALUES = BINOMIAL_P.map((p) =>
+  Array.from({ length: 9 }, (_, k) => choose(8, k) * p ** k * (1 - p) ** (8 - k)),
+);
+const HIGHLIGHT: [number, number][] = [[2, 4]];
 const SHEAR: [[number, number, number], [number, number, number], [number, number, number]] = [
   [1, 0.8, 0],
   [0, 1.2, 0],
@@ -222,8 +225,8 @@ export function EngineGallery() {
           columns={COLUMNS}
           rows={ROWS}
           values={VALUES}
-          xName="retrasos por día"
-          yName="clima"
+          xName="pacientes que mejoran, de 8"
+          yName="valor de p"
           z={BAR_Z}
           colorBy="row"
           highlight={HIGHLIGHT}

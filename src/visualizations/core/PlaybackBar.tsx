@@ -15,7 +15,7 @@ export function PlaybackBar({ playback }: { playback: Playback }) {
           variant="primary"
           iconOnly
           onClick={playback.toggle}
-          disabled={playback.done}
+          disabled={playback.done || playback.preparing}
           aria-label={playback.playing ? strings.viz.pause : strings.viz.play}
           title={playback.playing ? strings.viz.pause : strings.viz.play}
         >
@@ -30,7 +30,7 @@ export function PlaybackBar({ playback }: { playback: Playback }) {
             size="small"
             iconOnly
             onClick={timeline.stepBack}
-            disabled={timeline.index <= 0}
+            disabled={timeline.index <= 0 || playback.preparing}
             aria-label={strings.viz.stepBack}
             title={strings.viz.stepBack}
           >
@@ -41,7 +41,7 @@ export function PlaybackBar({ playback }: { playback: Playback }) {
           size="small"
           iconOnly
           onClick={playback.stepOnce}
-          disabled={playback.done}
+          disabled={playback.done || playback.preparing}
           aria-label={strings.viz.step}
           title={strings.viz.step}
         >
@@ -52,7 +52,7 @@ export function PlaybackBar({ playback }: { playback: Playback }) {
             size="small"
             iconOnly
             onClick={playback.skipToEnd}
-            disabled={playback.done || playback.skipping}
+            disabled={playback.done || playback.skipping || playback.preparing}
             aria-label={strings.viz.skipToEnd}
             title={strings.viz.skipToEnd}
           >
