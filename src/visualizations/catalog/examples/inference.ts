@@ -180,4 +180,78 @@ export const INFERENCE_EXAMPLES: CatalogExample[] = [
     title: 'Dunnett',
     params: { modo: 'simultaneos', metodo: 'dunnett', diferencia: 1 },
   },
+  { component: 'RankTestLab', title: 'Rangos: Mann-Whitney', params: { modo: 'rangos' } },
+  {
+    component: 'RankTestLab',
+    title: 'Rangos: Kruskal-Wallis',
+    params: { modo: 'rangos', grupos: 3 },
+  },
+  {
+    component: 'RankTestLab',
+    title: 'Rangos: signos',
+    params: { modo: 'pareadas', prueba: 'signos' },
+  },
+  { component: 'RankTestLab', title: 'Rangos: Wilcoxon', params: { modo: 'pareadas' } },
+  { component: 'RankTestLab', title: 'Rangos: Friedman', params: { modo: 'friedman' } },
+  {
+    component: 'RankTestLab',
+    title: 'Rangos: rachas',
+    params: { modo: 'rachas', persistencia: 0.75 },
+  },
+  {
+    component: 'RankTestLab',
+    title: 'Rangos: Hodges-Lehmann',
+    params: { modo: 'hodges-lehmann', atipicos: 1 },
+  },
+  {
+    component: 'RankTestLab',
+    title: 'Rangos: Hodges-Lehmann dos',
+    params: { modo: 'hodges-lehmann', muestras: 2 },
+  },
+  { component: 'RankTestLab', title: 'Rangos: estadístico U', params: { modo: 'estadistico-u' } },
+  {
+    component: 'RankTestLab',
+    title: 'Rangos: comparación',
+    params: { modo: 'comparacion', forma: 'cauchy' },
+  },
+  {
+    component: 'ResamplingViz',
+    title: 'Remuestreo: bootstrap',
+    params: { modo: 'bootstrap', intervalo: true, comparar: true },
+  },
+  { component: 'ResamplingViz', title: 'Remuestreo: paramétrico', params: { modo: 'parametrico' } },
+  {
+    component: 'ResamplingViz',
+    title: 'Remuestreo: intervalos',
+    params: { modo: 'intervalos', metodo: 'bootstrap-t' },
+  },
+  {
+    component: 'ResamplingViz',
+    title: 'Remuestreo: cobertura',
+    params: { modo: 'cobertura', metodo: 'bca' },
+  },
+  {
+    component: 'ResamplingViz',
+    title: 'Remuestreo: jackknife',
+    params: { modo: 'jackknife', estadistico: 'varianza' },
+  },
+  { component: 'ResamplingViz', title: 'Remuestreo: bloques', params: { modo: 'bloques' } },
+  { component: 'ResamplingViz', title: 'Remuestreo: submuestreo', params: { modo: 'submuestreo' } },
+  { component: 'ResamplingViz', title: 'Remuestreo: permutación', params: { modo: 'permutacion' } },
+  { component: 'SmoothingLab', title: 'Suavizado: KDE', params: { modo: 'kde', verdadera: true } },
+  {
+    component: 'SmoothingLab',
+    title: 'Suavizado: ancho de banda',
+    params: { modo: 'ancho-de-banda' },
+  },
+  {
+    component: 'SmoothingLab',
+    title: 'Suavizado: Nadaraya-Watson',
+    params: { modo: 'nadaraya-watson' },
+  },
+  {
+    component: 'SmoothingLab',
+    title: 'Suavizado: loess',
+    params: { modo: 'loess', comparar: true },
+  },
 ];
