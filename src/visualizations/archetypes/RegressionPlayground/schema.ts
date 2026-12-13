@@ -26,6 +26,10 @@ export const MODES = [
   'transformaciones',
   'multicolinealidad',
   'vif',
+  'heterocedasticidad',
+  'breusch-pagan',
+  'white',
+  'errores-robustos',
 ] as const;
 
 export const VIOLATIONS = ['ninguna', 'curvatura', 'heterocedasticidad', 'colas-pesadas', 'dependencia'] as const;
@@ -54,6 +58,8 @@ export const parametersSchema = z
     prueba: z.enum(['global', 'parcial']).optional(),
     /** Transformation shown first in the transformaciones mode. */
     transformacion: z.enum(['ninguna', 'log-y', 'log-x', 'log-log']).optional(),
+    /** Shape of the error spread first shown in the heteroscedasticity modes. */
+    forma: z.enum(['constante', 'creciente', 'en-u']).optional(),
     casos: z.array(preset).max(6).optional(),
     semilla: z.number().int().nonnegative().optional(),
   })

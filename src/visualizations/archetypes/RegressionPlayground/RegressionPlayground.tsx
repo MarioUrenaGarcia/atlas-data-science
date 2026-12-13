@@ -16,8 +16,10 @@ import { MeanReversionView } from './MeanReversionView.tsx';
 import { PlaneView } from './PlaneView.tsx';
 import { ProjectionView } from './ProjectionView.tsx';
 import { R2View } from './R2View.tsx';
+import { RobustView } from './RobustView.tsx';
 import { ResidualsView } from './ResidualsView.tsx';
 import type { RegressionConfig } from './schema.ts';
+import { SpreadView } from './SpreadView.tsx';
 import { SquaresView } from './SquaresView.tsx';
 import { SseSurfaceView } from './SseSurfaceView.tsx';
 import { SumsView } from './SumsView.tsx';
@@ -85,5 +87,11 @@ export default function RegressionPlayground({ params, conceptId, title }: Visua
       return <CollinearityView config={config} conceptId={conceptId} title={title} />;
     case 'vif':
       return <VifView config={config} conceptId={conceptId} title={title} />;
+    case 'heterocedasticidad':
+    case 'breusch-pagan':
+    case 'white':
+      return <SpreadView config={config} conceptId={conceptId} title={title} mode={config.modo} />;
+    case 'errores-robustos':
+      return <RobustView config={config} conceptId={conceptId} title={title} />;
   }
 }
