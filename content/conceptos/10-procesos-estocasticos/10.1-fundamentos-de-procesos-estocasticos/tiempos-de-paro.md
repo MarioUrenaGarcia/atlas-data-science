@@ -160,7 +160,7 @@ pasos: 8
 
 ## Conexiones
 
-Se definen a partir de las [[filtraciones]]: la condición $\{\tau \le t\} \in \mathcal{F}_t$ dice que la decisión de parar usa solo información disponible. Los tiempos de primera llegada aparecen en la [[paradoja-de-san-petersburgo]], que analiza el juego en el que se lanza una moneda hasta el primer sol, y en el [[problema-de-la-ruina-del-jugador]], donde el juego termina la primera vez que el capital toca 0 o la meta. El [[problema-de-la-secretaria]] es un problema de elección de un tiempo de paro óptimo.
+Se definen a partir de las [[filtraciones]]: la condición $\{\tau \le t\} \in \mathcal{F}_t$ dice que la decisión de parar usa solo información disponible. Los tiempos de primera llegada aparecen en la [[paradoja-de-san-petersburgo]], que analiza el juego en el que se lanza una moneda hasta el primer sol, y en el [[problema-de-la-ruina-del-jugador]], donde el juego termina la primera vez que el capital toca 0 o la meta. El [[problema-de-la-secretaria]] es un problema de elección de un tiempo de paro óptimo. El [[teorema-de-paro-opcional]] dice qué ocurre con una [[martingala]] evaluada en un tiempo de paro.
 
 ## Formulario
 
