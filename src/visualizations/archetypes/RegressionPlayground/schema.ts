@@ -18,6 +18,14 @@ export const MODES = [
   'gauss-markov',
   'r2-ajustada',
   'prueba-f',
+  'dummy',
+  'trampa-dummy',
+  'interaccion',
+  'polinomial',
+  'splines',
+  'transformaciones',
+  'multicolinealidad',
+  'vif',
 ] as const;
 
 export const VIOLATIONS = ['ninguna', 'curvatura', 'heterocedasticidad', 'colas-pesadas', 'dependencia'] as const;
@@ -44,6 +52,8 @@ export const parametersSchema = z
     violacion: z.enum(VIOLATIONS).optional(),
     /** Hypothesis of the prueba-f mode: all slopes, or two of them given the first. */
     prueba: z.enum(['global', 'parcial']).optional(),
+    /** Transformation shown first in the transformaciones mode. */
+    transformacion: z.enum(['ninguna', 'log-y', 'log-x', 'log-log']).optional(),
     casos: z.array(preset).max(6).optional(),
     semilla: z.number().int().nonnegative().optional(),
   })

@@ -1,9 +1,13 @@
 import type { VisualizationProps } from '../../types.ts';
 import { AdjustedR2View } from './AdjustedR2View.tsx';
 import { AssumptionsView } from './AssumptionsView.tsx';
+import { BasisView } from './BasisView.tsx';
+import { CollinearityView } from './CollinearityView.tsx';
+import { DummyTrapView } from './DummyTrapView.tsx';
 import { BandsView } from './BandsView.tsx';
 import { FTestView } from './FTestView.tsx';
 import { GaussMarkovView } from './GaussMarkovView.tsx';
+import { GroupsView } from './GroupsView.tsx';
 import { HatView } from './HatView.tsx';
 import { InferenceView } from './InferenceView.tsx';
 import { InterpretView } from './InterpretView.tsx';
@@ -17,6 +21,8 @@ import type { RegressionConfig } from './schema.ts';
 import { SquaresView } from './SquaresView.tsx';
 import { SseSurfaceView } from './SseSurfaceView.tsx';
 import { SumsView } from './SumsView.tsx';
+import { TransformView } from './TransformView.tsx';
+import { VifView } from './VifView.tsx';
 
 /**
  * Simple linear regression on the plane: the line through a cloud of
@@ -63,5 +69,21 @@ export default function RegressionPlayground({ params, conceptId, title }: Visua
       return <AdjustedR2View config={config} conceptId={conceptId} title={title} />;
     case 'prueba-f':
       return <FTestView config={config} conceptId={conceptId} title={title} />;
+    case 'dummy':
+      return <GroupsView config={config} conceptId={conceptId} title={title} withInteraction={false} />;
+    case 'trampa-dummy':
+      return <DummyTrapView config={config} title={title} />;
+    case 'interaccion':
+      return <GroupsView config={config} conceptId={conceptId} title={title} withInteraction />;
+    case 'polinomial':
+      return <BasisView config={config} conceptId={conceptId} title={title} kind="polinomial" />;
+    case 'splines':
+      return <BasisView config={config} conceptId={conceptId} title={title} kind="splines" />;
+    case 'transformaciones':
+      return <TransformView config={config} conceptId={conceptId} title={title} />;
+    case 'multicolinealidad':
+      return <CollinearityView config={config} conceptId={conceptId} title={title} />;
+    case 'vif':
+      return <VifView config={config} conceptId={conceptId} title={title} />;
   }
 }
