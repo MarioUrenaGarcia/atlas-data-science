@@ -146,7 +146,7 @@ resultado: SSSA
 
 ## Conexiones
 
-Cada $\mathcal{F}_k$ con finitos resultados es una de las [[particiones-de-un-conjunto]] del espacio muestral, y las [[trayectorias-o-realizaciones]] observadas hasta $k$ determinan el bloque en el que está $\omega$. La [[probabilidad-condicional]] dada la información de un bloque es el caso elemental de la esperanza condicional respecto a $\mathcal{F}_k$. Las filtraciones son la base de los tiempos de paro, de las martingalas y de la integral de Itô.
+Cada $\mathcal{F}_k$ con finitos resultados es una de las [[particiones-de-un-conjunto]] del espacio muestral, y las [[trayectorias-o-realizaciones]] observadas hasta $k$ determinan el bloque en el que está $\omega$. La [[probabilidad-condicional]] dada la información de un bloque es el caso elemental de la esperanza condicional respecto a $\mathcal{F}_k$. Las filtraciones son la base de los [[tiempos-de-paro]], de las [[martingala|martingalas]] y de la integral de Itô.
 
 ## Formulario
 
