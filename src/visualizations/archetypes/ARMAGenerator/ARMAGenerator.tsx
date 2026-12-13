@@ -1,6 +1,16 @@
 import { defaultSeed } from '../../core/defaultSeed.ts';
 import type { VisualizationProps } from '../../types.ts';
 import { ArimaView } from './ArimaView.tsx';
+import { CointegrationView } from './CointegrationView.tsx';
+import { CrossCorrelationView } from './CrossCorrelationView.tsx';
+import { EngleGrangerView } from './EngleGrangerView.tsx';
+import { FevdView } from './FevdView.tsx';
+import { GrangerView } from './GrangerView.tsx';
+import { ImpulseView } from './ImpulseView.tsx';
+import { JohansenView } from './JohansenView.tsx';
+import { VarmaView } from './VarmaView.tsx';
+import { VarView } from './VarView.tsx';
+import { VecmView } from './VecmView.tsx';
 import { BoxJenkinsView } from './BoxJenkinsView.tsx';
 import { CorrelationView } from './CorrelationView.tsx';
 import { CriteriaView } from './CriteriaView.tsx';
@@ -14,6 +24,15 @@ import { RootsView } from './RootsView.tsx';
 import { SarimaView } from './SarimaView.tsx';
 import type { ArmaGeneratorConfig } from './schema.ts';
 import { UnitRootView } from './UnitRootView.tsx';
+
+/** Rows of a 2 x 2 matrix from its four entries [a11, a12, a21, a22]. */
+function toMatrix(entries: readonly number[] | undefined, fallback: readonly number[]): number[][] {
+  const v = entries ?? fallback;
+  return [
+    [v[0] ?? 0, v[1] ?? 0],
+    [v[2] ?? 0, v[3] ?? 0],
+  ];
+}
 
 /** ARMA series and the tools that read them: autocorrelations and unit-root tests. */
 export default function ARMAGenerator({ params, conceptId, title }: VisualizationProps) {
@@ -143,6 +162,92 @@ export default function ARMAGenerator({ params, conceptId, title }: Visualizatio
           seed={seed}
         />
       );
+    case 'var':
+      return (
+        <VarView
+          title={title}
+          matrix={toMatrix(config.matriz, [0.5, 0.2, 0.4, 0.3])}
+          last={config.ultimo}
+          seed={seed}
+        />
+      );
+    case 'granger':
+      return (
+        <GrangerView
+          title={title}
+          xToY={config.xHaciaY ?? 0.3}
+          yToX={config.yHaciaX ?? 0}
+          length={config.n ?? 200}
+          seed={seed}
+        />
+      );
+    case 'impulso-respuesta':
+      return (
+        <ImpulseView
+          title={title}
+          matrix={toMatrix(config.matriz, [0.5, 0, 0.4, 0.3])}
+          rho={config.rho ?? 0.5}
+          shock={config.choque ?? 1}
+          ordering={config.orden ?? '12'}
+        />
+      );
+    case 'descomposicion-varianza':
+      return (
+        <FevdView
+          title={title}
+          matrix={toMatrix(config.matriz, [0.5, 0, 0.6, 0.3])}
+          rho={config.rho ?? 0}
+          ordering={config.orden ?? '12'}
+        />
+      );
+    case 'correlacion-cruzada':
+      return (
+        <CrossCorrelationView
+          title={title}
+          delay={config.retraso ?? 3}
+          phi={config.phi ?? 0.8}
+          independent={config.independiente ?? false}
+          length={config.n ?? 200}
+          seed={seed}
+        />
+      );
+    case 'cointegracion':
+      return (
+        <CointegrationView
+          title={title}
+          beta={config.beta ?? 1}
+          rho={config.rho ?? 0.7}
+          cointegrated={config.cointegradas ?? true}
+          length={config.n ?? 200}
+          seed={seed}
+        />
+      );
+    case 'engle-granger':
+      return (
+        <EngleGrangerView
+          title={title}
+          cointegrated={config.cointegradas ?? true}
+          length={config.n ?? 200}
+          seed={seed}
+        />
+      );
+    case 'johansen':
+      return (
+        <JohansenView title={title} rank={config.rango ?? 1} length={config.n ?? 200} seed={seed} />
+      );
+    case 'vecm':
+      return (
+        <VecmView
+          title={title}
+          alpha1={config.alfa1 ?? -0.3}
+          alpha2={config.alfa2 ?? 0.1}
+          start={config.inicio}
+          noise={config.ruido ?? !config.inicio}
+          seed={seed}
+        />
+      );
+    case 'varma':
+      return <VarmaView title={title} ar={config.a ?? 0.5} ma={config.m ?? 0.8} seed={seed} />;
     case 'kpss':
       return (
         <KpssView
