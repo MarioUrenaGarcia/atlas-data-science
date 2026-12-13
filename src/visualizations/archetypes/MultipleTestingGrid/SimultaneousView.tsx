@@ -1,5 +1,5 @@
 import { scaleLinear } from 'd3-scale';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { studentT } from '../../../lib/distributions/index.ts';
 import { formatNumber } from '../../../lib/format/number.ts';
 import {
@@ -7,14 +7,15 @@ import {
   scheffeCritical,
   studentizedRangeQuantile,
 } from '../../../lib/inference/multiple.ts';
+import { Random } from '../../../lib/random/index.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { FormulaLine } from '../../core/FormulaLine.tsx';
 import type { ParameterDefinition } from '../../core/parameters.ts';
 import { Axis } from '../../core/svg/Axis.tsx';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useRandomSource, useResettableState, type SeedState } from '../../core/useSeededRandom.ts';
+import type { SeedState } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
 import styles from './MultipleTestingGrid.module.css';
 import type { SIMULTANEOUS_METHODS } from './schema.ts';
@@ -39,17 +40,6 @@ const METHOD_NAMES = Object.fromEntries(METHOD_OPTIONS.map((o) => [o.value, o.la
 interface Pair {
   i: number;
   j: number;
-}
-
-interface Experiment {
-  means: number[];
-  s: number;
-}
-
-interface Sim {
-  last: Experiment | null;
-  experiments: number;
-  allCovered: number;
 }
 
 interface SimultaneousViewProps {
@@ -107,6 +97,36 @@ function intervalTex(method: SimultaneousMethod, alpha: number, k: number, df: n
     case 'dunnett':
       return `d_{${a};\\,${k - 1},\\,${df}}`;
   }
+}
+
+/** Repeated experiments with the running count of those whose intervals all covered. */
+function simulateExperiments(
+  seedValue: number,
+  truth: readonly number[],
+  n: number,
+  df: number,
+  pairs: readonly Pair[],
+  halfWidthFactor: number,
+) {
+  const g = new Random(seedValue);
+  let allCovered = 0;
+  return Array.from({ length: EXPERIMENTS }, () => {
+    let ss = 0;
+    const means = truth.map((mu) => {
+      const xs = Array.from({ length: n }, () => g.normal(mu, 1));
+      const mean = xs.reduce((t, v) => t + v, 0) / n;
+      ss += xs.reduce((t, v) => t + (v - mean) ** 2, 0);
+      return mean;
+    });
+    const s = Math.sqrt(ss / df);
+    const covered = pairs.every(({ i, j }) => {
+      const center = (means[i] as number) - (means[j] as number);
+      const real = (truth[i] as number) - (truth[j] as number);
+      return Math.abs(center - real) <= halfWidthFactor * s;
+    });
+    allCovered += covered ? 1 : 0;
+    return { means, s, allCovered };
+  });
 }
 
 /**
@@ -189,50 +209,23 @@ export function SimultaneousView({
     [method, alpha, k, df, pairs.length],
   );
   const halfWidthFactor = critical * Math.sqrt(2 / n);
-  const [run, setRun] = useState(0);
-  const runKey = `${k}|${n}|${difference}|${alpha}|${method}|${run}`;
-  const random = useRandomSource(seed.seed, runKey);
-  const [sim, update] = useResettableState<Sim>(`${runKey}|${seed.seed}`, () => ({
-    last: null,
-    experiments: 0,
-    allCovered: 0,
-  }));
-  const draw = (count: number) => {
-    const g = random();
-    update((prev) => {
-      let next = prev;
-      for (let c = 0; c < count && next.experiments < EXPERIMENTS; c += 1) {
-        let ss = 0;
-        const means = truth.map((mu) => {
-          const xs = Array.from({ length: n }, () => g.normal(mu, 1));
-          const mean = xs.reduce((t, v) => t + v, 0) / n;
-          ss += xs.reduce((t, v) => t + (v - mean) ** 2, 0);
-          return mean;
-        });
-        const s = Math.sqrt(ss / df);
-        const covered = pairs.every(({ i, j }) => {
-          const center = (means[i] as number) - (means[j] as number);
-          const half = halfWidthFactor * s;
-          const real = (truth[i] as number) - (truth[j] as number);
-          return Math.abs(center - real) <= half;
-        });
-        next = {
-          last: { means, s },
-          experiments: next.experiments + 1,
-          allCovered: next.allCovered + (covered ? 1 : 0),
-        };
-      }
-      return next;
-    });
-  };
-  const playback = usePlayback({
-    step: () => draw(1),
-    stepMany: draw,
-    reset: () => setRun((v) => v + 1),
+  // Experiments depend only on the seed and the parameters; the step index chooses how many are shown.
+  const experiments = useMemo(
+    () => simulateExperiments(seed.seed, truth, n, df, pairs, halfWidthFactor),
+    [seed.seed, truth, n, df, pairs, halfWidthFactor],
+  );
+  const { index, playback } = useStepTimeline({
+    count: EXPERIMENTS,
     rate: STEPS_PER_SECOND,
-    done: sim.experiments >= EXPERIMENTS,
-    steps: EXPERIMENTS,
+    resetKey: `${seed.seed}|${k}|${n}|${difference}|${alpha}|${method}`,
   });
+  const shownExperiment = index > 0 ? experiments[index - 1] : undefined;
+  const sim = {
+    last: shownExperiment ? { means: shownExperiment.means, s: shownExperiment.s } : null,
+    experiments: index,
+    allCovered: shownExperiment?.allCovered ?? 0,
+  };
+
   const last = sim.last;
   const intervals = last
     ? pairs.map(({ i, j }) => {
@@ -297,6 +290,29 @@ export function SimultaneousView({
         { label: 'Diferencia verdadera', color: DATA_COLORS.text, shape: 'line' },
       ]}
       description={description}
+      dataTable={
+        last
+          ? {
+              caption: `Intervalos del experimento ${sim.experiments} con ${METHOD_NAMES[method]}`,
+              columns: [
+                'Par',
+                'Diferencia observada',
+                'Límite inferior',
+                'Límite superior',
+                'Diferencia verdadera',
+                'Cubre',
+              ],
+              rows: intervals.map((v) => [
+                `${v.i + 1} - ${v.j + 1}`,
+                formatNumber(v.center, 3),
+                formatNumber(v.center - v.half, 3),
+                formatNumber(v.center + v.half, 3),
+                formatNumber(v.real, 2),
+                v.covers ? 'sí' : 'no',
+              ]),
+            }
+          : undefined
+      }
     >
       <FormulaLine tex={header} />
       <div className={styles.pair}>
@@ -322,7 +338,7 @@ export function SimultaneousView({
                   position={box.inner.left}
                   gridLength={box.inner.width}
                   ticks={5}
-                  label="Media"
+                  label="Media del grupo (desviaciones)"
                 />
                 <Axis
                   scale={x}
@@ -377,7 +393,7 @@ export function SimultaneousView({
                   orientation="bottom"
                   position={box.inner.top + box.inner.height}
                   ticks={Math.max(3, Math.round(box.inner.width / 70))}
-                  label="Diferencia de medias"
+                  label="Diferencia de medias (desviaciones)"
                 />
                 <line
                   x1={x(0)}
@@ -433,6 +449,11 @@ export function SimultaneousView({
           }}
         </ChartSvg>
       </div>
+      <p className={styles.note}>
+        Las medias y diferencias se miden en desviaciones estándar de los datos. Cada renglón de la
+        derecha es el intervalo para la diferencia entre dos grupos; la raya negra marca la
+        diferencia verdadera.
+      </p>
     </VizFrame>
   );
 }

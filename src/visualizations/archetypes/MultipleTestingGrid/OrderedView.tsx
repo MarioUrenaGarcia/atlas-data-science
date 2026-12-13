@@ -1,5 +1,5 @@
 import { scaleLinear } from 'd3-scale';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { formatNumber } from '../../../lib/format/number.ts';
 import { harmonic } from '../../../lib/inference/multiple.ts';
 import { Random } from '../../../lib/random/index.ts';
@@ -9,9 +9,10 @@ import type { ParameterDefinition } from '../../core/parameters.ts';
 import { Axis } from '../../core/svg/Axis.tsx';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState, type SeedState } from '../../core/useSeededRandom.ts';
+import type { SeedState } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import styles from './MultipleTestingGrid.module.css';
 import {
   adjust,
   outcome,
@@ -171,18 +172,12 @@ export function OrderedView({
       ) as Record<Procedure, number>,
     [family, alpha],
   );
-  const [run, setRun] = useState(0);
-  const [shown, setShown] = useResettableState<number>(
-    `${seed.seed}|${m}|${pi0}|${effect}|${run}`,
-    () => 0,
-  );
-  const playback = usePlayback({
-    step: () => setShown((v) => Math.min(m, v + 1)),
-    reset: () => setRun((v) => v + 1),
+  const { index: shown, playback } = useStepTimeline({
+    count: m,
     rate: STEPS_PER_SECOND,
-    done: shown >= m,
-    steps: m,
+    resetKey: `${seed.seed}|${m}|${pi0}|${effect}|${alpha}|${procedure}`,
   });
+
   const result = outcome(family, decisions);
   const rank = Math.max(1, shown);
   const currentIndex = order[rank - 1] as number;
@@ -245,6 +240,19 @@ export function OrderedView({
         },
       ]}
       description={description}
+      dataTable={{
+        caption: `Valores p ordenados y umbral de ${PROCEDURE_NAMES[procedure]}`,
+        columns: ['Posición i', 'Valor p', 'Umbral', 'Efecto real', 'Decisión'],
+        rows: order
+          .slice(0, shown)
+          .map((testIndex, k) => [
+            k + 1,
+            formatNumber(family.p[testIndex] as number, 4),
+            formatNumber(threshold(procedure, k + 1, m, alpha), 4),
+            family.real[testIndex] ? 'sí' : 'no',
+            finished ? (decisions[testIndex] ? 'rechaza' : 'no rechaza') : 'aún sin decidir',
+          ]),
+      }}
     >
       <FormulaLine tex={header} />
       <ChartSvg
@@ -271,14 +279,14 @@ export function OrderedView({
                 position={box.inner.left}
                 gridLength={box.inner.width}
                 ticks={5}
-                label="Valor p"
+                label="Valor p (escala de 0 a 2α)"
               />
               <Axis
                 scale={x}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
                 ticks={Math.max(3, Math.round(box.inner.width / 70))}
-                label="Rango i"
+                label="Posición i en la lista ordenada"
               />
               <g aria-hidden="true">
                 {LINES.map((l) => (
@@ -327,6 +335,11 @@ export function OrderedView({
           );
         }}
       </ChartSvg>
+      <p className={styles.note}>
+        Eje vertical: valor p de cada prueba, de 0 a 2α; los valores mayores se dibujan como
+        círculos vacíos en el borde superior. Eje horizontal: posición de la prueba en la lista
+        ordenada de menor a mayor valor p.
+      </p>
     </VizFrame>
   );
 }

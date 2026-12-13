@@ -1,5 +1,5 @@
 import { scaleLinear } from 'd3-scale';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { formatNumber } from '../../../lib/format/number.ts';
 import { benjaminiHochberg, qValues, storeyPi0 } from '../../../lib/inference/multiple.ts';
 import { Random } from '../../../lib/random/index.ts';
@@ -9,9 +9,10 @@ import type { ParameterDefinition } from '../../core/parameters.ts';
 import { Axis } from '../../core/svg/Axis.tsx';
 import { ChartSvg } from '../../core/svg/ChartSvg.tsx';
 import { useParameters } from '../../core/useParameters.ts';
-import { usePlayback } from '../../core/usePlayback.ts';
-import { useResettableState, type SeedState } from '../../core/useSeededRandom.ts';
+import type { SeedState } from '../../core/useSeededRandom.ts';
+import { useStepTimeline } from '../../core/useStepTimeline.ts';
 import { VizFrame } from '../../core/VizFrame.tsx';
+import styles from './MultipleTestingGrid.module.css';
 import { simulateFamily } from './shared.ts';
 
 const BINS = 20;
@@ -114,18 +115,12 @@ export function QValueView({
     [seed.seed, m, pi0, effect],
   );
   const batches = Math.ceil(m / BATCH);
-  const [run, setRun] = useState(0);
-  const [shownBatches, setShown] = useResettableState<number>(
-    `${seed.seed}|${m}|${pi0}|${effect}|${run}`,
-    () => 0,
-  );
-  const playback = usePlayback({
-    step: () => setShown((v) => Math.min(batches, v + 1)),
-    reset: () => setRun((v) => v + 1),
+  const { index: shownBatches, playback } = useStepTimeline({
+    count: batches,
     rate: STEPS_PER_SECOND,
-    done: shownBatches >= batches,
-    steps: batches,
+    resetKey: `${seed.seed}|${m}|${pi0}|${effect}`,
   });
+
   const count = Math.min(m, shownBatches * BATCH);
   const p = family.p.slice(0, count);
   const real = family.real.slice(0, count);
@@ -200,6 +195,15 @@ export function QValueView({
         { label: 'Corte λ', color: DATA_COLORS.muted, shape: 'dashed' },
       ]}
       description={description}
+      dataTable={{
+        caption: `Histograma de ${count} valores p`,
+        columns: ['Intervalo de valores p', 'Nulas verdaderas', 'Efectos reales'],
+        rows: binCounts.map((c, b) => [
+          `${formatNumber(b / BINS, 2)} a ${formatNumber((b + 1) / BINS, 2)}`,
+          c - (binReal[b] ?? 0),
+          binReal[b] ?? 0,
+        ]),
+      }}
     >
       <FormulaLine tex={header} />
       <ChartSvg
@@ -226,14 +230,14 @@ export function QValueView({
                 position={box.inner.left}
                 gridLength={box.inner.width}
                 ticks={4}
-                label="Pruebas"
+                label="Número de pruebas por barra"
               />
               <Axis
                 scale={x}
                 orientation="bottom"
                 position={box.inner.top + box.inner.height}
                 ticks={5}
-                label="Valor p"
+                label="Valor p (barras de ancho 0.05)"
               />
               <g aria-hidden="true">
                 {binCounts.map((c, b) => {
@@ -281,6 +285,10 @@ export function QValueView({
           );
         }}
       </ChartSvg>
+      <p className={styles.note}>
+        Eje vertical: cuántas pruebas tienen su valor p en cada intervalo de ancho 0.05. Si todas
+        las nulas fueran verdaderas, las barras tendrían la misma altura, m / 20.
+      </p>
     </VizFrame>
   );
 }
