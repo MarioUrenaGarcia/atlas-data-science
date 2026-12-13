@@ -448,4 +448,9 @@ export const PROCESS_EXAMPLES: CatalogExample[] = [
   { component: 'MartingaleLab', title: 'Urna de Polya', params: { modo: 'polya' } },
   { component: 'MartingaleLab', title: 'Azuma-Hoeffding', params: { modo: 'azuma' } },
   { component: 'MartingaleLab', title: 'Estrategia de doblar', params: { modo: 'doblar' } },
+  { component: 'HMMViz', title: 'Modelo oculto de Markov', params: { modo: 'modelo' } },
+  { component: 'HMMViz', title: 'Forward-backward', params: { modo: 'forward-backward' } },
+  { component: 'HMMViz', title: 'Viterbi', params: { modo: 'viterbi' } },
+  { component: 'HMMViz', title: 'Baum-Welch', params: { modo: 'baum-welch' } },
+  { component: 'HMMViz', title: 'Filtro de partículas', params: { modo: 'particulas' } },
 ];
