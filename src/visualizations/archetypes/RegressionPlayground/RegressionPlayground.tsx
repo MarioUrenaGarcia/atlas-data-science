@@ -1,8 +1,10 @@
 import type { VisualizationProps } from '../../types.ts';
 import { AdjustedR2View } from './AdjustedR2View.tsx';
 import { AssumptionsView } from './AssumptionsView.tsx';
+import { AutocorrelationView } from './AutocorrelationView.tsx';
 import { BasisView } from './BasisView.tsx';
 import { CollinearityView } from './CollinearityView.tsx';
+import { DiagnosticPanelsView } from './DiagnosticPanelsView.tsx';
 import { DummyTrapView } from './DummyTrapView.tsx';
 import { BandsView } from './BandsView.tsx';
 import { FTestView } from './FTestView.tsx';
@@ -13,6 +15,7 @@ import { InferenceView } from './InferenceView.tsx';
 import { InterpretView } from './InterpretView.tsx';
 import { LineView } from './LineView.tsx';
 import { MeanReversionView } from './MeanReversionView.tsx';
+import { NormalityView } from './NormalityView.tsx';
 import { PlaneView } from './PlaneView.tsx';
 import { ProjectionView } from './ProjectionView.tsx';
 import { R2View } from './R2View.tsx';
@@ -93,5 +96,12 @@ export default function RegressionPlayground({ params, conceptId, title }: Visua
       return <SpreadView config={config} conceptId={conceptId} title={title} mode={config.modo} />;
     case 'errores-robustos':
       return <RobustView config={config} conceptId={conceptId} title={title} />;
+    case 'autocorrelacion':
+    case 'durbin-watson':
+      return <AutocorrelationView config={config} conceptId={conceptId} title={title} mode={config.modo} />;
+    case 'normalidad':
+      return <NormalityView config={config} conceptId={conceptId} title={title} />;
+    case 'diagnostico':
+      return <DiagnosticPanelsView config={config} conceptId={conceptId} title={title} />;
   }
 }
