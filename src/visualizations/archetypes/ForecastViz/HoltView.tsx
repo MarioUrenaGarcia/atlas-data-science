@@ -58,7 +58,7 @@ export function HoltView({
       key: 'alpha',
       label: 'Suavizamiento del nivel',
       min: 0.01,
-      max: 0.99,
+      max: 1,
       step: 0.01,
       default: alpha0,
       symbol: 'α',
@@ -69,7 +69,7 @@ export function HoltView({
       key: 'beta',
       label: 'Suavizamiento de la pendiente',
       min: 0,
-      max: 0.99,
+      max: 1,
       step: 0.01,
       default: beta0,
       symbol: 'β',
@@ -98,7 +98,7 @@ export function HoltView({
   const seed = useSeed(seed0);
   const series = useMemo(() => (data ? [...data] : subscriptions(seed.seed)), [data, seed.seed]);
   const n = series.length;
-  const horizon = data ? 3 : HORIZON;
+  const horizon = data ? 5 : HORIZON;
   const fit = useMemo(
     () => holt(series, alpha, beta, horizon, phi, initial),
     [series, alpha, beta, horizon, phi, initial],

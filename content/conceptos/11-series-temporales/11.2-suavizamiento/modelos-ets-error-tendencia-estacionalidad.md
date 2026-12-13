@@ -108,7 +108,7 @@ error: A
 
 ## Conexiones
 
-Formaliza el [[suavizamiento-exponencial-simple]], el [[metodo-de-holt]], la [[tendencia-amortiguada]] y el [[metodo-de-holt-winters-aditivo-y-multiplicativo]]. Comparte con el modelo ARIMA los criterios de información en series temporales y es un caso de modelo de espacio de estados.
+Formaliza el [[suavizamiento-exponencial-simple]], el [[metodo-de-holt]], la [[tendencia-amortiguada]] y el [[metodo-de-holt-winters-aditivo-y-multiplicativo]]. Comparte con el [[modelo-arima]] los [[criterios-de-informacion-en-series-temporales]] y es un caso de modelo de espacio de estados.
 
 ## Formulario
 

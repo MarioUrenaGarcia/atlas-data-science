@@ -75,6 +75,19 @@ Con $\ell_t = 200$, $b_t = 10$ y $\phi = 0.9$:
 3. $h = 5$: $200 + (0.9 + 0.81 + 0.729 + 0.6561 + 0.5905) \times 10 = 200 + 36.9 = 236.9$.
 4. Meseta: $200 + \frac{0.9}{0.1} \times 10 = 290$. Holt sin amortiguar daría 250 a cinco pasos y crecería sin límite.
 
+:::figura[Una serie que llega a nivel 200 con pendiente 10, con φ = 0.9: pronósticos de 209, 217.1 y 236.9 a uno, dos y cinco pasos, meseta en 290 y, sin amortiguar, 250 a cinco pasos.]{componente="ForecastViz"}
+```yaml
+modo: holt
+amortiguada: true
+phi: 0.9
+datos: [180, 190, 200]
+alpha: 1
+beta: 1
+nivelInicial: 170
+pendienteInicial: 10
+```
+:::
+
 :::figura[Con φ = 0.98 el pronóstico amortiguado casi coincide con la recta de Holt en los primeros meses y apenas se separa al final de los dos años.]{componente="ForecastViz"}
 ```yaml
 modo: holt

@@ -19,7 +19,17 @@ import {
 
 // Classic textbook sample: times with + marking censoring: 6, 6, 6, 6+, 7, 9+, 10, 10+, 11+, 13, 16.
 const sample: SurvivalRecord[] = [
-  [6, 1], [6, 1], [6, 1], [6, 0], [7, 1], [9, 0], [10, 1], [10, 0], [11, 0], [13, 1], [16, 1],
+  [6, 1],
+  [6, 1],
+  [6, 1],
+  [6, 0],
+  [7, 1],
+  [9, 0],
+  [10, 1],
+  [10, 0],
+  [11, 0],
+  [13, 1],
+  [16, 1],
 ].map(([time, event]) => ({ time: time ?? 0, event: event ?? 0 }));
 
 describe('Kaplan-Meier and Nelson-Aalen', () => {
@@ -52,7 +62,10 @@ describe('Kaplan-Meier and Nelson-Aalen', () => {
 
 describe('log-rank', () => {
   it('is zero for identical groups and large for well separated ones', () => {
-    const same = [...sample.map((d) => ({ ...d, group: 0 })), ...sample.map((d) => ({ ...d, group: 1 }))];
+    const same = [
+      ...sample.map((d) => ({ ...d, group: 0 })),
+      ...sample.map((d) => ({ ...d, group: 1 })),
+    ];
     expect(logRank(same).statistic).toBeCloseTo(0, 10);
     const random = new Random(3);
     const separated = Array.from({ length: 80 }, (_, i) => ({
@@ -62,7 +75,10 @@ describe('log-rank', () => {
     }));
     const test = logRank(separated);
     expect(test.pValue).toBeLessThan(0.001);
-    expect(test.observed.reduce((s, v) => s + v, 0)).toBeCloseTo(test.expected.reduce((s, v) => s + v, 0), 8);
+    expect(test.observed.reduce((s, v) => s + v, 0)).toBeCloseTo(
+      test.expected.reduce((s, v) => s + v, 0),
+      8,
+    );
   });
 });
 
@@ -78,7 +94,9 @@ describe('Cox model', () => {
 
   it('recovers the log hazard ratio', () => {
     expect(fit.coefficients[0]).toBeCloseTo(0.7, 0);
-    expect(Math.abs((fit.coefficients[0] ?? 0) - 0.7)).toBeLessThan(3 * (fit.standardErrors[0] ?? 0));
+    expect(Math.abs((fit.coefficients[0] ?? 0) - 0.7)).toBeLessThan(
+      3 * (fit.standardErrors[0] ?? 0),
+    );
     expect(fit.hazardRatios[0]).toBeCloseTo(Math.exp(fit.coefficients[0] ?? 0), 12);
   });
 
