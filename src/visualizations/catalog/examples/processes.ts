@@ -453,4 +453,17 @@ export const PROCESS_EXAMPLES: CatalogExample[] = [
   { component: 'HMMViz', title: 'Viterbi', params: { modo: 'viterbi' } },
   { component: 'HMMViz', title: 'Baum-Welch', params: { modo: 'baum-welch' } },
   { component: 'HMMViz', title: 'Filtro de partículas', params: { modo: 'particulas' } },
+  { component: 'BrownianLimit', title: 'Caminata que se refina', params: { modo: 'refinamiento' } },
+  {
+    component: 'BrownianLimit',
+    title: 'Principio de invariancia',
+    params: { modo: 'distribucion', pasos: 'exponencial' },
+  },
+  {
+    component: 'BrownianLab',
+    title: 'Acercamientos a una trayectoria',
+    params: { modo: 'propiedades' },
+  },
+  { component: 'BrownianLab', title: 'Variación cuadrática', params: { modo: 'variacion' } },
+  { component: 'BrownianLab', title: 'Tiempo de primer paso', params: { modo: 'primer-paso' } },
 ];
