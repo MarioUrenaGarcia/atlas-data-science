@@ -113,7 +113,7 @@ semilla: 3
 
 ## Conexiones
 
-Es el paso de diagnóstico de la [[metodologia-de-box-jenkins]] y usa la [[prueba-de-ljung-box]], el [[correlograma]] y el [[ruido-blanco]] como referencia. La varianza no constante lleva a la heterocedasticidad condicional.
+Es el paso de diagnóstico de la [[metodologia-de-box-jenkins]] y usa la [[prueba-de-ljung-box]], el [[correlograma]] y el [[ruido-blanco]] como referencia. La varianza no constante lleva a la [[heterocedasticidad-condicional]].
 
 ## Formulario
 
