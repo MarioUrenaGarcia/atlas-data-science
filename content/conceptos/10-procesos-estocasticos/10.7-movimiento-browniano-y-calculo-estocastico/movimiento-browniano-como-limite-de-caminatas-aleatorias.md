@@ -141,7 +141,7 @@ caminatas: 2000
 
 ## Conexiones
 
-Generaliza el [[teorema-central-del-limite]] de un valor a toda la trayectoria de la [[caminata-aleatoria-simple]], y su límite es el [[movimiento-browniano]]. Explica por qué la [[ley-del-arcoseno]] y el [[principio-de-reflexion]] de las caminatas tienen versiones brownianas, y por qué las [[propiedades-de-las-trayectorias-brownianas]] se intuyen desde caminatas finas. Con pasos de varianza infinita el límite es un proceso de Lévy estable.
+Generaliza el [[teorema-central-del-limite]] de un valor a toda la trayectoria de la [[caminata-aleatoria-simple]], y su límite es el [[movimiento-browniano]]. Explica por qué la [[ley-del-arcoseno]] y el [[principio-de-reflexion]] de las caminatas tienen versiones brownianas, y por qué las [[propiedades-de-las-trayectorias-brownianas]] se intuyen desde caminatas finas. Con pasos de varianza infinita el límite es uno de los [[procesos-de-levy]] estables.
 
 ## Formulario
 

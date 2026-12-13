@@ -79,7 +79,11 @@ export interface ErrorPoint {
   dt: number;
   /** Mean absolute error at the final time, the strong error. */
   strong: number;
-  /** |E[X_T^num] - E[X_T]|, the weak error. */
+  /**
+   * |mean of X_T^num - mean of X_T| over the same paths, the weak error. Using
+   * the exact solutions driven by the same noise as the reference cancels most
+   * of the Monte Carlo error, so the bias of the scheme becomes visible.
+   */
   weak: number;
 }
 
@@ -105,11 +109,13 @@ export function gbmErrorStudy(
   const sde = gbmSde(mu, sigma);
   const absolute = levels.map(() => 0);
   const sums = levels.map(() => 0);
+  let exactSum = 0;
   for (let p = 0; p < paths; p += 1) {
     const increments = brownianIncrements(fineSteps, fineDt, random);
     let w = 0;
     for (const d of increments) w += d;
     const exact = gbmExact(s0, mu, sigma, horizon, w);
+    exactSum += exact;
     levels.forEach((level, index) => {
       const factor = 2 ** (finest - level);
       const coarse = factor === 1 ? increments : coarsen(increments, factor);
@@ -121,7 +127,7 @@ export function gbmErrorStudy(
       sums[index] = (sums[index] ?? 0) + x;
     });
   }
-  const exactMean = s0 * Math.exp(mu * horizon);
+  const exactMean = exactSum / paths;
   return levels.map((level, index) => ({
     dt: horizon / 2 ** level,
     strong: (absolute[index] ?? 0) / paths,
