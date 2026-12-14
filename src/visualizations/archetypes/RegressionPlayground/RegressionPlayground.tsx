@@ -3,15 +3,19 @@ import { AdjustedR2View } from './AdjustedR2View.tsx';
 import { AssumptionsView } from './AssumptionsView.tsx';
 import { AutocorrelationView } from './AutocorrelationView.tsx';
 import { BasisView } from './BasisView.tsx';
+import { BiasView } from './BiasView.tsx';
 import { CollinearityView } from './CollinearityView.tsx';
+import { CriterionView } from './CriterionView.tsx';
 import { DiagnosticPanelsView } from './DiagnosticPanelsView.tsx';
 import { DummyTrapView } from './DummyTrapView.tsx';
+import { EfficiencyView } from './EfficiencyView.tsx';
 import { BandsView } from './BandsView.tsx';
 import { FTestView } from './FTestView.tsx';
 import { GaussMarkovView } from './GaussMarkovView.tsx';
 import { GroupsView } from './GroupsView.tsx';
 import { HatView } from './HatView.tsx';
 import { InferenceView } from './InferenceView.tsx';
+import { InfluenceView } from './InfluenceView.tsx';
 import { InterpretView } from './InterpretView.tsx';
 import { LineView } from './LineView.tsx';
 import { MeanReversionView } from './MeanReversionView.tsx';
@@ -22,6 +26,7 @@ import { R2View } from './R2View.tsx';
 import { RobustView } from './RobustView.tsx';
 import { ResidualsView } from './ResidualsView.tsx';
 import type { RegressionConfig } from './schema.ts';
+import { SearchView } from './SearchView.tsx';
 import { SpreadView } from './SpreadView.tsx';
 import { SquaresView } from './SquaresView.tsx';
 import { SseSurfaceView } from './SseSurfaceView.tsx';
@@ -103,5 +108,23 @@ export default function RegressionPlayground({ params, conceptId, title }: Visua
       return <NormalityView config={config} conceptId={conceptId} title={title} />;
     case 'diagnostico':
       return <DiagnosticPanelsView config={config} conceptId={conceptId} title={title} />;
+    case 'apalancamiento':
+    case 'cook':
+    case 'dffits-dfbetas':
+    case 'estudentizados':
+      return <InfluenceView config={config} conceptId={conceptId} title={title} mode={config.modo} />;
+    case 'ponderados':
+    case 'generalizados':
+      return <EfficiencyView config={config} conceptId={conceptId} title={title} mode={config.modo} />;
+    case 'variable-omitida':
+    case 'error-de-medicion':
+      return <BiasView config={config} conceptId={conceptId} title={title} mode={config.modo} />;
+    case 'seleccion-por-pasos':
+    case 'mejor-subconjunto':
+      return <SearchView config={config} conceptId={conceptId} title={title} mode={config.modo} />;
+    case 'aic':
+    case 'bic':
+    case 'cp':
+      return <CriterionView config={config} conceptId={conceptId} title={title} mode={config.modo} />;
   }
 }

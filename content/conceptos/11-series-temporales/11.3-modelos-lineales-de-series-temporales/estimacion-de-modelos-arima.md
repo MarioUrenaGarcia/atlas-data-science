@@ -121,7 +121,7 @@ n: 200
 
 ## Conexiones
 
-Es el paso de estimación de la [[metodologia-de-box-jenkins]], aplica el [[estimador-y-estimacion]] por verosimilitud al [[modelo-arima]] y alimenta los [[criterios-de-informacion-en-series-temporales]] y el [[diagnostico-de-residuos-en-series-temporales]]. La verosimilitud exacta se calcula con el filtro de Kalman.
+Es el paso de estimación de la [[metodologia-de-box-jenkins]], aplica el [[estimador-y-estimacion]] por verosimilitud al [[modelo-arima]] y alimenta los [[criterios-de-informacion-en-series-temporales]] y el [[diagnostico-de-residuos-en-series-temporales]]. La verosimilitud exacta se calcula con el [[filtro-de-kalman]].
 
 ## Formulario
 

@@ -98,7 +98,7 @@ sigmaEta: 0
 
 ## Conexiones
 
-Alternativa al [[modelo-garch]] con un [[modelo-autorregresivo-ar-p]] en el logaritmo de la varianza; se estima como un modelo de espacio de estados no lineal y modela la [[heterocedasticidad-condicional]].
+Alternativa al [[modelo-garch]] con un [[modelo-autorregresivo-ar-p]] en el logaritmo de la varianza; se estima como un [[modelo-de-espacio-de-estados]] no lineal y modela la [[heterocedasticidad-condicional]].
 
 ## Formulario
 
