@@ -124,7 +124,7 @@ acercamientos: 5
 
 ## Conexiones
 
-Describe la regularidad del [[movimiento-browniano]], una función [[continuidad|continua]] que no tiene [[derivada-como-pendiente-y-razon-de-cambio|derivada]] en ningún punto. La autosimilaridad se ve también en el [[movimiento-browniano-como-limite-de-caminatas-aleatorias|límite de caminatas]], y la variación total infinita frente a la [[variacion-cuadratica]] finita explica por qué la integral de Itô y el lema de Itô necesitan un cálculo nuevo. Los ceros se estudian con el [[tiempo-de-primer-paso-del-movimiento-browniano]].
+Describe la regularidad del [[movimiento-browniano]], una función [[continuidad|continua]] que no tiene [[derivada-como-pendiente-y-razon-de-cambio|derivada]] en ningún punto. La autosimilaridad se ve también en el [[movimiento-browniano-como-limite-de-caminatas-aleatorias|límite de caminatas]], y la variación total infinita frente a la [[variacion-cuadratica]] finita explica por qué la [[integral-de-ito]] y el [[lema-de-ito]] necesitan un cálculo nuevo. Los ceros se estudian con el [[tiempo-de-primer-paso-del-movimiento-browniano]].
 
 ## Formulario
 

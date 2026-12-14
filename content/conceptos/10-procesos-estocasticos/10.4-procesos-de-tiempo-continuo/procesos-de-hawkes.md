@@ -149,7 +149,7 @@ horizonte: 60
 
 ## Conexiones
 
-Generaliza el [[proceso-de-poisson-no-homogeneo]] al permitir que la intensidad dependa de la historia, y se reduce al [[proceso-de-poisson]] cuando no hay excitación. Su estructura en racimos es un [[procesos-de-ramificacion-de-galton-watson|proceso de Galton-Watson]] con hijos de [[distribucion-de-poisson]], cuya condición de extinción es $n \le 1$. Sus parámetros se estiman por máxima verosimilitud, un caso de [[estimador-y-estimacion|estimación puntual]].
+Generaliza el [[proceso-de-poisson-no-homogeneo]] al permitir que la intensidad dependa de la historia, y se reduce al [[proceso-de-poisson]] cuando no hay excitación. Su estructura en racimos es un [[procesos-de-ramificacion-de-galton-watson|proceso de Galton-Watson]] con hijos de [[distribucion-de-poisson]], cuya condición de extinción es $n \le 1$. Sus parámetros se estiman por [[maxima-verosimilitud]], un caso de [[estimador-y-estimacion|estimación puntual]].
 
 ## Formulario
 
