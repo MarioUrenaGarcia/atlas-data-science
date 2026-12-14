@@ -127,7 +127,7 @@ export function LocalRegressionView({
   const kernel = String(parameters.values.kernel ?? k0) as Kernel;
   const span = Number(parameters.values.span ?? s0);
   const compare = Boolean(parameters.values.compare ?? false);
-  const q = Math.max(3, Math.round(span * n));
+  const q = Math.max(3, Math.ceil(span * n));
   // For the comparison, a gaussian bandwidth whose window holds about the same share of the range.
   const hCompare = (span * (TEMPERATURE_RANGE[1] - TEMPERATURE_RANGE[0])) / 4;
 
