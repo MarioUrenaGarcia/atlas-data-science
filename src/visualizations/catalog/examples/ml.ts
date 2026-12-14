@@ -187,4 +187,18 @@ export const ML_EXAMPLES: CatalogExample[] = [
     params: { modo: 'bayesiana' },
   },
   { component: 'HyperparameterSearch', title: 'Halving sucesivo', params: { modo: 'halving' } },
+  { component: 'LinearClassifierLab', title: 'Perceptrón', params: { modo: 'perceptron' } },
+  { component: 'LinearClassifierLab', title: 'Regresión logística', params: { modo: 'logistica' } },
+  {
+    component: 'LinearClassifierLab',
+    title: 'Descenso de gradiente',
+    params: { modo: 'gradiente' },
+  },
+  { component: 'LinearClassifierLab', title: 'Frontera lineal', params: { modo: 'frontera' } },
+  { component: 'LinearClassifierLab', title: 'Softmax', params: { modo: 'softmax' } },
+  {
+    component: 'LinearClassifierLab',
+    title: 'Uno contra uno',
+    params: { modo: 'multiclase', estrategia: 'uno-contra-uno' },
+  },
 ];
