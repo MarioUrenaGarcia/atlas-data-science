@@ -1,6 +1,17 @@
 import { defaultSeed } from '../../core/defaultSeed.ts';
 import type { VisualizationProps } from '../../types.ts';
+import { BacktestView } from './BacktestView.tsx';
+import { BenchmarksView } from './BenchmarksView.tsx';
+import { CrostonView } from './CrostonView.tsx';
 import { EtsView } from './EtsView.tsx';
+import { HierarchyView } from './HierarchyView.tsx';
+import { HorizonView } from './HorizonView.tsx';
+import { IntervalsView } from './IntervalsView.tsx';
+import { LeakView } from './LeakView.tsx';
+import { MetricsView } from './MetricsView.tsx';
+import { PinballView } from './PinballView.tsx';
+import { ProbabilisticView } from './ProbabilisticView.tsx';
+import { RollingOriginView } from './RollingOriginView.tsx';
 import { ExogenousView } from './ExogenousView.tsx';
 import { HoltView } from './HoltView.tsx';
 import { HoltWintersView } from './HoltWintersView.tsx';
@@ -71,6 +82,114 @@ export default function ForecastViz({ params, conceptId, title }: VisualizationP
           omega={config.omega ?? 4}
           delta={config.delta ?? 0.5}
           delay={config.retardo ?? 1}
+          seed={seed}
+        />
+      );
+    case 'horizonte':
+      return (
+        <HorizonView
+          title={title}
+          phi={config.phi ?? 0.9}
+          last={config.ultimo ?? 110}
+          seed={seed}
+        />
+      );
+    case 'referencias':
+      return (
+        <BenchmarksView
+          title={title}
+          series={config.serie ?? 'tendencia-estacional'}
+          data={config.datos}
+          seed={seed}
+        />
+      );
+    case 'probabilistico':
+      return (
+        <ProbabilisticView
+          title={title}
+          median={config.mediana ?? 120}
+          q90={config.cuantil90 ?? 150}
+          over={config.sobra ?? 3}
+          short={config.falta ?? 5}
+        />
+      );
+    case 'intervalos':
+      return (
+        <IntervalsView
+          title={title}
+          method={config.metodo ?? 'normal'}
+          shocks={config.choques ?? 'normal'}
+          sigma={config.sigma ?? 5}
+          last={config.ultimo ?? 200}
+          known={config.sigmaConocida ?? false}
+          seed={seed}
+        />
+      );
+    case 'metricas':
+      return (
+        <MetricsView
+          title={title}
+          outlier={config.atipico ?? 0}
+          nearZero={config.cero ?? false}
+          actual={config.reales}
+          forecast={config.pronostico}
+          scale={config.escala}
+          seed={seed}
+        />
+      );
+    case 'pinball-crps':
+      return (
+        <PinballView
+          title={title}
+          tau={config.tau ?? 0.9}
+          quantileForecast={config.cuantil ?? 120}
+          mean={config.media ?? 100}
+          sd={config.desviacion ?? 15}
+          observed={config.observado ?? 110}
+        />
+      );
+    case 'origen-deslizante':
+      return (
+        <RollingOriginView
+          title={title}
+          initial={config.inicio ?? 24}
+          horizon={config.horizonte ?? 6}
+          fixed={config.fija ?? false}
+          seed={seed}
+        />
+      );
+    case 'backtesting':
+      return (
+        <BacktestView
+          title={title}
+          mode={config.prueba ?? 'var'}
+          tails={config.colas ?? 'normal'}
+          variants={config.variantes ?? 20}
+          violations={config.violaciones}
+          seed={seed}
+        />
+      );
+    case 'fuga-temporal':
+      return <LeakView title={title} leaky={config.centrado ?? false} seed={seed} />;
+    case 'jerarquico':
+      return (
+        <HierarchyView
+          title={title}
+          method={config.metodo ?? 'ols'}
+          noise={config.ruido ?? 3}
+          base={config.base}
+          seed={seed}
+        />
+      );
+    case 'croston':
+      return (
+        <CrostonView
+          title={title}
+          probability={config.probabilidad ?? 0.25}
+          alpha={config.alpha ?? 0.2}
+          sba={config.sba ?? false}
+          data={config.datos}
+          initial={config.inicial}
           seed={seed}
         />
       );
