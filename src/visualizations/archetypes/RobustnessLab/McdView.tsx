@@ -118,12 +118,14 @@ export function McdView({ title, outlierShare: o0, hFraction: h0, seed }: McdVie
     `${N} personas, ${badCount} con el peso capturado en libras. Paso C ${shown}: determinante ${formatNumber(step.determinant, 0)}; ` +
     `la elipse robusta deja fuera ${flagged(step.fit)} puntos (${flaggedBad(step.fit)} de los ${badCount} erróneos) y la clásica ${flagged(classical)} (${flaggedBad(classical)} erróneos).`;
 
-  const xs = points.map((p) => p[0]);
-  const ys = points.map((p) => p[1]);
-  const xLo = Math.min(...xs) - 5;
-  const xHi = Math.max(...xs) + 5;
-  const yLo = Math.min(...ys) - 10;
-  const yHi = Math.max(...ys) + 10;
+  // The classical ellipse can reach beyond the data, so it sets the axis limits too.
+  const outline = ellipsePoints(classical.center, classical.cov, CHI2_2_975);
+  const xs = [...points.map((p) => p[0]), ...outline.map((p) => p[0])];
+  const ys = [...points.map((p) => p[1]), ...outline.map((p) => p[1])];
+  const xLo = Math.min(...xs) - 2;
+  const xHi = Math.max(...xs) + 2;
+  const yLo = Math.min(...ys) - 4;
+  const yHi = Math.max(...ys) + 4;
 
   return (
     <VizFrame

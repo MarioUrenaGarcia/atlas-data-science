@@ -71,7 +71,7 @@ export function estimators(n: number, a: number, b: number, kind: LossKind): Est
     make('constante', 'Constante 1/2', '\\delta_5 = 1/2', DATA_COLORS.neutral, constantRule(0.5)),
     {
       id: 'mitad',
-      label: `Proporción con la mitad (${half} clientes)`,
+      label: `Proporción con la mitad (${half} ${half === 1 ? 'cliente' : 'clientes'})`,
       tex: `\\delta_6 = X_{${half}}/${half}`,
       color: DATA_COLORS.negative,
       risk: (t) => risk(mle, half, t, kind),
