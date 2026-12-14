@@ -67,7 +67,7 @@ donde $\chi^2_\nu$ es la distribución chi cuadrada con $\nu$ grados de libertad
 
 ## Cómo usar la visualización
 
-Se dibuja la densidad posterior de $\sigma$ con el prior de referencia $1/\sigma$ (verde, continua) y con el Jeffreys conjunto $1/\sigma^2$ (discontinua). La franja es el intervalo clásico al 95 % para $\sigma$. Los datos se agregan uno a uno desde tres.
+Se dibuja la densidad posterior de $\sigma$ con el prior de referencia $1/\sigma$ (naranja, continua) y con el Jeffreys conjunto $1/\sigma^2$ (discontinua). La franja es el intervalo clásico al 95 % para $\sigma$. Los datos se agregan uno a uno desde tres.
 
 Experimentos sugeridos:
 
