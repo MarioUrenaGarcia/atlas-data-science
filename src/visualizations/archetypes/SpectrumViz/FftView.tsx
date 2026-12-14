@@ -1,4 +1,4 @@
-import { scaleLinear, scaleLog } from 'd3-scale';
+import { scaleLinear } from 'd3-scale';
 import { formatNumber } from '../../../lib/format/number.ts';
 import { DATA_COLORS } from '../../core/colors.ts';
 import { FormulaLine } from '../../core/FormulaLine.tsx';
@@ -98,7 +98,7 @@ export function FftView({
   const tex =
     index === 0
       ? `(${data.map((_, i) => `x_{${bitReverse(i, bits)}}`).join(',\\ ')})`
-      : `X = (${(all[index] ?? []).map((z) => c(z).replace('i', 'i')).join(',\\ ')})`;
+      : `X = (${(all[index] ?? []).map((z) => c(z)).join(',\\ ')})`;
   const nn = 2 ** e;
   const description =
     `FFT de ${n} datos en ${bits} etapas. Resultado: ${final.map(c).join(', ')}. ` +
@@ -126,6 +126,8 @@ export function FftView({
       legend={[
         { label: 'Valor intermedio', color: DATA_COLORS.primary, shape: 'circle' },
         { label: 'Mariposa de la etapa actual', color: DATA_COLORS.highlight, shape: 'line' },
+        { label: 'Productos de la DFT directa', color: DATA_COLORS.negative, shape: 'line' },
+        { label: 'Productos de la FFT', color: DATA_COLORS.primary, shape: 'line' },
       ]}
       description={description}
       dataTable={{
@@ -202,8 +204,8 @@ export function FftView({
           const xs = scaleLinear()
             .domain([3, 20])
             .range([left, left + width]);
-          const ys = scaleLog()
-            .domain([1, 2 ** 40])
+          const ys = scaleLinear()
+            .domain([0, 13])
             .range([top + height, top]);
           const pts = Array.from({ length: 18 }, (_, i) => i + 3);
           return (
@@ -213,8 +215,8 @@ export function FftView({
                 orientation="left"
                 position={left}
                 gridLength={width}
-                tickValues={[1e3, 1e6, 1e9, 1e12]}
-                label="productos"
+                tickValues={[0, 3, 6, 9, 12]}
+                label="log₁₀ productos"
               />
               <Axis
                 scale={xs}
@@ -224,14 +226,14 @@ export function FftView({
                 label="log₂ n"
               />
               <CurvePath
-                points={pts.map((p) => ({ x: p, y: 4 ** p }))}
+                points={pts.map((p) => ({ x: p, y: Math.log10(4 ** p) }))}
                 xScale={xs}
                 yScale={ys}
                 color={DATA_COLORS.negative}
                 animate={false}
               />
               <CurvePath
-                points={pts.map((p) => ({ x: p, y: (2 ** p / 2) * p }))}
+                points={pts.map((p) => ({ x: p, y: Math.log10((2 ** p / 2) * p) }))}
                 xScale={xs}
                 yScale={ys}
                 color={DATA_COLORS.primary}

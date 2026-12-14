@@ -204,8 +204,8 @@ export function HaarView({
             yLabel="detalle"
             xLabel="posición"
             domain={[-Math.max(1, ...d.map(Math.abs)) * 1.1, Math.max(1, ...d.map(Math.abs)) * 1.1]}
-            aspect={0.18}
-            minHeight={90}
+            aspect={0.22}
+            minHeight={130}
           />
         </div>
       ))}
