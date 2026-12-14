@@ -3,7 +3,9 @@ import { AdjustedR2View } from './AdjustedR2View.tsx';
 import { AssumptionsView } from './AssumptionsView.tsx';
 import { AutocorrelationView } from './AutocorrelationView.tsx';
 import { BasisView } from './BasisView.tsx';
+import { BiasView } from './BiasView.tsx';
 import { CollinearityView } from './CollinearityView.tsx';
+import { CriterionView } from './CriterionView.tsx';
 import { DiagnosticPanelsView } from './DiagnosticPanelsView.tsx';
 import { DummyTrapView } from './DummyTrapView.tsx';
 import { EfficiencyView } from './EfficiencyView.tsx';
@@ -24,6 +26,7 @@ import { R2View } from './R2View.tsx';
 import { RobustView } from './RobustView.tsx';
 import { ResidualsView } from './ResidualsView.tsx';
 import type { RegressionConfig } from './schema.ts';
+import { SearchView } from './SearchView.tsx';
 import { SpreadView } from './SpreadView.tsx';
 import { SquaresView } from './SquaresView.tsx';
 import { SseSurfaceView } from './SseSurfaceView.tsx';
@@ -113,5 +116,15 @@ export default function RegressionPlayground({ params, conceptId, title }: Visua
     case 'ponderados':
     case 'generalizados':
       return <EfficiencyView config={config} conceptId={conceptId} title={title} mode={config.modo} />;
+    case 'variable-omitida':
+    case 'error-de-medicion':
+      return <BiasView config={config} conceptId={conceptId} title={title} mode={config.modo} />;
+    case 'seleccion-por-pasos':
+    case 'mejor-subconjunto':
+      return <SearchView config={config} conceptId={conceptId} title={title} mode={config.modo} />;
+    case 'aic':
+    case 'bic':
+    case 'cp':
+      return <CriterionView config={config} conceptId={conceptId} title={title} mode={config.modo} />;
   }
 }

@@ -283,3 +283,24 @@ export const INFLUENCE_STAGES: readonly { x: number; offset: number; label: stri
   { x: 5, offset: 12, label: 'en el centro pero lejos de la recta' },
   { x: 20, offset: -20, label: 'lejos en x y lejos de la recta' },
 ];
+
+/** True coefficients of the six candidate predictors of the selection views: three real, three noise. */
+export const SELECTION_BETAS: readonly number[] = [1.2, 0.8, 0.4, 0, 0, 0];
+export const SELECTION_P = SELECTION_BETAS.length;
+/** Bit mask of the true model, the predictors with nonzero coefficients. */
+export const SELECTION_TRUE_MASK = SELECTION_BETAS.reduce<number>((mask, beta, j) => (beta !== 0 ? mask | (1 << j) : mask), 0);
+
+/**
+ * Data for the subset selection views: six standard normal predictors, the
+ * fourth (pure noise) correlated rho with the first, and y with the true
+ * coefficients scaled by `effect` plus standard normal error.
+ */
+export function selectionSample(random: Random, n: number, effect: number, rho: number): { columns: number[][]; y: number[] } {
+  const columns = Array.from({ length: SELECTION_P }, () => Array.from({ length: n }, () => random.normal(0, 1)));
+  const first = columns[0] ?? [];
+  columns[3] = (columns[3] ?? []).map((z, i) => rho * (first[i] ?? 0) + Math.sqrt(1 - rho * rho) * z);
+  const y = Array.from({ length: n }, (_, i) =>
+    SELECTION_BETAS.reduce<number>((s, beta, j) => s + effect * beta * (columns[j]?.[i] ?? 0), 0) + random.normal(0, 1),
+  );
+  return { columns, y };
+}
