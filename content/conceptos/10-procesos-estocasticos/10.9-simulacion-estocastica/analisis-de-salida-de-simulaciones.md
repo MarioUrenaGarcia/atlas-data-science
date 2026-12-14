@@ -143,7 +143,7 @@ espera: 40
 
 ## Conexiones
 
-Completa la [[simulacion-de-eventos-discretos]] con el uso correcto del [[intervalo-de-confianza-para-la-media-z-y-t|intervalo t]] y de su [[interpretacion-correcta-de-un-intervalo-de-confianza|interpretación por cobertura]]. El valor verdadero de la prueba es la espera de la [[cola-mm1]], cuya [[utilizacion-y-estabilidad-del-sistema|utilización]] controla la autocorrelación. La convergencia de las medias es un caso del [[teorema-ergodico-para-cadenas-de-markov|teorema ergódico]] y la normalidad de los lotes viene del [[teorema-central-del-limite]].
+Completa la [[simulacion-de-eventos-discretos]] con el uso correcto del [[intervalo-de-confianza-para-la-media-z-y-t|intervalo t]] y de su [[interpretacion-correcta-de-un-intervalo-de-confianza|interpretación por cobertura]]. El valor verdadero de la prueba es la espera de la [[cola-mm1]], cuya [[utilizacion-y-estabilidad-del-sistema|utilización]] controla la [[funcion-de-autocorrelacion|autocorrelación]]. La convergencia de las medias es un caso del [[teorema-ergodico-para-cadenas-de-markov|teorema ergódico]] y la normalidad de los lotes viene del [[teorema-central-del-limite]].
 
 ## Formulario
 

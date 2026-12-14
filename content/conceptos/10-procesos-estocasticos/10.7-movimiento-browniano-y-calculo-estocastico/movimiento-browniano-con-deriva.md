@@ -147,7 +147,7 @@ corte: 1
 
 ## Conexiones
 
-Agrega una tendencia al [[movimiento-browniano]] sin cambiar su [[variacion-cuadratica]]. Su exponencial da el [[movimiento-browniano-geometrico]], y el tiempo que tarda en llegar a un nivel se estudia en el [[tiempo-de-primer-paso-del-movimiento-browniano]]. Es la versión continua de la [[caminata-simetrica-y-asimetrica|caminata asimétrica]], y la ecuación $dX_t = \mu\, dt + \sigma\, dW_t$ es el caso más simple de ecuación diferencial estocástica.
+Agrega una tendencia al [[movimiento-browniano]] sin cambiar su [[variacion-cuadratica]]. Su exponencial da el [[movimiento-browniano-geometrico]], y el tiempo que tarda en llegar a un nivel se estudia en el [[tiempo-de-primer-paso-del-movimiento-browniano]]. Es la versión continua de la [[caminata-simetrica-y-asimetrica|caminata asimétrica]], y la ecuación $dX_t = \mu\, dt + \sigma\, dW_t$ es el caso más simple de las [[ecuaciones-diferenciales-estocasticas]].
 
 ## Formulario
 

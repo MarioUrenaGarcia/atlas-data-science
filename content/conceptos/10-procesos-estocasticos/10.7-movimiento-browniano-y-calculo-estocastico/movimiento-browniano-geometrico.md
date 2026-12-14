@@ -154,7 +154,7 @@ corte: 1
 
 ## Conexiones
 
-Es la exponencial del [[movimiento-browniano-con-deriva]] y en cada tiempo tiene [[distribucion-lognormal]]. La corrección $\sigma^2/2$ se obtiene con el lema de Itô y la [[desigualdad-de-jensen]] explica que la media supere a la mediana. Con $\mu = 0$ es una [[martingala]] positiva que converge a cero, como en el [[teorema-de-convergencia-de-martingalas]]. Es el modelo de precios del modelo de Black-Scholes.
+Es la exponencial del [[movimiento-browniano-con-deriva]] y en cada tiempo tiene [[distribucion-lognormal]]. La corrección $\sigma^2/2$ se obtiene con el [[lema-de-ito]] y la [[desigualdad-de-jensen]] explica que la media supere a la mediana. Con $\mu = 0$ es una [[martingala]] positiva que converge a cero, como en el [[teorema-de-convergencia-de-martingalas]]. Es el modelo de precios del [[modelo-de-black-scholes]] y uno de los pocos casos de [[ecuaciones-diferenciales-estocasticas]] con solución explícita.
 
 ## Formulario
 
