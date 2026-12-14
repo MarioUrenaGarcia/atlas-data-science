@@ -206,22 +206,25 @@ export function RandomizedView({
           const y = scaleLinear().domain([0, 1]).range([bottom, box.inner.top]);
           const mmPoint = [minimax.value, minimax.value];
           // Bayes line: pi0 r0 + (1 - pi0) r1 = value.
-          const bayesLine = () => {
-            if (prior >= 1)
-              return [
-                [bayes.value, 0],
-                [bayes.value, 1],
-              ];
-            if (prior <= 0)
-              return [
-                [0, bayes.value],
-                [1, bayes.value],
-              ];
-            const r1At = (r0: number) => (bayes.value - prior * r0) / (1 - prior);
-            return [
-              [0, r1At(0)],
-              [1, r1At(1)],
-            ];
+          const bayesLine = (): number[][] => {
+            // Intersections of pi0 r0 + (1 - pi0) r1 = value with the borders of the unit square.
+            const v = bayes.value;
+            const candidates: number[][] = [];
+            if (prior > 0) {
+              candidates.push([v / prior, 0], [(v - (1 - prior)) / prior, 1]);
+            }
+            if (prior < 1) {
+              candidates.push([0, v / (1 - prior)], [1, (v - prior) / (1 - prior)]);
+            }
+            const inside = candidates.filter(
+              ([a = -1, b = -1]) => a >= -1e-9 && a <= 1 + 1e-9 && b >= -1e-9 && b <= 1 + 1e-9,
+            );
+            return inside.length >= 2
+              ? inside.slice(0, 2)
+              : [
+                  [0, 0],
+                  [0, 0],
+                ];
           };
           const line = bayesLine();
           return (

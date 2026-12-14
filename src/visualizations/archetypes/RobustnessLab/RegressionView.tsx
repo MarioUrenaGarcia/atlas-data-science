@@ -108,9 +108,14 @@ export function RegressionView({
       (v) => Math.round((TRUE_LINE.intercept + TRUE_LINE.slope * v + g.normal(0, NOISE)) * 10) / 10,
     );
     for (let i = 0; i < outliers; i += 1) {
-      if (kind === 'vertical')
-        ys[i] = Math.round(((ys[i] as number) + 18 + 2 * g.uniform()) * 10) / 10;
-      else {
+      if (kind === 'vertical') {
+        // High readings on the largest homes tilt the least squares slope upward.
+        xs[i] = 120 + 4 * i;
+        ys[i] =
+          Math.round(
+            (TRUE_LINE.intercept + TRUE_LINE.slope * (xs[i] as number) + 18 + 2 * g.uniform()) * 10,
+          ) / 10;
+      } else {
         xs[i] = 230 + 6 * i;
         ys[i] = Math.round((12 + g.normal(0, 1)) * 10) / 10;
       }
