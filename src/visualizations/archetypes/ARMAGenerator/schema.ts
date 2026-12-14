@@ -2,6 +2,9 @@ import { z } from 'zod';
 
 const seed = z.number().int().nonnegative().optional();
 const coefficients = z.array(z.number().min(-2).max(2)).max(2).optional();
+/** 2 x 2 VAR(1) matrix written by rows: [a11, a12, a21, a22]. */
+const varMatrix = z.array(z.number().min(-0.95).max(0.95)).length(4).optional();
+const ordering = z.enum(['12', '21']).optional();
 
 export const parametersSchema = z.discriminatedUnion('modo', [
   z
@@ -116,6 +119,98 @@ export const parametersSchema = z.discriminatedUnion('modo', [
     .object({
       modo: z.enum(['arfima', 'hurst']),
       d: z.number().min(-0.4).max(0.45).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('var'),
+      matriz: varMatrix,
+      /** Current observation for the one-step forecast. */
+      ultimo: z.array(z.number()).length(2).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('granger'),
+      xHaciaY: z.number().min(-0.6).max(0.6).optional(),
+      yHaciaX: z.number().min(-0.6).max(0.6).optional(),
+      n: z.number().int().min(50).max(1000).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('impulso-respuesta'),
+      matriz: varMatrix,
+      rho: z.number().min(-0.9).max(0.9).optional(),
+      choque: z.union([z.literal(1), z.literal(2)]).optional(),
+      orden: ordering,
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('descomposicion-varianza'),
+      matriz: varMatrix,
+      rho: z.number().min(-0.9).max(0.9).optional(),
+      orden: ordering,
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('correlacion-cruzada'),
+      retraso: z.number().int().min(0).max(6).optional(),
+      phi: z.number().min(0).max(0.95).optional(),
+      independiente: z.boolean().optional(),
+      n: z.number().int().min(50).max(1000).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('cointegracion'),
+      beta: z.number().min(0.5).max(2).optional(),
+      rho: z.number().min(0).max(0.99).optional(),
+      cointegradas: z.boolean().optional(),
+      n: z.number().int().min(50).max(1000).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('engle-granger'),
+      cointegradas: z.boolean().optional(),
+      n: z.number().int().min(50).max(500).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('johansen'),
+      rango: z.number().int().min(0).max(2).optional(),
+      n: z.number().int().min(50).max(1000).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('vecm'),
+      alfa1: z.number().min(-0.8).max(0).optional(),
+      alfa2: z.number().min(0).max(0.8).optional(),
+      /** Starting prices out of equilibrium; without it a shock separates them in month 6. */
+      inicio: z.array(z.number()).length(2).optional(),
+      ruido: z.boolean().optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('varma'),
+      a: z.number().min(0).max(0.9).optional(),
+      m: z.number().min(-0.95).max(0.95).optional(),
       semilla: seed,
     })
     .strict(),

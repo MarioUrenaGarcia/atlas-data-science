@@ -195,7 +195,7 @@ export function LongMemoryView({
         aspect={0.55}
         minHeight={240}
         maxHeight={360}
-        margins={{ left: 60, bottom: 46 }}
+        margins={{ left: 70, bottom: 46 }}
       >
         {(box) => {
           const { left, top, width, height } = box.inner;

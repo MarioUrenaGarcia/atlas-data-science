@@ -105,7 +105,7 @@ retardo: 1
 
 ## Conexiones
 
-Extiende la [[regresion-con-errores-arima]] con efectos distribuidos escritos con el [[rezagos-y-operador-de-rezago|operador de rezago]]. Se identifica con la correlación cruzada y, cuando hay influencias en ambos sentidos, se reemplaza por los vectores autorregresivos (VAR).
+Extiende la [[regresion-con-errores-arima]] con efectos distribuidos escritos con el [[rezagos-y-operador-de-rezago|operador de rezago]]. Se identifica con la [[correlacion-cruzada]] y, cuando hay influencias en ambos sentidos, se reemplaza por los [[vectores-autorregresivos-var]].
 
 ## Formulario
 

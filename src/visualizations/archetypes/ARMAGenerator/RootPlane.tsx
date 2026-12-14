@@ -8,6 +8,8 @@ interface RootPlaneProps {
   arRoots: readonly Complex[];
   maRoots: readonly Complex[];
   label: string;
+  /** Eigenvalues of a VAR are stable inside the circle, the reverse of polynomial roots. */
+  insideIsStable?: boolean;
 }
 
 const MARK = 6;
@@ -16,7 +18,7 @@ const MARK = 6;
  * Complex plane with the unit circle: AR roots as crosses and MA roots as
  * rings. A root inside the circle breaks stationarity (AR) or invertibility (MA).
  */
-export function RootPlane({ arRoots, maRoots, label }: RootPlaneProps) {
+export function RootPlane({ arRoots, maRoots, label, insideIsStable = false }: RootPlaneProps) {
   const all = [...arRoots, ...maRoots];
   const extent = Math.min(
     4,
@@ -68,7 +70,9 @@ export function RootPlane({ arRoots, maRoots, label }: RootPlaneProps) {
               strokeWidth={1.5}
             />
             {arRoots.map((z, i) => {
-              const inside = Math.hypot(z.re, z.im) <= 1;
+              const inside = insideIsStable
+                ? Math.hypot(z.re, z.im) >= 1
+                : Math.hypot(z.re, z.im) <= 1;
               const c = inside ? DATA_COLORS.negative : DATA_COLORS.primary;
               return (
                 <g key={`a${i}`} stroke={c} strokeWidth={2.5}>
@@ -84,12 +88,14 @@ export function RootPlane({ arRoots, maRoots, label }: RootPlaneProps) {
                     y1={y(z.im) + MARK}
                     y2={y(z.im) - MARK}
                   />
-                  <title>{`Raíz AR ${z.re.toFixed(3)} ${z.im >= 0 ? '+' : '-'} ${Math.abs(z.im).toFixed(3)}i, módulo ${Math.hypot(z.re, z.im).toFixed(3)}`}</title>
+                  <title>{`${insideIsStable ? 'Valor propio' : 'Raíz AR'} ${z.re.toFixed(3)} ${z.im >= 0 ? '+' : '-'} ${Math.abs(z.im).toFixed(3)}i, módulo ${Math.hypot(z.re, z.im).toFixed(3)}`}</title>
                 </g>
               );
             })}
             {maRoots.map((z, i) => {
-              const inside = Math.hypot(z.re, z.im) <= 1;
+              const inside = insideIsStable
+                ? Math.hypot(z.re, z.im) >= 1
+                : Math.hypot(z.re, z.im) <= 1;
               return (
                 <circle
                   key={`m${i}`}
