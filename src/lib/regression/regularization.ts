@@ -249,3 +249,88 @@ export function lars(x: Matrix, y: readonly number[], maxSteps?: number): LarsSt
 export function meanSquaredErrorOf(x: Matrix, y: readonly number[], beta: readonly number[]): number {
   return x.reduce((s, row, i) => s + ((y[i] ?? 0) - row.reduce((t, v, j) => t + v * (beta[j] ?? 0), 0)) ** 2, 0) / Math.max(1, x.length);
 }
+
+/**
+ * Elastic net penalty alpha sum w_j |b_j| + (1 - alpha)/2 ||b||^2, the term
+ * multiplied by lambda in elasticNet and penalizedQuadratic.
+ */
+export function elasticPenalty(beta: readonly number[], alpha: number, weights?: readonly number[]): number {
+  let l1 = 0;
+  let l2 = 0;
+  beta.forEach((b, j) => {
+    l1 += (weights?.[j] ?? 1) * Math.abs(b);
+    l2 += b * b;
+  });
+  return alpha * l1 + ((1 - alpha) / 2) * l2;
+}
+
+/**
+ * Minimizer of (1/2) (b - t)^T C (b - t) + lambda P(b), with P the elastic
+ * net penalty, by coordinate descent. With C = X^T X / n and t the least
+ * squares estimate this is the penalized regression of the standardized
+ * data up to a constant, so the geometry of the loss contours and of the
+ * constraint region can be drawn without simulating observations.
+ */
+export function penalizedQuadratic(
+  gram: Matrix,
+  target: readonly number[],
+  lambda: number,
+  alpha = 1,
+  weights?: readonly number[],
+  maxIterations = 2000,
+  tolerance = 1e-12,
+): Vector {
+  const p = target.length;
+  const ct = multiplyVector(gram, [...target]);
+  const beta = Array.from({ length: p }, () => 0);
+  for (let iteration = 0; iteration < maxIterations; iteration += 1) {
+    let largest = 0;
+    for (let j = 0; j < p; j += 1) {
+      const row = gram[j] ?? [];
+      let z = ct[j] ?? 0;
+      for (let k = 0; k < p; k += 1) if (k !== j) z -= (row[k] ?? 0) * (beta[k] ?? 0);
+      const updated = softThreshold(z, lambda * alpha * (weights?.[j] ?? 1)) / ((row[j] ?? 1) + lambda * (1 - alpha));
+      largest = Math.max(largest, Math.abs(updated - (beta[j] ?? 0)));
+      beta[j] = updated;
+    }
+    if (largest < tolerance) break;
+  }
+  return beta;
+}
+
+/**
+ * Lambda whose penalized solution spends exactly the budget, P(b_lambda) =
+ * budget, found by bisection on log lambda: the penalty of the solution
+ * never grows as lambda grows. Returns 0 when the unpenalized target already
+ * fits inside the budget, the case in which the constraint is inactive.
+ */
+export function lambdaForBudget(gram: Matrix, target: readonly number[], budget: number, alpha = 1, weights?: readonly number[]): number {
+  if (elasticPenalty(target, alpha, weights) <= budget) return 0;
+  let low = -8;
+  let high = 4;
+  while (elasticPenalty(penalizedQuadratic(gram, target, 10 ** high, alpha, weights), alpha, weights) > budget && high < 12) high += 2;
+  for (let k = 0; k < 80; k += 1) {
+    const middle = (low + high) / 2;
+    const spent = elasticPenalty(penalizedQuadratic(gram, target, 10 ** middle, alpha, weights), alpha, weights);
+    if (spent > budget) low = middle;
+    else high = middle;
+  }
+  return 10 ** ((low + high) / 2);
+}
+
+/**
+ * Expected mean squared errors of least squares with an intercept and p of
+ * the predictors, when every predictor is independent standard normal and
+ * the omitted ones carry the coefficients `omitted`: they add the sum of
+ * their squares to the error variance. In the training data the mean of the
+ * squared residuals has expectation s2 (n - p - 1) / n; on new observations
+ * the expected squared prediction error is s2 (1 + 1/n + p / (n - p - 2)),
+ * finite only for p < n - 2.
+ */
+export function overfitExpectations(n: number, p: number, sigma2: number, omitted: readonly number[] = []): { train: number; test: number } {
+  const s2 = sigma2 + omitted.reduce((s, b) => s + b * b, 0);
+  return {
+    train: (s2 * (n - p - 1)) / n,
+    test: n - p - 2 > 0 ? s2 * (1 + 1 / n + p / (n - p - 2)) : Infinity,
+  };
+}
