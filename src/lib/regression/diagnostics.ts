@@ -1,5 +1,5 @@
 import { chiSquare } from '../distributions/continuous.ts';
-import { cholesky, inverse, multiply, multiplyVector, type Matrix, type Vector } from '../linalg/index.ts';
+import { cholesky, inverse, multiply, multiplyVector, transpose, type Matrix, type Vector } from '../linalg/index.ts';
 import { designMatrix, leverages, ols, type LinearFit } from './linear.ts';
 
 export interface InfluenceMeasures {
@@ -192,4 +192,30 @@ export function jarqueBera(values: readonly number[]): { statistic: number; skew
   const kurt = m2 > 0 ? m4 / (m2 * m2) - 3 : 0;
   const statistic = (n * (skew * skew + (kurt * kurt) / 4)) / 6;
   return { statistic, skewness: skew, excessKurtosis: kurt, pValue: Math.exp(-statistic / 2) };
+}
+
+/**
+ * Exact covariance matrices of the ordinary and generalized least squares
+ * estimators for a fixed design when Var(e) = S: the sandwich
+ * (X^T X)^(-1) X^T S X (X^T X)^(-1) for least squares and (X^T S^(-1) X)^(-1)
+ * for generalized least squares, which Aitken's theorem makes the smaller one.
+ * Also returns the matrix s^2 (X^T X)^(-1) that ordinary least squares would
+ * report on average, with s^2 replaced by its expectation tr(M S) / (n - p).
+ */
+export function estimatorCovariances(x: Matrix, covariance: Matrix): { ols: Matrix; gls: Matrix; olsReported: Matrix } | null {
+  const xt = transpose(x);
+  const xtxInverse = inverse(multiply(xt, x));
+  const sInverse = inverse(covariance);
+  if (!xtxInverse || !sInverse) return null;
+  const ols = multiply(multiply(xtxInverse, multiply(multiply(xt, covariance), x)), xtxInverse);
+  const gls = inverse(multiply(multiply(xt, sInverse), x));
+  if (!gls) return null;
+  const n = x.length;
+  const p = x[0]?.length ?? 0;
+  const hat = multiply(multiply(x, xtxInverse), xt);
+  // E[e^T M e] = tr(M S) with M = I - H, so the expected residual variance is tr(S) - tr(H S) over n - p.
+  const traceS = covariance.reduce((s, row, i) => s + (row[i] ?? 0), 0);
+  const traceHS = hat.reduce((s, row, i) => s + row.reduce((t, value, j) => t + value * (covariance[j]?.[i] ?? 0), 0), 0);
+  const s2 = (traceS - traceHS) / Math.max(1, n - p);
+  return { ols, gls, olsReported: xtxInverse.map((row) => row.map((value) => value * s2)) };
 }

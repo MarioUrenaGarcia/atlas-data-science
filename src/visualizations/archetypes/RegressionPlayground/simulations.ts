@@ -250,3 +250,36 @@ export function diagnosticData(random: Random, n: number, problem: DiagnosticPro
     return { x, y: mean + sd * error };
   });
 }
+
+/** Range of the predictor of the ordinary observations in the influence views. */
+export const INFLUENCE_X: [number, number] = [0, 10];
+const INFLUENCE_INTERCEPT = 5;
+const INFLUENCE_SLOPE = 2;
+const INFLUENCE_SD = 2;
+
+/** True line of the influence views, the one the movable observation can follow or leave. */
+function influenceTruth(x: number): number {
+  return INFLUENCE_INTERCEPT + INFLUENCE_SLOPE * x;
+}
+
+/** Ordinary observations y = 5 + 2 x + e at equally spaced x values, without the movable one. */
+export function influenceBase(random: Random, n: number): { x: number; y: number }[] {
+  const [lo, hi] = INFLUENCE_X;
+  return Array.from({ length: n }, (_, i) => {
+    const x = lo + ((hi - lo) * (i + 0.5)) / n;
+    return { x, y: influenceTruth(x) + random.normal(0, INFLUENCE_SD) };
+  });
+}
+
+/**
+ * Positions of the movable observation in the four stages of the influence
+ * views, as a predictor value and a vertical offset from the line fitted to
+ * the ordinary observations: typical, far in x but on that line, in the
+ * middle but far from it, and far in both senses.
+ */
+export const INFLUENCE_STAGES: readonly { x: number; offset: number; label: string }[] = [
+  { x: 5, offset: 2, label: 'típica: en el centro y cerca de la recta' },
+  { x: 20, offset: 0, label: 'lejos en x pero sobre la recta' },
+  { x: 5, offset: 12, label: 'en el centro pero lejos de la recta' },
+  { x: 20, offset: -20, label: 'lejos en x y lejos de la recta' },
+];

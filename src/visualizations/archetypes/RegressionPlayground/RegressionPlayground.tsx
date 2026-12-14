@@ -6,12 +6,14 @@ import { BasisView } from './BasisView.tsx';
 import { CollinearityView } from './CollinearityView.tsx';
 import { DiagnosticPanelsView } from './DiagnosticPanelsView.tsx';
 import { DummyTrapView } from './DummyTrapView.tsx';
+import { EfficiencyView } from './EfficiencyView.tsx';
 import { BandsView } from './BandsView.tsx';
 import { FTestView } from './FTestView.tsx';
 import { GaussMarkovView } from './GaussMarkovView.tsx';
 import { GroupsView } from './GroupsView.tsx';
 import { HatView } from './HatView.tsx';
 import { InferenceView } from './InferenceView.tsx';
+import { InfluenceView } from './InfluenceView.tsx';
 import { InterpretView } from './InterpretView.tsx';
 import { LineView } from './LineView.tsx';
 import { MeanReversionView } from './MeanReversionView.tsx';
@@ -103,5 +105,13 @@ export default function RegressionPlayground({ params, conceptId, title }: Visua
       return <NormalityView config={config} conceptId={conceptId} title={title} />;
     case 'diagnostico':
       return <DiagnosticPanelsView config={config} conceptId={conceptId} title={title} />;
+    case 'apalancamiento':
+    case 'cook':
+    case 'dffits-dfbetas':
+    case 'estudentizados':
+      return <InfluenceView config={config} conceptId={conceptId} title={title} mode={config.modo} />;
+    case 'ponderados':
+    case 'generalizados':
+      return <EfficiencyView config={config} conceptId={conceptId} title={title} mode={config.modo} />;
   }
 }
