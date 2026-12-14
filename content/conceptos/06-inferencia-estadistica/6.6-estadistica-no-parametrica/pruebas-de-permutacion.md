@@ -121,7 +121,7 @@ estadistico: mediana
 
 ## Conexiones
 
-Es la idea detrás de la [[prueba-u-de-mann-whitney]] y de la [[prueba-exacta-de-fisher]]. Comparte con el bootstrap no paramétrico el uso de remuestreo, pero contesta otra pregunta: el bootstrap estima la variabilidad de un estimador y la permutación construye la distribución nula de una prueba.
+Es la idea detrás de la [[prueba-u-de-mann-whitney]] y de la [[prueba-exacta-de-fisher]]. Comparte con el [[bootstrap-no-parametrico]] el uso de remuestreo, pero contesta otra pregunta: el bootstrap estima la variabilidad de un estimador y la permutación construye la distribución nula de una prueba.
 
 ## Formulario
 

@@ -254,4 +254,51 @@ export const INFERENCE_EXAMPLES: CatalogExample[] = [
     title: 'Suavizado: loess',
     params: { modo: 'loess', comparar: true },
   },
+  {
+    component: 'RobustnessLab',
+    title: 'Robustez: contaminación',
+    params: { modo: 'contaminacion' },
+  },
+  {
+    component: 'RobustnessLab',
+    title: 'Robustez: escala',
+    params: { modo: 'contaminacion', escala: true },
+  },
+  { component: 'RobustnessLab', title: 'Robustez: influencia', params: { modo: 'influencia' } },
+  { component: 'RobustnessLab', title: 'Robustez: Huber', params: { modo: 'perdidas' } },
+  {
+    component: 'RobustnessLab',
+    title: 'Robustez: bicuadrada',
+    params: { modo: 'perdidas', funcion: 'tukey', k: 4.685 },
+  },
+  { component: 'RobustnessLab', title: 'Robustez: regresión', params: { modo: 'regresion' } },
+  {
+    component: 'RobustnessLab',
+    title: 'Robustez: apalancamiento',
+    params: { modo: 'regresion', tipo: 'apalancamiento', inicio: 'mco' },
+  },
+  { component: 'RobustnessLab', title: 'Robustez: RANSAC', params: { modo: 'ransac' } },
+  { component: 'RobustnessLab', title: 'Robustez: MCD', params: { modo: 'mcd' } },
+  {
+    component: 'DecisionRiskViz',
+    title: 'Decisión: pérdidas',
+    params: { modo: 'perdidas', perdida: 'absoluta' },
+  },
+  { component: 'DecisionRiskViz', title: 'Decisión: riesgo', params: { modo: 'riesgo' } },
+  {
+    component: 'DecisionRiskViz',
+    title: 'Decisión: minimax',
+    params: { modo: 'riesgo', destacar: 'minimax' },
+  },
+  {
+    component: 'DecisionRiskViz',
+    title: 'Decisión: admisibilidad',
+    params: { modo: 'riesgo', destacar: 'admisibilidad' },
+  },
+  { component: 'DecisionRiskViz', title: 'Decisión: Bayes', params: { modo: 'bayes' } },
+  {
+    component: 'DecisionRiskViz',
+    title: 'Decisión: aleatorizadas',
+    params: { modo: 'aleatorizadas' },
+  },
 ];
