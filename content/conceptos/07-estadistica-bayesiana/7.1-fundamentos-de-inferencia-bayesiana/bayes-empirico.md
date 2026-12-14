@@ -91,12 +91,12 @@ En el modelo jerárquico normal, $p(y \mid \mu, \tau) = \prod_j \mathcal{N}(y_j;
 
 ## Cómo usar la visualización
 
-A la izquierda, un punto recorre el eje de $\tau$ y dibuja la verosimilitud marginal relativa a su máximo; el círculo marca el mejor valor encontrado. Al terminar, a la derecha aparecen las estimaciones de Bayes empírico (verde) y de Bayes completo (azul) junto a los datos de cada escuela.
+A la izquierda, un punto recorre el eje de $\tau$ y dibuja la verosimilitud marginal relativa a su máximo; el círculo marca el mejor valor encontrado. Al terminar, a la derecha aparecen las estimaciones de Bayes empírico (naranja) y de Bayes completo (azul) junto a los datos de cada escuela.
 
 Experimentos sugeridos:
 
 1. Sigue la búsqueda y observa que la verosimilitud es máxima en $\tau = 0$ y baja lentamente: valores hasta 10 son casi igual de verosímiles.
-2. Al final, compara: todos los puntos verdes coinciden en 7.7; los azules conservan diferencias.
+2. Al final, compara: todos los puntos naranjas coinciden en 7.7; los azules conservan diferencias.
 3. Compara los semianchos de los intervalos de la escuela A en las lecturas: 0 con Bayes empírico y 16.1 con Bayes completo.
 
 ## Ejemplo
