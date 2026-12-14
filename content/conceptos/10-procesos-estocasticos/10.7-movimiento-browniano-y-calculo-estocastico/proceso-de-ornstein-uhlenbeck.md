@@ -156,7 +156,7 @@ corte: 1
 
 ## Conexiones
 
-Es una de las [[ecuaciones-diferenciales-estocasticas]] con solución explícita, se resuelve con el [[lema-de-ito]] y tiene [[estacionariedad-estricta-y-debil|estacionariedad]] gaussiana. Muestreado en tiempo discreto es un proceso autorregresivo de orden 1. Su densidad cumple la [[ecuacion-de-fokker-planck]] y el [[proceso-de-cox-ingersoll-ross]] es su análogo positivo.
+Es una de las [[ecuaciones-diferenciales-estocasticas]] con solución explícita, se resuelve con el [[lema-de-ito]] y tiene [[estacionariedad-estricta-y-debil|estacionariedad]] gaussiana. Muestreado en tiempo discreto es un [[modelo-autorregresivo-ar-p|proceso autorregresivo]] de orden 1. Su densidad cumple la [[ecuacion-de-fokker-planck]] y el [[proceso-de-cox-ingersoll-ross]] es su análogo positivo.
 
 ## Formulario
 

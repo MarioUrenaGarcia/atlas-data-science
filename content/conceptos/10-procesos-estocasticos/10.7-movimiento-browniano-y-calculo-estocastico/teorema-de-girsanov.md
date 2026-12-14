@@ -77,7 +77,7 @@ Se controla la deriva $\theta$ de la nueva medida.
 Experimentos sugeridos:
 
 - Con $\theta = 1$, verifica que la media ponderada de $W_T$ se acerca a 1 y el peso medio a 1.
-- Sube $\theta$ a 2 y observa que el tamaño efectivo cae a cerca de $e^{-4} \approx 2\,\%$ de las trayectorias: pocas trayectorias cargan casi todo el peso.
+- Sube $\theta$ a 2 y observa que el tamaño efectivo cae por debajo del 10 % de las trayectorias: pocas trayectorias cargan casi todo el peso.
 - Pon $\theta$ negativa y observa que ahora pesan más las trayectorias que terminan abajo.
 
 ## Ejemplo
@@ -90,7 +90,7 @@ Con $\theta = 1$ y $T = 1$ se calcula la probabilidad bajo $Q$ de que $W_1 > 1$.
 4. Con pesos: $\mathbb{E}_P[Z_1 \mathbf{1}\{W_1 > 1\}] = \int_1^\infty e^{w - 1/2}\varphi(w)\, dw = \int_1^\infty \varphi(w - 1)\, dw = 0.5$.
 5. Tamaño efectivo: $\mathbb{E}_P[Z_1^2] = e^{\theta^2 T} = e$, así que de cada 1000 trayectorias rinden como $1000/e = 368$.
 
-:::figura[El ejemplo con θ = 1: el histograma ponderado se centra en 1, el peso medio se acerca a 1 y el tamaño efectivo ronda el 37 % de las trayectorias.]{componente="PricingLab"}
+:::figura[El ejemplo con θ = 1: el histograma ponderado se centra en 1, el peso medio se acerca a 1 y el tamaño efectivo ronda el 40 % de las trayectorias, cerca del valor teórico e^-1 = 37 %.]{componente="PricingLab"}
 ```yaml
 modo: girsanov
 theta: 1

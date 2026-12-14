@@ -138,7 +138,7 @@ inspecciones: 1500
 
 ## Conexiones
 
-Es un resultado de los [[procesos-de-renovacion]] que, en el caso exponencial, se explica por la [[propiedad-de-perdida-de-memoria]] del [[proceso-de-poisson]]. Es un caso de sesgo de selección en el que la probabilidad de ser observado es proporcional al tamaño, y su media usa la [[varianza]] de los intervalos. En redes, la [[caminatas-aleatorias-en-grafos|caminata aleatoria en un grafo]] visita cada nodo en proporción a su grado, otro muestreo sesgado por tamaño.
+Es un resultado de los [[procesos-de-renovacion]] que, en el caso exponencial, se explica por la [[propiedad-de-perdida-de-memoria]] del [[proceso-de-poisson]]. Es un caso de [[sesgo-de-seleccion]] en el que la probabilidad de ser observado es proporcional al tamaño, y su media usa la [[varianza]] de los intervalos. En redes, la [[caminatas-aleatorias-en-grafos|caminata aleatoria en un grafo]] visita cada nodo en proporción a su grado, otro muestreo sesgado por tamaño.
 
 ## Formulario
 

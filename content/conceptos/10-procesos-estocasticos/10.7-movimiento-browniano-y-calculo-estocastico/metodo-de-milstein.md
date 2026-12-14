@@ -100,7 +100,7 @@ trayectorias: 1000
 - **Ruido aditivo.** Si $b' = 0$, Milstein es Euler-Maruyama.
 - **Varias dimensiones.** Con varios movimientos brownianos aparecen integrales dobles de Lévy, $\int (W^i_s - W^i_{t_k})\, dW^j_s$, que no se simulan con solo los incrementos.
 
-:::figura[Propiedad de dependencia de la volatilidad: con σ = 0.2 la corrección de Milstein es pequeña y los dos errores fuertes casi coinciden en las rejillas gruesas.]{componente="SDELab"}
+:::figura[Propiedad de dependencia de la volatilidad: con σ = 0.2 la corrección de Milstein es pequeña y, con Δt = 1/1024, el error fuerte de Euler-Maruyama ya es apenas del orden de una milésima.]{componente="SDELab"}
 ```yaml
 modo: esquemas
 esquema: milstein
@@ -116,7 +116,7 @@ trayectorias: 1000
 - **Esperar mejora en esperanzas.** Si solo interesa $\mathbb{E}[g(X_T)]$, Milstein no mejora el orden débil.
 - **Aplicarlo con ruido multidimensional usando solo incrementos.** El esquema completo necesita las integrales dobles de Lévy.
 
-:::figura[Error común: esperar que Milstein mejore las esperanzas. Con deriva 2 y volatilidad 0.8, la ventaja de Milstein está en el error fuerte; el error débil de Euler ya baja con pendiente 1.]{componente="SDELab"}
+:::figura[Error común: esperar que Milstein mejore las esperanzas. Con deriva 2 y volatilidad 0.8, la ventaja de Milstein está en el error fuerte; el error débil de Euler ya baja con pendiente cercana a 1.]{componente="SDELab"}
 ```yaml
 modo: esquemas
 esquema: milstein

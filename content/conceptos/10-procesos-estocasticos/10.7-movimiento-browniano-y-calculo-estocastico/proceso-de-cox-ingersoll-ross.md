@@ -79,7 +79,7 @@ Se controlan la velocidad de reversión, el nivel de largo plazo y la volatilida
 
 Experimentos sugeridos:
 
-- Con $\kappa = 1$, $\theta = 0.05$ y $\sigma = 0.2$, verifica que la condición se cumple y casi ninguna trayectoria de Euler se vuelve negativa.
+- Con $\kappa = 1$, $\theta = 0.05$ y $\sigma = 0.2$, verifica que la condición se cumple y que las trayectorias exactas no tocan el cero, aunque unas cuantas de Euler lo cruzan por el paso finito.
 - Sube $\sigma$ a 0.5 y observa que la condición falla y muchas trayectorias de Euler cruzan el cero.
 - Observa que el histograma final tiene la forma asimétrica de la gamma, con cola a la derecha.
 

@@ -79,7 +79,7 @@ Se controlan el esquema destacado, la deriva y la volatilidad.
 Experimentos sugeridos:
 
 - Verifica que la pendiente del error fuerte de Euler-Maruyama se acerca a 1/2.
-- Compara con la pendiente del error débil, cercana a 1.
+- Compara con la pendiente del error débil, cercana a 1 y bastante mayor que la del error fuerte.
 - Sube la volatilidad a 2 y observa que el error crece, pero la pendiente no cambia.
 
 ## Ejemplo
