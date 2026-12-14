@@ -28,4 +28,10 @@ export const REGRESSION_EXAMPLES: CatalogExample[] = [
   { component: 'RegressionPlayground', title: 'Teorema de Gauss-Markov', params: { modo: 'gauss-markov' } },
   { component: 'RegressionPlayground', title: 'R cuadrada ajustada', params: { modo: 'r2-ajustada' } },
   { component: 'RegressionPlayground', title: 'Prueba F parcial', params: { modo: 'prueba-f', prueba: 'parcial' } },
+  { component: 'RegularizationGeometry', title: 'Sobreajuste en regresión', params: { modo: 'sobreajuste' } },
+  { component: 'RegularizationGeometry', title: 'Ridge en el plano', params: { modo: 'ridge' } },
+  { component: 'RegularizationGeometry', title: 'Lasso en el plano', params: { modo: 'lasso' } },
+  { component: 'RegularizationGeometry', title: 'Elastic net en el plano', params: { modo: 'elastic-net' } },
+  { component: 'RegularizationGeometry', title: 'Rombo contra disco', params: { modo: 'geometria' } },
+  { component: 'RegularizationGeometry', title: 'Trayectoria de regularización', params: { modo: 'trayectoria', penalizacion: 'lasso' } },
 ];
