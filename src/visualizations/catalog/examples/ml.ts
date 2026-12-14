@@ -201,4 +201,15 @@ export const ML_EXAMPLES: CatalogExample[] = [
     title: 'Uno contra uno',
     params: { modo: 'multiclase', estrategia: 'uno-contra-uno' },
   },
+  { component: 'InstanceLab', title: 'kNN', params: { modo: 'knn' } },
+  { component: 'InstanceLab', title: 'Elección de k', params: { modo: 'eleccion-k' } },
+  {
+    component: 'InstanceLab',
+    title: 'Métricas de distancia',
+    params: { modo: 'metricas', metrica: 'manhattan' },
+  },
+  { component: 'InstanceLab', title: 'Árbol KD', params: { modo: 'kd-tree' } },
+  { component: 'InstanceLab', title: 'LSH', params: { modo: 'lsh' } },
+  { component: 'InstanceLab', title: 'QDA', params: { modo: 'gaussiano' } },
+  { component: 'InstanceLab', title: 'Bayes ingenuo para texto', params: { modo: 'texto' } },
 ];
