@@ -38,6 +38,31 @@ export const parametersSchema = z.discriminatedUnion('modo', [
       semilla: seed,
     })
     .strict(),
+  z
+    .object({
+      modo: z.literal('levy'),
+      tipo: z.enum(['saltos', 'estable']).optional(),
+      /** Rate of the Poisson jumps. */
+      lambda: z.number().min(0).max(20).optional(),
+      /** Mean of the normal jump sizes. */
+      salto: z.number().min(-1).max(1).optional(),
+      desviacionSalto: z.number().min(0.01).max(1).optional(),
+      /** Volatility of the Brownian part. */
+      sigma: z.number().min(0).max(2).optional(),
+      /** Stability index of the alpha-stable motion. */
+      alfa: z.number().min(1.1).max(2).optional(),
+      trayectorias: z.number().int().min(200).max(4000).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('fraccional'),
+      /** Hurst exponent H. */
+      hurst: z.number().min(0.1).max(0.9).optional(),
+      semilla: seed,
+    })
+    .strict(),
 ]);
 
 export type BrownianLabConfig = z.infer<typeof parametersSchema>;

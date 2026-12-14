@@ -19,6 +19,15 @@ import { StlView } from './StlView.tsx';
 import { VarianceView } from './VarianceView.tsx';
 import { WhiteNoiseView } from './WhiteNoiseView.tsx';
 import { X13View } from './X13View.tsx';
+import { ArchView } from './ArchView.tsx';
+import { GarchView } from './GarchView.tsx';
+import { HeteroskedasticityView } from './HeteroskedasticityView.tsx';
+import { NewsImpactView } from './NewsImpactView.tsx';
+import { ReturnsView } from './ReturnsView.tsx';
+import { ShortfallView } from './ShortfallView.tsx';
+import { StochasticVolatilityView } from './StochasticVolatilityView.tsx';
+import { StylizedFactsView } from './StylizedFactsView.tsx';
+import { ValueAtRiskView } from './ValueAtRiskView.tsx';
 
 /** Time series and their parts: components, decompositions, transformations and dependence. */
 export default function TimeSeriesDecomposer({ params, conceptId, title }: VisualizationProps) {
@@ -217,6 +226,98 @@ export default function TimeSeriesDecomposer({ params, conceptId, title }: Visua
           degree={config.grado ?? 2}
           data={config.datos}
           seed={seed}
+        />
+      );
+    case 'rendimientos':
+      return (
+        <ReturnsView
+          title={title}
+          volatility={config.volatilidad ?? 2}
+          data={config.precios}
+          seed={seed}
+        />
+      );
+    case 'hechos-estilizados':
+      return <StylizedFactsView title={title} clustered={config.garch ?? true} seed={seed} />;
+    case 'heterocedasticidad':
+      return (
+        <HeteroskedasticityView
+          title={title}
+          persistence={config.persistencia ?? 0.95}
+          active={config.activa ?? true}
+          seed={seed}
+        />
+      );
+    case 'arch':
+      return (
+        <ArchView
+          title={title}
+          omega={config.omega ?? 0.2}
+          alpha={config.alpha ?? 0.5}
+          seed={seed}
+        />
+      );
+    case 'garch':
+      return (
+        <GarchView
+          title={title}
+          omega={config.omega ?? 0.02}
+          alpha={config.alpha ?? 0.08}
+          beta={config.beta ?? 0.9}
+          previousVariance={config.varianzaPrevia}
+          previousShock={config.choquePrevio}
+          seed={seed}
+        />
+      );
+    case 'egarch':
+      return (
+        <NewsImpactView
+          title={title}
+          model="egarch"
+          alpha={config.alpha ?? 0.15}
+          gamma={config.gamma ?? -0.08}
+          beta={config.beta ?? 0.97}
+          seed={seed}
+        />
+      );
+    case 'gjr-garch':
+      return (
+        <NewsImpactView
+          title={title}
+          model="gjr"
+          alpha={config.alpha ?? 0.03}
+          gamma={config.gamma ?? 0.1}
+          beta={config.beta ?? 0.9}
+          seed={seed}
+        />
+      );
+    case 'volatilidad-estocastica':
+      return (
+        <StochasticVolatilityView
+          title={title}
+          phi={config.phi ?? 0.95}
+          sigmaEta={config.sigmaEta ?? 0.2}
+          seed={seed}
+        />
+      );
+    case 'valor-en-riesgo':
+      return (
+        <ValueAtRiskView
+          title={title}
+          position={config.posicion ?? 10}
+          volatility={config.volatilidad ?? 1.5}
+          level={config.nivel ?? 0.99}
+          horizon={config.horizonte ?? 1}
+          seed={seed}
+        />
+      );
+    case 'deficit-esperado':
+      return (
+        <ShortfallView
+          title={title}
+          distribution={config.distribucion ?? 'normal'}
+          level={config.nivel ?? 0.975}
+          volatility={config.volatilidad ?? 1.5}
         />
       );
     case 'graficas-estacionales':

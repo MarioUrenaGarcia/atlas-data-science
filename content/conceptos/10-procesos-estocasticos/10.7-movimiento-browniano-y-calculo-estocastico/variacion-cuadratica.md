@@ -136,7 +136,7 @@ nivelMaximo: 6
 
 ## Conexiones
 
-Mide la irregularidad del [[movimiento-browniano]] descrita en las [[propiedades-de-las-trayectorias-brownianas]], y su convergencia es en [[convergencia-en-media-cuadratica|media cuadrática]]. Explica que $W_t^2 - t$ sea una [[martingala]] y es la fuente del término adicional del lema de Itô. El [[movimiento-browniano-con-deriva]] tiene la misma variación cuadrática que el movimiento sin deriva, porque la deriva es suave.
+Mide la irregularidad del [[movimiento-browniano]] descrita en las [[propiedades-de-las-trayectorias-brownianas]], y su convergencia es en [[convergencia-en-media-cuadratica|media cuadrática]]. Explica que $W_t^2 - t$ sea una [[martingala]] y es la fuente del término adicional del [[lema-de-ito]], que aparece al construir la [[integral-de-ito]]. El [[movimiento-browniano-con-deriva]] tiene la misma variación cuadrática que el movimiento sin deriva, porque la deriva es suave.
 
 ## Formulario
 

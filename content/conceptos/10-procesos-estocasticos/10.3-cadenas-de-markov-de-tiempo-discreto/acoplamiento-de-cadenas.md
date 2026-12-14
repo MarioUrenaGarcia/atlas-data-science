@@ -160,7 +160,7 @@ corridas: 800
 
 ## Conexiones
 
-Da una prueba probabilística de la [[convergencia-a-la-distribucion-estacionaria]] y una cota del [[tiempo-de-mezcla]]. El tiempo de encuentro es un [[tiempo-de-primera-llegada]] de la cadena producto, y en el ejemplo sigue una [[distribucion-geometrica]]. La cota del tiempo de mezcla usa la desigualdad de Markov aplicada a $T$.
+Da una prueba probabilística de la [[convergencia-a-la-distribucion-estacionaria]] y una cota del [[tiempo-de-mezcla]]. El tiempo de encuentro es un [[tiempo-de-primera-llegada]] de la cadena producto, y en el ejemplo sigue una [[distribucion-geometrica]]. La cota del tiempo de mezcla usa la [[desigualdad-de-markov]] aplicada a $T$.
 
 ## Formulario
 
