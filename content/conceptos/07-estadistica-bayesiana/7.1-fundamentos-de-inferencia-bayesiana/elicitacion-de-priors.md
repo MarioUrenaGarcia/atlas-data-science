@@ -75,7 +75,7 @@ Declaraciones: mediana $m = 0.30$ y percentil 90 $q = 0.50$.
 2. Comprobación: su mediana es $0.300$ y su percentil 90 es $0.500$.
 3. Media del prior: $3.26/10.45 = 0.312$, algo mayor que la mediana por la asimetría a la derecha.
 4. Tamaño de muestra equivalente: $a + b = 10.45$ pacientes.
-5. Retroalimentación a la experta: con este prior, $P(p < 0.15) = 0.12$; si eso le parece demasiado, se ajustan las declaraciones y se repite.
+5. Retroalimentación a la experta: con este prior, $P(p < 0.15) = 0.114$; si eso le parece demasiado, se ajustan las declaraciones y se repite.
 
 :::figura[Mediana 0.30 y percentil 90 en 0.50: Beta(3.26, 7.19)]{componente="PriorLab"}
 ```yaml
@@ -91,6 +91,8 @@ p90: 0.5
 - **Preguntar por observables.** A veces es más natural preguntar por resultados futuros ("de 20 pacientes, ¿cuántos responderían?") y deducir el prior a partir de la predictiva previa.
 - **Varios expertos.** Las opiniones se combinan con una mezcla (agregación lineal) o promediando log-densidades (agregación logarítmica).
 - **Retroalimentación.** Mostrar consecuencias del prior ajustado (otros cuantiles, predicciones) permite detectar inconsistencias.
+
+Si la experta solo puede asegurar que no pasa de 70 % (misma mediana), el ajuste es $\operatorname{Beta}(0.97,\ 1.89)$, con media $0.341$ y apenas $2.86$ observaciones equivalentes.
 
 :::figura[Una experta más vaga: percentil 90 en 0.70 da un prior equivalente a menos pacientes]{componente="PriorLab"}
 ```yaml

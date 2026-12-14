@@ -80,7 +80,7 @@ Experimentos sugeridos:
 
 Datos: 0 eventos en $n = 10$ pacientes.
 
-1. Con Jeffreys: posterior $\operatorname{Beta}(0 + 1/2,\ 10 + 1/2) = \operatorname{Beta}(0.5, 10.5)$, con media $0.5/11 = 0.045$, mediana $0.022$ e intervalo central al 95 % $[0.000,\ 0.217]$ (el extremo inferior es $0.00005$).
+1. Con Jeffreys: posterior $\operatorname{Beta}(0 + 1/2,\ 10 + 1/2) = \operatorname{Beta}(0.5, 10.5)$, con media $0.5/11 = 0.045$, mediana $0.022$ e intervalo central al 95 % $[0.00005,\ 0.217]$.
 2. Con el uniforme: posterior $\operatorname{Beta}(1, 11)$, con media $1/12 = 0.083$, mediana $0.061$ e intervalo $[0.002,\ 0.285]$.
 3. La información de Fisher en los log-momios es $I(\theta) = p(1-p)$, así que $\sqrt{I(\theta)}/\pi = \sqrt{p(1-p)}/\pi$; transformar $\operatorname{Beta}(1/2, 1/2)$ a $\theta$ da $\dfrac{1}{\pi\sqrt{p(1-p)}}\cdot p(1-p)$, la misma función.
 

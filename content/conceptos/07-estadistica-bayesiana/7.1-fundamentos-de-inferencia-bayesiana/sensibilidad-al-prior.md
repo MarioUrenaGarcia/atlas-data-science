@@ -58,7 +58,7 @@ Un equipo de producto prueba una página de inscripción nueva: de 100 visitante
 
 El análisis de sensibilidad hace esa comparación a propósito. Se elige un conjunto de priors que una persona razonable podría defender y se calcula la posterior con cada uno. La diferencia entre las conclusiones mide cuánto pesa la elección del prior.
 
-Con pocos datos la diferencia es grande: con 4 inscripciones de 10 visitantes, la media posterior va de 0.30 a 0.60 según el prior. Con 100 visitantes la diferencia baja a 0.054, y con miles sería despreciable.
+Con pocos datos la diferencia es grande: con 4 inscripciones de 10 visitantes, la media posterior va de 0.30 a 0.60 según el prior. Con 100 visitantes la diferencia baja a 0.055, y con miles sería despreciable.
 
 ## Definición
 
@@ -84,7 +84,7 @@ Cada color es un prior (discontinuo) con su posterior (continua); las líneas ve
 Experimentos sugeridos:
 
 1. Detén la animación con unos 10 visitantes y observa que las posteriores están muy separadas.
-2. Avanza hasta 100: las cuatro posteriores casi se enciman y $\Delta$ baja a 0.054.
+2. Avanza hasta 100: las cuatro posteriores casi se enciman y $\Delta$ baja a 0.055.
 3. Compara con la figura del ejemplo, que se queda en 10 visitantes.
 
 ## Ejemplo
@@ -102,7 +102,7 @@ Con 4 inscripciones de 10:
 
 $\Delta = 0.600 - 0.300 = 0.300$: con 10 visitantes el prior decide buena parte de la respuesta.
 
-Con 40 de 100, las medias son $0.382$, $0.402$, $0.436$ y $0.401$, y $\Delta = 0.054$.
+Con 40 de 100, las medias son $0.382$, $0.402$, $0.436$ y $0.401$, y $\Delta = 0.055$.
 
 :::figura[Cuatro inscripciones de diez: las conclusiones dependen del prior]{componente="PriorLab"}
 ```yaml
