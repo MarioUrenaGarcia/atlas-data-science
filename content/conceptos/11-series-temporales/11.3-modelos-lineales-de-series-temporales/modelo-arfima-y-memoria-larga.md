@@ -106,7 +106,7 @@ d: -0.3
 
 ## Conexiones
 
-Generaliza el [[modelo-arima]] a diferencias no enteras con el [[coeficiente-binomial]] generalizado, se relaciona con el [[exponente-de-hurst]] y se reconoce en la [[funcion-de-autocorrelacion]] y la densidad espectral de potencia.
+Generaliza el [[modelo-arima]] a diferencias no enteras con el [[coeficiente-binomial]] generalizado, se relaciona con el [[exponente-de-hurst]] y se reconoce en la [[funcion-de-autocorrelacion]] y la [[densidad-espectral-de-potencia]].
 
 ## Formulario
 

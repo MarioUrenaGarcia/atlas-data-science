@@ -97,7 +97,7 @@ vista: estacional
 
 ## Conexiones
 
-Muestra la estacionalidad de los [[componentes-de-una-serie]] y prepara la [[descomposicion-aditiva-y-multiplicativa]] y la [[diferenciacion-estacional]], que usan el mismo periodo $m$. La frecuencia se estudia a fondo en el periodograma.
+Muestra la estacionalidad de los [[componentes-de-una-serie]] y prepara la [[descomposicion-aditiva-y-multiplicativa]] y la [[diferenciacion-estacional]], que usan el mismo periodo $m$. La frecuencia se estudia a fondo en el [[periodograma]].
 
 ## Formulario
 
