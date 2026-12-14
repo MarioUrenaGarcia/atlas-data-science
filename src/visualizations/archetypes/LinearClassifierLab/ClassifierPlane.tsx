@@ -42,6 +42,8 @@ interface ClassifierPlaneProps {
   /** Index of a point drawn larger, such as the one used in an update. */
   focus?: number | null;
   label: string;
+  /** Expands the domain so one unit has the same length on both axes, keeping circles round. */
+  equalAspect?: boolean;
   children?: (scales: PlaneScales) => ReactNode;
 }
 
@@ -49,6 +51,18 @@ const CELLS_X = 48;
 const CELLS_Y = 36;
 const POINT_RADIUS = 4.5;
 const REGION_OPACITY = 0.28;
+
+/** Domain enlarged around its center so x and y units have the same length in a box of the given size. */
+function squareDomain(domain: PlaneDomain, width: number, height: number): PlaneDomain {
+  const xr = domain.x[1] - domain.x[0];
+  const yr = domain.y[1] - domain.y[0];
+  const unit = Math.max(xr / Math.max(1, width), yr / Math.max(1, height));
+  const cx = (domain.x[0] + domain.x[1]) / 2;
+  const cy = (domain.y[0] + domain.y[1]) / 2;
+  const hx = (unit * width) / 2;
+  const hy = (unit * height) / 2;
+  return { x: [cx - hx, cx + hx], y: [cy - hy, cy + hy] };
+}
 
 /** Intersection of the line w0 + w1 x + w2 y = level with the rectangle of the domain. */
 function clipLine(
@@ -84,19 +98,21 @@ function clipLine(
  */
 export function ClassifierPlane({
   points,
-  domain,
+  domain: givenDomain,
   region = null,
   regionStrength = null,
   lines = [],
   ringed,
   focus = null,
   label,
+  equalAspect = false,
   children,
 }: ClassifierPlaneProps) {
   return (
     <ChartSvg label={label} aspect={0.75} minHeight={260} maxHeight={460}>
       {(box) => {
         const { left, top, width, height } = box.inner;
+        const domain = equalAspect ? squareDomain(givenDomain, width, height) : givenDomain;
         const x = (v: number) => left + ((v - domain.x[0]) / (domain.x[1] - domain.x[0])) * width;
         const y = (v: number) =>
           top + height - ((v - domain.y[0]) / (domain.y[1] - domain.y[0])) * height;
@@ -116,10 +132,12 @@ export function ClassifierPlane({
                 return (
                   <rect
                     key={k}
-                    x={left + i * cw}
-                    y={top + height - (j + 1) * ch}
-                    width={cw + 0.5}
-                    height={ch + 0.5}
+                    x={Math.round(left + i * cw)}
+                    y={Math.round(top + height - (j + 1) * ch)}
+                    width={Math.round(left + (i + 1) * cw) - Math.round(left + i * cw)}
+                    height={
+                      Math.round(top + height - j * ch) - Math.round(top + height - (j + 1) * ch)
+                    }
                     shapeRendering="crispEdges"
                     fill={seriesColor(cls)}
                     opacity={REGION_OPACITY * strength}
