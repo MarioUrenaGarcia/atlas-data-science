@@ -126,7 +126,7 @@ proceso: caminata
 
 ## Conexiones
 
-Es la suma acumulada del [[ruido-blanco]] y el contraejemplo de la [[estacionariedad-en-series-temporales]]. Se vuelve estacionaria con la [[diferenciacion]], se detecta con la [[prueba-de-dickey-fuller-aumentada]] y su pronóstico es el método ingenuo, uno de los métodos de referencia del pronóstico.
+Es la suma acumulada del [[ruido-blanco]] y el contraejemplo de la [[estacionariedad-en-series-temporales]]. Se vuelve estacionaria con la [[diferenciacion]], se detecta con la [[prueba-de-dickey-fuller-aumentada]] y su pronóstico es el método ingenuo, uno de los [[metodos-de-referencia-ingenuo-ingenuo-estacional-deriva-media|métodos de referencia]] del pronóstico.
 
 ## Formulario
 
