@@ -192,6 +192,87 @@ export const parametersSchema = z.discriminatedUnion('modo', [
     .strict(),
   z
     .object({
+      modo: z.literal('rendimientos'),
+      /** Daily volatility in percent. */
+      volatilidad: z.number().min(1).max(15).optional(),
+      /** Observed prices instead of a simulated path. */
+      precios: z.array(z.number().positive()).min(2).max(300).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('hechos-estilizados'),
+      garch: z.boolean().optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('heterocedasticidad'),
+      persistencia: z.number().min(0.1).max(0.99).optional(),
+      activa: z.boolean().optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('arch'),
+      omega: z.number().min(0.05).max(1).optional(),
+      alpha: z.number().min(0).max(0.95).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('garch'),
+      omega: z.number().min(0.01).max(0.5).optional(),
+      alpha: z.number().min(0).max(0.5).optional(),
+      beta: z.number().min(0).max(0.99).optional(),
+      /** Yesterday's conditional variance and shock to forecast from. */
+      varianzaPrevia: z.number().positive().optional(),
+      choquePrevio: z.number().optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.enum(['egarch', 'gjr-garch']),
+      alpha: z.number().min(0).max(0.4).optional(),
+      gamma: z.number().min(-0.3).max(0.3).optional(),
+      beta: z.number().min(0.5).max(0.99).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('volatilidad-estocastica'),
+      phi: z.number().min(0).max(0.99).optional(),
+      sigmaEta: z.number().min(0).max(0.6).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('valor-en-riesgo'),
+      posicion: z.number().min(1).max(100).optional(),
+      volatilidad: z.number().min(0.5).max(5).optional(),
+      nivel: z.union([z.literal(0.95), z.literal(0.99)]).optional(),
+      horizonte: z.number().int().min(1).max(20).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
+      modo: z.literal('deficit-esperado'),
+      distribucion: z.enum(['normal', 't3', 't5']).optional(),
+      nivel: z.number().min(0.9).max(0.995).optional(),
+      volatilidad: z.number().min(0.5).max(5).optional(),
+      semilla: seed,
+    })
+    .strict(),
+  z
+    .object({
       modo: z.literal('savitzky-golay'),
       k: z.number().int().min(1).max(15).optional(),
       grado: z.number().int().min(0).max(4).optional(),
