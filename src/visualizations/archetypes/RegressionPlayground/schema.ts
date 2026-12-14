@@ -34,6 +34,19 @@ export const MODES = [
   'durbin-watson',
   'normalidad',
   'diagnostico',
+  'apalancamiento',
+  'cook',
+  'dffits-dfbetas',
+  'estudentizados',
+  'ponderados',
+  'generalizados',
+  'variable-omitida',
+  'error-de-medicion',
+  'seleccion-por-pasos',
+  'mejor-subconjunto',
+  'aic',
+  'bic',
+  'cp',
 ] as const;
 
 export const VIOLATIONS = ['ninguna', 'curvatura', 'heterocedasticidad', 'colas-pesadas', 'dependencia'] as const;

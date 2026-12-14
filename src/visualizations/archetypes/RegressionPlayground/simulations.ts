@@ -250,3 +250,57 @@ export function diagnosticData(random: Random, n: number, problem: DiagnosticPro
     return { x, y: mean + sd * error };
   });
 }
+
+/** Range of the predictor of the ordinary observations in the influence views. */
+export const INFLUENCE_X: [number, number] = [0, 10];
+const INFLUENCE_INTERCEPT = 5;
+const INFLUENCE_SLOPE = 2;
+const INFLUENCE_SD = 2;
+
+/** True line of the influence views, the one the movable observation can follow or leave. */
+function influenceTruth(x: number): number {
+  return INFLUENCE_INTERCEPT + INFLUENCE_SLOPE * x;
+}
+
+/** Ordinary observations y = 5 + 2 x + e at equally spaced x values, without the movable one. */
+export function influenceBase(random: Random, n: number): { x: number; y: number }[] {
+  const [lo, hi] = INFLUENCE_X;
+  return Array.from({ length: n }, (_, i) => {
+    const x = lo + ((hi - lo) * (i + 0.5)) / n;
+    return { x, y: influenceTruth(x) + random.normal(0, INFLUENCE_SD) };
+  });
+}
+
+/**
+ * Positions of the movable observation in the four stages of the influence
+ * views, as a predictor value and a vertical offset from the line fitted to
+ * the ordinary observations: typical, far in x but on that line, in the
+ * middle but far from it, and far in both senses.
+ */
+export const INFLUENCE_STAGES: readonly { x: number; offset: number; label: string }[] = [
+  { x: 5, offset: 2, label: 'típica: en el centro y cerca de la recta' },
+  { x: 20, offset: 0, label: 'lejos en x pero sobre la recta' },
+  { x: 5, offset: 12, label: 'en el centro pero lejos de la recta' },
+  { x: 20, offset: -20, label: 'lejos en x y lejos de la recta' },
+];
+
+/** True coefficients of the six candidate predictors of the selection views: three real, three noise. */
+export const SELECTION_BETAS: readonly number[] = [1.2, 0.8, 0.4, 0, 0, 0];
+export const SELECTION_P = SELECTION_BETAS.length;
+/** Bit mask of the true model, the predictors with nonzero coefficients. */
+export const SELECTION_TRUE_MASK = SELECTION_BETAS.reduce<number>((mask, beta, j) => (beta !== 0 ? mask | (1 << j) : mask), 0);
+
+/**
+ * Data for the subset selection views: six standard normal predictors, the
+ * fourth (pure noise) correlated rho with the first, and y with the true
+ * coefficients scaled by `effect` plus standard normal error.
+ */
+export function selectionSample(random: Random, n: number, effect: number, rho: number): { columns: number[][]; y: number[] } {
+  const columns = Array.from({ length: SELECTION_P }, () => Array.from({ length: n }, () => random.normal(0, 1)));
+  const first = columns[0] ?? [];
+  columns[3] = (columns[3] ?? []).map((z, i) => rho * (first[i] ?? 0) + Math.sqrt(1 - rho * rho) * z);
+  const y = Array.from({ length: n }, (_, i) =>
+    SELECTION_BETAS.reduce<number>((s, beta, j) => s + effect * beta * (columns[j]?.[i] ?? 0), 0) + random.normal(0, 1),
+  );
+  return { columns, y };
+}
