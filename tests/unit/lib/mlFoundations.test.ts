@@ -205,13 +205,18 @@ describe('learning theory', () => {
   });
 
   it('evaluates the classical bounds', () => {
-    expect(finiteClassSampleSize(100, 0.1, 0.05)).toBe(Math.ceil((Math.log(100) + Math.log(20)) / 0.1));
+    expect(finiteClassSampleSize(100, 0.1, 0.05)).toBe(
+      Math.ceil((Math.log(100) + Math.log(20)) / 0.1),
+    );
     expect(finiteClassBound(1, 2, 2)).toBe(0);
     expect(vcBound(3, 1000, 0.05)).toBeGreaterThan(vcBound(3, 10000, 0.05));
   });
 
   it('no learner beats chance on average over all targets', () => {
-    for (const predictions of [[0, 0, 0], [1, 0, 1]]) {
+    for (const predictions of [
+      [0, 0, 0],
+      [1, 0, 1],
+    ]) {
       const accuracies = noFreeLunchAccuracies(predictions);
       expect(accuracies).toHaveLength(8);
       expect(accuracies.reduce((s, a) => s + a, 0) / accuracies.length).toBeCloseTo(0.5, 12);
@@ -249,7 +254,10 @@ describe('simple classifiers', () => {
       { x: 5, y: 5 },
       { x: 5.2, y: 5 },
     ];
-    const first = kmeansStep(points, [{ x: 0, y: 0 }, { x: 0.2, y: 0 }]);
+    const first = kmeansStep(points, [
+      { x: 0, y: 0 },
+      { x: 0.2, y: 0 },
+    ]);
     const second = kmeansStep(points, first.centers);
     expect(second.inertia).toBeLessThanOrEqual(first.inertia);
     expect(second.assignment).toEqual([0, 0, 1, 1]);

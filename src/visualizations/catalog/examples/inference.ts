@@ -162,4 +162,22 @@ export const INFERENCE_EXAMPLES: CatalogExample[] = [
     params: { modo: 'replicacion', escenario: 'replicacion' },
   },
   { component: 'HypothesisTestViz', title: 'Significancia práctica', params: { modo: 'practica' } },
+  {
+    component: 'MultipleTestingGrid',
+    title: 'Familias de pruebas',
+    params: { modo: 'cuadricula' },
+  },
+  {
+    component: 'MultipleTestingGrid',
+    title: 'Benjamini-Hochberg',
+    params: { modo: 'cuadricula', nulas: 0.6, procedimiento: 'benjamini-hochberg' },
+  },
+  { component: 'MultipleTestingGrid', title: 'Valores p ordenados', params: { modo: 'ordenados' } },
+  { component: 'MultipleTestingGrid', title: 'Valores q', params: { modo: 'qvalores' } },
+  { component: 'MultipleTestingGrid', title: 'HSD de Tukey', params: { modo: 'simultaneos' } },
+  {
+    component: 'MultipleTestingGrid',
+    title: 'Dunnett',
+    params: { modo: 'simultaneos', metodo: 'dunnett', diferencia: 1 },
+  },
 ];

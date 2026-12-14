@@ -166,3 +166,30 @@ export function normalQQ(values: readonly number[], quantile: (p: number) => num
   return sorted.map((v, i) => ({ theoretical: quantile((i + 0.625) / (n + 0.25)), sample: v }));
 }
 
+
+/**
+ * Jarque-Bera normality test from the sample skewness S and excess kurtosis
+ * K: JB = n (S^2 + K^2 / 4) / 6, asymptotically chi squared with 2 degrees
+ * of freedom under normality, whose upper tail is exp(-JB / 2).
+ */
+export function jarqueBera(values: readonly number[]): { statistic: number; skewness: number; excessKurtosis: number; pValue: number } {
+  const n = values.length;
+  const m = values.reduce((s, v) => s + v, 0) / Math.max(1, n);
+  let m2 = 0;
+  let m3 = 0;
+  let m4 = 0;
+  values.forEach((v) => {
+    const d = v - m;
+    m2 += d * d;
+    m3 += d * d * d;
+    m4 += d * d * d * d;
+  });
+  m2 /= n;
+  m3 /= n;
+  m4 /= n;
+  // Moment estimators (divided by n), the form used in the original test.
+  const skew = m2 > 0 ? m3 / m2 ** 1.5 : 0;
+  const kurt = m2 > 0 ? m4 / (m2 * m2) - 3 : 0;
+  const statistic = (n * (skew * skew + (kurt * kurt) / 4)) / 6;
+  return { statistic, skewness: skew, excessKurtosis: kurt, pValue: Math.exp(-statistic / 2) };
+}

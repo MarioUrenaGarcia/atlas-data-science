@@ -18,9 +18,15 @@ import {
 
 function sample(n: number, p: number, seed: number) {
   const random = new Random(seed);
-  const columns = Array.from({ length: p }, () => Array.from({ length: n }, () => random.normal(0, 1)));
+  const columns = Array.from({ length: p }, () =>
+    Array.from({ length: n }, () => random.normal(0, 1)),
+  );
   const truth = [3, -2, 0, 0, 1.5, 0].slice(0, p);
-  const y = Array.from({ length: n }, (_, i) => 1 + columns.reduce((s, c, j) => s + (c[i] ?? 0) * (truth[j] ?? 0), 0) + random.normal(0, 0.5));
+  const y = Array.from(
+    { length: n },
+    (_, i) =>
+      1 + columns.reduce((s, c, j) => s + (c[i] ?? 0) * (truth[j] ?? 0), 0) + random.normal(0, 0.5),
+  );
   return { columns, y, s: standardize(columns, y) };
 }
 
@@ -31,8 +37,13 @@ describe('standardization', () => {
     expect(col.reduce((a, v) => a + v, 0)).toBeCloseTo(0, 10);
     expect(col.reduce((a, v) => a + v * v, 0) / 50).toBeCloseTo(1, 10);
     const standardOls = ridge(s.x, s.y, 0);
-    const original = ols(columns[0]!.map((_, i) => [1, ...columns.map((c) => c[i] ?? 0)]), y);
-    unstandardize(s, standardOls).forEach((b, j) => expect(b).toBeCloseTo(original?.coefficients[j] ?? 0, 8));
+    const original = ols(
+      columns[0]!.map((_, i) => [1, ...columns.map((c) => c[i] ?? 0)]),
+      y,
+    );
+    unstandardize(s, standardOls).forEach((b, j) =>
+      expect(b).toBeCloseTo(original?.coefficients[j] ?? 0, 8),
+    );
   });
 });
 
@@ -63,7 +74,9 @@ describe('lasso', () => {
       [-1, -1],
     ];
     const y = [3, 1, -1, -2.6];
-    const olsBeta = [0, 1].map((j) => x.reduce((s, row, i) => s + (row[j] ?? 0) * (y[i] ?? 0), 0) / 4);
+    const olsBeta = [0, 1].map(
+      (j) => x.reduce((s, row, i) => s + (row[j] ?? 0) * (y[i] ?? 0), 0) / 4,
+    );
     const beta = lasso(x, y, 0.5);
     beta.forEach((b, j) => expect(b).toBeCloseTo(softThreshold(olsBeta[j] ?? 0, 0.5), 10));
   });
@@ -98,16 +111,23 @@ describe('LARS and group lasso', () => {
   it('enters the most correlated variable first and ends at least squares', () => {
     const { s } = sample(50, 4, 6);
     const steps = lars(s.x, s.y);
-    const correlations = [0, 1, 2, 3].map((j) => Math.abs(s.x.reduce((t, row, i) => t + (row[j] ?? 0) * (s.y[i] ?? 0), 0)));
+    const correlations = [0, 1, 2, 3].map((j) =>
+      Math.abs(s.x.reduce((t, row, i) => t + (row[j] ?? 0) * (s.y[i] ?? 0), 0)),
+    );
     expect(steps[0]?.active[0]).toBe(correlations.indexOf(Math.max(...correlations)));
     const last = steps[steps.length - 1]?.beta ?? [];
     ridge(s.x, s.y, 0).forEach((b, j) => expect(last[j]).toBeCloseTo(b, 6));
-    for (let k = 1; k < steps.length; k += 1) expect(steps[k]?.correlation).toBeLessThan(steps[k - 1]?.correlation ?? 0);
+    for (let k = 1; k < steps.length; k += 1)
+      expect(steps[k]?.correlation).toBeLessThan(steps[k - 1]?.correlation ?? 0);
   });
 
   it('keeps or drops whole groups', () => {
     const { s } = sample(100, 6, 7);
-    const groups = [[0, 1], [2, 3], [4, 5]];
+    const groups = [
+      [0, 1],
+      [2, 3],
+      [4, 5],
+    ];
     const strong = groupLasso(s.x, s.y, groups, 10);
     expect(strong.every((b) => b === 0)).toBe(true);
     const moderate = groupLasso(s.x, s.y, groups, 0.3);

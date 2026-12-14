@@ -18,6 +18,22 @@ export const MODES = [
   'gauss-markov',
   'r2-ajustada',
   'prueba-f',
+  'dummy',
+  'trampa-dummy',
+  'interaccion',
+  'polinomial',
+  'splines',
+  'transformaciones',
+  'multicolinealidad',
+  'vif',
+  'heterocedasticidad',
+  'breusch-pagan',
+  'white',
+  'errores-robustos',
+  'autocorrelacion',
+  'durbin-watson',
+  'normalidad',
+  'diagnostico',
 ] as const;
 
 export const VIOLATIONS = ['ninguna', 'curvatura', 'heterocedasticidad', 'colas-pesadas', 'dependencia'] as const;
@@ -44,6 +60,14 @@ export const parametersSchema = z
     violacion: z.enum(VIOLATIONS).optional(),
     /** Hypothesis of the prueba-f mode: all slopes, or two of them given the first. */
     prueba: z.enum(['global', 'parcial']).optional(),
+    /** Transformation shown first in the transformaciones mode. */
+    transformacion: z.enum(['ninguna', 'log-y', 'log-x', 'log-log']).optional(),
+    /** Shape of the error spread first shown in the heteroscedasticity modes. */
+    forma: z.enum(['constante', 'creciente', 'en-u']).optional(),
+    /** Error distribution first shown in the normality mode. */
+    errores: z.enum(['normal', 'colas-pesadas', 'asimetrica', 'uniforme']).optional(),
+    /** Problem first planted in the diagnostic panels. */
+    problema: z.enum(['ninguno', 'curvatura', 'heterocedasticidad', 'colas-pesadas', 'atipico']).optional(),
     casos: z.array(preset).max(6).optional(),
     semilla: z.number().int().nonnegative().optional(),
   })

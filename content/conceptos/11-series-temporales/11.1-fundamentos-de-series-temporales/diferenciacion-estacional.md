@@ -116,7 +116,7 @@ ordinaria: true
 
 ## Conexiones
 
-Extiende la [[diferenciacion]] al patrón de los [[componentes-de-una-serie]] y es la $D$ del modelo SARIMA. Se juzga con el [[correlograma]] en los rezagos estacionales y con las [[frecuencia-periodo-y-graficas-estacionales|gráficas estacionales]].
+Extiende la [[diferenciacion]] al patrón de los [[componentes-de-una-serie]] y es la $D$ del [[modelo-sarima]]. Se juzga con el [[correlograma]] en los rezagos estacionales y con las [[frecuencia-periodo-y-graficas-estacionales|gráficas estacionales]].
 
 ## Formulario
 

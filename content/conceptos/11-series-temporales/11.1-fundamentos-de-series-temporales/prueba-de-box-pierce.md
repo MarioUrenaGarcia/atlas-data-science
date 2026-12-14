@@ -119,7 +119,7 @@ comparar: true
 
 ## Conexiones
 
-Es la versión original de la [[prueba-de-ljung-box]], resume el [[correlograma]] y usa la [[distribucion-chi-cuadrada]] como referencia. Se aplica en el diagnóstico de residuos en series temporales.
+Es la versión original de la [[prueba-de-ljung-box]], resume el [[correlograma]] y usa la [[distribucion-chi-cuadrada]] como referencia. Se aplica en el [[diagnostico-de-residuos-en-series-temporales]].
 
 ## Formulario
 

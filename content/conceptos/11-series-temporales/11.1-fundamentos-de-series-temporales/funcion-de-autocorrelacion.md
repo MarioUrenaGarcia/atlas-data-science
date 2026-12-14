@@ -123,7 +123,7 @@ rezagos: 30
 
 ## Conexiones
 
-Es la [[autocovarianza]] escalada, y su relación con el [[coeficiente-de-correlacion-de-pearson]] es directa. Se grafica en el [[correlograma]], se complementa con la [[funcion-de-autocorrelacion-parcial]] y su comportamiento identifica el modelo de promedios móviles MA(q) y el modelo autorregresivo AR(p).
+Es la [[autocovarianza]] escalada, y su relación con el [[coeficiente-de-correlacion-de-pearson]] es directa. Se grafica en el [[correlograma]], se complementa con la [[funcion-de-autocorrelacion-parcial]] y su comportamiento identifica el [[modelo-de-promedios-moviles-ma-q]] y el [[modelo-autorregresivo-ar-p]].
 
 ## Formulario
 

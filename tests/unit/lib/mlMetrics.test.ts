@@ -56,7 +56,12 @@ describe('confusion matrix metrics', () => {
   });
 
   it('counts predictions at a threshold', () => {
-    expect(confusionAt([0.9, 0.6, 0.4, 0.2], [1, 0, 1, 0], 0.5)).toEqual({ tp: 1, fp: 1, tn: 1, fn: 1 });
+    expect(confusionAt([0.9, 0.6, 0.4, 0.2], [1, 0, 1, 0], 0.5)).toEqual({
+      tp: 1,
+      fp: 1,
+      tn: 1,
+      fn: 1,
+    });
   });
 });
 
@@ -159,7 +164,8 @@ describe('validation and search', () => {
     expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThanOrEqual(1);
     const labels = Array.from({ length: 50 }, (_, i) => (i < 10 ? 1 : 0));
     const strat = v.stratifiedAssignment(labels, 5, new Random(2));
-    for (let f = 0; f < 5; f += 1) expect(labels.filter((l, i) => l === 1 && strat[i] === f)).toHaveLength(2);
+    for (let f = 0; f < 5; f += 1)
+      expect(labels.filter((l, i) => l === 1 && strat[i] === f)).toHaveLength(2);
     const groups = [1, 1, 2, 2, 3, 3, 4];
     const g = v.groupAssignment(groups, 2, new Random(3));
     expect(g[0]).toBe(g[1]);

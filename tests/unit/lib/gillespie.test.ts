@@ -75,7 +75,8 @@ describe('rate equations', () => {
 
   it('conserves a Lotka-Volterra invariant', () => {
     const [a, b, c] = [1, 0.02, 1];
-    const invariant = ([x = 0, y = 0]: number[]) => b * x - c * Math.log(x) + b * y - a * Math.log(y);
+    const invariant = ([x = 0, y = 0]: number[]) =>
+      b * x - c * Math.log(x) + b * y - a * Math.log(y);
     const { states } = rateEquations(lotkaVolterra(a, b, c), [60, 40], 10, 0.01);
     expect(invariant(states.at(-1) ?? [])).toBeCloseTo(invariant([60, 40]), 6);
   });

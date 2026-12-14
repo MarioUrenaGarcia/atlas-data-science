@@ -114,7 +114,7 @@ h: 10
 
 ## Conexiones
 
-Resume en un estadístico el [[correlograma]] y compara con la [[distribucion-chi-cuadrada]]. Es una mejora de la [[prueba-de-box-pierce]] y forma parte del diagnóstico de residuos en series temporales.
+Resume en un estadístico el [[correlograma]] y compara con la [[distribucion-chi-cuadrada]]. Es una mejora de la [[prueba-de-box-pierce]] y forma parte del [[diagnostico-de-residuos-en-series-temporales]].
 
 ## Formulario
 

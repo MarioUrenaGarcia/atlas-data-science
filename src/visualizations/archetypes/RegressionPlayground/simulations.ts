@@ -133,3 +133,120 @@ export function junkPath(seed: number, n: number, effect: number, junk: number):
   return path;
 }
 
+
+/** Range of the numeric predictor in the group views. */
+export const GROUP_X_RANGE: [number, number] = [0, 10];
+const PER_GROUP = 15;
+const BASE_INTERCEPT = 20;
+
+export interface GroupPoint {
+  x: number;
+  y: number;
+  group: number;
+}
+
+/**
+ * Observations of a numeric predictor in two groups. Group B shifts the
+ * intercept by `shift`; with `interaction` its slope also changes by that
+ * amount, so the two true lines are no longer parallel.
+ */
+export function groupData(seed: number, slope: number, shift: number, interaction: number, sigma: number): GroupPoint[] {
+  const random = new Random(seed);
+  return Array.from({ length: 2 * PER_GROUP }, (_, i) => {
+    const group = i % 2;
+    const x = random.uniform(...GROUP_X_RANGE);
+    const y = BASE_INTERCEPT + shift * group + (slope + interaction * group) * x + random.normal(0, sigma);
+    return { x, y, group };
+  });
+}
+
+
+/** Smooth curve with a bump, a typical nonlinear response such as yield against temperature. */
+export function curvedTruth(x: number): number {
+  return 10 + 6 * Math.sin(x / 1.6) + 0.3 * x;
+}
+
+
+/** Legendre polynomials P_0, ..., P_degree at u in [-1, 1], by the three-term recurrence. */
+export function legendreBasis(u: number, degree: number): number[] {
+  const values = [1, u];
+  for (let k = 1; k < degree; k += 1) {
+    values.push(((2 * k + 1) * u * (values[k] ?? 0) - k * (values[k - 1] ?? 0)) / (k + 1));
+  }
+  return values.slice(0, degree + 1);
+}
+
+/** Shape of the error spread as a function of x in the heteroscedasticity views. */
+export type SpreadShape = 'constante' | 'creciente' | 'en-u';
+
+/** Range of the predictor in the heteroscedasticity views. */
+export const SPREAD_X_RANGE: [number, number] = [0, 10];
+const SPREAD_INTERCEPT = 5;
+const SPREAD_SLOPE = 2;
+
+/**
+ * Standard deviation of the error at x: constant, growing linearly from the
+ * left edge, or growing toward both edges. `strength` 0 always gives a
+ * constant spread equal to `base`.
+ */
+export function spreadAt(x: number, shape: SpreadShape, strength: number, base: number): number {
+  const [lo, hi] = SPREAD_X_RANGE;
+  const u = (x - lo) / (hi - lo);
+  if (shape === 'creciente') return base * (1 + 4 * strength * u);
+  if (shape === 'en-u') return base * (1 + 8 * strength * (u - 0.5) ** 2);
+  return base;
+}
+
+/** Observations y = 5 + 2 x + e with the error spread given by spreadAt. */
+export function spreadData(random: Random, n: number, shape: SpreadShape, strength: number, base: number): { x: number; y: number }[] {
+  return Array.from({ length: n }, () => {
+    const x = random.uniform(...SPREAD_X_RANGE);
+    return { x, y: SPREAD_INTERCEPT + SPREAD_SLOPE * x + random.normal(0, spreadAt(x, shape, strength, base)) };
+  });
+}
+
+/** True slope of the heteroscedasticity data, the target of the coverage view. */
+export const SPREAD_TRUE_SLOPE = SPREAD_SLOPE;
+
+/** Error distributions with mean 0 and variance 1 for the normality views. */
+export type ErrorKind = 'normal' | 'colas-pesadas' | 'asimetrica' | 'uniforme';
+
+/** Draws one error of the given kind, scaled to variance 1 so the kinds differ only in shape. */
+export function drawError(random: Random, kind: ErrorKind): number {
+  if (kind === 'colas-pesadas') return random.studentT(3) / Math.sqrt(3);
+  if (kind === 'asimetrica') return random.exponential(1) - 1;
+  if (kind === 'uniforme') return random.uniform(-Math.sqrt(3), Math.sqrt(3));
+  return random.normal(0, 1);
+}
+
+/**
+ * Errors of a first order autoregressive process e_t = rho e_(t-1) + u_t
+ * with stationary variance sigma^2, started from the stationary distribution.
+ */
+export function ar1Errors(random: Random, n: number, rho: number, sigma: number): number[] {
+  const innovation = sigma * Math.sqrt(1 - rho * rho);
+  const errors = [random.normal(0, sigma)];
+  for (let t = 1; t < n; t += 1) errors.push(rho * (errors[t - 1] ?? 0) + random.normal(0, innovation));
+  return errors;
+}
+
+/** Problem planted in the data of the diagnostic panels. */
+export type DiagnosticProblem = 'ninguno' | 'curvatura' | 'heterocedasticidad' | 'colas-pesadas' | 'atipico';
+
+const DIAGNOSTIC_X: [number, number] = [0, 10];
+const DIAGNOSTIC_SD = 1.5;
+/** Position and vertical offset of the planted outlier, far to the right of the other predictor values. */
+const OUTLIER_X = 18;
+const OUTLIER_SHIFT = -14;
+
+/** Observations y = 10 + 2 x + error with one of the problems the four residual plots reveal. */
+export function diagnosticData(random: Random, n: number, problem: DiagnosticProblem): { x: number; y: number }[] {
+  return Array.from({ length: n }, (_, i) => {
+    if (problem === 'atipico' && i === n - 1) return { x: OUTLIER_X, y: 10 + 2 * OUTLIER_X + OUTLIER_SHIFT };
+    const x = random.uniform(...DIAGNOSTIC_X);
+    const mean = 10 + 2 * x + (problem === 'curvatura' ? 0.35 * (x - 5) ** 2 : 0);
+    const sd = problem === 'heterocedasticidad' ? DIAGNOSTIC_SD * (0.3 + 0.35 * x) : DIAGNOSTIC_SD;
+    const error = problem === 'colas-pesadas' ? drawError(random, 'colas-pesadas') : random.normal(0, 1);
+    return { x, y: mean + sd * error };
+  });
+}
