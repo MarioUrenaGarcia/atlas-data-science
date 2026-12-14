@@ -1,0 +1,28 @@
+.stage {
+  margin: 0 0 var(--space-2);
+  min-height: 1.4em;
+  font-size: var(--text-sm);
+  text-align: center;
+  color: var(--color-text);
+}
+
+.caption {
+  margin: var(--space-1) 0 var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.panelTitle {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}

@@ -6,6 +6,7 @@ export * from './dynamicRegression.ts';
 export * from './ets.ts';
 export * from './forecasting.ts';
 export * from './longMemory.ts';
+export * from './nonlinearState.ts';
 export * from './multivariate.ts';
 export * from './smoothing.ts';
 export * from './spectral.ts';
